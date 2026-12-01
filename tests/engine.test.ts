@@ -319,7 +319,7 @@ describe("conector Meraki", () => {
       const body = routes[path];
       return new Response(JSON.stringify(body ?? {}), { status: body ? 200 : 404, headers: { "content-type": "application/json" } });
     }) as typeof fetch;
-    const c = await collectMeraki({ apiKey: "x", orgId: "1", fetchImpl });
+    const c = await collectMeraki({ apiKey: "0123456789abcdef0123456789abcdef01234567", orgId: "1", fetchImpl });
     expect(c.license).toMatchObject({ mode: "coterm", wirelessLimit: 120, edition: "Advanced", expirationDate: "2027-01-19" });
     expect(c.adaptivePolicyNetworks).toBe(1);
     expect(c.devices[0].status).toBe("online");

@@ -52,11 +52,21 @@ O banco padrão é um PostgreSQL embutido (PGlite) salvo em `.data/pglite`, sem 
 Outros comandos:
 
 ```bash
-npm test          # testes do motor de regras (vitest)
+npm test          # testes do motor de regras e de segurança (vitest)
 npm run build     # build de produção
 npm start         # servidor de produção
 npm run db:reset  # apaga o banco local; a próxima execução recria os dados de demonstração
 ```
+
+### Publicar fora da máquina local
+
+O protótipo ainda não tem login. Antes de abrir o VITA Lens na rede ou na internet, defina uma senha:
+
+```bash
+VITA_LENS_PASSWORD='uma-senha-forte' npm start
+```
+
+Com a variável definida, todas as telas, ações e exportações pedem usuário e senha (usuário `vita`, ou o valor de `VITA_LENS_USER`). Use sempre HTTPS na frente do servidor, porque a senha e a chave da Meraki trafegam no corpo e nos cabeçalhos das requisições.
 
 Arquivos para testar a importação estão em `samples/` (um CSV com várias marcas e uma planilha Excel com o cabeçalho na linha 3).
 
@@ -97,9 +107,19 @@ Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM com Postgre
 
 O motor, as telas e o relatório passam a reconhecer a família sem outras mudanças.
 
+## Segurança
+
+- Ações do servidor validam o que recebem (status, origem da evidência, decisão de revisão, prazo, linhas importadas), porque são endpoints HTTP e aceitam qualquer valor, não só o que as telas enviam.
+- Itens só são alterados dentro da análise a que pertencem.
+- A exportação CSV neutraliza células que começam com `=`, `+`, `-` ou `@`, para que uma planilha do cliente não execute fórmulas no Excel de quem abre o relatório.
+- O conector Meraki aceita só ID de organização numérico, envia a chave apenas para hosts `*.meraki.com` em HTTPS (inclusive na paginação) e não grava a chave.
+- Respostas saem com cabeçalhos contra clickjacking e sniffing de conteúdo (`frame-ancestors 'none'`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`).
+- Uploads limitados a 8 MB e importações a 5.000 linhas por vez.
+- Testes em `tests/security.test.ts`.
+
 ## Limitações do protótipo
 
-- Sem login, perfis e separação entre empresas.
+- Sem login com perfis e sem separação entre empresas. A senha única por `VITA_LENS_PASSWORD` é só uma barreira para demonstrações.
 - Preços: só o Duo tem preço de lista público no catálogo. Os demais preços são informados na tela de cenários. Não há margem, desconto ou cotação automática.
 - Conector Meraki em beta: testado com respostas simuladas no formato da API. Validar com uma organização real (chave somente leitura).
 - Sucessores de hardware marcados como "sugestão" precisam de validação técnica.
