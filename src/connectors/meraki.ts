@@ -48,11 +48,45 @@ export interface MerakiCollected {
 
 type Fetch = typeof fetch;
 
+const TIMEOUT_MS = 20_000;
+
+/** Organização da Meraki: identificador numérico. Evita montar caminhos arbitrários na URL. */
+export function isValidOrgId(v: string): boolean {
+  return /^\d{1,20}$/.test(v);
+}
+
+/** Chave da Dashboard API (hoje 40 caracteres hexadecimais). Aceita formatos futuros sem espaço nem quebra de linha. */
+export function isValidApiKey(v: string): boolean {
+  return /^[A-Za-z0-9._-]{20,256}$/.test(v);
+}
+
+/**
+ * A chave de API só pode ir para hosts da própria Meraki, em HTTPS.
+ * Protege a paginação, que segue a URL recebida no cabeçalho Link.
+ */
+export function isMerakiUrl(u: string): boolean {
+  try {
+    const url = new URL(u);
+    const host = url.hostname.toLowerCase();
+    return url.protocol === "https:" && (host === "api.meraki.com" || host.endsWith(".meraki.com"));
+  } catch {
+    return false;
+  }
+}
+
+async function request(url: string, apiKey: string, fetchImpl: Fetch): Promise<Response> {
+  if (!isMerakiUrl(url)) throw new Error("URL fora da Meraki recusada para não expor a chave de API.");
+  return fetchImpl(url, {
+    headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+}
+
 async function getAll<T>(path: string, apiKey: string, fetchImpl: Fetch): Promise<T[]> {
   const out: T[] = [];
   let url: string | null = `${BASE}${path}`;
   for (let page = 0; url && page < 20; page++) {
-    const res: Response = await fetchImpl(url, { headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" } });
+    const res: Response = await request(url, apiKey, fetchImpl);
     if (!res.ok) throw new Error(`Meraki API ${res.status} em ${path}`);
     out.push(...((await res.json()) as T[]));
     const link = res.headers.get("link") ?? "";
@@ -63,7 +97,7 @@ async function getAll<T>(path: string, apiKey: string, fetchImpl: Fetch): Promis
 }
 
 async function getOne<T>(path: string, apiKey: string, fetchImpl: Fetch): Promise<T> {
-  const res = await fetchImpl(`${BASE}${path}`, { headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" } });
+  const res = await request(`${BASE}${path}`, apiKey, fetchImpl);
   if (!res.ok) throw new Error(`Meraki API ${res.status} em ${path}`);
   return (await res.json()) as T;
 }
@@ -72,7 +106,10 @@ const day = (v?: string | null) => (v ? v.slice(0, 10) : null);
 
 export async function collectMeraki(opts: { apiKey: string; orgId: string; fetchImpl?: Fetch; now?: Date }): Promise<MerakiCollected> {
   const f = opts.fetchImpl ?? fetch;
-  const { apiKey, orgId } = opts;
+  const apiKey = opts.apiKey.trim();
+  const orgId = opts.orgId.trim();
+  if (!isValidOrgId(orgId)) throw new Error("ID da organização inválido. Use o número que aparece no Dashboard (Organization > Settings).");
+  if (!isValidApiKey(apiKey)) throw new Error("Chave de API inválida. Copie a chave completa do Dashboard (My Profile > API access).");
   const warnings: string[] = [];
   const org = await getOne<{ id: string; name: string }>(`/organizations/${orgId}`, apiKey, f);
   const inventory = await getAll<{

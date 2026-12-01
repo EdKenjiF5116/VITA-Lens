@@ -187,9 +187,14 @@ export async function addItems(analysisId: string, rows: NewItem[]) {
   return values.length;
 }
 
-export async function updateItem(id: string, patch: Partial<Pick<ItemRow, "overrideSku" | "ignored" | "quantity" | "endDate" | "rawDescription">>) {
+/** Atualiza um item só se ele pertencer à análise informada. */
+export async function updateItem(analysisId: string, id: string, patch: Partial<Pick<ItemRow, "overrideSku" | "ignored" | "quantity" | "endDate" | "rawDescription">>) {
   const db = await getDb();
-  const [row] = await db.update(items).set(patch).where(eq(items.id, id)).returning({ analysisId: items.analysisId });
+  const [row] = await db
+    .update(items)
+    .set(patch)
+    .where(and(eq(items.analysisId, analysisId), eq(items.id, id)))
+    .returning({ analysisId: items.analysisId });
   if (row) await touchAnalysis(row.analysisId);
   return row?.analysisId;
 }
