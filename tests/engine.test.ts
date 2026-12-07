@@ -204,14 +204,16 @@ describe("Cisco Duo: usuários inativos", () => {
 });
 
 describe("Firewalls: Fortinet, Palo Alto e WatchGuard", () => {
-  it("FortiGate: bundle UTP cobre 12 unidades e o ciclo de vida fica não confirmado", () => {
+  it("FortiGate: bundle UTP cobre 12 unidades e o fim de venda do 60F vem do ciclo de vida em rascunho", () => {
     const r = runAnalysis(
       input([item("FG-60F", 12), item("FC-10-0060F-950-02-12", 12, { endDate: "2027-01-19" })], [ans("fortinet-fortigate", "units.active", "12", { model: "FG-60F" }), ans("fortinet-fortigate", "features.used", ["ips", "web-filtering"])]),
     );
     const f = fam(r, "fortinet-fortigate");
     expect(f.findings.find((x) => x.rule.id === "QTY-02")?.verdict).toBe("ADEQUATE");
     expect(f.findings.find((x) => x.rule.id === "TIER-01")?.verdict).toBe("ADEQUATE");
-    expect(f.findings.find((x) => x.key === "fortinet-fortigate:LIFE:unknown")).toBeTruthy();
+    const life = f.findings.find((x) => x.key === "fortinet-fortigate:LIFE:FG-60F");
+    expect(life?.verdict).toBe("EOS_ANNOUNCED");
+    expect(life?.confidence).not.toBe("high");
     expect(f.findings.find((x) => x.rule.id === "QTY-02")?.confidence).not.toBe("high");
     const opt = r.scenarios.find((s) => s.id === "optimized")!;
     expect(opt.lines[0]).toMatchObject({ sku: "FC-10-0060F-950-02-36", quantity: 12 });
@@ -336,6 +338,8 @@ describe("WatchGuard: padrão de part number", () => {
     expect(f.findings.some((x) => x.rule.id === "COV-04")).toBe(false);
     expect(f.findings.find((x) => x.key === "watchguard-firebox:LIFE:T35")?.verdict).toBe("END_OF_SUPPORT");
     const ref = r.scenarios.find((s) => s.id === "refresh")!;
-    expect(ref.lines.map((l) => l.sku)).toEqual(expect.arrayContaining(["FIREBOX-T45", "WGT45353"]));
+    // Caminho de migração atual da WatchGuard: T125 ou T145. O SKU de renovação da linha nova ainda não está no catálogo.
+    expect(ref.lines.map((l) => l.sku)).toEqual(expect.arrayContaining(["FIREBOX-T125"]));
+    expect(ref.risks.some((x) => x.includes("T125"))).toBe(true);
   });
 });

@@ -2,14 +2,14 @@ import type { FamilyPack, HardwareModel, Lifecycle, SkuRecord, Source } from "@/
 import { attachedQuestions } from "./common";
 import { addMonths } from "@/lib/dates";
 
-const ACCESSED = "2026-10-21";
+const ACCESSED = "2026-12-07";
 
 const sources: Source[] = [
   {
     id: "wg-eol",
     title: "End of Life Policy",
     publisher: "WatchGuard",
-    url: "https://www.watchguard.com/wgrd-about/end-of-life-policy",
+    url: "https://www.watchguard.com/wgrd-trust-center/end-of-life-policy",
     accessedAt: ACCESSED,
     official: true,
   },
@@ -60,32 +60,53 @@ function eol(endOfSaleAt: string, endOfSupportAt: string): Lifecycle {
 }
 const ACTIVE: Lifecycle = { sourceIds: ["wg-eol"], status: "validated", note: "Modelo fora da lista de fim de vida consultada." };
 const s = (model: string, note?: string) => ({ model, sku: `FIREBOX-${model}`, note: note ?? "Caminho de migração indicado pela WatchGuard.", status: "validated" as const });
+const s2 = (a: string, b: string) => [s(a), s(b, `Alternativa indicada pela WatchGuard (${a} ou ${b}).`)];
+
+const hw = (model: string, description: string, lifecycle: Lifecycle, successors?: HardwareModel["successors"]): HardwareModel => ({ model, skus: [`FIREBOX-${model}`], description, lifecycle, successors });
 
 const hardware: HardwareModel[] = [
-  { model: "T15", skus: ["FIREBOX-T15"], description: "Firebox T15", lifecycle: eol("2022-03-01", "2027-03-01"), successors: [s("T25")] },
-  { model: "T15-W", skus: ["FIREBOX-T15-W"], description: "Firebox T15 com Wi-Fi", lifecycle: eol("2022-03-01", "2027-03-01"), successors: [s("T25-W")] },
-  { model: "T35", skus: ["FIREBOX-T35"], description: "Firebox T35", lifecycle: eol("2021-07-17", "2025-12-31"), successors: [s("T45")] },
-  { model: "T35-W", skus: ["FIREBOX-T35-W"], description: "Firebox T35 com Wi-Fi", lifecycle: eol("2020-12-31", "2025-12-31"), successors: [s("T45-W-POE")] },
-  { model: "T35-R", skus: ["FIREBOX-T35-R"], description: "Firebox T35-R (robusto)", lifecycle: eol("2023-07-01", "2027-03-01"), successors: [s("T45")] },
-  { model: "T55", skus: ["FIREBOX-T55"], description: "Firebox T55", lifecycle: eol("2020-12-31", "2025-12-31"), successors: [s("T85-POE")] },
-  { model: "T70", skus: ["FIREBOX-T70"], description: "Firebox T70", lifecycle: eol("2021-09-30", "2025-12-31"), successors: [s("T85-POE")] },
-  { model: "T20", skus: ["FIREBOX-T20"], description: "Firebox T20", lifecycle: eol("2023-07-01", "2028-07-01"), successors: [s("T25")] },
-  { model: "T40", skus: ["FIREBOX-T40"], description: "Firebox T40", lifecycle: eol("2023-07-01", "2028-07-01"), successors: [s("T45")] },
-  { model: "T80", skus: ["FIREBOX-T80"], description: "Firebox T80", lifecycle: eol("2023-07-01", "2028-07-01"), successors: [s("T85-POE")] },
-  { model: "M270", skus: ["FIREBOX-M270"], description: "Firebox M270", lifecycle: eol("2023-07-01", "2028-07-01"), successors: [s("M290")] },
-  { model: "M370", skus: ["FIREBOX-M370"], description: "Firebox M370", lifecycle: eol("2023-07-01", "2028-07-01"), successors: [s("M390")] },
-  { model: "M470", skus: ["FIREBOX-M470"], description: "Firebox M470", lifecycle: eol("2023-07-01", "2028-07-01"), successors: [s("M590")] },
-  { model: "M570", skus: ["FIREBOX-M570"], description: "Firebox M570", lifecycle: eol("2023-07-01", "2028-07-01"), successors: [s("M590")] },
-  { model: "M670", skus: ["FIREBOX-M670"], description: "Firebox M670", lifecycle: eol("2023-07-01", "2028-07-01"), successors: [s("M690")] },
-  { model: "T25", skus: ["FIREBOX-T25"], description: "Firebox T25", lifecycle: ACTIVE },
-  { model: "T25-W", skus: ["FIREBOX-T25-W"], description: "Firebox T25 com Wi-Fi", lifecycle: ACTIVE },
-  { model: "T45", skus: ["FIREBOX-T45"], description: "Firebox T45", lifecycle: ACTIVE },
-  { model: "T45-W-POE", skus: ["FIREBOX-T45-W-POE"], description: "Firebox T45 com Wi-Fi e PoE", lifecycle: ACTIVE },
-  { model: "T85-POE", skus: ["FIREBOX-T85-POE"], description: "Firebox T85 com PoE", lifecycle: ACTIVE },
-  { model: "M290", skus: ["FIREBOX-M290"], description: "Firebox M290", lifecycle: ACTIVE },
-  { model: "M390", skus: ["FIREBOX-M390"], description: "Firebox M390", lifecycle: ACTIVE },
-  { model: "M590", skus: ["FIREBOX-M590"], description: "Firebox M590", lifecycle: ACTIVE },
-  { model: "M690", skus: ["FIREBOX-M690"], description: "Firebox M690", lifecycle: ACTIVE },
+  // Linha atual (lançada a partir de out/2025)
+  ...["T125", "T125-W", "T145", "T145-W", "T175", "T185"].map((m) => hw(m, `Firebox ${m.replace("-W", " com Wi-Fi")}`, ACTIVE)),
+  hw("T115-W", "Firebox T115 com Wi-Fi", ACTIVE),
+  ...["M295", "M395", "M495", "M595", "M695", "M4850", "M5850"].map((m) => hw(m, `Firebox ${m} (rack)`, ACTIVE)),
+  hw("M4800", "Firebox M4800 (rack)", ACTIVE),
+  hw("M5800", "Firebox M5800 (rack)", ACTIVE),
+  // Fim de venda anunciado (fim de vida em 2031)
+  hw("T25", "Firebox T25", eol("2025-12-01", "2031-07-01"), [s("T125")]),
+  hw("T25-W", "Firebox T25 com Wi-Fi", eol("2026-04-01", "2031-07-01"), [s("T125-W")]),
+  hw("T45", "Firebox T45", eol("2025-04-01", "2031-07-01"), [s("T145")]),
+  hw("T45-POE", "Firebox T45 com PoE", eol("2026-04-01", "2031-07-01"), [s("T145")]),
+  hw("T45-W-POE", "Firebox T45 com Wi-Fi e PoE", eol("2026-02-01", "2031-07-01"), [s("T145-W")]),
+  hw("T85-POE", "Firebox T85 com PoE", eol("2025-10-01", "2031-07-01"), [s("T185")]),
+  hw("M290", "Firebox M290", eol("2026-08-01", "2031-07-01"), [s("M295")]),
+  hw("M590", "Firebox M590", eol("2026-06-01", "2031-07-01"), [s("M495")]),
+  hw("M690", "Firebox M690", eol("2026-06-01", "2031-07-01"), s2("M595", "M695")),
+  // Fim de vida entre 2027 e 2028
+  hw("T15", "Firebox T15", eol("2022-03-01", "2027-03-01"), [s("T115-W")]),
+  hw("T15-W", "Firebox T15 com Wi-Fi", eol("2022-03-01", "2027-03-01"), [s("T115-W")]),
+  hw("T35-R", "Firebox T35-R (robusto)", eol("2023-07-01", "2027-03-01"), s2("T125", "T145")),
+  hw("T35-DW", "Firebox T35-DW", eol("2023-07-01", "2027-03-01"), s2("T125-W", "T145-W")),
+  hw("T20", "Firebox T20", eol("2023-07-01", "2028-07-01"), s2("T115-W", "T125")),
+  hw("T20-W", "Firebox T20 com Wi-Fi", eol("2023-07-01", "2028-07-01"), s2("T115-W", "T125-W")),
+  hw("T40", "Firebox T40", eol("2023-07-01", "2028-07-01"), s2("T125", "T145")),
+  hw("T40-W", "Firebox T40 com Wi-Fi", eol("2023-07-01", "2028-07-01"), s2("T125-W", "T145-W")),
+  hw("T80", "Firebox T80", eol("2023-07-01", "2028-07-01"), s2("T175", "T185")),
+  hw("M270", "Firebox M270", eol("2023-07-01", "2028-07-01"), [s("M295")]),
+  hw("M370", "Firebox M370", eol("2023-07-01", "2028-07-01"), s2("M295", "M395")),
+  hw("M470", "Firebox M470", eol("2023-07-01", "2028-07-01"), s2("M395", "M495")),
+  hw("M570", "Firebox M570", eol("2023-07-01", "2028-07-01"), s2("M495", "M595")),
+  hw("M670", "Firebox M670", eol("2023-07-01", "2028-07-01"), s2("M595", "M695")),
+  hw("M4600", "Firebox M4600", eol("2023-05-01", "2028-05-01"), s2("M695", "M4850")),
+  hw("M5600", "Firebox M5600", eol("2025-06-01", "2028-05-01"), s2("M4850", "M5850")),
+  // Fora de suporte
+  hw("T35", "Firebox T35", eol("2021-07-17", "2025-12-31"), s2("T125", "T145")),
+  hw("T35-W", "Firebox T35 com Wi-Fi", eol("2020-12-31", "2025-12-31"), s2("T125-W", "T145-W")),
+  hw("T55", "Firebox T55", eol("2020-12-31", "2025-12-31"), s2("T125", "T145")),
+  hw("T55-W", "Firebox T55 com Wi-Fi", eol("2021-09-30", "2025-12-31"), s2("T125-W", "T145-W")),
+  hw("T70", "Firebox T70", eol("2021-09-30", "2025-12-31"), s2("T145", "T185")),
+  ...["T10", "T10-W", "T30", "T30-W", "T50", "T50-W", "M200", "M300", "M400", "M500"].map((m) => hw(m, `Firebox ${m} (linha antiga)`, eol("2020-04-01", "2023-06-30"))),
+  hw("T10-D", "Firebox T10-D (linha antiga)", eol("2019-11-01", "2024-11-01")),
+  hw("M440", "Firebox M440 (linha antiga)", eol("2019-11-01", "2024-11-01")),
 ];
 
 const base = { vendor: "watchguard" as const, familyId: "watchguard-firebox" };
@@ -183,7 +204,8 @@ export const watchguardFirebox: FamilyPack = {
   validatedAt: ACCESSED,
   validatedBy: "Pacote inicial VITA Lens",
   notes: [
-    "Ciclo de vida e conteúdo das suítes validados em páginas oficiais.",
+    "Ciclo de vida e conteúdo das suítes validados em páginas oficiais. Em 2025-2026 a WatchGuard anunciou fim de venda de T25, T45, T85, M290, M590 e M690, com a nova linha T125/T145/T175/T185 e M295 a M695.",
+    "M4800 e M5800 seguem sem data na página de fim de vida consultada.",
     "Part numbers de renovação confirmados só para T45 e T45-CW. Os demais seguem um padrão inferido e ficam como rascunho.",
   ],
 };
