@@ -6,11 +6,14 @@ import { ciscoMerakiMs } from "./cisco-meraki-ms";
 import { ciscoMerakiMg } from "./cisco-meraki-mg";
 import { ciscoMerakiMt } from "./cisco-meraki-mt";
 import { ciscoMerakiMv } from "./cisco-meraki-mv";
+import { ciscoSecureFirewall } from "./cisco-secure-firewall";
 import { fortinetFortigate } from "./fortinet-fortigate";
 import { paloaltoNgfw } from "./paloalto-ngfw";
 import { arubaCentralAp } from "./aruba-central-ap";
 import { huaweiWlan } from "./huawei-wlan";
 import { watchguardFirebox } from "./watchguard-firebox";
+import { checkpointQuantum } from "./checkpoint-quantum";
+import { sophosFirewall } from "./sophos-firewall";
 
 /**
  * Registro de pacotes. Para incluir um fabricante novo, crie o arquivo do
@@ -23,11 +26,14 @@ export const PACKS: FamilyPack[] = [
   ciscoMerakiMv,
   ciscoMerakiMt,
   ciscoMerakiMg,
+  ciscoSecureFirewall,
   ciscoDuo,
   fortinetFortigate,
   paloaltoNgfw,
   arubaCentralAp,
   watchguardFirebox,
+  checkpointQuantum,
+  sophosFirewall,
   huaweiWlan,
 ];
 
@@ -83,14 +89,14 @@ export interface VendorInfo {
  * Permite separar "fabricante sem pacote" de "item desconhecido".
  */
 const VENDOR_PATTERNS: { vendor: VendorInfo; re: RegExp }[] = [
-  { vendor: { id: "cisco", name: "Cisco", hasPack: true }, re: /^(LIC-|DUO-|SVS-DUO|MR\d|MS\d{3}|MX\d|MV\d|MT\d|MG\d|CW9\d|C9\d{3}|CON-|E2SF|ISE-|L-ISE|C1-|N9K-|WS-C|AIR-)/ },
+  { vendor: { id: "cisco", name: "Cisco", hasPack: true }, re: /^(LIC-|DUO-|SVS-DUO|MR\d|MS\d{2,3}|MX\d|MV\d|MT\d|MG\d|Z\d|CW9\d|C9\d{3}|C8\d{3}|CON-|E2SF|ISE-|L-ISE|L-FPR|L-CSF|L-ASA|FPR\d|CSF\d|ASA55|C1-|N9K-|WS-C|AIR-)/ },
   { vendor: { id: "fortinet", name: "Fortinet", hasPack: true }, re: /^(FG-|FWF-|FC-?\d{1,2}-|FAP-|FS-\d|FAZ-|FMG-|FCT-|FSA-)/ },
   { vendor: { id: "paloalto", name: "Palo Alto Networks", hasPack: true }, re: /^PAN-/ },
   { vendor: { id: "hpe-aruba", name: "HPE Aruba Networking", hasPack: true }, re: /^(AP-\d{3}|Q9Y\d{2}AAE|J[LWXZ]\d{3}A|R[0-9][A-Z0-9]{2}\d{2}A|S[0-9][A-Z0-9]{3}A)/ },
   { vendor: { id: "huawei", name: "Huawei", hasPack: true }, re: /^(AIRENGINE|AP\d{4}[A-Z]{2}|N1-|S57\d{2}|S67\d{2}|USG\d|CE\d{4}|02\d{6}|88\d{6})/ },
   { vendor: { id: "watchguard", name: "WatchGuard", hasPack: true }, re: /^(WG[TM]?\d{4,6}|FIREBOX)/ },
-  { vendor: { id: "checkpoint", name: "Check Point", hasPack: false }, re: /^(CP(AP|SB|SM|ES|AC)-|CPCES)/ },
-  { vendor: { id: "sophos", name: "Sophos", hasPack: false }, re: /^(XGS?\d{3,4}|XG\d{2,3}|SOPHOS|XT[A-Z]{2}\d)/ },
+  { vendor: { id: "checkpoint", name: "Check Point", hasPack: true }, re: /^(CP(AP|SB|SM|ES|AC)-|CPCES)/ },
+  { vendor: { id: "sophos", name: "Sophos", hasPack: true }, re: /^(XGS? ?\d{2,4}|SOPHOS|XT[A-Z]{2}\d|(SP|XS|ES|SS)\d{4}\d{2}ZZ)/ },
   { vendor: { id: "juniper", name: "Juniper Networks", hasPack: false }, re: /^(SRX\d{3,4}|EX\d{4}|QFX\d{4}|JNP|MIST-|SUB-)/ },
   { vendor: { id: "extreme", name: "Extreme Networks", hasPack: false }, re: /^(XIQ-|AP\d{3}C-|5520-|X\d{3}-)/ },
 ];

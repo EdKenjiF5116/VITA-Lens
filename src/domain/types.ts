@@ -12,7 +12,10 @@ export type VendorId =
   | "paloalto"
   | "hpe-aruba"
   | "huawei"
-  | "watchguard";
+  | "watchguard"
+  | "checkpoint"
+  | "sophos"
+  | "juniper";
 
 export type ItemCategory =
   | "HARDWARE"

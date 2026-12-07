@@ -197,3 +197,64 @@ describe("Meraki MT e MV", () => {
     expect(ref.lines.some((l) => l.sku === "MV73M-HW")).toBe(true);
   });
 });
+
+describe("Outros fabricantes", () => {
+  it("reconhece SKUs de Secure Firewall, Check Point, Sophos e FortiGate linha G", () => {
+    const rows = resolveItems([
+      item("FPR2130-NGFW-K9", 1),
+      item("L-FPR2130T-TMC-3Y", 1),
+      item("L-CSF1210CP-TMC-1Y", 1),
+      item("CPAP-SG6200-PLUS-SNBT", 1),
+      item("CPSB-NGTP-6200-PLUS-1Y", 1),
+      item("XGS2100", 1),
+      item("XS210012ZZRCAA", 1),
+      item("FC-10-GT70G-809-02-36", 1),
+      item("FC-10-F120G-950-02-12", 1),
+      item("FC-10-0060F-112-02-12", 1),
+    ]);
+    const m = Object.fromEntries(rows.map((r) => [r.effectiveSku, `${r.familyId}|${r.model ?? ""}|${r.record?.tierId ?? r.record?.entitlements?.join("+") ?? r.record?.serviceKey ?? ""}`]));
+    expect(m["FPR2130-NGFW-K9"]).toBe("cisco-secure-firewall|FPR2130|");
+    expect(m["L-FPR2130T-TMC-3Y"]).toBe("cisco-secure-firewall|FPR2130|IPS+MAL+URL");
+    expect(m["L-CSF1210CP-TMC-1Y"]).toBe("cisco-secure-firewall|CSF1210CP|IPS+MAL+URL");
+    expect(m["CPAP-SG6200-PLUS-SNBT"]).toBe("checkpoint-quantum|6200-PLUS|");
+    expect(m["CPSB-NGTP-6200-PLUS-1Y"]).toBe("checkpoint-quantum|6200-PLUS|ngtp");
+    expect(m["XGS2100"]).toBe("sophos-firewall|XGS 2100|");
+    expect(m["XS210012ZZRCAA"]).toBe("sophos-firewall|XGS 2100|xs");
+    expect(m["FC-10-GT70G-809-02-36"]).toBe("fortinet-fortigate|FG-70G|ent");
+    expect(m["FC-10-F120G-950-02-12"]).toBe("fortinet-fortigate|FG-120G|utp");
+    expect(m["FC-10-0060F-112-02-12"]).toBe("fortinet-fortigate|FG-60F|web-filtering");
+  });
+
+  it("Firepower 2100: fim de venda, assinatura TMC e sucessor 3100", () => {
+    const r = runAnalysis(input([item("FPR2130-NGFW-K9", 2), item("L-FPR2130T-TMC-3Y", 2)], [ans("cisco-secure-firewall", "units.active", "2", { model: "FPR2130" })], { termMonths: 60 }));
+    const f = fam(r, "cisco-secure-firewall");
+    expect(f.findings.find((x) => x.rule.id === "QTY-02")?.verdict).toBe("ADEQUATE");
+    expect(f.findings.find((x) => x.key === "cisco-secure-firewall:LIFE:FPR2130")).toBeTruthy();
+    const ref = r.scenarios.find((s) => s.id === "refresh")!;
+    expect(ref.lines.some((l) => l.sku === "FPR3120-NGFW-K9")).toBe(true);
+  });
+
+  it("Check Point 6200: fim de venda em out/2026, sucessor oficial 9100 e renovação NGTP", () => {
+    const r = runAnalysis(input([item("CPAP-SG6200-SNBT", 2), item("CPSB-NGTP-6200-1Y", 2)], [ans("checkpoint-quantum", "units.active", "2", { model: "6200" })], { termMonths: 60 }));
+    const f = fam(r, "checkpoint-quantum");
+    expect(f.findings.find((x) => x.rule.id === "QTY-02")?.verdict).toBe("ADEQUATE");
+    const ref = r.scenarios.find((s) => s.id === "refresh")!;
+    expect(ref.lines.some((l) => l.sku === "CPAP-SG9100-SNBT")).toBe(true);
+    const eq = r.scenarios.find((s) => s.id === "equivalent")!;
+    expect(eq.lines.map((l) => l.sku)).toContain("CPSB-NGTP-6200-5Y");
+  });
+
+  it("Sophos: XG 210 fora de suporte e XGS 87 com renovação além do fim de vida vai para XGS 88", () => {
+    const old = runAnalysis(input([item("XG210", 1)], [ans("sophos-firewall", "units.active", "1", { model: "XG 210" })]));
+    expect(fam(old, "sophos-firewall").findings.find((x) => x.key === "sophos-firewall:LIFE:XG 210")?.verdict).toBe("END_OF_SUPPORT");
+    const r = runAnalysis(input([item("XGS87", 3), item("SP008712ZZRCAA", 3)], [ans("sophos-firewall", "units.active", "3", { model: "XGS 87" })], { termMonths: 60 }));
+    const f = fam(r, "sophos-firewall");
+    expect(f.findings.find((x) => x.rule.id === "QTY-02")?.verdict).toBe("ADEQUATE");
+    const ref = r.scenarios.find((s) => s.id === "refresh")!;
+    expect(ref.lines.some((l) => l.sku === "XGS88")).toBe(true);
+    // Sophos vende 12, 24 e 36 meses na lista consultada: 60 meses fica como SKU a definir, com risco explícito.
+    expect(ref.risks.some((x) => x.includes("XGS 88"))).toBe(true);
+    const pack = PACKS.find((p) => p.id === "sophos-firewall")!;
+    expect(pack.renewalSku({ tierId: "sp", termMonths: 36, model: "XGS 88" })).toBe("SP008836ZZRCAA");
+  });
+});

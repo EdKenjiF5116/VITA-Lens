@@ -58,7 +58,7 @@ describe("reconhecimento de itens", () => {
       item("lic-ent-3yr", 10),
       item("FC-10-0060F-950-02-36", 2),
       item("PAN-PA-850-ATP-3YR-R", 2),
-      item("CPAP-SG3600", 1),
+      item("XIQ-PIL-S-C-1Y", 1),
       item("ZZZ", 1),
       item("MR42-HW", 1, { serial: "Q2KD-1" }),
       item("MR42-HW", 1, { serial: "q2kd-1" }),
@@ -70,7 +70,7 @@ describe("reconhecimento de itens", () => {
     expect(r[1].model).toBe("FG-60F");
     expect(r[2].record?.entitlements).toEqual(["ATP"]);
     expect(r[2].record?.termMonths).toBe(36);
-    expect(r[3].vendorName).toBe("Check Point");
+    expect(r[3].vendorName).toBe("Extreme Networks");
   });
 });
 
