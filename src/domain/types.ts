@@ -196,6 +196,10 @@ export interface FamilyPack {
   tiers: Tier[];
   /** Assinaturas avulsas que podem ser combinadas (ex.: Palo Alto). */
   addons?: Tier[];
+  /** Nome da licença principal por equipamento nas contagens (padrão: "Bundle de proteção ou suporte"). */
+  coverageLabel?: string;
+  /** Par em alta disponibilidade usa uma única licença (ex.: warm spare do Meraki MX). */
+  haSharesLicense?: boolean;
   features: Feature[];
   hardware: HardwareModel[];
   skus: SkuRecord[];

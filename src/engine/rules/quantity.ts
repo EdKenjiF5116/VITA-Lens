@@ -318,7 +318,7 @@ export function quantityAttached(ctx: FamilyContext): Out {
 
   const sparesLicensed = ctx.str(Q.sparesLicensed) ?? "unknown";
   const addonName = (k: string) =>
-    pack.addons?.find((a) => a.id === k)?.name ?? (k === "protection" ? "Bundle de proteção ou suporte" : k === "elite" ? "Upgrade FortiCare Elite" : k);
+    pack.addons?.find((a) => a.id === k)?.name ?? (k === "protection" ? pack.coverageLabel ?? "Bundle de proteção ou suporte" : k === "elite" ? "Upgrade FortiCare Elite" : k);
 
   for (const model of [...models].sort()) {
     const hw = ctx.hardwareItems.filter((i) => i.model === model);
@@ -350,7 +350,9 @@ export function quantityAttached(ctx: FamilyContext): Out {
       pending.push(pendingFor(ctx, Q.unitsInstalled, "Sem o parque deste modelo não dá para conferir as assinaturas.", model));
       continue;
     }
-    const required = baseUnits + (sparesLicensed === "yes" ? spare : 0);
+    // No warm spare do MX o par divide a mesma licença: a secundária sai da conta.
+    const haDiscount = pack.haSharesLicense ? Math.min(haSec, baseUnits) : 0;
+    const required = baseUnits - haDiscount + (sparesLicensed === "yes" ? spare : 0);
     const counts = new Map<string, number>();
     for (const i of lic) for (const k of coverageKeys(i)) counts.set(k, (counts.get(k) ?? 0) + i.quantity);
     if (counts.size === 0) continue; // sem assinaturas: tratado pela regra de cobertura

@@ -1,6 +1,11 @@
 import type { FamilyPack, HardwareModel, SkuRecord, Source } from "@/domain/types";
 import { ciscoMerakiMr } from "./cisco-meraki-mr";
 import { ciscoDuo } from "./cisco-duo";
+import { ciscoMerakiMx } from "./cisco-meraki-mx";
+import { ciscoMerakiMs } from "./cisco-meraki-ms";
+import { ciscoMerakiMg } from "./cisco-meraki-mg";
+import { ciscoMerakiMt } from "./cisco-meraki-mt";
+import { ciscoMerakiMv } from "./cisco-meraki-mv";
 import { fortinetFortigate } from "./fortinet-fortigate";
 import { paloaltoNgfw } from "./paloalto-ngfw";
 import { arubaCentralAp } from "./aruba-central-ap";
@@ -13,6 +18,11 @@ import { watchguardFirebox } from "./watchguard-firebox";
  */
 export const PACKS: FamilyPack[] = [
   ciscoMerakiMr,
+  ciscoMerakiMx,
+  ciscoMerakiMs,
+  ciscoMerakiMv,
+  ciscoMerakiMt,
+  ciscoMerakiMg,
   ciscoDuo,
   fortinetFortigate,
   paloaltoNgfw,
