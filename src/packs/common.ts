@@ -142,7 +142,7 @@ export function unitQuestions(opts: {
 }
 
 /** Perguntas para licenças presas a um equipamento (firewalls). Respostas por modelo. */
-export function attachedQuestions(opts: { features: Feature[]; haHelp: string }): Question[] {
+export function attachedQuestions(opts: { features: Feature[]; haHelp: string; activeHelp?: string }): Question[] {
   return [
     {
       key: Q.unitsInstalled,
@@ -155,7 +155,7 @@ export function attachedQuestions(opts: { features: Feature[]; haHelp: string })
     {
       key: Q.unitsActive,
       label: "Em produção",
-      help: "Inclui as duas unidades de um par em alta disponibilidade.",
+      help: opts.activeHelp ?? "Inclui as duas unidades de um par em alta disponibilidade.",
       type: "number",
       scope: "model",
       usedBy: ["QTY-02"],

@@ -25,14 +25,24 @@ O núcleo é o mesmo para todas as marcas. O conhecimento de cada uma fica em um
 | Fabricante | Família | Licenciamento | Catálogo |
 | --- | --- | --- | --- |
 | Cisco | Meraki MR (wireless) | Por access point, co-term ou assinatura | Validado |
+| Cisco | Meraki MX e Z (segurança e SD-WAN, vMX, Cisco 8000 com Meraki OS) | Por modelo de appliance: Enterprise, Advanced Security, SD-WAN Plus | Validado |
+| Cisco | Meraki MS e Catalyst-M (switching) | Por modelo ou por tamanho (MS130, MS150, MS390, C9300-M) | Validado |
+| Cisco | Meraki MV (câmeras) | Por câmera, com MV Sense e Cloud Archive | Validado |
+| Cisco | Meraki MT (sensores) | Por sensor; linha em fim de vida | Validado |
+| Cisco | Meraki MG (gateway celular) | Por família de gateway | Validado (SKUs de revenda) |
+| Cisco | Secure Firewall (Firepower 1000 a 4200, Secure Firewall 1200, ASA-X) | IPS, Malware e URL por equipamento | Validado |
 | Cisco | Duo (identidade e MFA) | Por usuário | Validado |
-| Fortinet | FortiGate | Bundle por equipamento (FortiCare, ATP, UTP, Enterprise) | Rascunho |
-| Palo Alto Networks | NGFW | Assinaturas por equipamento, com SKU de HA | Rascunho (ciclo de vida validado) |
+| Fortinet | FortiGate e FortiWiFi (linhas D, E, F e G) | Bundle por equipamento (FortiCare, ATP, UTP, Enterprise) e serviços avulsos | Rascunho (códigos oficiais, ciclo de vida de fonte secundária) |
+| Palo Alto Networks | NGFW (PA-200 a PA-7500) | Assinaturas por equipamento, com SKU de HA | Rascunho (ciclo de vida validado) |
+| Check Point | Quantum, Quantum Force e Spark | Pacote NGFW, NGTP ou SandBlast por gateway | Rascunho (ciclo de vida validado) |
+| Sophos | Firewall XGS e XG | Standard ou Xstream Protection por modelo | Rascunho (ciclo de vida validado) |
+| WatchGuard | Firebox T e M (incluindo T125 a T185 e M295 a M695) | Suítes por equipamento | Validado (SKUs parciais) |
 | HPE Aruba Networking | Central (APs) | Assinatura por access point | Rascunho (recursos validados) |
-| WatchGuard | Firebox | Suítes por equipamento | Validado (SKUs parciais) |
 | Huawei | WLAN (CloudCampus N1) | Por access point | Rascunho |
 
-Check Point, Sophos, Juniper e Extreme são reconhecidos pelo formato do part number e vão para revisão manual até ganharem um pacote.
+Juniper e Extreme são reconhecidos pelo formato do part number e vão para revisão manual até ganharem um pacote.
+
+O teste `tests/catalog.test.ts` confere todo pacote: fontes citadas existem, SKUs não colidem entre pacotes, datas de ciclo de vida estão em ordem e o SKU de renovação sugerido é reconhecido pelo próprio catálogo.
 
 "Validado" quer dizer que os dados foram conferidos em fontes oficiais do fabricante (listadas em cada pacote, com a data de consulta). "Rascunho" quer dizer que parte dos dados veio de fontes não oficiais ou ainda não foi conferida. O motor usa a situação do catálogo para limitar a confiança das conclusões e nunca inventa datas de ciclo de vida: sem fonte, o modelo aparece como "ciclo de vida não confirmado" e vira pendência.
 
@@ -128,7 +138,9 @@ O motor, as telas e o relatório passam a reconhecer a família sem outras mudan
 ## Próximos passos
 
 - Conectores para outros portais (Fortinet, Palo Alto, Aruba Central, CX Cloud da Cisco).
-- Conferir os pacotes em rascunho com as fontes oficiais e incluir ciclo de vida de Fortinet, Aruba e Huawei.
+- Conferir os pacotes em rascunho com as fontes oficiais (Fortinet no portal de suporte, SKUs de Sophos e Check Point no catálogo do fabricante).
+- Novos pacotes: Juniper (SRX e Mist), Extreme, Cisco Catalyst com DNA/Cisco Networking Subscription, Cisco ISE e Umbrella/Secure Access, FortiSwitch e FortiAP.
+- Contar assinaturas por classe (Meraki por assinatura) contra o parque de cada classe.
 - Autenticação, perfis (pré-vendas, revisor, gestor) e trilha de auditoria completa.
 - Medir em oportunidades reais: tempo manual contra tempo na plataforma, percentual de SKUs reconhecidos e recomendações aceitas e rejeitadas.
 
@@ -136,8 +148,12 @@ O motor, as telas e o relatório passam a reconhecer a família sem outras mudan
 
 Cada pacote lista as próprias fontes, com a data de consulta, na tela de catálogo. As principais:
 
-- Cisco Meraki: MR License Guide, Co-Termination Licensing Overview, End-of-Life Products and Dates.
+- Cisco Meraki: MR License Guide, MX/Z Security and SD-WAN Licensing, Co-Termination Licensing, Subscription Licensing SKUs, datasheets MS130/MS150/MS390/C9300-M, avisos de fim de venda (MS120, MS225, MV Gen 2, linha MT, MERAKI-SUB) e End-of-Life Products and Dates.
+- Cisco Secure Firewall: Threat Defense Compatibility Guide (fim de vida por plataforma), License PIDs e Network Security Ordering Guide.
+- Fortinet: NGFW/Perimeter Firewalls Ordering Guide (códigos de modelo e bundles).
+- Check Point: Support Life Cycle Policy e datasheets Quantum.
+- Sophos: avisos de fim de vida da linha XG e dos XGS Gen.1 e política de hardware.
 - Cisco: Networking Subscription Data Sheet e Duo Ordering Guide.
 - Palo Alto Networks: Hardware End-of-Life Dates.
-- WatchGuard: End of Life Policy e Security Services.
+- WatchGuard: End of Life Policy (com a migração para T125 a T185 e M295 a M695) e Security Services.
 - HPE Aruba Networking: AP Foundation and Advanced License.
