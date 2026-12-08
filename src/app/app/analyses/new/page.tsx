@@ -12,7 +12,9 @@ export default async function NewAnalysis({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader title="Nova análise" lead="Comece pelo básico. Itens, utilização e conclusões vêm nas próximas etapas." />
-      <form action={createAnalysisAction} className="panel grid gap-5 p-5 md:p-6">
+      <form action={createAnalysisAction} className="grid gap-5">
+        <section className="panel grid gap-4 p-5 md:p-6" aria-labelledby="dados">
+        <h2 id="dados" className="h-section">Dados da análise</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="field">
             <label className="label" htmlFor="clientId">
@@ -70,8 +72,12 @@ export default async function NewAnalysis({ searchParams }: { searchParams: Prom
             <input id="objective" name="objective" className="input" placeholder="Ex.: renovar e avaliar refresh dos equipamentos antigos" />
           </div>
         </div>
-        <FamilyPicker />
-        <div className="flex justify-end">
+        </section>
+        <section className="panel p-5 md:p-6">
+          <FamilyPicker />
+        </section>
+        <div className="sticky bottom-0 z-10 -mx-1 flex items-center justify-end gap-3 rounded-xl border border-line bg-white/95 px-4 py-3 backdrop-blur">
+          <p className="mr-auto hidden text-[0.84rem] text-muted sm:block">Depois de criar, você importa a lista de SKUs do cliente.</p>
           <SubmitButton pendingText="Criando...">Criar e importar itens</SubmitButton>
         </div>
       </form>

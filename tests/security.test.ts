@@ -112,3 +112,12 @@ describe("acesso por senha (opcional)", () => {
     expect(basicAuthOk(header("vita", "s3nh@:forte"), cfg)).toBe(true);
   });
 });
+
+describe("banco embutido: pasta padrão", () => {
+  it("evita pastas sincronizadas e respeita PGLITE_DIR", async () => {
+    const { pgliteDir } = await import("@/db/index");
+    expect(pgliteDir({ PGLITE_DIR: "/dados/vl" }, "/proj", "/home/u")).toBe("/dados/vl");
+    expect(pgliteDir({}, "C:/Users/ed/OneDrive - Vivo/VITA-Lens", "/home/u")).toContain(".vita-lens");
+    expect(pgliteDir({}, "/proj", "/home/u")).toBe("/proj/.data/pglite");
+  });
+});

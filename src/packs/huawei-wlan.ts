@@ -44,6 +44,7 @@ export const huaweiWlan: FamilyPack = {
   vendorName: "Huawei",
   name: "Huawei WLAN (CloudCampus)",
   technology: "Wireless",
+  category: "networking",
   metric: "PER_AP",
   unit: { singular: "access point", plural: "access points" },
   tiers: [

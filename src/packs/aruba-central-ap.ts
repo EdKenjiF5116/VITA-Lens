@@ -96,6 +96,8 @@ export const arubaCentralAp: FamilyPack = {
   vendorName: "HPE Aruba Networking",
   name: "HPE Aruba Networking Central (APs)",
   technology: "Wireless gerenciado em nuvem",
+  category: "networking",
+  line: "hpe-aruba-central",
   metric: "PER_AP",
   unit: { singular: "access point", plural: "access points" },
   tiers: [

@@ -98,6 +98,7 @@ export const sophosFirewall: FamilyPack = {
   vendorName: "Sophos",
   name: "Sophos Firewall (XGS e XG)",
   technology: "Firewall (NGFW)",
+  category: "security",
   metric: "HARDWARE_ATTACHED",
   unit: { singular: "firewall", plural: "firewalls" },
   coverageLabel: "Pacote de proteção por firewall",

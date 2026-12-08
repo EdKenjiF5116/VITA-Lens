@@ -102,6 +102,7 @@ export const checkpointQuantum: FamilyPack = {
   vendorName: "Check Point",
   name: "Check Point Quantum (Security Gateways)",
   technology: "Firewall (NGFW)",
+  category: "security",
   metric: "HARDWARE_ATTACHED",
   unit: { singular: "gateway", plural: "gateways" },
   coverageLabel: "Pacote de segurança por gateway",

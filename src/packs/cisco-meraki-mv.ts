@@ -1,6 +1,6 @@
 import type { FamilyPack, HardwareModel, SkuRecord, Source } from "@/domain/types";
 import { unitQuestions } from "./common";
-import { MERAKI_ACTIVE, MERAKI_SOURCES, MERAKI_VALIDATED, eol, succ, termFrom, termLabel } from "./meraki-shared";
+import { MERAKI_ACTIVE, MERAKI_SOURCES, MERAKI_VALIDATED, eol, succ, termFrom, termLabel, MERAKI_LINE } from "./meraki-shared";
 
 const sources: Source[] = [
   {
@@ -108,6 +108,8 @@ export const ciscoMerakiMv: FamilyPack = {
   vendorName: "Cisco",
   name: "Cisco Meraki MV",
   technology: "Câmeras de segurança inteligentes",
+  category: "iot",
+  line: MERAKI_LINE,
   metric: "PER_DEVICE",
   unit: { singular: "câmera", plural: "câmeras" },
   coterm: true,

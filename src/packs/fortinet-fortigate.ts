@@ -297,6 +297,7 @@ export const fortinetFortigate: FamilyPack = {
   vendorName: "Fortinet",
   name: "Fortinet FortiGate",
   technology: "Firewall (NGFW) e SD-WAN",
+  category: "security",
   metric: "HARDWARE_ATTACHED",
   unit: { singular: "firewall", plural: "firewalls" },
   coverageLabel: "Bundle FortiGuard ou FortiCare",

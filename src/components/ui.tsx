@@ -1,7 +1,9 @@
 import Link from "next/link";
-import type { Confidence, EvidenceOrigin, QuantityLedger, Severity } from "@/domain/types";
+import type { Category, Confidence, EvidenceOrigin, QuantityLedger, Severity } from "@/domain/types";
 import { CONFIDENCE, ORIGIN, ORIGIN_HELP, SEVERITY, STATUS } from "@/lib/labels";
-import { findSource } from "@/packs";
+import { CATEGORY_NAME, findSource } from "@/packs";
+import { CategoryDot } from "./marks";
+export { CategoryDot, VendorMark } from "./marks";
 
 /** Marca da lente: anel com ponto central. Mesma geometria das marcas de evidência. */
 export function LensMark({ size = 22 }: { size?: number }) {
@@ -71,7 +73,7 @@ export const SEVERITY_STYLE: Record<Severity, { fg: string; bg: string; bar: str
   info: { fg: "text-info", bg: "bg-info-bg", bar: "bg-line-strong" },
 };
 
-function SeverityGlyph({ severity }: { severity: Severity }) {
+export function SeverityGlyph({ severity }: { severity: Severity }) {
   // Formas diferentes por severidade: a cor nunca é o único sinal.
   if (severity === "critical") return <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden><rect x="1" y="1" width="8" height="8" fill="currentColor" /></svg>;
   if (severity === "attention") return <svg width="10" height="9" viewBox="0 0 10 9" aria-hidden><path d="M5 0.5 9.6 8.5H0.4Z" fill="currentColor" /></svg>;
@@ -192,27 +194,38 @@ export function SourceLinks({ ids }: { ids: string[] }) {
 export function Stat({ label, value, href, tone }: { label: string; value: number | string; href?: string; tone?: Severity }) {
   const body = (
     <>
-      <span className={`num block text-[1.6rem] font-bold leading-none ${tone ? SEVERITY_STYLE[tone].fg : "text-navy"}`}>{value}</span>
-      <span className="mt-1.5 block text-[0.82rem] text-muted">{label}</span>
+      <span className={`num block text-[1.5rem] font-bold leading-none tracking-[-0.02em] ${tone ? SEVERITY_STYLE[tone].fg : "text-navy"}`}>{value}</span>
+      <span className="mt-1.5 block text-[0.8rem] leading-snug text-muted">{label}</span>
     </>
   );
   return href ? (
-    <Link href={href} className="block rounded-lg px-4 py-3 hover:bg-vivo-50">
+    <Link href={href} className="block bg-white px-4 py-3.5 hover:bg-vivo-50">
       {body}
     </Link>
   ) : (
-    <div className="px-4 py-3">{body}</div>
+    <div className="bg-white px-4 py-3.5">{body}</div>
   );
 }
 
-export function PageHeader({ title, lead, actions }: { title: string; lead?: React.ReactNode; actions?: React.ReactNode }) {
+export function PageHeader({ title, lead, actions, context }: { title: string; lead?: React.ReactNode; actions?: React.ReactNode; context?: React.ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div>
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0">
+        {context && <div className="mb-1.5 text-[0.85rem] text-muted">{context}</div>}
         <h1 className="h-page">{title}</h1>
-        {lead && <p className="lead mt-1.5">{lead}</p>}
+        {lead && <p className="lead mt-2">{lead}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
   );
 }
+
+export function CategoryLabel({ category, className = "" }: { category: Category; className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 ${className}`}>
+      <CategoryDot category={category} />
+      {CATEGORY_NAME[category]}
+    </span>
+  );
+}
+

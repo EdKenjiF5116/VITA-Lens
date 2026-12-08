@@ -1,0 +1,265 @@
+import type { Source } from "@/domain/types";
+import { PORTFOLIO_DATE as D, defineFamily, feat, inLine, noDates, rec, tier, to } from "./kit";
+
+const src = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: D, official: true, note });
+/** Fonte oficial indicada, ainda não conferida item a item. */
+const ref = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, official: true, note });
+
+const S = {
+  iseLic: src("cisco-ise-licensing", "Cisco ISE Licensing Guide", "https://www.cisco.com/c/en/us/products/collateral/security/identity-services-engine/ise-licensing-guide-og.html", "Assinatura por endpoint ativo em Essentials, Advantage e Premier, aninhados. SKUs ISE-E-LIC, ISE-A-LIC e ISE-P-LIC sob ISE-SEC-SUB."),
+  iseMig: src("cisco-ise-migration", "Cisco ISE Licensing Guide (migração Base/Plus/Apex)", "https://www.cisco.com/c/en/us/products/collateral/security/identity-services-engine/migration-guide-c07-744240.html"),
+  iseEol: src("eol-ise-bpa", "End-of-Sale das licenças ISE Base, Plus e Apex", "https://www.cisco.com/c/en/us/products/collateral/security/identity-services-engine/identity-services-engine-base-plus-apex-license-pids-eol.html", "L-ISE-APX passa para ISE-P-LIC (Premier)."),
+  iseDoc: src("cisco-ise-licenses-doc", "Cisco ISE licenses (consumo por recurso)", "https://cisco.com/c/en/us/td/docs/security/ise/articles/licenses-ise-article.html", "A partir do ISE 3.5, SGT atribuído ao endpoint consome Advantage."),
+  sa: src("cisco-secure-access-og", "Cisco Secure Access Ordering Guide", "https://www.cisco.com/c/en/us/products/collateral/security/secure-access/secure-access-sub-og.html", "Níveis Essentials, Advantage e DNS Defense. SIA e SPA com contagens de usuários próprias."),
+  saAag: src("cisco-secure-access-aag", "Cisco Secure Access At-a-Glance", "https://www.cisco.com/c/en/us/products/collateral/security/secure-access/secure-access-cloud-security-sse-aag.html", "Essentials: SWG, ZTNA, CASB, firewall L3/L4, RBI limitado. Advantage: firewall L7, IPS, DLP e RBI completo."),
+  umbrella: ref("cisco-umbrella", "Cisco Umbrella packages", "https://umbrella.cisco.com", "DNS Security Essentials/Advantage e SIG Essentials/Advantage, por usuário."),
+  endpoint: ref("cisco-secure-endpoint", "Cisco Secure Endpoint", "https://www.cisco.com/go/secure-endpoint", "Essentials, Advantage e Premier, por endpoint."),
+  email: ref("cisco-secure-email", "Cisco Secure Email", "https://www.cisco.com/go/secure-email", "Secure Email Threat Defense e Secure Email Gateway, por usuário (mailbox)."),
+  client: ref("cisco-secure-client", "Cisco Secure Client (AnyConnect) ordering", "https://www.cisco.com/go/secure-client", "Licenças Advantage (antigo Plus), Premier (antigo Apex) e VPN Only, por usuário."),
+  xdr: ref("cisco-xdr", "Cisco XDR", "https://www.cisco.com/go/xdr", "Essentials, Advantage e Premier."),
+};
+
+const LINE_ISE = "cisco-ise";
+
+/* ======================= ISE ======================= */
+
+const ISE = [S.iseLic.id];
+const ISE_TIER: Record<string, string> = { BSE: "ess", PLS: "adv", APX: "prem" };
+const ISE_NEW: Record<string, string> = { ess: "ISE-E-LIC", adv: "ISE-A-LIC", prem: "ISE-P-LIC" };
+
+export const ciscoIse = defineFamily({
+  vendor: "cisco",
+  vendorName: "Cisco",
+  id: "cisco-ise",
+  name: "Cisco ISE (licenças)",
+  technology: "Controle de acesso à rede (NAC), por endpoint ativo",
+  category: "security",
+  line: LINE_ISE,
+  metric: "PER_ENDPOINT",
+  unit: { singular: "endpoint ativo", plural: "endpoints ativos" },
+  tiers: [tier("ess", "ISE Essentials", 1), tier("adv", "ISE Advantage", 2), tier("prem", "ISE Premier", 3)],
+  features: [
+    feat("auth", "Autenticação 802.1X, MAB, guest básico e visibilidade de usuários e dispositivos", ["ess", "adv", "prem"], ISE),
+    feat("profiling", "Profiling de dispositivos e políticas por atributo dinâmico", ["adv", "prem"], [S.iseLic.id, S.iseDoc.id]),
+    feat("trustsec", "TrustSec/SGT e segmentação por grupo", ["adv", "prem"], [S.iseLic.id, S.iseDoc.id], { needsService: true }),
+    feat("byod", "BYOD com provisionamento e certificado", ["adv", "prem"], ISE),
+    feat("pxgrid", "pxGrid e integrações de contexto, Threat Centric NAC", ["adv", "prem"], ISE),
+    feat("posture", "Postura (compliance de endpoint) e integração com MDM/EMM", ["prem"], ISE),
+  ],
+  skus: [
+    rec("cisco", "cisco-ise", "ISE-SEC-SUB", { category: "SUBSCRIPTION", kind: "wrapper", description: "Assinatura Cisco ISE (guarda-chuva do pedido)", status: "validated", sourceIds: ISE }),
+    rec("cisco", "cisco-ise", "ISE-E-LIC", { category: "SUBSCRIPTION", kind: "base", tierId: "ess", description: "ISE Essentials por endpoint ativo", status: "validated", sourceIds: ISE }),
+    rec("cisco", "cisco-ise", "ISE-A-LIC", { category: "SUBSCRIPTION", kind: "base", tierId: "adv", description: "ISE Advantage por endpoint ativo", status: "validated", sourceIds: ISE }),
+    rec("cisco", "cisco-ise", "ISE-P-LIC", { category: "SUBSCRIPTION", kind: "base", tierId: "prem", description: "ISE Premier por endpoint ativo", status: "validated", sourceIds: ISE }),
+    rec("cisco", "cisco-ise", "SVS-ISE-SUP-B", { category: "SUPPORT", kind: "support", description: "Suporte básico do ISE", status: "validated", sourceIds: [S.iseMig.id] }),
+    rec("cisco", "cisco-ise", "L-ISE-TACACS-ND=", { category: "LICENSE", kind: "addon", description: "Device Admin (TACACS+) por nó PSN, perpétua", sourceIds: ISE }),
+  ],
+  parseSku: (sku) => {
+    const m = /^L-ISE-(BSE|PLS|APX)-(\d)Y-S\d{1,2}$/.exec(sku);
+    if (!m) return null;
+    const tierId = ISE_TIER[m[1]];
+    return { vendor: "cisco", familyId: "cisco-ise", sku, category: "SUBSCRIPTION", kind: "base", tierId, termMonths: Number(m[2]) * 12, description: `ISE ${{ BSE: "Base", PLS: "Plus", APX: "Apex" }[m[1]]} (modelo antigo), ${m[2]} ano(s)`, legacy: { replacedBy: ISE_NEW[tierId], note: "Licença do modelo antigo. Converter para o nível novo no CSSM na renovação." }, status: "validated", sourceIds: [S.iseEol.id] };
+  },
+  renewalSku: ({ tierId }) => ISE_NEW[tierId] ?? null,
+  rules: [
+    { id: "ISE-01", name: "Níveis aninhados", description: "Premier inclui Advantage, que inclui Essentials. O nível certo é o mais alto recurso em uso, contado por endpoint ativo.", sourceIds: ISE },
+    { id: "ISE-02", name: "Base, Plus e Apex foram substituídos", description: "Base vira Essentials, Plus vira Advantage e Apex vira Premier. A conversão é feita no CSSM.", sourceIds: [S.iseEol.id, S.iseMig.id] },
+    { id: "ISE-03", name: "Consumo por recurso", description: "Profiling por atributo dinâmico e SGT consomem Advantage no ISE 3.5. Postura consome Premier.", sourceIds: [S.iseDoc.id] },
+  ],
+  hints: { downgrade: "Antes de descer de Premier para Advantage, conferir se postura ou MDM estão em uso. O ISE 3.5 mostra o consumo por nível." },
+  sources: [S.iseLic, S.iseMig, S.iseEol, S.iseDoc],
+  status: "validated",
+  sparesHelp: "Não se aplica a endpoints. Deixe em branco.",
+});
+
+export const ciscoIseAppliance = defineFamily({
+  vendor: "cisco",
+  vendorName: "Cisco",
+  id: "cisco-ise-appliance",
+  name: "Cisco ISE (appliances SNS)",
+  technology: "Secure Network Server para nós do ISE",
+  category: "security",
+  line: LINE_ISE,
+  metric: "HARDWARE_ATTACHED",
+  unit: { singular: "appliance", plural: "appliances" },
+  coverageLabel: "Contrato de suporte",
+  tiers: [tier("hw", "Hardware com suporte", 1)],
+  features: [feat("node", "Nó ISE (PAN, MnT ou PSN)", ["hw"], ISE)],
+  hardware: [
+    { model: "SNS-3615", skus: ["SNS-3615-K9"], description: "SNS 3615 (pequeno)", lifecycle: noDates(ISE, "Geração 3600 fora de venda. Datas não carregadas: conferir o aviso."), successors: [to("SNS-3815", "SNS-3815-K9")] },
+    { model: "SNS-3655", skus: ["SNS-3655-K9"], description: "SNS 3655 (médio)", lifecycle: noDates(ISE, "Geração 3600 fora de venda. Datas não carregadas: conferir o aviso."), successors: [to("SNS-3855", "SNS-3855-K9")] },
+    { model: "SNS-3695", skus: ["SNS-3695-K9"], description: "SNS 3695 (grande)", lifecycle: noDates(ISE, "Geração 3600 fora de venda. Datas não carregadas: conferir o aviso."), successors: [to("SNS-3895", "SNS-3895-K9")] },
+    { model: "SNS-3715", skus: ["SNS-3715-K9"], description: "SNS 3715 (pequeno)", lifecycle: noDates(ISE), successors: [to("SNS-3815", "SNS-3815-K9")] },
+    { model: "SNS-3755", skus: ["SNS-3755-K9"], description: "SNS 3755 (médio)", lifecycle: noDates(ISE), successors: [to("SNS-3855", "SNS-3855-K9")] },
+    { model: "SNS-3795", skus: ["SNS-3795-K9"], description: "SNS 3795 (grande)", lifecycle: noDates(ISE), successors: [to("SNS-3895", "SNS-3895-K9")] },
+    { model: "SNS-3815", skus: ["SNS-3815-K9"], description: "SNS 3815 (pequeno)", lifecycle: inLine(ISE) },
+    { model: "SNS-3855", skus: ["SNS-3855-K9"], description: "SNS 3855 (médio)", lifecycle: inLine(ISE) },
+    { model: "SNS-3895", skus: ["SNS-3895-K9"], description: "SNS 3895 (grande)", lifecycle: inLine(ISE) },
+  ],
+  rules: [{ id: "SNS-01", name: "Appliance não traz licença", description: "O SNS é só o hardware. As licenças de endpoint (Essentials, Advantage, Premier) são contadas à parte.", sourceIds: ISE }],
+  hints: { refresh: "Na troca de SNS conferir a versão do ISE suportada pelo hardware novo e a capacidade de sessões por PSN." },
+  sources: [S.iseLic],
+  status: "draft",
+});
+
+/* ======================= Secure Access (SSE) ======================= */
+
+const SA = [S.sa.id, S.saAag.id];
+
+export const ciscoSecureAccess = defineFamily({
+  vendor: "cisco",
+  vendorName: "Cisco",
+  id: "cisco-secure-access",
+  name: "Cisco Secure Access (SSE)",
+  technology: "Security Service Edge: SWG, ZTNA, CASB, firewall em nuvem e DNS",
+  category: "security",
+  metric: "PER_USER",
+  unit: { singular: "usuário", plural: "usuários" },
+  tiers: [tier("dns-ess", "DNS Defense Essentials", 1), tier("dns-adv", "DNS Defense Advantage", 2), tier("ess", "Secure Access Essentials", 3), tier("adv", "Secure Access Advantage", 4)],
+  addons: [tier("dlp", "Data Loss Prevention (add-on do Essentials)", 1)],
+  features: [
+    feat("dns", "Segurança na camada DNS", ["dns-ess", "dns-adv", "ess", "adv"], SA),
+    feat("swg", "Secure Web Gateway, CASB e firewall L3/L4 (Secure Internet Access)", ["ess", "adv"], SA),
+    feat("ztna", "ZTNA e VPN como serviço com postura (Secure Private Access)", ["ess", "adv"], SA, { needsService: true }),
+    feat("fw-l7", "Firewall L7 e IPS em nuvem", ["adv"], SA),
+    feat("dlp", "DLP em linha e RBI completo", ["adv"], SA),
+  ],
+  skus: [rec("cisco", "cisco-secure-access", "SA-DLP", { category: "SUBSCRIPTION", kind: "addon", entitlements: ["dlp"], description: "Secure Access Data Loss Prevention (add-on)", status: "validated", sourceIds: [S.sa.id] })],
+  rules: [
+    { id: "SA-01", name: "SIA e SPA contados à parte", description: "Secure Internet Access e Secure Private Access têm contagens de usuários independentes, ambos em Essentials ou Advantage.", sourceIds: SA },
+    { id: "SA-02", name: "Mudança de assinatura", description: "Cliente que já tem Secure Access faz pedido de alteração da assinatura, não um pedido novo.", sourceIds: [S.sa.id] },
+    { id: "SA-03", name: "Substituição de ISE e VPN", description: "O SPA com postura cobre acesso remoto a aplicações privadas. Não substitui o 802.1X do ISE na rede local.", sourceIds: SA },
+  ],
+  hints: { upgrade: "Firewall L7, IPS e DLP em linha só existem no Advantage." },
+  sources: [S.sa, S.saAag],
+  status: "draft",
+  registeredHelp: "Usuários no dashboard do Secure Access (SIA e SPA podem ter números diferentes).",
+  notes: ["Os códigos de SKU por caso de uso variam no Cisco Commerce. O pacote reconhece o add-on SA-DLP; os demais entram como item Cisco para revisão."],
+});
+
+/* ======================= Umbrella ======================= */
+
+const UMB = [S.umbrella.id];
+
+export const ciscoUmbrella = defineFamily({
+  vendor: "cisco",
+  vendorName: "Cisco",
+  id: "cisco-umbrella",
+  name: "Cisco Umbrella",
+  technology: "Segurança DNS e Secure Internet Gateway",
+  category: "security",
+  metric: "PER_USER",
+  unit: { singular: "usuário", plural: "usuários" },
+  tiers: [tier("dns-ess", "DNS Security Essentials", 1), tier("dns-adv", "DNS Security Advantage", 2), tier("sig-ess", "SIG Essentials", 3), tier("sig-adv", "SIG Advantage", 4)],
+  features: [
+    feat("dns", "Bloqueio de domínios maliciosos na camada DNS", ["dns-ess", "dns-adv", "sig-ess", "sig-adv"], UMB),
+    feat("proxy", "Proxy seletivo e inspeção de arquivos", ["dns-adv", "sig-ess", "sig-adv"], UMB),
+    feat("swg", "Secure Web Gateway completo, CASB e firewall em nuvem", ["sig-ess", "sig-adv"], UMB),
+    feat("l7-dlp", "Firewall L7, IPS e DLP", ["sig-adv"], UMB),
+  ],
+  parseSku: (sku) => {
+    const m = /^UMB-(DNS|SIG)-(ESS|ADV)\b/.exec(sku);
+    if (!m) return null;
+    const tierId = `${m[1].toLowerCase()}-${m[2].toLowerCase()}`;
+    return { vendor: "cisco", familyId: "cisco-umbrella", sku, category: "SUBSCRIPTION", kind: "base", tierId, description: `Umbrella ${m[1]} ${m[2] === "ESS" ? "Essentials" : "Advantage"}`, status: "draft", sourceIds: UMB };
+  },
+  rules: [{ id: "UMB-01", name: "Caminho para o Secure Access", description: "A Cisco posiciona o Secure Access como evolução do Umbrella SIG. Na renovação vale comparar os dois.", sourceIds: [S.sa.id] }],
+  hints: { upgrade: "Clientes com SIG e necessidade de ZTNA costumam migrar para o Secure Access." },
+  sources: [S.umbrella, S.sa],
+  status: "draft",
+});
+
+/* ======================= Secure Endpoint, Email, Client, XDR ======================= */
+
+const tiers3 = (p: string) => [tier("ess", `${p} Essentials`, 1), tier("adv", `${p} Advantage`, 2), tier("prem", `${p} Premier`, 3)];
+
+export const ciscoSecureEndpoint = defineFamily({
+  vendor: "cisco",
+  vendorName: "Cisco",
+  id: "cisco-secure-endpoint",
+  name: "Cisco Secure Endpoint",
+  technology: "EDR/EPP (antigo AMP for Endpoints)",
+  category: "security",
+  metric: "PER_ENDPOINT",
+  unit: { singular: "endpoint", plural: "endpoints" },
+  tiers: tiers3("Secure Endpoint"),
+  features: [
+    feat("epp", "Prevenção de malware, análise de arquivos e retrospectiva", ["ess", "adv", "prem"], [S.endpoint.id]),
+    feat("edr", "EDR, Orbital (consultas ao endpoint) e XDR integrado", ["adv", "prem"], [S.endpoint.id]),
+    feat("hunting", "Threat hunting gerenciado pela Talos", ["prem"], [S.endpoint.id]),
+  ],
+  rules: [{ id: "SEP-01", name: "Por endpoint protegido", description: "Licença por endpoint com o conector instalado (estações e servidores).", sourceIds: [S.endpoint.id] }],
+  sources: [S.endpoint],
+  status: "draft",
+  sparesHelp: "Endpoints desativados liberam a licença ao sair do console.",
+});
+
+export const ciscoSecureEmail = defineFamily({
+  vendor: "cisco",
+  vendorName: "Cisco",
+  id: "cisco-secure-email",
+  name: "Cisco Secure Email",
+  technology: "Email Threat Defense (nuvem) e Secure Email Gateway",
+  category: "security",
+  metric: "PER_USER",
+  unit: { singular: "caixa de correio", plural: "caixas de correio" },
+  tiers: tiers3("Secure Email"),
+  features: [
+    feat("gateway", "Antispam, antivírus e políticas de conteúdo", ["ess", "adv", "prem"], [S.email.id]),
+    feat("amp", "Análise de anexos e URLs (sandbox)", ["adv", "prem"], [S.email.id]),
+    feat("dlp-enc", "DLP e criptografia de e-mail", ["prem"], [S.email.id]),
+  ],
+  rules: [{ id: "SEM-01", name: "Por caixa de correio", description: "Licenciado por usuário com caixa de correio protegida.", sourceIds: [S.email.id] }],
+  sources: [S.email],
+  status: "draft",
+  registeredHelp: "Caixas de correio no tenant (Microsoft 365 ou Google).",
+  notes: ["Appliances físicos do Secure Email Gateway ficam fora deste pacote por enquanto."],
+});
+
+const AC_TIER: Record<string, string> = { VPNO: "vpn", PLS: "adv", APX: "prem" };
+export const ciscoSecureClient = defineFamily({
+  vendor: "cisco",
+  vendorName: "Cisco",
+  id: "cisco-secure-client",
+  name: "Cisco Secure Client (AnyConnect)",
+  technology: "Cliente VPN e de acesso seguro",
+  category: "security",
+  metric: "PER_USER",
+  unit: { singular: "usuário", plural: "usuários" },
+  tiers: [tier("vpn", "VPN Only", 1), tier("adv", "Secure Client Advantage (Plus)", 2), tier("prem", "Secure Client Premier (Apex)", 3)],
+  features: [
+    feat("vpn", "VPN de acesso remoto (SSL/IPsec)", ["vpn", "adv", "prem"], [S.client.id]),
+    feat("per-app", "VPN por aplicação, Umbrella roaming e cloud web security", ["adv", "prem"], [S.client.id]),
+    feat("posture", "Postura (HostScan), clientless e suite B", ["prem"], [S.client.id]),
+  ],
+  parseSku: (sku) => {
+    const m = /^L-AC-(PLS|APX|VPNO)-(?:(\d)Y-S\d{1,2}|LIC=?)$/.exec(sku);
+    if (!m) return null;
+    const tierId = AC_TIER[m[1]];
+    return { vendor: "cisco", familyId: "cisco-secure-client", sku, category: "LICENSE", kind: "base", tierId, termMonths: m[2] ? Number(m[2]) * 12 : undefined, description: `Secure Client ${{ vpn: "VPN Only", adv: "Advantage (Plus)", prem: "Premier (Apex)" }[tierId]}${m[2] ? `, ${m[2]} ano(s)` : ", perpétua"}`, status: "draft", sourceIds: [S.client.id] };
+  },
+  rules: [{ id: "SCL-01", name: "Por usuário único", description: "Licenças de prazo contam usuários únicos autorizados, não sessões simultâneas.", sourceIds: [S.client.id] }],
+  hints: { downgrade: "Sem postura e sem clientless, Premier (Apex) pode descer para Advantage (Plus)." },
+  sources: [S.client],
+  status: "draft",
+});
+
+export const ciscoXdr = defineFamily({
+  vendor: "cisco",
+  vendorName: "Cisco",
+  id: "cisco-xdr",
+  name: "Cisco XDR",
+  technology: "Detecção e resposta estendidas",
+  category: "security",
+  metric: "PER_USER",
+  unit: { singular: "usuário", plural: "usuários" },
+  tiers: tiers3("XDR"),
+  features: [
+    feat("correlation", "Correlação de incidentes entre produtos Cisco", ["ess", "adv", "prem"], [S.xdr.id]),
+    feat("third-party", "Integrações com fontes de terceiros e automação", ["adv", "prem"], [S.xdr.id]),
+    feat("mxdr", "Serviço gerenciado (MXDR) e threat hunting", ["prem"], [S.xdr.id]),
+  ],
+  rules: [{ id: "XDR-01", name: "Por usuário da organização", description: "Licenciado pelo número de usuários (knowledge workers) da organização.", sourceIds: [S.xdr.id] }],
+  sources: [S.xdr],
+  status: "draft",
+});

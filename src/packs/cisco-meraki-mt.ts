@@ -1,6 +1,6 @@
 import type { FamilyPack, Finding, HardwareModel, PendingQuestion, SkuRecord, Source } from "@/domain/types";
 import { unitQuestions } from "./common";
-import { MERAKI_SOURCES, MERAKI_VALIDATED, eol } from "./meraki-shared";
+import { MERAKI_SOURCES, MERAKI_VALIDATED, eol, MERAKI_LINE } from "./meraki-shared";
 
 const sources: Source[] = [
   {
@@ -78,6 +78,8 @@ export const ciscoMerakiMt: FamilyPack = {
   vendorName: "Cisco",
   name: "Cisco Meraki MT",
   technology: "Sensores IoT de ambiente",
+  category: "iot",
+  line: MERAKI_LINE,
   metric: "PER_DEVICE",
   unit: { singular: "sensor", plural: "sensores" },
   coterm: true,

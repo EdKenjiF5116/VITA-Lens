@@ -23,7 +23,7 @@ import { parseLooseDate, todayIso } from "@/lib/dates";
 import { parseNumber } from "@/lib/import";
 import { collectMeraki, demoCollected, toAnalysisData } from "@/connectors/meraki";
 import { runAnalysis, findingHash } from "@/engine/run";
-import { getPack, normalizeSku } from "@/packs";
+import { getPack, isSelection, normalizeSku } from "@/packs";
 import { parseList } from "@/engine/context";
 import { MAX_UPLOAD_BYTES, isDecision, isOrigin, isSafeKey, isStatus, parseTermMonths, sanitizeItems } from "@/lib/validate";
 
@@ -88,7 +88,7 @@ export async function createAnalysisAction(fd: FormData) {
     distributor: s(fd, "distributor"),
     owner: s(fd, "owner"),
     notes: s(fd, "notes"),
-    declaredFamilies: fd.getAll("families").map(String).filter((f) => getPack(f)),
+    declaredFamilies: fd.getAll("families").map(String).filter((f) => isSelection(f)),
   });
   revalidatePath("/app", "layout");
   redirect(`/app/analyses/${id}/import`);
@@ -105,7 +105,7 @@ export async function updateAnalysisAction(fd: FormData) {
     distributor: s(fd, "distributor"),
     owner: s(fd, "owner"),
     notes: s(fd, "notes"),
-    declaredFamilies: fd.getAll("families").map(String).filter((f) => getPack(f)),
+    declaredFamilies: fd.getAll("families").map(String).filter((f) => isSelection(f)),
   });
   await audit(id, "Dados da análise atualizados");
   refresh(id);

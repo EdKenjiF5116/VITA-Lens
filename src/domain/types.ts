@@ -15,7 +15,8 @@ export type VendorId =
   | "watchguard"
   | "checkpoint"
   | "sophos"
-  | "juniper";
+  | "juniper"
+  | "extreme";
 
 export type ItemCategory =
   | "HARDWARE"
@@ -185,12 +186,19 @@ export interface FamilyRuleNote {
  * Pacote de uma família de produtos de um fabricante.
  * Ex.: Cisco Meraki MR, Fortinet FortiGate, Palo Alto NGFW.
  */
+/** Grandes áreas do portfólio, usadas para agrupar o catálogo. */
+export type Category = "networking" | "security" | "datacenter" | "collaboration" | "iot" | "observability" | "services";
+
 export interface FamilyPack {
   id: string;
   vendor: VendorId;
   vendorName: string;
   name: string;
   technology: string;
+  /** Área do portfólio (Networking, Segurança, Data Center...). */
+  category: Category;
+  /** Linha de produto que agrupa famílias selecionadas juntas (ex.: Cisco Meraki). */
+  line?: string;
   metric: LicenseMetric;
   unit: { singular: string; plural: string };
   /** Licenciamento co-terminado: todas as licenças da organização vencem juntas. */

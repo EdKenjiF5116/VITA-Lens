@@ -11,7 +11,7 @@ export function NavLink({ href, children, exact }: { href: string; children: Rea
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`relative flex items-center gap-3 rounded-md px-3 py-2 text-[0.92rem] font-bold ${
+      className={`relative flex shrink-0 items-center gap-2 rounded-md px-2.5 py-2 text-[0.92rem] font-bold md:gap-3 md:px-3 ${
         active ? "bg-white/12 text-white" : "text-white/75 hover:bg-white/8 hover:text-white"
       }`}
     >

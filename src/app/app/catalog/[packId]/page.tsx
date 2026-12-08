@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
-import { getPack } from "@/packs";
+import Link from "next/link";
+import { getLine, getPack } from "@/packs";
 import { CATEGORY, METRIC } from "@/lib/labels";
 import { formatDate, todayIso } from "@/lib/dates";
 import { termLabel } from "@/lib/format";
-import { PageHeader, PackStatus, SourceLinks } from "@/components/ui";
+import { CategoryLabel, PageHeader, PackStatus, SourceLinks, VendorMark } from "@/components/ui";
 
 export default async function PackPage({ params }: { params: Promise<{ packId: string }> }) {
   const { packId } = await params;
@@ -11,10 +12,41 @@ export default async function PackPage({ params }: { params: Promise<{ packId: s
   if (!pack) notFound();
   const levels = pack.tiers.length ? pack.tiers : pack.addons ?? [];
   const today = todayIso();
+  const line = pack.line ? getLine(pack.line) : undefined;
 
   return (
     <>
-      <PageHeader title={pack.name} lead={`${pack.vendorName}. ${pack.technology}. Licença ${METRIC[pack.metric].toLowerCase()}${pack.coterm ? ", co-terminada" : ""}.`} actions={<PackStatus status={pack.status} />} />
+      <PageHeader
+        title={pack.name}
+        context={
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Link href={`/app/catalog#v-${pack.vendor}`} className="inline-flex items-center gap-2 font-semibold text-navy hover:text-vivo">
+              <VendorMark name={pack.vendorName} size={22} />
+              {pack.vendorName}
+            </Link>
+            <Link href={`/app/catalog?area=${pack.category}`} className="hover:text-vivo">
+              <CategoryLabel category={pack.category} />
+            </Link>
+            {line && <span>Linha {line.name}</span>}
+          </span>
+        }
+        lead={`${pack.technology}. Licença ${METRIC[pack.metric].toLowerCase()}${pack.coterm ? ", co-terminada" : ""}.`}
+        actions={<PackStatus status={pack.status} />}
+      />
+      <dl className="mb-6 flex flex-wrap gap-x-8 gap-y-2">
+        {[
+          [pack.hardware.length, "modelos de hardware"],
+          [pack.skus.length, "SKUs cadastrados"],
+          [pack.features.length, "recursos mapeados"],
+          [pack.sources.filter((s) => s.official).length, "fontes oficiais"],
+        ].map(([n, l]) => (
+          <div key={l as string} className="flex items-baseline gap-1.5">
+            <dt className="sr-only">{l}</dt>
+            <dd className="num text-[1.2rem] font-bold text-navy">{n}</dd>
+            <span className="text-[0.85rem] text-muted">{l}</span>
+          </div>
+        ))}
+      </dl>
       {pack.notes && (
         <ul className="panel mb-6 list-disc py-3 pl-9 pr-5 text-[0.88rem] text-muted">
           {pack.notes.map((n, i) => (

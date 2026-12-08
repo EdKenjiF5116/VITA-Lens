@@ -328,6 +328,7 @@ export const ciscoMerakiMs = merakiAttachedPack({
   id: "cisco-meraki-ms",
   name: "Cisco Meraki MS e Catalyst-M",
   technology: "Switching gerenciado em nuvem",
+  category: "networking",
   unit: { singular: "switch", plural: "switches" },
   coverageLabel: "Licença MS por switch",
   tiers: [
