@@ -1,5 +1,6 @@
 import path from "node:path";
 import fs from "node:fs";
+import os from "node:os";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle as drizzlePglite, type PgliteDatabase } from "drizzle-orm/pglite";
 import { migrate as migratePglite } from "drizzle-orm/pglite/migrator";
@@ -11,13 +12,33 @@ export type DB = PgliteDatabase<typeof schema>;
 const g = globalThis as unknown as { __vitaLensDb?: Promise<DB> };
 const migrationsFolder = path.join(process.cwd(), "drizzle");
 
+/**
+ * Pasta do banco embutido. Pastas sincronizadas (OneDrive, Dropbox, iCloud)
+ * bloqueiam os arquivos do PGlite durante a sincronização e corrompem o banco,
+ * então nesse caso o padrão passa a ser uma pasta do usuário fora da sincronização.
+ */
+export function pgliteDir(env: Record<string, string | undefined> = process.env, cwd = process.cwd(), home = os.homedir()): string {
+  if (env.PGLITE_DIR) return env.PGLITE_DIR;
+  if (/onedrive|dropbox|icloud|google drive/i.test(cwd)) return path.join(home, ".vita-lens", "pglite");
+  return path.join(cwd, ".data", "pglite");
+}
+
 async function initPglite(): Promise<DB> {
-  const dir = process.env.PGLITE_DIR ?? path.join(process.cwd(), ".data", "pglite");
+  const dir = pgliteDir();
   fs.mkdirSync(dir, { recursive: true });
-  const client = new PGlite(dir);
-  const db = drizzlePglite(client, { schema });
-  await migratePglite(db, { migrationsFolder });
-  return db;
+  try {
+    const client = new PGlite(dir);
+    const db = drizzlePglite(client, { schema });
+    await migratePglite(db, { migrationsFolder });
+    return db;
+  } catch (e) {
+    const msg =
+      `Não foi possível abrir o banco embutido em "${dir}". ` +
+      "Feche outros servidores do VITA Lens, apague essa pasta para recriar os dados de demonstração " +
+      "ou aponte PGLITE_DIR para uma pasta local fora de OneDrive/Dropbox.";
+    console.error(`[VITA Lens] ${msg}`, e);
+    throw new Error(msg, { cause: e });
+  }
 }
 
 async function initPostgres(url: string): Promise<DB> {

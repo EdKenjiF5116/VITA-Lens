@@ -129,6 +129,7 @@ export const ciscoDuo: FamilyPack = {
   vendorName: "Cisco",
   name: "Cisco Duo",
   technology: "Identidade e MFA",
+  category: "security",
   metric: "PER_USER",
   unit: { singular: "usuário", plural: "usuários" },
   tiers: [

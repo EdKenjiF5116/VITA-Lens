@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LensMark } from "@/components/ui";
 import { NavLink } from "@/components/client";
+import { PACKS } from "@/packs";
 
 // Todas as telas leem o banco a cada requisição.
 export const dynamic = "force-dynamic";
@@ -14,17 +15,18 @@ function Icon({ d }: { d: string }) {
 }
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const vendors = new Set(PACKS.map((p) => p.vendor)).size;
   return (
-    <div className="min-h-screen md:grid md:grid-cols-[236px_1fr] print:block">
-      <aside className="no-print bg-plum text-white md:sticky md:top-0 md:h-screen">
-        <div className="flex items-center justify-between gap-3 px-4 py-4 md:block md:px-5 md:py-6">
+    <div className="min-h-screen md:grid md:grid-cols-[248px_1fr] print:block">
+      <aside className="no-print flex flex-col bg-plum text-white md:sticky md:top-0 md:h-screen">
+        <div className="flex items-center justify-between gap-3 px-4 py-4 md:block md:px-5 md:pb-7 md:pt-6">
           <Link href="/app" className="flex items-center gap-2.5">
-            <LensMark size={26} />
-            <span className="text-[1.15rem] font-bold tracking-tight">VITA Lens</span>
+            <LensMark size={28} />
+            <span className="text-[1.2rem] font-bold tracking-[-0.02em]">VITA Lens</span>
           </Link>
-          <p className="mt-2 hidden text-[0.78rem] leading-snug text-white/65 md:block">Análise de renovações com evidência e revisão humana</p>
+          <p className="mt-2 hidden max-w-[13rem] text-[0.8rem] leading-snug text-white/60 md:block">Renovações de licenças, suporte e hardware, com evidência e revisão humana.</p>
         </div>
-        <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:block md:space-y-1 md:overflow-visible md:pb-0" aria-label="Principal">
+        <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:block md:space-y-0.5 md:overflow-visible md:pb-0" aria-label="Principal">
           <NavLink href="/app" exact>
             <Icon d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z" />
             Painel
@@ -42,12 +44,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             Catálogo
           </NavLink>
         </nav>
-        <div className="absolute bottom-0 hidden w-[236px] px-5 pb-5 text-[0.75rem] leading-snug text-white/55 md:block">
-          Protótipo com dados de demonstração. Conclusões dependem de validação de um especialista.
+        <div className="mt-auto hidden px-5 pb-5 md:block">
+          <Link href="/app/catalog" className="block rounded-lg border border-white/12 px-3.5 py-3 hover:border-white/30">
+            <span className="num block text-[1.35rem] font-bold leading-none">{PACKS.length}</span>
+            <span className="mt-1 block text-[0.8rem] leading-snug text-white/70">
+              famílias de produto de {vendors} fabricantes no catálogo
+            </span>
+          </Link>
+          <p className="mt-4 text-[0.74rem] leading-snug text-white/50">Protótipo com dados de demonstração. Conclusões dependem de validação de um especialista.</p>
         </div>
       </aside>
-      <main className="print-full min-w-0 px-4 py-6 md:px-10 md:py-8">
-        <div className="mx-auto max-w-[1180px]">{children}</div>
+      <main className="print-full min-w-0 px-4 py-6 md:px-10 md:py-9">
+        <div className="mx-auto max-w-[1200px]">{children}</div>
       </main>
     </div>
   );

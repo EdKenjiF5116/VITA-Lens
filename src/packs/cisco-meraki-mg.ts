@@ -58,6 +58,7 @@ export const ciscoMerakiMg = merakiAttachedPack({
   id: "cisco-meraki-mg",
   name: "Cisco Meraki MG",
   technology: "Gateway celular (LTE/5G)",
+  category: "networking",
   unit: { singular: "gateway", plural: "gateways" },
   coverageLabel: "Licença MG por gateway",
   tiers: [{ id: "ent", name: "Enterprise / Essentials", rank: 1 }],

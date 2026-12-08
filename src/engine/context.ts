@@ -1,5 +1,5 @@
 import type { AnalysisInput, Answer, FamilyContext, ResolvedItem } from "@/domain/types";
-import { getPack } from "@/packs";
+import { expandSelection, getPack } from "@/packs";
 import { answerKey } from "./helpers";
 import { usable } from "./match";
 
@@ -24,7 +24,9 @@ export function parseList(v: string | null | undefined): string[] | null {
 export function familyIds(input: AnalysisInput, items: ResolvedItem[]): string[] {
   const ids = new Set<string>();
   for (const i of items) if (usable(i) && i.familyId) ids.add(i.familyId);
-  for (const f of input.declaredFamilies) if (getPack(f)) ids.add(f);
+  const present = new Set([...ids, ...input.answers.map((a) => a.familyId)]);
+  // Declaração pode ser uma família ou uma linha inteira ("line:cisco-meraki").
+  for (const f of expandSelection(input.declaredFamilies, present)) ids.add(f);
   return [...ids];
 }
 

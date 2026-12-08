@@ -2,7 +2,7 @@ import Link from "next/link";
 import { loadAnalysis, reviewState } from "@/lib/load";
 import { daysBetween, formatDate, todayIso } from "@/lib/dates";
 import { STATUS } from "@/lib/labels";
-import { StatusBadge } from "@/components/ui";
+import { StatusBadge, VendorMark } from "@/components/ui";
 import { StepLink, SubmitButton } from "@/components/client";
 import { setStatusAction } from "@/app/actions";
 import { getPack } from "@/packs";
@@ -29,8 +29,8 @@ export default async function AnalysisLayout({ children, params }: { children: R
             {client.name}
           </Link>
         </p>
-        <div className="mt-1 flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0">
+        <div className="mt-1 flex flex-wrap items-start justify-between gap-4 lg:flex-nowrap">
+          <div className="min-w-0 flex-1">
             <h1 className="h-page">{analysis.name}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.88rem] text-muted">
               <StatusBadge status={analysis.status} />
@@ -39,10 +39,20 @@ export default async function AnalysisLayout({ children, params }: { children: R
                 {days != null && <span className={days <= 90 ? " text-warn" : ""}>{days < 0 ? `, vencida há ${-days} dias` : `, faltam ${days} dias`}</span>}
               </span>
               <span>Prazo pretendido: {analysis.termMonths} meses</span>
-              {families.length > 0 && <span>{families.map((p) => p.name).join(", ")}</span>}
+              {families.length > 0 && (
+                <span className="inline-flex items-center gap-2" title={families.map((p) => p.name).join(", ")}>
+                  <span className="inline-flex gap-1" aria-hidden>
+                    {[...new Set(families.map((p) => p.vendorName))].map((v) => (
+                      <VendorMark key={v} name={v} size={20} />
+                    ))}
+                  </span>
+                  {families.length} {families.length > 1 ? "famílias de produto" : "família de produto"}
+                  <span className="sr-only">: {families.map((p) => p.name).join(", ")}</span>
+                </span>
+              )}
             </div>
           </div>
-          <form action={setStatusAction} className="flex items-center gap-2">
+          <form action={setStatusAction} className="flex shrink-0 items-center gap-2">
             <input type="hidden" name="id" value={id} />
             <label htmlFor="status" className="sr-only">
               Status da análise

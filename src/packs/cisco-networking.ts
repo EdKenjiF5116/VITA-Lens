@@ -1,0 +1,292 @@
+import type { HardwareModel, Source } from "@/domain/types";
+import { PORTFOLIO_DATE as D, defineFamily, feat, inLine, life, noDates, rec, tier, to, years } from "./kit";
+
+/* ---------- Fontes oficiais (consultadas em dez/2026) ---------- */
+
+const src = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: D, official: true, note });
+
+const S = {
+  c9300og: src("cat9300-og", "Cisco Catalyst 9300 Series Ordering Guide", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-swit-ser-cte-en.html", "Hardware + Network Essentials/Advantage perpétuo + assinatura DNA ou Catalyst de 3, 5 ou 7 anos."),
+  c9300ds: src("cat9300-ds", "Cisco Catalyst 9300 Series Switches Data Sheet", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.pdf", "DNA Essentials: automação, gerência, visibilidade e assurance básicos. O nível DNA precisa corresponder ao Network Essentials/Advantage."),
+  c9kLic: src("cat9k-licenses", "Configuring Licenses on Cisco Catalyst 9000 Series Switches", "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_9000/cat9000-config-available-licenses.html"),
+  c9500og: src("cat9500-og", "Cisco Catalyst 9500 Series Switches Ordering Guide", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9500-series-switches/nb-06-cat9500-swit-ser-cte-en.html"),
+  c2960x: src("eol-c2960x", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst 2960X Product Family", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-2960-x-series-switches/eos-eol-notice-c51-744432.html"),
+  c2960xr: src("eol-c2960xr", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst 2960XR Product Family", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-2960-xr-series-switches/eos-eol-notice-c51-744422.html"),
+  c3650: src("eol-c3650", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst 3650", "https://www.cisco.com/site/us/en/products/collateral/switches/catalyst-3650-series-switches/eos-eol-notice-c51-744426.html", "A Cisco recomenda migrar para a série Catalyst 9300."),
+  c3850a: src("eol-c3850-2019", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst 3850 switches (EOL de 2019)", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-3850-series-switches/eos-eol-notice-c51-743072.pdf"),
+  c3850b: src("eol-c3850-2023", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst 3850 Series Switches (EOL14973)", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-3850-series-switches/catalyst-3850-series-switch-eol.html"),
+  wirelessOg: src("cisco-wireless-og", "Cisco Wireless Ordering Guide", "https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9800-series-wireless-controllers/nb-06-wrles-dna-sub-lic-og-cte-en.html", "Licenças DNA por AP: Essentials (AIR-DNA-E) e Advantage (AIR-DNA-A), exigidas para APs Wi-Fi 6/6E na Catalyst 9800."),
+  ap2800: src("eol-ap2800", "Cisco Aironet 2800 Series Access Points (status e EOL)", "https://www.cisco.com/c/en/us/support/wireless/aironet-2800-series-access-points/series.html"),
+  ap3800: src("eol-ap3800", "Cisco Aironet 3800 Series Access Points (status e EOL)", "https://cisco-apps.cisco.com/c/en/us/support/wireless/aironet-3800-series-access-points/series.html"),
+  ap1800: src("eol-ap1800", "Cisco Aironet 1800 Family of Access Points (status e EOL)", "https://www.cisco.com/c/en/us/support/wireless/aironet-1800-access-points/series.html", "Família 1815, 1830, 1840 e 1850. A Cisco indica a linha Catalyst 9100."),
+  wlc3504: src("eol-wlc3504", "End-of-Sale and End-of-Life Announcement for the Cisco 3504 Wireless controller", "https://www.cisco.com/c/en/us/products/collateral/wireless/3504-wireless-controller/eos-eol-notice-c51-744737.html"),
+  wlc5520: src("eol-wlc5520", "End-of-Sale and End-of-Life Announcement for the Cisco 5520 Wireless controller", "https://www.cisco.com/c/en/us/products/collateral/wireless/5520-wireless-controller/eos-eol-notice-c51-744430.html"),
+  wlc8540: src("eol-wlc8540", "End-of-Sale and End-of-Life Announcement for the Cisco 8540 Wireless controller", "https://www.cisco.com/c/en/us/products/collateral/wireless/8540-wireless-controller/eos-eol-notice-c51-744431.html"),
+  aireos: src("aireos-ldos", "Recommended AireOS Wireless LAN Controller Releases", "https://www.cisco.com/c/en/us/support/docs/wireless/wireless-lan-controller-software/200046-tac-recommended-aireos.html", "TAC atende AireOS em 8540, 5520, 3504 e vWLC até 31/01/2027."),
+  routingOg: src("cisco-dna-routing-og", "Cisco DNA Software for SD-WAN and Routing Ordering Guide", "https://www.cisco.com/c/en/us/products/collateral/software/dna-subscription-routing/guide-c07-740642.html", "ISR 1000/4000 incluem Network Essentials ou Advantage conforme o nível DNA; ASR 1000 só Network Advantage."),
+  isr4k: src("eol-isr4k", "End-of-Sale and End-of-Life Announcement for the Cisco ISR4200, ISR4300 and select ISR4400 Series Platform (EOL14896)", "https://www.cisco.com/c/en/us/products/collateral/routers/4000-series-integrated-services-routers-isr/select-isr4k-series-platform-eol.pdf"),
+  isr4kSeries: src("isr4k-series", "Cisco 4000 Series Integrated Services Routers (status da série)", "https://www.cisco.com/c/en/us/support/routers/4000-series-integrated-services-routers-isr/series.html", "Série com fim de venda em 20/01/2025 e fim de suporte em 31/01/2030 (últimos modelos)."),
+};
+
+const LINE_CATALYST = "cisco-catalyst";
+const base = { vendor: "cisco" as const, vendorName: "Cisco" };
+
+/* ======================= Catalyst switching ======================= */
+
+const SW_SRC = [S.c9300og.id, S.c9300ds.id];
+const swFeatures = [
+  feat("network-stack-ess", "Network Essentials: switching L2, roteamento de acesso, QoS, PoE e segurança de porta", ["ess", "adv"], SW_SRC),
+  feat("dna-ess", "Automação, gerência, visibilidade e assurance básicos (Catalyst Center: PnP, SWIM, inventário)", ["ess", "adv"], SW_SRC),
+  feat("network-stack-adv", "Network Advantage: roteamento completo (OSPF, BGP, EIGRP), VRF, MPLS e EVPN", ["adv"], SW_SRC),
+  feat("sd-access", "SD-Access e política por grupo (TrustSec/SGT)", ["adv"], SW_SRC, { needsService: true }),
+  feat("assurance-ai", "Assurance avançado e AI Network Analytics", ["adv"], SW_SRC),
+  feat("eta", "Encrypted Traffic Analytics e visibilidade de aplicações", ["adv"], SW_SRC),
+];
+
+const ACTIVE_C9K = inLine([S.c9300og.id], "Série em linha. Modelos específicos podem ter aviso próprio de fim de venda: conferir no CCW.");
+const L_2960X = life([S.c2960x.id], { ann: "2020-10-31", eos: "2022-10-31", eost: "2027-10-31" });
+const L_2960XR = life([S.c2960xr.id], { ann: "2020-10-31", eos: "2022-10-31", eost: "2027-10-31" });
+const L_3650 = life([S.c3650.id], { ann: "2020-10-31", eos: "2021-10-31", eost: "2026-10-31" });
+const L_3850A = life([S.c3850a.id], { ann: "2019-10-31", eos: "2020-10-30", eost: "2025-10-31", note: "Modelos de cobre do aviso de 2019." });
+const L_3850B = life([S.c3850b.id], { ann: "2023-03-07", eos: "2023-09-05", note: "Modelos de fibra (12S, 24S, 12XS, 24XS, 48XS). Fim de suporte: consultar o aviso EOL14973.", status: "draft" });
+const C9300_REC = (model: string, sku: string) => to(model, sku, "A Cisco recomenda migrar para a série Catalyst 9300.", "validated");
+
+const swHardware: HardwareModel[] = [
+  { model: "C9200-24", skus: ["C9200-24T-E", "C9200-24P-E", "C9200-24T-A", "C9200-24P-A"], description: "Catalyst 9200 até 24 portas", lifecycle: ACTIVE_C9K },
+  { model: "C9200-48", skus: ["C9200-48T-E", "C9200-48P-E", "C9200-48T-A", "C9200-48P-A"], description: "Catalyst 9200 48 portas", lifecycle: ACTIVE_C9K },
+  { model: "C9200L-24", skus: ["C9200L-24T-4G-E", "C9200L-24P-4G-E", "C9200L-24T-4X-E", "C9200L-24P-4X-E"], description: "Catalyst 9200L até 24 portas (uplinks fixos)", lifecycle: ACTIVE_C9K },
+  { model: "C9200L-48", skus: ["C9200L-48T-4G-E", "C9200L-48P-4G-E", "C9200L-48T-4X-E", "C9200L-48P-4X-E"], description: "Catalyst 9200L 48 portas (uplinks fixos)", lifecycle: ACTIVE_C9K },
+  { model: "C9200CX", skus: ["C9200CX-12P-2X2G-E", "C9200CX-8P-2X2G-E", "C9200CX-12T-2X2G-E"], description: "Catalyst 9200CX compacto", lifecycle: ACTIVE_C9K },
+  { model: "C9300-24", skus: ["C9300-24T-E", "C9300-24P-E", "C9300-24T-A", "C9300-24P-A", "C9300-24U-A", "C9300-24UX-A"], description: "Catalyst 9300 até 24 portas", lifecycle: ACTIVE_C9K },
+  { model: "C9300-48", skus: ["C9300-48T-E", "C9300-48P-E", "C9300-48T-A", "C9300-48P-A", "C9300-48U-A", "C9300-48UXM-A"], description: "Catalyst 9300 48 portas", lifecycle: ACTIVE_C9K },
+  { model: "C9300L-24", skus: ["C9300L-24T-4G-E", "C9300L-24P-4G-E", "C9300L-24T-4G-A", "C9300L-24P-4X-A"], description: "Catalyst 9300L até 24 portas", lifecycle: ACTIVE_C9K },
+  { model: "C9300L-48", skus: ["C9300L-48T-4G-E", "C9300L-48P-4G-E", "C9300L-48T-4X-A", "C9300L-48P-4X-A"], description: "Catalyst 9300L 48 portas", lifecycle: ACTIVE_C9K },
+  { model: "C9300X-24", skus: ["C9300X-12Y-A", "C9300X-24Y-A", "C9300X-24HX-A"], description: "Catalyst 9300X até 24 portas (mGig/SFP28)", lifecycle: ACTIVE_C9K },
+  { model: "C9300X-48", skus: ["C9300X-48HX-A", "C9300X-48TX-A", "C9300X-48HXN-A"], description: "Catalyst 9300X 48 portas mGig", lifecycle: ACTIVE_C9K },
+  { model: "C9400", skus: ["C9404R", "C9407R", "C9410R"], description: "Catalyst 9400 modular (chassi)", lifecycle: ACTIVE_C9K },
+  { model: "C9500", skus: ["C9500-24Y4C-A", "C9500-48Y4C-A", "C9500-32C-A", "C9500-16X-A"], description: "Catalyst 9500 (core e agregação)", lifecycle: ACTIVE_C9K },
+  { model: "C9600", skus: ["C9606R"], description: "Catalyst 9600 modular (core)", lifecycle: ACTIVE_C9K },
+  { model: "C1000", skus: ["C1000-24T-4G-L", "C1000-24P-4G-L", "C1000-48T-4G-L", "C1000-48P-4G-L"], description: "Catalyst 1000 (sem licença DNA)", lifecycle: noDates([S.c9300og.id]) },
+  { model: "C2960X-24", skus: ["WS-C2960X-24TS-L", "WS-C2960X-24PS-L", "WS-C2960X-24TD-L", "WS-C2960X-24PD-L"], description: "Catalyst 2960-X 24 portas", lifecycle: L_2960X, successors: [to("C9200L-24", "C9200L-24P-4G-E")] },
+  { model: "C2960X-48", skus: ["WS-C2960X-48TS-L", "WS-C2960X-48FPS-L", "WS-C2960X-48LPS-L", "WS-C2960X-48TD-L"], description: "Catalyst 2960-X 48 portas", lifecycle: L_2960X, successors: [to("C9200L-48", "C9200L-48P-4G-E")] },
+  { model: "C2960XR-24", skus: ["WS-C2960XR-24TS-I", "WS-C2960XR-24PS-I", "WS-C2960XR-24TD-I"], description: "Catalyst 2960-XR 24 portas", lifecycle: L_2960XR, successors: [to("C9200-24", "C9200-24P-E")] },
+  { model: "C2960XR-48", skus: ["WS-C2960XR-48TS-I", "WS-C2960XR-48FPS-I", "WS-C2960XR-48LPS-I", "WS-C2960XR-48TD-I"], description: "Catalyst 2960-XR 48 portas", lifecycle: L_2960XR, successors: [to("C9200-48", "C9200-48P-E")] },
+  { model: "C3650", skus: ["WS-C3650-24TS-S", "WS-C3650-24PS-S", "WS-C3650-48TS-S", "WS-C3650-48PS-S", "WS-C3650-48FQ-S"], description: "Catalyst 3650", lifecycle: L_3650, successors: [C9300_REC("C9300-48", "C9300-48P-E")] },
+  { model: "C3850-COBRE", skus: ["WS-C3850-24T-S", "WS-C3850-24P-S", "WS-C3850-48T-S", "WS-C3850-48P-S", "WS-C3850-48F-S", "WS-C3850-24XU-L"], description: "Catalyst 3850 (cobre)", lifecycle: L_3850A, successors: [C9300_REC("C9300-48", "C9300-48P-A")] },
+  { model: "C3850-FIBRA", skus: ["WS-C3850-12S-S", "WS-C3850-24S-S", "WS-C3850-12XS-S", "WS-C3850-24XS-S", "WS-C3850-48XS-S"], description: "Catalyst 3850 (fibra)", lifecycle: L_3850B, successors: [C9300_REC("C9300X-24", "C9300X-24Y-A")] },
+];
+
+const SIZED = new Set(["200", "200L", "300", "300L", "300X"]);
+function switchClass(series: string, size?: string): string {
+  if (series === "300LM") series = "300L";
+  if (!SIZED.has(series)) return series === "200CX" ? "C9200CX" : `C9${series}`;
+  const n = Number(size ?? 24);
+  return `C9${series}-${n <= 24 ? 24 : 48}`;
+}
+
+export const ciscoCatalystSwitching = defineFamily({
+  ...base,
+  id: "cisco-catalyst-switching",
+  name: "Cisco Catalyst switching",
+  technology: "Switches de campus (Catalyst 9000 e linhas anteriores)",
+  category: "networking",
+  line: LINE_CATALYST,
+  metric: "HARDWARE_ATTACHED",
+  unit: { singular: "switch", plural: "switches" },
+  coverageLabel: "Assinatura DNA/Catalyst por switch",
+  tiers: [tier("ess", "DNA/Catalyst Essentials", 1, "Com Network Essentials."), tier("adv", "DNA/Catalyst Advantage", 2, "Com Network Advantage.")],
+  features: swFeatures,
+  hardware: swHardware,
+  parseSku: (sku) => {
+    if (/-M$/.test(sku)) return null; // Catalyst gerenciado pelo Meraki: pacote MS
+    const lic = /^C9(200L?|200CX|300L?M?|300X|400|500|600)-(DNA|DNX)-(?:([0-9A-Z]+)-)?(E|A)-(?:(\d{1,2})-)?(\d)Y$/.exec(sku);
+    if (lic) {
+      const [, series, kind, , lvl, size, y] = lic;
+      const model = switchClass(series, size);
+      const tierId = lvl === "A" ? "adv" : "ess";
+      return { vendor: "cisco", familyId: "cisco-catalyst-switching", sku, category: "SUBSCRIPTION", kind: "base", tierId, serviceKey: "protection", model, termMonths: Number(y) * 12, description: `Assinatura ${kind === "DNX" ? "Catalyst" : "DNA"} ${tierId === "adv" ? "Advantage" : "Essentials"}, ${model}, ${years(Number(y) * 12)}`, status: "validated", sourceIds: [S.c9300og.id] };
+    }
+    const hw = /^C9(200L?|200CX|300L?M?|300X)-(\d{1,2})/.exec(sku) ?? /^C9(4)\d{2}R/.exec(sku) ?? /^C9(5)00-/.exec(sku) ?? /^C9(6)\d{2}R/.exec(sku);
+    if (hw) {
+      const series = hw[1].length === 1 ? `${hw[1]}00` : hw[1];
+      return { vendor: "cisco", familyId: "cisco-catalyst-switching", sku, category: "HARDWARE", kind: "hardware", model: switchClass(series, hw[2]), description: `Catalyst ${sku}`, status: "draft", sourceIds: [S.c9300og.id] };
+    }
+    const legacy = /^WS-C2960(XR?)-(24|48)/.exec(sku);
+    if (legacy) return { vendor: "cisco", familyId: "cisco-catalyst-switching", sku, category: "HARDWARE", kind: "hardware", model: `C2960${legacy[1]}-${legacy[2]}`, description: `Catalyst 2960-${legacy[1]} ${legacy[2]} portas`, status: "draft", sourceIds: [legacy[1] === "XR" ? S.c2960xr.id : S.c2960x.id] };
+    if (/^WS-C3650-/.test(sku)) return { vendor: "cisco", familyId: "cisco-catalyst-switching", sku, category: "HARDWARE", kind: "hardware", model: "C3650", description: "Catalyst 3650", status: "draft", sourceIds: [S.c3650.id] };
+    const c3850 = /^WS-C3850-(\d{2})(XS|S)?/.exec(sku);
+    if (c3850) return { vendor: "cisco", familyId: "cisco-catalyst-switching", sku, category: "HARDWARE", kind: "hardware", model: c3850[2] ? "C3850-FIBRA" : "C3850-COBRE", description: "Catalyst 3850", status: "draft", sourceIds: [c3850[2] ? S.c3850b.id : S.c3850a.id] };
+    if (/^C1000(FE)?-/.test(sku)) return { vendor: "cisco", familyId: "cisco-catalyst-switching", sku, category: "HARDWARE", kind: "hardware", model: "C1000", description: "Catalyst 1000", status: "draft", sourceIds: [S.c9300og.id] };
+    return null;
+  },
+  renewalSku: ({ tierId, termMonths, model }) => {
+    const m = model ? /^C9(200L?|300L?|300X)-(24|48)$/.exec(model) : null;
+    if (!m || ![36, 60, 84].includes(termMonths)) return null;
+    return `C9${m[1]}-DNA-${tierId === "adv" ? "A" : "E"}-${m[2]}-${termMonths / 12}Y`;
+  },
+  supportedTerms: [36, 60, 84],
+  rules: [
+    { id: "CAT-01", name: "Assinatura obrigatória com o hardware", description: "Catalyst 9000 é vendido com Network Essentials ou Advantage perpétuo e uma assinatura DNA ou Catalyst de 3, 5 ou 7 anos.", sourceIds: [S.c9300og.id] },
+    { id: "CAT-02", name: "Nível da assinatura acompanha o Network stack", description: "A assinatura Essentials anda com Network Essentials e a Advantage com Network Advantage. Network Advantage com DNA Essentials só existe na renovação.", sourceIds: [S.c9300ds.id, S.c9kLic.id] },
+    { id: "CAT-03", name: "Licença por série e tamanho", description: "A assinatura é por série e quantidade de portas (ex.: C9300-DNA-A-48-3Y para um Catalyst 9300 de 48 portas).", sourceIds: [S.c9300og.id] },
+    { id: "CAT-04", name: "Sem assinatura, só o Network stack", description: "Se a assinatura vencer, o switch continua com os recursos do Network Essentials/Advantage, sem Catalyst Center e assurance.", sourceIds: [S.c9kLic.id] },
+  ],
+  hints: {
+    downgrade: "Renovar Advantage como Essentials só faz sentido se SD-Access, assurance avançado e TrustSec não estiverem em uso.",
+    refresh: "Catalyst 2960-X, 3650 e 3850 já estão fora de venda. A Cisco direciona 3650/3850 para o Catalyst 9300; 2960-X costuma ir para 9200/9200L.",
+    lifecycle: "Datas dos avisos oficiais de fim de vida da Cisco.",
+  },
+  sources: [S.c9300og, S.c9300ds, S.c9kLic, S.c9500og, S.c2960x, S.c2960xr, S.c3650, S.c3850a, S.c3850b],
+  status: "validated",
+  activeHelp: "Cada membro de pilha conta como um switch.",
+  haHelp: "Switches não têm desconto de redundância. Deixe em branco.",
+  notes: [
+    "Catalyst 9300-M e outros modelos gerenciados pelo Meraki ficam no pacote Meraki MS.",
+    "Assinaturas de 9400, 9500 e 9600 são reconhecidas, mas o SKU de renovação depende do supervisor e fica a definir.",
+    "Contratos Smart Net (CON-...) ficam no pacote Cisco Smart Net e Solution Support.",
+  ],
+});
+
+/* ======================= Catalyst wireless ======================= */
+
+const L_AP2800 = life([S.ap2800.id], { ann: "2022-04-27", eos: "2022-10-31", eost: "2027-10-31" });
+const L_AP3800 = life([S.ap3800.id], { ann: "2022-04-26", eos: "2022-10-31", eost: "2027-10-31" });
+const L_AP1800 = life([S.ap1800.id], { eos: "2022-05-01", eost: "2027-04-30" });
+const WIFI_SRC = [S.wirelessOg.id];
+
+export const ciscoCatalystWireless = defineFamily({
+  ...base,
+  id: "cisco-catalyst-wireless",
+  name: "Cisco Catalyst wireless (APs)",
+  technology: "Access points Catalyst 9100 e Aironet com controladora",
+  category: "networking",
+  line: LINE_CATALYST,
+  metric: "PER_AP",
+  unit: { singular: "access point", plural: "access points" },
+  tiers: [tier("ess", "DNA Wireless Essentials", 1), tier("adv", "DNA Wireless Advantage", 2)],
+  features: [
+    feat("wlan", "Rede sem fio gerenciada pela Catalyst 9800 e Catalyst Center (provisionamento e assurance básicos)", ["ess", "adv"], WIFI_SRC),
+    feat("assurance-adv", "Assurance avançado, AI Network Analytics e análise de RF", ["adv"], WIFI_SRC),
+    feat("sd-access-wireless", "SD-Access wireless e política por grupo", ["adv"], WIFI_SRC, { needsService: true }),
+    feat("spaces", "Integração com Cisco Spaces e localização", ["adv"], WIFI_SRC),
+  ],
+  hardware: [
+    ...[
+      ["C9105", "C9105AXI-E", "Wi-Fi 6 2x2, parede/mesa"],
+      ["C9115", "C9115AXI-E", "Wi-Fi 6 4x4"],
+      ["C9117", "C9117AXI-E", "Wi-Fi 6 8x8"],
+      ["C9120", "C9120AXI-E", "Wi-Fi 6 4x4 com rádio de RF ASIC"],
+      ["C9124", "C9124AXI-E", "Wi-Fi 6 outdoor"],
+      ["C9130", "C9130AXI-E", "Wi-Fi 6 8x8 alta densidade"],
+      ["C9136", "C9136I-E", "Wi-Fi 6E"],
+    ].map<HardwareModel>(([m, sku, d]) => ({ model: m, skus: [sku], description: `Catalyst ${m.slice(1)} (${d})`, lifecycle: noDates([S.wirelessOg.id], "Linha Catalyst 9100: alguns modelos já têm aviso de fim de venda. Conferir no CCW.") })),
+    { model: "AP1815", skus: ["AIR-AP1815I-E-K9"], description: "Aironet 1815", lifecycle: L_AP1800, successors: [to("CW9162I")] },
+    { model: "AP1830", skus: ["AIR-AP1832I-E-K9"], description: "Aironet 1830", lifecycle: L_AP1800, successors: [to("CW9162I")] },
+    { model: "AP1840", skus: ["AIR-AP1840I-E-K9"], description: "Aironet 1840", lifecycle: L_AP1800, successors: [to("CW9164I")] },
+    { model: "AP1850", skus: ["AIR-AP1852I-E-K9"], description: "Aironet 1850", lifecycle: L_AP1800, successors: [to("CW9164I")] },
+    { model: "AP2800", skus: ["AIR-AP2802I-E-K9", "AIR-AP2802E-E-K9"], description: "Aironet 2800", lifecycle: L_AP2800, successors: [to("CW9164I")] },
+    { model: "AP3800", skus: ["AIR-AP3802I-E-K9", "AIR-AP3802E-E-K9"], description: "Aironet 3800", lifecycle: L_AP3800, successors: [to("CW9166I")] },
+  ],
+  skus: [3, 5, 7].flatMap((y) =>
+    (["E", "A"] as const).map((l) => rec("cisco", "cisco-catalyst-wireless", `AIR-DNA-${l}-${y}Y`, { category: "SUBSCRIPTION", kind: "base", tierId: l === "A" ? "adv" : "ess", termMonths: y * 12, description: `DNA Wireless ${l === "A" ? "Advantage" : "Essentials"} por AP, ${years(y * 12)}`, status: "validated", sourceIds: WIFI_SRC })),
+  ),
+  parseSku: (sku) => {
+    const ap = /^AIR-AP(18[1345]\d|28\d{2}|38\d{2})[IEWMT]/.exec(sku);
+    if (ap) {
+      const n = ap[1];
+      const model = n.startsWith("28") ? "AP2800" : n.startsWith("38") ? "AP3800" : ({ "181": "AP1815", "183": "AP1830", "184": "AP1840", "185": "AP1850" } as Record<string, string>)[n.slice(0, 3)];
+      return { vendor: "cisco", familyId: "cisco-catalyst-wireless", sku, category: "HARDWARE", kind: "hardware", model, description: `Aironet ${n}`, status: "draft", sourceIds: n.startsWith("18") ? [S.ap1800.id] : [n.startsWith("28") ? S.ap2800.id : S.ap3800.id] };
+    }
+    const c91 = /^C9(105|115|117|120|124|130|136)A?X?[IEWMT]?/.exec(sku);
+    if (c91) return { vendor: "cisco", familyId: "cisco-catalyst-wireless", sku, category: "HARDWARE", kind: "hardware", model: `C9${c91[1]}`, description: `Catalyst ${c91[1]}`, status: "draft", sourceIds: WIFI_SRC };
+    return null;
+  },
+  renewalSku: ({ tierId, termMonths }) => ([36, 60, 84].includes(termMonths) ? `AIR-DNA-${tierId === "adv" ? "A" : "E"}-${termMonths / 12}Y` : null),
+  supportedTerms: [36, 60, 84],
+  rules: [
+    { id: "CWL-01", name: "Licença DNA por AP", description: "APs Wi-Fi 6 e 6E na Catalyst 9800 precisam de licença DNA Essentials ou Advantage, contada por AP.", sourceIds: WIFI_SRC },
+    { id: "CWL-02", name: "Aironet em fim de vida", description: "Aironet 1800 sai de suporte em 30/04/2027; Aironet 2800 e 3800 em 31/10/2027.", sourceIds: [S.ap1800.id, S.ap2800.id, S.ap3800.id] },
+  ],
+  hints: { refresh: "A Cisco indica a linha Catalyst 9100/CW9100 como sucessora das Aironet. Os CW916x e CW917x também rodam no Meraki." },
+  sources: [S.wirelessOg, S.ap1800, S.ap2800, S.ap3800],
+  status: "validated",
+  sparesHelp: "APs de estoque não consomem licença enquanto não se associam à controladora.",
+});
+
+/* ======================= Controladoras ======================= */
+
+export const ciscoWlc = defineFamily({
+  ...base,
+  id: "cisco-wlc",
+  name: "Cisco controladoras wireless",
+  technology: "Catalyst 9800 e controladoras AireOS",
+  category: "networking",
+  line: LINE_CATALYST,
+  metric: "HARDWARE_ATTACHED",
+  unit: { singular: "controladora", plural: "controladoras" },
+  coverageLabel: "Contrato de suporte",
+  haHelp: "Controladoras em SSO (alta disponibilidade) contam como duas unidades.",
+  tiers: [tier("hw", "Hardware com suporte", 1)],
+  features: [feat("controller", "Controle de APs, mobilidade e políticas de WLAN", ["hw"], [S.wirelessOg.id])],
+  hardware: [
+    { model: "C9800-L", skus: ["C9800-L-C-K9", "C9800-L-F-K9"], description: "Catalyst 9800-L (até 250 APs)", lifecycle: inLine([S.wirelessOg.id]) },
+    { model: "C9800-40", skus: ["C9800-40-K9"], description: "Catalyst 9800-40 (até 2.000 APs)", lifecycle: inLine([S.wirelessOg.id]) },
+    { model: "C9800-80", skus: ["C9800-80-K9"], description: "Catalyst 9800-80 (até 6.000 APs)", lifecycle: inLine([S.wirelessOg.id]) },
+    { model: "C9800-CL", skus: ["C9800-CL-K9"], description: "Catalyst 9800-CL (virtual, nuvem privada ou pública)", lifecycle: inLine([S.wirelessOg.id]) },
+    { model: "AIR-CT3504", skus: ["AIR-CT3504-K9"], description: "Controladora 3504 (AireOS)", lifecycle: life([S.wlc3504.id, S.aireos.id], { ann: "2021-01-11", eos: "2021-01-31", eost: "2027-01-31" }), successors: [to("C9800-L", "C9800-L-C-K9")] },
+    { model: "AIR-CT5520", skus: ["AIR-CT5520-K9"], description: "Controladora 5520 (AireOS)", lifecycle: life([S.wlc5520.id, S.aireos.id], { ann: "2021-01-31", eos: "2021-12-10", eost: "2027-01-31" }), successors: [to("C9800-40", "C9800-40-K9")] },
+    { model: "AIR-CT8540", skus: ["AIR-CT8540-K9"], description: "Controladora 8540 (AireOS)", lifecycle: life([S.wlc8540.id, S.aireos.id], { ann: "2021-01-31", eos: "2022-01-31", eost: "2027-01-31" }), successors: [to("C9800-80", "C9800-80-K9")] },
+  ],
+  rules: [{ id: "WLC-01", name: "AireOS até 31/01/2027", description: "O TAC atende AireOS em 3504, 5520, 8540 e vWLC até 31/01/2027. A migração é para Catalyst 9800 (IOS XE).", sourceIds: [S.aireos.id] }],
+  hints: { refresh: "A troca de AireOS para Catalyst 9800 muda o licenciamento dos APs para DNA por AP." },
+  sources: [S.wirelessOg, S.wlc3504, S.wlc5520, S.wlc8540, S.aireos],
+  status: "validated",
+});
+
+/* ======================= Roteamento e SD-WAN ======================= */
+
+const L_ISR4K = life([S.isr4k.id], { ann: "2022-11-07", eos: "2023-11-07", eost: "2028-11-30" });
+const L_ISR4K_LATE = life([S.isr4kSeries.id], { eos: "2025-01-20", eost: "2030-01-31", note: "Datas da página da série (modelos mais recentes da linha 4000). Conferir o aviso do modelo.", status: "draft" });
+const RT = [S.routingOg.id];
+
+export const ciscoRouting = defineFamily({
+  ...base,
+  id: "cisco-routing-sdwan",
+  name: "Cisco roteamento e Catalyst SD-WAN",
+  technology: "ISR, Catalyst 8000 e ASR com assinatura DNA de roteamento",
+  category: "networking",
+  metric: "PER_DEVICE",
+  unit: { singular: "roteador", plural: "roteadores" },
+  tiers: [tier("ess", "DNA Routing Essentials", 1, "Inclui Network Essentials."), tier("adv", "DNA Routing Advantage", 2, "Inclui Network Advantage."), tier("prem", "DNA Routing Premier", 3)],
+  features: [
+    feat("routing", "Roteamento, VPN e Catalyst SD-WAN Manager, Analytics, Validator e Controller", ["ess", "adv", "prem"], RT),
+    feat("sdwan-adv", "SD-WAN com segmentação, políticas avançadas e otimização de aplicações", ["adv", "prem"], RT),
+    feat("umbrella-sig-ess", "Umbrella SIG Essentials integrado", ["prem"], RT, { description: "Conferir a composição exata do Premier no guia de pedidos." }),
+  ],
+  hardware: [
+    { model: "ISR4221", skus: ["ISR4221/K9"], description: "ISR 4221", lifecycle: L_ISR4K, successors: [to("C8200L-1N-4T")] },
+    { model: "ISR4321", skus: ["ISR4321/K9"], description: "ISR 4321", lifecycle: L_ISR4K, successors: [to("C8200L-1N-4T")] },
+    { model: "ISR4331", skus: ["ISR4331/K9"], description: "ISR 4331", lifecycle: L_ISR4K, successors: [to("C8200-1N-4T")] },
+    { model: "ISR4351", skus: ["ISR4351/K9"], description: "ISR 4351", lifecycle: L_ISR4K, successors: [to("C8300-1N1S-6T")] },
+    { model: "ISR4431", skus: ["ISR4431/K9"], description: "ISR 4431", lifecycle: L_ISR4K, successors: [to("C8300-2N2S-6T")] },
+    { model: "ISR4451", skus: ["ISR4451-X/K9"], description: "ISR 4451-X", lifecycle: L_ISR4K_LATE, successors: [to("C8300-2N2S-4T2X")] },
+    { model: "ISR4461", skus: ["ISR4461/K9"], description: "ISR 4461", lifecycle: L_ISR4K_LATE, successors: [to("C8300-2N2S-4T2X")] },
+    ...["C8200L-1N-4T", "C8200-1N-4T", "C8300-1N1S-6T", "C8300-2N2S-6T", "C8300-2N2S-4T2X", "C8500L-8S4X", "C8500-12X"].map<HardwareModel>((m) => ({ model: m, skus: [m], description: `Catalyst ${m.split("-")[0].slice(1)} Edge`, lifecycle: inLine(RT) })),
+    ...["C1111-4P", "C1111-8P", "C1121-8P", "C1161-8P"].map<HardwareModel>((m) => ({ model: m, skus: [m], description: `ISR 1100 (${m})`, lifecycle: noDates(RT) })),
+    ...["ASR1001-X", "ASR1002-X", "ASR1001-HX", "ASR1002-HX"].map<HardwareModel>((m) => ({ model: m, skus: [m], description: `ASR 1000 (${m})`, lifecycle: noDates(RT) })),
+  ],
+  parseSku: (sku) => {
+    const m = /^DNA-([CP])-(T[0-3]|\d+[MG])-(E|A|P)-(\d)Y$/.exec(sku);
+    if (!m) return null;
+    const tierId = { E: "ess", A: "adv", P: "prem" }[m[3]]!;
+    return { vendor: "cisco", familyId: "cisco-routing-sdwan", sku, category: "SUBSCRIPTION", kind: "base", tierId, termMonths: Number(m[4]) * 12, description: `DNA Routing ${{ ess: "Essentials", adv: "Advantage", prem: "Premier" }[tierId]}, faixa ${m[2]}, ${m[1] === "C" ? "nuvem" : "on-premise"}, ${years(Number(m[4]) * 12)}`, status: "draft", sourceIds: RT };
+  },
+  rules: [
+    { id: "RT-01", name: "Assinatura por faixa de throughput", description: "A assinatura DNA de roteamento é por equipamento e faixa de banda agregada (T0 a T3). Network Essentials ou Advantage vem como parte perpétua.", sourceIds: RT },
+    { id: "RT-02", name: "ISR 4000 fora de venda", description: "ISR 4200, 4300 e parte da 4400 saíram de venda em 07/11/2023 e perdem suporte em 30/11/2028.", sourceIds: [S.isr4k.id] },
+  ],
+  hints: { refresh: "Catalyst 8200/8300 substituem ISR 4000. A faixa de throughput da assinatura precisa ser revista na troca." },
+  sources: [S.routingOg, S.isr4k, S.isr4kSeries],
+  status: "draft",
+  notes: ["SKUs DNA de roteamento reconhecidos pelo padrão DNA-<C|P>-<faixa>-<E|A|P>-<prazo>Y, em rascunho até conferir no guia de pedidos."],
+});

@@ -124,6 +124,7 @@ export const paloaltoNgfw: FamilyPack = {
   vendorName: "Palo Alto Networks",
   name: "Palo Alto Networks NGFW",
   technology: "Firewall (NGFW)",
+  category: "security",
   metric: "HARDWARE_ATTACHED",
   unit: { singular: "firewall", plural: "firewalls" },
   tiers: [],

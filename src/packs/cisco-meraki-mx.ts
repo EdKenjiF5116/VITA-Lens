@@ -114,6 +114,7 @@ export const ciscoMerakiMx = merakiAttachedPack({
   id: "cisco-meraki-mx",
   name: "Cisco Meraki MX e Z",
   technology: "Segurança e SD-WAN (firewall, teleworker e vMX)",
+  category: "security",
   unit: { singular: "appliance", plural: "appliances" },
   coverageLabel: "Licença MX por appliance",
   tiers: [

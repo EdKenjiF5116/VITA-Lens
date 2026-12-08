@@ -18,29 +18,43 @@ O fluxo de uma análise tem sete etapas:
 6. **Revisão**: o especialista aceita, ajusta ou rejeita cada recomendação. Rejeitadas saem dos cenários; downgrades só entram depois de aceitos.
 7. **Relatório**: resumo executivo, ambiente, inconsistências, recomendações com a decisão do revisor, cenários, pendências e fontes. Imprime em PDF e exporta CSV e JSON.
 
+O painel abre com a régua de vencimentos: os próximos 12 meses, cada análise no dia em que o contrato vence, a janela de 90 dias para a proposta e a cor do achado mais grave ainda sem revisão. O catálogo mostra cada fabricante por área e linha de produto, com filtro por área, e a criação da análise tem busca no portfólio.
+
 ## Fabricantes
 
-O núcleo é o mesmo para todas as marcas. O conhecimento de cada uma fica em um pacote (`src/packs`).
+O núcleo é o mesmo para todas as marcas. O conhecimento de cada uma fica em pacotes (`src/packs`), um por família de produto. O catálogo é organizado por fabricante e por área do portfólio: **Networking, Segurança, Data Center, Colaboração, IoT e câmeras, Observabilidade e Serviços**.
 
-| Fabricante | Família | Licenciamento | Catálogo |
+**Linhas de produto.** Famílias que o cliente compra como uma plataforma ficam juntas numa linha e são marcadas como um item só na criação da análise. Ao declarar a linha, o motor avalia as famílias dela que aparecem na lista importada; sem itens, avalia as principais (por exemplo, MR, MS e MX no Meraki).
+
+| Linha | Famílias |
+| --- | --- |
+| Cisco Meraki | MR, MX e Z, MS e Catalyst-M, MV, MT, MG |
+| Cisco Catalyst (campus) | Catalyst switching (9200 a 9600, 2960-X/XR, 3650, 3850), Catalyst wireless (C9100, Aironet 1800/2800/3800), controladoras (9800 e AireOS) |
+| Cisco ISE | Licenças por endpoint (Essentials, Advantage, Premier, conversão de Base/Plus/Apex) e appliances SNS |
+| Cisco Webex | Webex Suite/Meetings/Calling (Flex 3.0), Contact Center, dispositivos de sala e telefones IP |
+| Fortinet Secure LAN Edge | FortiSwitch e FortiAP |
+| Palo Alto Prisma SASE | Prisma Access e Prisma SD-WAN (ION) |
+| HPE Aruba Networking Central | APs e switches CX/ArubaOS-Switch |
+| Juniper Mist | APs Mist e switches EX |
+
+Portfólio por fabricante:
+
+| Fabricante | Networking | Segurança | Data Center, Colaboração, Observabilidade e Serviços |
 | --- | --- | --- | --- |
-| Cisco | Meraki MR (wireless) | Por access point, co-term ou assinatura | Validado |
-| Cisco | Meraki MX e Z (segurança e SD-WAN, vMX, Cisco 8000 com Meraki OS) | Por modelo de appliance: Enterprise, Advanced Security, SD-WAN Plus | Validado |
-| Cisco | Meraki MS e Catalyst-M (switching) | Por modelo ou por tamanho (MS130, MS150, MS390, C9300-M) | Validado |
-| Cisco | Meraki MV (câmeras) | Por câmera, com MV Sense e Cloud Archive | Validado |
-| Cisco | Meraki MT (sensores) | Por sensor; linha em fim de vida | Validado |
-| Cisco | Meraki MG (gateway celular) | Por família de gateway | Validado (SKUs de revenda) |
-| Cisco | Secure Firewall (Firepower 1000 a 4200, Secure Firewall 1200, ASA-X) | IPS, Malware e URL por equipamento | Validado |
-| Cisco | Duo (identidade e MFA) | Por usuário | Validado |
-| Fortinet | FortiGate e FortiWiFi (linhas D, E, F e G) | Bundle por equipamento (FortiCare, ATP, UTP, Enterprise) e serviços avulsos | Rascunho (códigos oficiais, ciclo de vida de fonte secundária) |
-| Palo Alto Networks | NGFW (PA-200 a PA-7500) | Assinaturas por equipamento, com SKU de HA | Rascunho (ciclo de vida validado) |
-| Check Point | Quantum, Quantum Force e Spark | Pacote NGFW, NGTP ou SandBlast por gateway | Rascunho (ciclo de vida validado) |
-| Sophos | Firewall XGS e XG | Standard ou Xstream Protection por modelo | Rascunho (ciclo de vida validado) |
-| WatchGuard | Firebox T e M (incluindo T125 a T185 e M295 a M695) | Suítes por equipamento | Validado (SKUs parciais) |
-| HPE Aruba Networking | Central (APs) | Assinatura por access point | Rascunho (recursos validados) |
-| Huawei | WLAN (CloudCampus N1) | Por access point | Rascunho |
+| Cisco | Meraki, Catalyst, roteamento e Catalyst SD-WAN (ISR, Catalyst 8000, ASR) | Secure Firewall, Duo, ISE, Secure Access, Umbrella, Secure Endpoint, Secure Email, Secure Client, XDR | Nexus (DCN), UCS e Intersight, Webex, ThousandEyes, Splunk, Smart Net e Solution Support (contratos `CON-`) |
+| Fortinet | FortiSwitch, FortiAP | FortiGate, FortiManager e FortiAnalyzer, FortiClient/EMS, FortiEDR, FortiSASE, FortiNAC, FortiAuthenticator e FortiToken, FortiMail, FortiWeb | |
+| Palo Alto Networks | Prisma SD-WAN | NGFW, Panorama, Software NGFW (VM-Series), Prisma Access, Cortex XDR | |
+| HPE Aruba Networking | Central (APs), switches CX e ArubaOS-Switch, EdgeConnect SD-WAN | ClearPass | |
+| Check Point | | Quantum, Smart-1, CloudGuard Network, Harmony Endpoint, Harmony Email & Collaboration, Harmony SASE | |
+| Sophos | Switch e Wireless | Firewall XGS/XG, Endpoint (Intercept X) e MDR, Email | |
+| WatchGuard | Secure Wi-Fi | Firebox, AuthPoint, Endpoint Security | |
+| Huawei | WLAN (CloudCampus N1), switches de campus | HiSecEngine USG | CloudEngine (data center) |
+| Juniper Networks | EX, Mist (APs) | SRX | |
+| Extreme Networks | Switches e APs com ExtremeCloud IQ | | |
 
-Juniper e Extreme são reconhecidos pelo formato do part number e vão para revisão manual até ganharem um pacote.
+As famílias que já existiam (Meraki, Secure Firewall, Duo, Catalyst switching e wireless, controladoras, ISE e as de firewall dos demais fabricantes) estão conferidas em fontes oficiais. As famílias novas dos outros fabricantes entram como **rascunho**: níveis e modelos vêm das páginas oficiais, mas datas de fim de vida e SKUs de licença ainda precisam ser carregados. Sem data, o modelo aparece como "ciclo de vida não confirmado" e vira pendência; o motor não inventa datas.
+
+Ruckus e Dell são reconhecidos pelo formato do part number e vão para revisão manual até ganharem um pacote.
 
 O teste `tests/catalog.test.ts` confere todo pacote: fontes citadas existem, SKUs não colidem entre pacotes, datas de ciclo de vida estão em ordem e o SKU de renovação sugerido é reconhecido pelo próprio catálogo.
 
@@ -57,7 +71,7 @@ npm run dev
 
 Abra http://localhost:3000. Na primeira execução o VITA Lens cria o banco e carrega três análises de demonstração.
 
-O banco padrão é um PostgreSQL embutido (PGlite) salvo em `.data/pglite`, sem instalar nada. Para usar um PostgreSQL de verdade, defina `DATABASE_URL` (veja `.env.example`).
+O banco padrão é um PostgreSQL embutido (PGlite) salvo em `.data/pglite`, sem instalar nada. Se o projeto estiver numa pasta sincronizada (OneDrive, Dropbox, iCloud), o banco vai para `~/.vita-lens/pglite`, porque a sincronização trava os arquivos do PGlite. Para escolher a pasta, defina `PGLITE_DIR`. Para usar um PostgreSQL de verdade, defina `DATABASE_URL` (veja `.env.example`).
 
 Outros comandos:
 
@@ -111,8 +125,8 @@ Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM com Postgre
 
 ## Como adicionar um fabricante
 
-1. Crie `src/packs/<fabricante>-<familia>.ts` exportando um `FamilyPack`: níveis ou assinaturas, recursos por nível, modelos com ciclo de vida e sucessores, SKUs (lista e, se fizer sentido, um `parseSku` pelo padrão do part number), função `renewalSku`, perguntas (use os modelos de `src/packs/common.ts`), regras específicas e fontes com data de consulta.
-2. Registre o pacote em `src/packs/index.ts`.
+1. Crie `src/packs/<fabricante>-<familia>.ts` com `defineFamily` (de `src/packs/kit.ts`): área do portfólio (`category`), linha de produto se houver (`line`), níveis ou assinaturas, recursos por nível, modelos com ciclo de vida e sucessores, SKUs (lista e, se fizer sentido, um `parseSku` pelo padrão do part number), função `renewalSku`, regras específicas e fontes com data de consulta. As perguntas de utilização saem da métrica de licenciamento.
+2. Registre o pacote em `src/packs/index.ts`. Se for uma linha nova, inclua em `LINES`.
 3. Escreva testes em `tests/` com um caso real da família.
 
 O motor, as telas e o relatório passam a reconhecer a família sem outras mudanças.
@@ -139,7 +153,8 @@ O motor, as telas e o relatório passam a reconhecer a família sem outras mudan
 
 - Conectores para outros portais (Fortinet, Palo Alto, Aruba Central, CX Cloud da Cisco).
 - Conferir os pacotes em rascunho com as fontes oficiais (Fortinet no portal de suporte, SKUs de Sophos e Check Point no catálogo do fabricante).
-- Novos pacotes: Juniper (SRX e Mist), Extreme, Cisco Catalyst com DNA/Cisco Networking Subscription, Cisco ISE e Umbrella/Secure Access, FortiSwitch e FortiAP.
+- Carregar datas de fim de vida e SKUs de licença das famílias em rascunho (FortiSwitch, FortiAP, Prisma, Aruba CX, Huawei, Juniper, Extreme e demais).
+- Contratos Smart Net por equipamento: ligar cada linha `CON-` ao modelo de hardware coberto.
 - Contar assinaturas por classe (Meraki por assinatura) contra o parque de cada classe.
 - Autenticação, perfis (pré-vendas, revisor, gestor) e trilha de auditoria completa.
 - Medir em oportunidades reais: tempo manual contra tempo na plataforma, percentual de SKUs reconhecidos e recomendações aceitas e rejeitadas.
@@ -154,6 +169,9 @@ Cada pacote lista as próprias fontes, com a data de consulta, na tela de catál
 - Check Point: Support Life Cycle Policy e datasheets Quantum.
 - Sophos: avisos de fim de vida da linha XG e dos XGS Gen.1 e política de hardware.
 - Cisco: Networking Subscription Data Sheet e Duo Ordering Guide.
+- Cisco Catalyst e roteamento: Catalyst 9300/9500 Ordering Guides, licenças Catalyst 9000, Cisco Wireless Ordering Guide (DNA por AP), DNA Software for SD-WAN and Routing Ordering Guide e avisos de fim de vida (2960-X/XR, 3650, 3850, Aironet 1800/2800/3800, WLC 3504/5520/8540 e AireOS, ISR 4000).
+- Cisco Data Center: DCN Licensing Ordering Guide, Nexus Licensing Options Guide, Intersight Licensing e avisos de fim de vida do UCS M4/M5 e B200 M5/M6.
+- Cisco Segurança: ISE Licensing Guide (e fim de venda de Base/Plus/Apex), Secure Access Ordering Guide e At-a-Glance.
 - Palo Alto Networks: Hardware End-of-Life Dates.
 - WatchGuard: End of Life Policy (com a migração para T125 a T185 e M295 a M695) e Security Services.
 - HPE Aruba Networking: AP Foundation and Advanced License.

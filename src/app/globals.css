@@ -15,9 +15,10 @@
   --color-tblue: #0066ff;
   --color-tblue-50: #e8f0ff;
   --color-navy: #031a34;
-  --color-mist: #f3f4ff;
-  --color-line: #dcdcef;
-  --color-line-strong: #c3c3df;
+  --color-mist: #f4f4fb;
+  --color-plum-50: #f6effa;
+  --color-line: #e2e2f0;
+  --color-line-strong: #c9c9e0;
   --color-muted: #4b5570;
   --color-faint: #6f7790;
 
@@ -31,6 +32,15 @@
   --color-opp-bg: #e6eeff;
   --color-info: #555e75;
   --color-info-bg: #eceef5;
+
+  /* Áreas do portfólio: cor só no marcador da área, nunca no texto corrido. */
+  --color-cat-networking: #0066ff;
+  --color-cat-security: #6e00a7;
+  --color-cat-datacenter: #031a34;
+  --color-cat-collaboration: #b42ee0;
+  --color-cat-iot: #0d7a4e;
+  --color-cat-observability: #b86e00;
+  --color-cat-services: #6f7790;
 
   --font-sans: "Figtree", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
@@ -72,13 +82,14 @@ body {
   .panel {
     background: #fff;
     border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border-radius: 12px;
+    box-shadow: 0 1px 0 rgb(3 26 52 / 0.03);
   }
   .h-page {
-    font-size: 1.75rem;
-    line-height: 1.2;
+    font-size: 2rem;
+    line-height: 1.15;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.022em;
   }
   .h-section {
     font-size: 1.125rem;
@@ -109,7 +120,7 @@ body {
     gap: 0.4rem;
     min-height: 2.25rem;
     padding: 0.4rem 0.9rem;
-    border-radius: 6px;
+    border-radius: 8px;
     font-weight: 700;
     font-size: 0.9rem;
     border: 1px solid transparent;
@@ -125,7 +136,7 @@ body {
     color: #fff;
   }
   .btn-primary:hover:not(:disabled) {
-    background: var(--color-vivo-700);
+    background: var(--color-plum);
   }
   .btn-secondary {
     background: #fff;
@@ -213,7 +224,7 @@ body {
     color: var(--color-muted);
     padding: 0.55rem 0.75rem;
     border-bottom: 1px solid var(--color-line-strong);
-    background: #fafaff;
+    background: #f8f8fd;
     position: sticky;
     top: 0;
   }
@@ -227,6 +238,41 @@ body {
   }
   .table .right {
     text-align: right;
+  }
+
+  /* Marcador de área do portfólio (Networking, Segurança...). */
+  .cat-dot {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* Seleção em cartão: o input fica dentro do label e o cartão inteiro responde. */
+  .pick {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.65rem;
+    align-items: start;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .pick:hover {
+    border-color: var(--color-line-strong);
+  }
+  .pick:has(input:checked) {
+    border-color: var(--color-vivo);
+    background: var(--color-vivo-50);
+    box-shadow: inset 0 0 0 1px var(--color-vivo);
+  }
+  .pick:has(input:focus-visible) {
+    outline: 2px solid var(--color-helio);
+    outline-offset: 2px;
   }
 
   .link {

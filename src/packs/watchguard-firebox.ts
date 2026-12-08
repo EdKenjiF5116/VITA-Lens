@@ -154,6 +154,7 @@ export const watchguardFirebox: FamilyPack = {
   vendorName: "WatchGuard",
   name: "WatchGuard Firebox",
   technology: "Firewall (UTM/NGFW)",
+  category: "security",
   metric: "HARDWARE_ATTACHED",
   unit: { singular: "firewall", plural: "firewalls" },
   tiers: [

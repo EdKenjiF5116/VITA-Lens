@@ -1,3 +1,4 @@
+import { MERAKI_LINE } from "./meraki-shared";
 import type { FamilyPack, Finding, HardwareModel, PendingQuestion, SkuRecord, Source } from "@/domain/types";
 import { unitQuestions } from "./common";
 
@@ -162,6 +163,8 @@ export const ciscoMerakiMr: FamilyPack = {
   vendorName: "Cisco",
   name: "Cisco Meraki MR",
   technology: "Wireless gerenciado em nuvem",
+  category: "networking",
+  line: MERAKI_LINE,
   metric: "PER_AP",
   unit: { singular: "access point", plural: "access points" },
   coterm: true,

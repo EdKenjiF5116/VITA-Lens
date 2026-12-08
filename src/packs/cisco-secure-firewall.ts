@@ -132,6 +132,7 @@ export const ciscoSecureFirewall: FamilyPack = {
   vendorName: "Cisco",
   name: "Cisco Secure Firewall (Firepower e ASA-X)",
   technology: "Firewall (NGFW) on-premise",
+  category: "security",
   metric: "HARDWARE_ATTACHED",
   unit: { singular: "firewall", plural: "firewalls" },
   tiers: [],

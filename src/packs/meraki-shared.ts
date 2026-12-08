@@ -1,4 +1,4 @@
-import type { FamilyContext, FamilyPack, Finding, HardwareModel, Lifecycle, PendingQuestion, SkuRecord, Source, Successor } from "@/domain/types";
+import type { FamilyContext, FamilyPack, Finding, HardwareModel, Lifecycle, PendingQuestion, SkuRecord, Source, Successor, Category } from "@/domain/types";
 
 /**
  * Base comum dos pacotes Meraki que licenciam por modelo de equipamento
@@ -7,6 +7,9 @@ import type { FamilyContext, FamilyPack, Finding, HardwareModel, Lifecycle, Pend
  */
 
 export const MERAKI_VALIDATED = "2026-12-07";
+
+/** Linha Cisco Meraki: selecionada como um item só. */
+export const MERAKI_LINE = "cisco-meraki";
 
 export const MERAKI_SOURCES: Record<string, Source> = {
   eol: {
@@ -96,6 +99,7 @@ interface AttachedSpec {
   id: string;
   name: string;
   technology: string;
+  category: Category;
   unit: { singular: string; plural: string };
   coverageLabel: string;
   tiers: FamilyPack["tiers"];
@@ -196,6 +200,8 @@ export function merakiAttachedPack(spec: AttachedSpec): FamilyPack {
     vendorName: "Cisco",
     name: spec.name,
     technology: spec.technology,
+    category: spec.category,
+    line: MERAKI_LINE,
     metric: "HARDWARE_ATTACHED",
     unit: spec.unit,
     coterm: true,

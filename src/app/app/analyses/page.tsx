@@ -2,7 +2,7 @@ import Link from "next/link";
 import { listAnalyses } from "@/db/repo";
 import { daysBetween, formatDate, todayIso } from "@/lib/dates";
 import { PageHeader, StatusBadge, EmptyState } from "@/components/ui";
-import { getPack } from "@/packs";
+import { selectionName } from "@/packs";
 
 export const metadata = { title: "Análises" };
 
@@ -47,7 +47,7 @@ export default async function AnalysesPage() {
                       </Link>
                     </td>
                     <td>{a.clientName}</td>
-                    <td className="text-[0.85rem] text-muted">{a.declaredFamilies.map((f) => getPack(f)?.name ?? f).join(", ") || "detectadas na importação"}</td>
+                    <td className="text-[0.85rem] text-muted">{a.declaredFamilies.map((f) => selectionName(f)).join(", ") || "detectadas na importação"}</td>
                     <td className="whitespace-nowrap">
                       {formatDate(a.renewalDate)}
                       {days != null && <span className={`ml-1.5 text-[0.8rem] ${days <= 90 ? "text-warn" : "text-muted"}`}>({days} dias)</span>}
