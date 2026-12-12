@@ -121,3 +121,19 @@ describe("banco embutido: pasta padrão", () => {
     expect(pgliteDir({}, "/proj", "/home/u")).toBe("/proj/.data/pglite");
   });
 });
+
+describe("leitura de planilhas .xlsx", () => {
+  it("ExcelJS continua lendo arquivos com o unzipper corrigido (GHSA-2756-j7rr-9464)", async () => {
+    const ExcelJS = (await import("exceljs")).default;
+    const out = new ExcelJS.Workbook();
+    const ws = out.addWorksheet("Itens");
+    ws.addRow(["SKU", "Quantidade"]);
+    ws.addRow(["MR44-HW", 10]);
+    const buf = await out.xlsx.writeBuffer();
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(buf as ArrayBuffer);
+    const rows: unknown[][] = [];
+    wb.getWorksheet("Itens")!.eachRow((r) => rows.push((r.values as unknown[]).slice(1)));
+    expect(rows).toEqual([["SKU", "Quantidade"], ["MR44-HW", 10]]);
+  });
+});

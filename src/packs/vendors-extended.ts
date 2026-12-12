@@ -1,0 +1,351 @@
+import { hwl, hwParser, inLine, noDates, official, quick } from "./kit";
+
+/* Portfólio complementar dos demais fabricantes. Tudo em rascunho: níveis e modelos das
+   páginas oficiais; datas de fim de vida e SKUs de licença a carregar pela rotina de atualização. */
+
+const DRAFT = "Pacote em rascunho: níveis e modelos das páginas oficiais; datas de fim de vida e SKUs de licença a carregar.";
+
+/* ======================= Fortinet ======================= */
+const ft = official("Fortinet");
+const F = { vendor: "fortinet" as const, vendorName: "Fortinet" };
+const FT = {
+  fex: ft("fortinet-fortiextender", "FortiExtender", "https://www.fortinet.com/products/fortiextender", "WAN 4G/5G gerenciada pelo FortiGate."),
+  fsa: ft("fortinet-fortisandbox", "FortiSandbox", "https://www.fortinet.com/products/sandbox/fortisandbox"),
+  siem: ft("fortinet-fortisiem", "FortiSIEM", "https://www.fortinet.com/products/siem/fortisiem", "Licenciado por dispositivos e EPS."),
+  soar: ft("fortinet-fortisoar", "FortiSOAR", "https://www.fortinet.com/products/fortisoar"),
+  adc: ft("fortinet-fortiadc", "FortiADC", "https://www.fortinet.com/products/application-delivery-controller/fortiadc"),
+  proxy: ft("fortinet-fortiproxy", "FortiProxy", "https://www.fortinet.com/products/secure-web-gateway"),
+  ndr: ft("fortinet-fortindr", "FortiNDR", "https://www.fortinet.com/products/network-detection-and-response"),
+  ddos: ft("fortinet-fortiddos", "FortiDDoS", "https://www.fortinet.com/products/ddos/fortiddos"),
+  pam: ft("fortinet-fortipam", "FortiPAM", "https://www.fortinet.com/products/privileged-access-management"),
+  voice: ft("fortinet-fortivoice", "FortiVoice e FortiFone", "https://www.fortinet.com/products/unified-communications"),
+  cam: ft("fortinet-forticamera", "FortiCamera e FortiRecorder", "https://www.fortinet.com/products/network-based-video-security"),
+  flex: ft("fortinet-fortiflex", "FortiFlex", "https://www.fortinet.com/products/fortiflex", "Programa de pontos para VMs e serviços em nuvem."),
+};
+
+export const fortinetFortiextender = quick(F, {
+  id: "fortinet-fortiextender", name: "Fortinet FortiExtender", technology: "WAN 4G/5G gerenciada pelo FortiGate", category: "networking", line: "fortinet-secure-lan",
+  metric: "HARDWARE_ATTACHED", unit: ["extender", "extenders"], coverageLabel: "FortiCare por equipamento",
+  tiers: [["fcp", "FortiCare Premium"]], features: [["lte", "Link 4G/5G primário ou de contingência, gerenciado pelo FortiGate", "*"]],
+  hardware: hwl([["FEX-201F", "FortiExtender 201F (4G)", inLine([FT.fex.id])], ["FEX-211F", "FortiExtender 211F (4G)", inLine([FT.fex.id])], ["FEX-311F", "FortiExtender 311F (5G)", inLine([FT.fex.id])], ["FEX-511G", "FortiExtender 511G (5G)", inLine([FT.fex.id])], ["FEX-201E", "FortiExtender 201E", noDates([FT.fex.id]), "FEX-201F"]]),
+  parseSku: hwParser("fortinet", "fortinet-fortiextender", /^FEX-(\d{3}[A-Z])/, (m) => `FEX-${m[1]}`, "FortiExtender", [FT.fex.id]),
+  rules: [["Suporte por equipamento", "Cada FortiExtender tem FortiCare próprio; o plano de dados é contratado com a operadora."]], sources: [FT.fex], notes: [DRAFT],
+});
+
+const applianceTiers = (std: string, adv: string): [string, string][] => [["std", std], ["adv", adv]];
+const fortiAppliance = (id: string, name: string, technology: string, category: "security" | "datacenter" | "observability" | "collaboration" | "iot", src: typeof FT.fsa, prefix: string, models: string[], tiers: [string, string][], features: QuickFeatures, rule: string) =>
+  quick(F, {
+    id, name, technology, category, metric: "HARDWARE_ATTACHED", unit: ["appliance", "appliances"], coverageLabel: "Bundle ou FortiCare por appliance",
+    tiers, features,
+    hardware: hwl([...models.map((m) => [`${prefix}-${m}`, `${name.replace("Fortinet ", "")} ${m}`, inLine([src.id])] as [string, string, ReturnType<typeof inLine>]), [`${prefix}-VM`, `${name.replace("Fortinet ", "")} VM`, inLine([src.id])]]),
+    parseSku: hwParser("fortinet", id, new RegExp(`^${prefix}-(\\d{3,4}[A-Z])\\b`), (m) => `${prefix}-${m[1]}`, name.replace("Fortinet ", ""), [src.id]),
+    rules: [["Por appliance", rule]], sources: [src], notes: [DRAFT],
+  });
+type QuickFeatures = [string, string, string[] | "*"][];
+
+export const fortinetFortisandbox = fortiAppliance("fortinet-fortisandbox", "Fortinet FortiSandbox", "Sandbox para o Security Fabric", "security", FT.fsa, "FSA", ["500G", "1000F", "2000E", "3000F"], applianceTiers("Threat Intelligence", "Threat Intelligence + inspeção estendida"), [["sandbox", "Análise dinâmica de arquivos integrada a FortiGate, FortiMail e FortiClient", "*"]], "Capacidade de VMs de análise conforme o modelo; assinatura de inteligência por appliance.");
+export const fortinetFortiadc = fortiAppliance("fortinet-fortiadc", "Fortinet FortiADC", "Balanceamento de carga e entrega de aplicações", "datacenter", FT.adc, "FAD", ["120F", "220F", "420F", "1200F"], applianceTiers("Standard", "Advanced (WAF e segurança)"), [["lb", "Balanceamento L4/L7, GSLB e offload SSL", "*"], ["waf", "WAF e proteção de API", ["adv"]]], "Bundle por appliance ou VM.");
+export const fortinetFortiproxy = fortiAppliance("fortinet-fortiproxy", "Fortinet FortiProxy", "Secure web gateway em appliance", "security", FT.proxy, "FPX", ["400G", "2000G", "4000G"], applianceTiers("Unified Threat Protection", "Enterprise Protection"), [["swg", "Proxy web com filtro, antivírus e inspeção SSL", "*"], ["dlp", "DLP, CASB e isolamento", ["adv"]]], "Licenciado por appliance e usuários.");
+export const fortinetFortindr = fortiAppliance("fortinet-fortindr", "Fortinet FortiNDR", "Detecção e resposta de rede", "security", FT.ndr, "FNR", ["1000F", "3500F"], applianceTiers("NDR", "NDR com resposta automatizada"), [["ndr", "Detecção de ameaças por IA no tráfego de rede", "*"]], "Assinatura por appliance ou capacidade virtual.");
+export const fortinetFortiddos = fortiAppliance("fortinet-fortiddos", "Fortinet FortiDDoS", "Proteção contra DDoS", "security", FT.ddos, "FDD", ["200F", "1500F", "2000F"], [["std", "FortiCare + assinaturas de ameaça"]], [["ddos", "Mitigação de DDoS L3, L4 e L7 em linha", "*"]], "Suporte e assinaturas por appliance.");
+
+export const fortinetFortisiem = quick(F, {
+  id: "fortinet-fortisiem", name: "Fortinet FortiSIEM", technology: "SIEM e UEBA", category: "observability", metric: "PER_DEVICE", unit: ["dispositivo monitorado", "dispositivos monitorados"],
+  tiers: [["std", "FortiSIEM"], ["ueba", "FortiSIEM com UEBA"]], features: [["siem", "Coleta de logs, correlação e CMDB", "*"], ["ueba", "Análise de comportamento de usuários", ["ueba"]]],
+  rules: [["Dispositivos e EPS", "Licença por dispositivos monitorados e eventos por segundo (EPS)."]], sources: [FT.siem], notes: [DRAFT],
+});
+export const fortinetFortisoar = quick(F, {
+  id: "fortinet-fortisoar", name: "Fortinet FortiSOAR", technology: "Orquestração e resposta de segurança", category: "security", metric: "PER_USER", unit: ["usuário analista", "usuários analistas"],
+  tiers: [["ent", "Enterprise"], ["mt", "Multi-tenant"]], features: [["playbooks", "Playbooks, casos e integrações", "*"], ["mssp", "Multi-tenant para MSSP", ["mt"]]],
+  rules: [["Por analista", "Licenciado por usuários analistas e edição."]], sources: [FT.soar], notes: [DRAFT],
+});
+export const fortinetFortipam = quick(F, {
+  id: "fortinet-fortipam", name: "Fortinet FortiPAM", technology: "Gestão de acesso privilegiado", category: "security", metric: "PER_USER", unit: ["usuário privilegiado", "usuários privilegiados"],
+  tiers: [["pam", "FortiPAM"]], features: [["vault", "Cofre de senhas, gravação de sessões e acesso just-in-time", "*"]],
+  rules: [["Por usuário", "Licença por usuário privilegiado, em appliance ou VM."]], sources: [FT.pam], notes: [DRAFT],
+});
+export const fortinetFortivoice = quick(F, {
+  id: "fortinet-fortivoice", name: "Fortinet FortiVoice e FortiFone", technology: "PBX IP e telefones", category: "collaboration", metric: "PER_USER", unit: ["ramal", "ramais"],
+  tiers: [["std", "FortiVoice"]], features: [["pbx", "PBX, URA, gravação e integração com FortiFone", "*"]],
+  rules: [["Por ramal", "Capacidade de ramais conforme o modelo de FortiVoice; telefones com suporte próprio."]], sources: [FT.voice], notes: [DRAFT],
+});
+export const fortinetForticamera = quick(F, {
+  id: "fortinet-forticamera", name: "Fortinet FortiCamera e FortiRecorder", technology: "Videomonitoramento", category: "iot", metric: "PER_DEVICE", unit: ["câmera", "câmeras"],
+  tiers: [["std", "FortiRecorder"], ["cloud", "FortiCamera Cloud"]], features: [["vms", "Gravação, visualização e eventos", "*"], ["cloud", "Gerência e armazenamento em nuvem", ["cloud"]]],
+  rules: [["Por câmera", "Licença de canal por câmera no FortiRecorder ou assinatura de nuvem."]], sources: [FT.cam], notes: [DRAFT],
+});
+export const fortinetFortiflex = quick(F, {
+  id: "fortinet-fortiflex", name: "Fortinet FortiFlex", technology: "Pontos para FortiGate VM e serviços virtuais", category: "security", metric: "CONSUMPTION_BASED", unit: ["ponto", "pontos"],
+  tiers: [["points", "FortiFlex"]], features: [["vm", "FortiGate VM, FortiWeb VM e outros, debitados de um saldo de pontos", "*"]],
+  rules: [["Consumo de pontos", "Cada configuração consome pontos por dia. Comparar o saldo contratado com o consumo no portal."]], sources: [FT.flex], notes: [DRAFT], activeHelp: "Pontos consumidos por mês (portal FortiFlex).",
+});
+
+/* ======================= Palo Alto Networks ======================= */
+const pa = official("Palo Alto Networks");
+const P = { vendor: "paloalto" as const, vendorName: "Palo Alto Networks" };
+const PA = {
+  xsiam: pa("pan-xsiam", "Cortex XSIAM", "https://www.paloaltonetworks.com/cortex/cortex-xsiam"),
+  xsoar: pa("pan-xsoar", "Cortex XSOAR", "https://www.paloaltonetworks.com/cortex/cortex-xsoar"),
+  cloud: pa("pan-cortex-cloud", "Cortex Cloud (antigo Prisma Cloud)", "https://www.paloaltonetworks.com/cortex/cloud", "Créditos por workload de nuvem."),
+  iot: pa("pan-iot", "IoT Security (Device Security)", "https://www.paloaltonetworks.com/network-security/iot-security"),
+  scm: pa("pan-scm", "Strata Cloud Manager e Strata Logging Service", "https://www.paloaltonetworks.com/network-security/strata-cloud-manager"),
+  saas: pa("pan-saas-security", "SaaS Security e Enterprise DLP", "https://www.paloaltonetworks.com/sase/saas-security"),
+};
+export const paloaltoXsiam = quick(P, {
+  id: "paloalto-cortex-xsiam", name: "Palo Alto Cortex XSIAM", technology: "Plataforma de SOC com SIEM, XDR e automação", category: "security", metric: "PER_ENDPOINT", unit: ["endpoint", "endpoints"],
+  tiers: [["xsiam", "Cortex XSIAM"]], features: [["soc", "Ingestão de dados, detecção por IA, XDR e automação", "*"]],
+  rules: [["Por endpoint e ingestão", "Licenciado por endpoints e volume de dados (GB/dia)."]], sources: [PA.xsiam], notes: [DRAFT],
+});
+export const paloaltoXsoar = quick(P, {
+  id: "paloalto-cortex-xsoar", name: "Palo Alto Cortex XSOAR", technology: "Orquestração e resposta de segurança", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
+  tiers: [["starter", "Starter"], ["ent", "Enterprise"]], addons: [["tim", "Threat Intel Management"]], features: [["playbooks", "Playbooks e casos", "*"], ["marketplace", "Marketplace completo e multi-tenant", ["ent"]]],
+  rules: [["Por usuário", "Licença por usuário do SOC e edição."]], sources: [PA.xsoar], notes: [DRAFT],
+});
+export const paloaltoCortexCloud = quick(P, {
+  id: "paloalto-cortex-cloud", name: "Palo Alto Cortex Cloud (Prisma Cloud)", technology: "CNAPP: postura, workloads e código", category: "security", metric: "CONSUMPTION_BASED", unit: ["crédito", "créditos"],
+  tiers: [["posture", "Cloud Posture"], ["runtime", "Cloud Runtime (workloads)"], ["full", "Plataforma completa"]], features: [["cspm", "Postura e conformidade de nuvem (CSPM)", "*"], ["cwp", "Proteção de workloads e contêineres", ["runtime", "full"]], ["code", "Segurança de código e pipelines", ["full"]]],
+  rules: [["Créditos", "Cada recurso de nuvem consome créditos. Comparar o consumo com o contratado no console."]], sources: [PA.cloud], notes: [DRAFT],
+});
+export const paloaltoIot = quick(P, {
+  id: "paloalto-iot-security", name: "Palo Alto IoT Security", technology: "Visibilidade e segurança de dispositivos IoT/OT", category: "iot", metric: "HARDWARE_ATTACHED", unit: ["firewall", "firewalls"], coverageLabel: "Assinatura por firewall",
+  tiers: [["ent", "Enterprise IoT"], ["med", "Medical IoT"], ["ind", "Industrial OT"]], features: [["discovery", "Descoberta e perfil de dispositivos", "*"], ["policy", "Recomendação de políticas Device-ID", "*"]],
+  rules: [["Por firewall", "Assinatura associada a cada firewall ou ao Prisma Access."]], sources: [PA.iot], notes: [DRAFT],
+});
+export const paloaltoStrataCloud = quick(P, {
+  id: "paloalto-strata-cloud", name: "Palo Alto Strata Cloud Manager e Logging", technology: "Gerência em nuvem, AIOps e armazenamento de logs", category: "observability", metric: "PER_CAPACITY", unit: ["TB de logs", "TB de logs"],
+  tiers: [["ess", "Essentials"], ["pro", "Pro"]], features: [["aiops", "Saúde dos firewalls, best practices e AIOps", "*"], ["mgmt", "Gerência de políticas em nuvem", ["pro"]]],
+  rules: [["Logs por TB", "Strata Logging Service é dimensionado por TB e dias de retenção."]], sources: [PA.scm], notes: [DRAFT],
+});
+export const paloaltoSaasSecurity = quick(P, {
+  id: "paloalto-saas-security", name: "Palo Alto SaaS Security e Enterprise DLP", technology: "CASB e DLP", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
+  tiers: [["inline", "SaaS Security Inline"], ["api", "SaaS Security API"], ["dlp", "Enterprise DLP"]], features: [["casb", "Visibilidade e controle de apps SaaS", ["inline", "api"]], ["dlp", "DLP para web, SaaS e e-mail", ["dlp"]]],
+  rules: [["Por usuário", "Assinaturas por usuário, em firewalls ou no Prisma Access."]], sources: [PA.saas], notes: [DRAFT],
+});
+
+/* ======================= HPE Aruba Networking ======================= */
+const ar = official("HPE Aruba Networking");
+const A = { vendor: "hpe-aruba" as const, vendorName: "HPE Aruba Networking" };
+const AR = {
+  gw: ar("aruba-gateways", "HPE Aruba Networking Gateways", "https://www.arubanetworks.com/products/sd-wan/gateways/", "Gateways 7000 e 9000 com assinatura Central Foundation ou Advanced."),
+  dc: ar("aruba-cx-dc", "HPE Aruba Networking CX data center", "https://www.arubanetworks.com/products/switches/data-center/", "CX 8000, 9300 e 10000 com Fabric Composer."),
+  uxi: ar("aruba-uxi", "HPE Aruba Networking User Experience Insight", "https://www.arubanetworks.com/products/network-management-operations/uxi/"),
+  io: ar("aruba-instant-on", "HPE Aruba Networking Instant On", "https://www.arubainstanton.com/"),
+  sse: ar("aruba-sse", "HPE Aruba Networking SSE", "https://www.arubanetworks.com/products/security/sse/"),
+  eol: ar("aruba-eol-2", "HPE Aruba Networking End-of-Life Products", "https://www.arubanetworks.com/support-services/end-of-life/"),
+};
+const AOLD = noDates([AR.eol.id], "Geração anterior. Conferir o aviso de fim de venda.");
+export const arubaGateways = quick(A, {
+  id: "hpe-aruba-gateways", name: "HPE Aruba Networking Gateways", technology: "Gateways de campus e SD-Branch (7000 e 9000)", category: "networking", line: "hpe-aruba-central",
+  metric: "HARDWARE_ATTACHED", unit: ["gateway", "gateways"], coverageLabel: "Assinatura Central por gateway",
+  tiers: [["found", "Gateway Foundation"], ["adv", "Gateway Advanced"]], addons: [["sec", "Security (IDS/IPS)"]],
+  features: [["wlan", "Controladora de APs, firewall por papel e VPN", "*"], ["sdwan", "SD-Branch e orquestração de túneis", ["adv"]]],
+  hardware: hwl([["7005", "Gateway 7005", AOLD, "9004"], ["7010", "Gateway 7010", AOLD, "9004"], ["7030", "Gateway 7030", AOLD, "9012"], ["7205", "Gateway 7205", AOLD, "9240"], ["9004", "Gateway 9004", inLine([AR.gw.id])], ["9012", "Gateway 9012", inLine([AR.gw.id])], ["9114", "Gateway 9114", inLine([AR.gw.id])], ["9240", "Gateway 9240", inLine([AR.gw.id])]].map(([m, d, l, s]) => [`GW-${m}`, d as string, l as ReturnType<typeof inLine>, s ? `GW-${s}` : undefined, [`GW-${m}`, `ARUBA-${m}`]])),
+  rules: [["Assinatura por gateway", "Cada gateway gerenciado pelo Central consome Foundation ou Advanced, conforme o modelo."]], sources: [AR.gw, AR.eol], notes: [DRAFT, "Reconhecidos pelo nome (GW-9004 ou ARUBA-9004); part numbers completos a carregar."],
+});
+export const arubaCxDatacenter = quick(A, {
+  id: "hpe-aruba-cx-dc", name: "HPE Aruba Networking CX data center", technology: "Switches CX 8000, 9300 e 10000", category: "datacenter",
+  metric: "HARDWARE_ATTACHED", unit: ["switch", "switches"], coverageLabel: "Suporte e Fabric Composer",
+  tiers: [["std", "AOS-CX"], ["afc", "AOS-CX com Fabric Composer"]], features: [["evpn", "VSX, EVPN-VXLAN e telemetria", "*"], ["afc", "Automação de fabric com Fabric Composer", ["afc"]]],
+  hardware: hwl([["CX8360", "CX 8360", inLine([AR.dc.id]), undefined, ["JL700A", "JL701A", "JL702A"]], ["CX9300", "CX 9300 (100/400G)", inLine([AR.dc.id]), undefined, ["R9A29A", "R9A30A"]], ["CX10000", "CX 10000 (com DPU)", inLine([AR.dc.id]), undefined, ["R8P13A", "R8P14A"]]]),
+  rules: [["Suporte por switch", "Cada switch tem suporte próprio; Fabric Composer é licenciado por switch gerenciado."]], sources: [AR.dc], notes: [DRAFT],
+});
+export const arubaUxi = quick(A, {
+  id: "hpe-aruba-uxi", name: "HPE Aruba Networking UXI", technology: "Sensores de experiência do usuário", category: "observability", metric: "PER_DEVICE", unit: ["sensor", "sensores"],
+  tiers: [["uxi", "UXI"]], features: [["tests", "Testes contínuos de Wi-Fi, rede e aplicações", "*"]],
+  rules: [["Por sensor", "Assinatura por sensor ou agente UXI."]], sources: [AR.uxi], notes: [DRAFT],
+});
+export const arubaInstantOn = quick(A, {
+  id: "hpe-aruba-instant-on", name: "HPE Aruba Networking Instant On", technology: "APs e switches para pequenas empresas", category: "networking", metric: "HARDWARE_ATTACHED", unit: ["equipamento", "equipamentos"], coverageLabel: "Garantia",
+  tiers: [["hw", "Equipamento"]], features: [["app", "Gerência por app e nuvem sem assinatura", "*"]],
+  rules: [["Sem assinatura", "Instant On não tem licença de gerência; a renovação é só de garantia ou troca de equipamento."]], sources: [AR.io], notes: [DRAFT],
+});
+export const arubaSse = quick(A, {
+  id: "hpe-aruba-sse", name: "HPE Aruba Networking SSE", technology: "SSE: ZTNA, SWG e CASB (antiga Axis)", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
+  tiers: [["ztna", "ZTNA"], ["sse", "SSE completo"]], features: [["ztna", "Acesso a aplicações privadas sem VPN", "*"], ["swg", "SWG, CASB e DLP", ["sse"]]],
+  rules: [["Por usuário", "Licença por usuário."]], sources: [AR.sse], notes: [DRAFT],
+});
+
+/* ======================= Check Point ======================= */
+const cp = official("Check Point");
+const K = { vendor: "checkpoint" as const, vendorName: "Check Point" };
+const CP = {
+  maestro: cp("cp-maestro", "Quantum Maestro", "https://www.checkpoint.com/quantum/maestro-hyperscale-network-security/"),
+  mobile: cp("cp-harmony-mobile", "Harmony Mobile", "https://www.checkpoint.com/harmony/mobile-security/"),
+  browse: cp("cp-harmony-browse", "Harmony Browse", "https://www.checkpoint.com/harmony/browse/"),
+  horizon: cp("cp-horizon", "Infinity XDR/XPR e MDR", "https://www.checkpoint.com/infinity/xdr-xpr/"),
+  waf: cp("cp-cloudguard-waf", "CloudGuard WAF", "https://www.checkpoint.com/cloudguard/appsec/"),
+  iot: cp("cp-iot-protect", "Quantum IoT Protect", "https://www.checkpoint.com/quantum/iot-protect/"),
+};
+export const checkpointMaestro = quick(K, {
+  id: "checkpoint-maestro", name: "Check Point Quantum Maestro", technology: "Firewall em hyperscale com orquestradores", category: "security", metric: "HARDWARE_ATTACHED", unit: ["orquestrador", "orquestradores"], coverageLabel: "Suporte do orquestrador",
+  tiers: [["hw", "Orquestrador com suporte"]], features: [["hyperscale", "Cluster ativo-ativo de gateways sob demanda", "*"]],
+  hardware: hwl([["MHO-140", "Maestro MHO-140", inLine([CP.maestro.id]), undefined, ["CPAP-MHO-140", "MHO-140"]], ["MHO-175", "Maestro MHO-175", inLine([CP.maestro.id]), undefined, ["CPAP-MHO-175", "MHO-175"]]]),
+  rules: [["Gateways contam à parte", "Os gateways do grupo de segurança têm licença própria no pacote Quantum."]], sources: [CP.maestro], notes: [DRAFT],
+});
+const cpUser = (id: string, name: string, technology: string, src: typeof CP.mobile, tiers: [string, string][], features: QuickFeatures, rule: string, metric: "PER_USER" | "PER_ENDPOINT" = "PER_USER") =>
+  quick(K, { id, name, technology, category: "security", metric, unit: metric === "PER_USER" ? ["usuário", "usuários"] : ["endpoint", "endpoints"], tiers, features, rules: [["Licenciamento", rule]], sources: [src], notes: [DRAFT] });
+export const checkpointHarmonyMobile = cpUser("checkpoint-harmony-mobile", "Check Point Harmony Mobile", "Segurança de dispositivos móveis (MTD)", CP.mobile, [["mtd", "Harmony Mobile"]], [["mtd", "Proteção contra apps maliciosos, phishing e redes inseguras", "*"]], "Por dispositivo móvel.", "PER_ENDPOINT");
+export const checkpointHarmonyBrowse = cpUser("checkpoint-harmony-browse", "Check Point Harmony Browse", "Segurança no navegador", CP.browse, [["browse", "Harmony Browse"]], [["browser", "Anti-phishing, filtro web e proteção de senhas no navegador", "*"]], "Por usuário.");
+export const checkpointInfinityXdr = cpUser("checkpoint-infinity-xdr", "Check Point Infinity XDR e MDR", "XDR, prevenção estendida e serviço gerenciado", CP.horizon, [["xdr", "Infinity XDR/XPR"], ["mdr", "MDR (serviço gerenciado)"]], [["xdr", "Correlação de eventos de rede, endpoint, e-mail e nuvem", "*"], ["mdr", "Monitoramento 24x7 pelo time da Check Point", ["mdr"]]], "Por usuário ou endpoint protegido.");
+export const checkpointCloudguardWaf = quick(K, {
+  id: "checkpoint-cloudguard-waf", name: "Check Point CloudGuard WAF", technology: "WAF e proteção de API", category: "security", metric: "CONSUMPTION_BASED", unit: ["requisição (milhões)", "requisições (milhões)"],
+  tiers: [["waf", "CloudGuard WAF"]], features: [["waf", "WAF com aprendizado de máquina e proteção de API", "*"]],
+  rules: [["Por ativo e tráfego", "Licenciado por ativos protegidos e volume de requisições."]], sources: [CP.waf], notes: [DRAFT],
+});
+export const checkpointIotProtect = quick(K, {
+  id: "checkpoint-iot-protect", name: "Check Point Quantum IoT Protect", technology: "Descoberta e segmentação de IoT/OT", category: "iot", metric: "HARDWARE_ATTACHED", unit: ["gateway", "gateways"], coverageLabel: "Assinatura por gateway",
+  tiers: [["iot", "IoT Protect"]], features: [["iot", "Descoberta de dispositivos, políticas e IPS para IoT", "*"]],
+  rules: [["Por gateway", "Assinatura adicionada a cada gateway Quantum."]], sources: [CP.iot], notes: [DRAFT],
+});
+
+/* ======================= Sophos ======================= */
+const so = official("Sophos");
+const SOP = { vendor: "sophos" as const, vendorName: "Sophos" };
+const SO = {
+  ztna: so("sophos-ztna", "Sophos ZTNA", "https://www.sophos.com/en-us/products/zero-trust-network-access"),
+  mobile: so("sophos-mobile", "Sophos Mobile", "https://www.sophos.com/en-us/products/mobile-control"),
+  ndr: so("sophos-ndr", "Sophos NDR", "https://www.sophos.com/en-us/products/network-detection-and-response"),
+  phish: so("sophos-phish-threat", "Sophos Phish Threat", "https://www.sophos.com/en-us/products/phish-threat"),
+  cloud: so("sophos-cloud-security", "Sophos Cloud Native Security", "https://www.sophos.com/en-us/products/cloud-native-security"),
+  red: so("sophos-red", "Sophos RED e SD-RED", "https://www.sophos.com/en-us/products/next-gen-firewall/sd-red"),
+};
+const soUser = (id: string, name: string, technology: string, src: typeof SO.ztna, tiers: [string, string][], features: QuickFeatures, rule: string, unit: [string, string] = ["usuário", "usuários"]) =>
+  quick(SOP, { id, name, technology, category: "security", metric: unit[0] === "usuário" ? "PER_USER" : "PER_ENDPOINT", unit, tiers, features, rules: [["Licenciamento", rule]], sources: [src], notes: [DRAFT] });
+export const sophosZtna = soUser("sophos-ztna", "Sophos ZTNA", "Acesso a aplicações privadas sem VPN", SO.ztna, [["ztna", "Sophos ZTNA"]], [["ztna", "Acesso por identidade e postura do dispositivo", "*"]], "Por usuário.");
+export const sophosMobile = soUser("sophos-mobile", "Sophos Mobile", "Gerência de dispositivos móveis (UEM)", SO.mobile, [["std", "Mobile Standard"], ["adv", "Mobile Advanced (com Intercept X for Mobile)"]], [["uem", "Gerência de dispositivos e apps", "*"], ["mtd", "Proteção contra ameaças móveis", ["adv"]]], "Por usuário.");
+export const sophosNdr = soUser("sophos-ndr", "Sophos NDR", "Detecção e resposta de rede", SO.ndr, [["ndr", "Sophos NDR"]], [["ndr", "Detecção de ameaças no tráfego integrada ao XDR/MDR", "*"]], "Por usuário, junto ao XDR ou MDR.");
+export const sophosPhishThreat = soUser("sophos-phish-threat", "Sophos Phish Threat", "Simulação de phishing e treinamento", SO.phish, [["phish", "Phish Threat"]], [["sim", "Campanhas de phishing simuladas e treinamentos", "*"]], "Por usuário.");
+export const sophosCloud = quick(SOP, {
+  id: "sophos-cloud-native", name: "Sophos Cloud Native Security", technology: "Postura de nuvem e proteção de workloads", category: "security", metric: "PER_DEVICE", unit: ["workload", "workloads"],
+  tiers: [["cspm", "Postura de nuvem (CSPM)"], ["cwp", "Postura + proteção de workloads"]], features: [["cspm", "Postura e conformidade de AWS, Azure e GCP", "*"], ["cwp", "Proteção de servidores e contêineres em nuvem", ["cwp"]]],
+  rules: [["Por workload", "Licenciado por workloads ou recursos de nuvem monitorados."]], sources: [SO.cloud], notes: [DRAFT],
+});
+export const sophosRed = quick(SOP, {
+  id: "sophos-sd-red", name: "Sophos SD-RED", technology: "Extensão de rede para filiais gerenciada pelo firewall", category: "networking", metric: "HARDWARE_ATTACHED", unit: ["equipamento", "equipamentos"], coverageLabel: "Suporte por equipamento",
+  tiers: [["hw", "Equipamento com suporte"]], features: [["tunnel", "Túnel para o firewall central, sem configuração local", "*"]],
+  hardware: hwl([["SD-RED20", "SD-RED 20", inLine([SO.red.id])], ["SD-RED60", "SD-RED 60", inLine([SO.red.id])], ["RED15", "RED 15 (geração anterior)", noDates([SO.red.id]), "SD-RED20"], ["RED50", "RED 50 (geração anterior)", noDates([SO.red.id]), "SD-RED60"]]),
+  rules: [["Gerência pelo firewall", "SD-RED é gerenciado pelo Sophos Firewall; o contrato cobre suporte e troca."]], sources: [SO.red], notes: [DRAFT],
+});
+
+/* ======================= WatchGuard ======================= */
+const wg = official("WatchGuard");
+const W = { vendor: "watchguard" as const, vendorName: "WatchGuard" };
+const WG = {
+  firecloud: wg("wg-firecloud", "WatchGuard FireCloud Internet Access", "https://www.watchguard.com/wgrd-products/firecloud"),
+  threatsync: wg("wg-threatsync", "WatchGuard ThreatSync (XDR e NDR)", "https://www.watchguard.com/wgrd-products/threatsync"),
+  fbv: wg("wg-firebox-virtual", "WatchGuard Firebox V e Firebox Cloud", "https://www.watchguard.com/wgrd-products/firebox-cloud-virtual"),
+};
+export const watchguardFirecloud = quick(W, {
+  id: "watchguard-firecloud", name: "WatchGuard FireCloud Internet Access", technology: "Firewall como serviço e SWG (SASE)", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
+  tiers: [["fia", "FireCloud Internet Access"], ["total", "FireCloud Total"]], features: [["swg", "Firewall em nuvem e SWG com as políticas do Firebox", "*"], ["ztna", "ZTNA para aplicações privadas", ["total"]]],
+  rules: [["Por usuário", "Licença por usuário."]], sources: [WG.firecloud], notes: [DRAFT],
+});
+export const watchguardThreatsync = quick(W, {
+  id: "watchguard-threatsync", name: "WatchGuard ThreatSync+", technology: "XDR, NDR e proteção de SaaS", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
+  tiers: [["xdr", "ThreatSync (XDR, incluso)"], ["ndr", "ThreatSync+ NDR"], ["saas", "ThreatSync+ SaaS"]], features: [["xdr", "Correlação entre Firebox, endpoint e AuthPoint", "*"], ["ndr", "Detecção de anomalias de rede", ["ndr"]], ["saas", "Monitoramento de Microsoft 365", ["saas"]]],
+  rules: [["Por usuário ou dispositivo", "ThreatSync+ NDR e SaaS são licenças adicionais."]], sources: [WG.threatsync], notes: [DRAFT],
+});
+export const watchguardFireboxVirtual = quick(W, {
+  id: "watchguard-firebox-virtual", name: "WatchGuard Firebox V e Firebox Cloud", technology: "Firewall virtual e em nuvem pública", category: "security", metric: "PER_DEVICE", unit: ["instância", "instâncias"],
+  tiers: [["basic", "Basic Security"], ["total", "Total Security"]], features: [["fw", "Firewall, VPN e IPS", "*"], ["adv", "APT Blocker, DNSWatch e inteligência", ["total"]]],
+  rules: [["Por instância", "Licença por instância, no porte (small, medium, large, xlarge)."]], sources: [WG.fbv], notes: [DRAFT],
+});
+
+/* ======================= Huawei ======================= */
+const hu = official("Huawei");
+const H = { vendor: "huawei" as const, vendorName: "Huawei" };
+const HU = {
+  ar: hu("huawei-ar-router", "Huawei NetEngine AR Routers", "https://e.huawei.com/en/products/routers/ar", "Roteadores AR com licenças de software por equipamento."),
+  storage: hu("huawei-oceanstor", "Huawei OceanStor Storage", "https://e.huawei.com/en/products/storage"),
+  nce: hu("huawei-imaster-nce", "Huawei iMaster NCE", "https://e.huawei.com/en/products/network-management-and-analysis-software", "Licenças por dispositivo gerenciado."),
+  eol: hu("huawei-eol-2", "Huawei Enterprise End-of-Life Notices", "https://support.huawei.com/enterprise/en/bulletins-product"),
+};
+const HOLD = noDates([HU.eol.id], "Geração anterior com aviso de fim de venda. Conferir o boletim.");
+export const huaweiArRouter = quick(H, {
+  id: "huawei-ar-router", name: "Huawei NetEngine AR (roteadores)", technology: "Roteadores de filial e SD-WAN", category: "networking", metric: "HARDWARE_ATTACHED", unit: ["roteador", "roteadores"], coverageLabel: "Licença e suporte por roteador",
+  tiers: [["base", "Software básico"], ["sec", "Segurança (IPS, URL, AV)"], ["sdwan", "SD-WAN (CloudCampus)"]], features: [["routing", "Roteamento, VPN e QoS", "*"], ["security", "Firewall e assinaturas de ameaça", ["sec", "sdwan"]], ["sdwan", "SD-WAN e orquestração pelo iMaster NCE", ["sdwan"]]],
+  hardware: hwl([["AR6140-16G4XG", "AR6140", inLine([HU.ar.id])], ["AR6280", "AR6280", inLine([HU.ar.id])], ["AR8140-12G10XG", "AR8140", inLine([HU.ar.id])], ["AR651", "AR651 (pequena filial)", inLine([HU.ar.id])], ["AR2220E", "AR2220E (geração anterior)", HOLD, "AR6140-16G4XG"], ["AR3260", "AR3260 (geração anterior)", HOLD, "AR6280"]]),
+  parseSku: hwParser("huawei", "huawei-ar-router", /^(AR\d{3,4}[A-Z]?(?:-[A-Z0-9]+)*)$/, (m) => m[1], "Roteador Huawei", [HU.ar.id]),
+  rules: [["Licença por roteador", "Recursos de segurança e SD-WAN são licenças por equipamento."]], sources: [HU.ar, HU.eol], notes: [DRAFT],
+});
+export const huaweiOceanstor = quick(H, {
+  id: "huawei-oceanstor", name: "Huawei OceanStor (storage)", technology: "Storage all-flash e híbrido", category: "datacenter", metric: "HARDWARE_ATTACHED", unit: ["storage", "storages"], coverageLabel: "Suporte e licenças de software",
+  tiers: [["basic", "Software básico"], ["adv", "Pacote avançado (replicação, snapshot)"]], features: [["block", "Bloco e arquivo, thin provisioning", "*"], ["replication", "Replicação, HyperMetro e snapshots", ["adv"]]],
+  hardware: hwl([["DORADO-3000", "OceanStor Dorado 3000", inLine([HU.storage.id])], ["DORADO-5000", "OceanStor Dorado 5000", inLine([HU.storage.id])], ["DORADO-6000", "OceanStor Dorado 6000", inLine([HU.storage.id])], ["OCEANSTOR-5310", "OceanStor 5310", inLine([HU.storage.id])], ["OCEANSTOR-5510", "OceanStor 5510", inLine([HU.storage.id])], ["OCEANSTOR-2600-V3", "OceanStor 2600 V3", HOLD, "OCEANSTOR-5310"], ["OCEANSTOR-5300-V5", "OceanStor 5300 V5", HOLD, "OCEANSTOR-5310"]]),
+  rules: [["Capacidade e software", "Licenças de recursos avançados seguem a capacidade e o modelo do storage."]], sources: [HU.storage, HU.eol], notes: [DRAFT],
+});
+export const huaweiNce = quick(H, {
+  id: "huawei-imaster-nce", name: "Huawei iMaster NCE", technology: "Gerência e automação de rede", category: "networking", metric: "PER_DEVICE", unit: ["dispositivo gerenciado", "dispositivos gerenciados"],
+  tiers: [["basic", "Gerência básica"], ["adv", "Automação e análise"]], features: [["mgmt", "Inventário, configuração e monitoramento", "*"], ["insight", "Análise com IA (CampusInsight, FabricInsight)", ["adv"]]],
+  rules: [["Por dispositivo", "Licença por dispositivo gerenciado e por módulo."]], sources: [HU.nce], notes: [DRAFT],
+});
+
+/* ======================= Juniper ======================= */
+const jn = official("Juniper Networks (HPE)");
+const J = { vendor: "juniper" as const, vendorName: "Juniper Networks" };
+const JN = {
+  qfx: jn("juniper-qfx", "Juniper QFX Series", "https://www.juniper.net/us/en/products/switches/qfx-series.html"),
+  apstra: jn("juniper-apstra", "Juniper Apstra", "https://www.juniper.net/us/en/products/network-automation/apstra.html", "Licença por dispositivo gerenciado: Standard, Advanced, Premium."),
+  mx: jn("juniper-mx", "Juniper MX Series Routers", "https://www.juniper.net/us/en/products/routers/mx-series.html"),
+  ssr: jn("juniper-ssr", "Juniper Session Smart Router", "https://www.juniper.net/us/en/products/routers/session-smart-router.html"),
+  sse: jn("juniper-secure-edge", "Juniper Secure Edge", "https://www.juniper.net/us/en/products/sase/secure-edge.html"),
+  eol: jn("juniper-eol-2", "Juniper End of Life Products", "https://support.juniper.net/support/eol/"),
+};
+const JOLD = noDates([JN.eol.id], "Modelo com aviso de fim de vida. Conferir datas no portal da Juniper.");
+const flex3: [string, string][] = [["std", "Flex Standard"], ["adv", "Flex Advanced"], ["prem", "Flex Premium"]];
+export const juniperQfx = quick(J, {
+  id: "juniper-qfx", name: "Juniper QFX", technology: "Switches de data center", category: "datacenter", metric: "HARDWARE_ATTACHED", unit: ["switch", "switches"], coverageLabel: "Licença Flex por switch",
+  tiers: flex3, features: [["l2l3", "L2/L3 e MC-LAG", "*"], ["evpn", "EVPN-VXLAN e recursos de fabric", ["adv", "prem"]]],
+  hardware: hwl([["QFX5110-48S", "QFX5110 (geração anterior)", JOLD, "QFX5120-48Y"], ["QFX5120-48Y", "QFX5120 48x 25G", inLine([JN.qfx.id])], ["QFX5130-32CD", "QFX5130 32x 400G", inLine([JN.qfx.id])], ["QFX5220-32CD", "QFX5220 32x 400G", inLine([JN.qfx.id])], ["QFX10002-36Q", "QFX10002 (geração anterior)", JOLD, "QFX5220-32CD"]].map(([m, d, l, s]) => [m as string, d as string, l as ReturnType<typeof inLine>, s as string | undefined, [m as string, `${m}-AFO`]])),
+  parseSku: hwParser("juniper", "juniper-qfx", /^QFX(\d{4,5})-(\d{2}[A-Z]{1,2})/, (m) => `QFX${m[1]}-${m[2]}`, "Juniper", [JN.qfx.id]),
+  rules: [["Licença por switch", "EVPN e recursos avançados pedem Flex Advanced ou Premium por switch."]], sources: [JN.qfx, JN.eol], notes: [DRAFT],
+});
+export const juniperApstra = quick(J, {
+  id: "juniper-apstra", name: "Juniper Apstra", technology: "Automação de data center baseada em intenção", category: "datacenter", metric: "PER_DEVICE", unit: ["dispositivo gerenciado", "dispositivos gerenciados"],
+  tiers: [["std", "Standard"], ["adv", "Advanced"], ["prem", "Premium"]], features: [["intent", "Projeto, implantação e validação contínua da fabric", "*"], ["analytics", "Analytics de intenção e flow data", ["adv", "prem"]], ["multivendor", "Recursos multivendor e escala", ["prem"]]],
+  rules: [["Por dispositivo", "Licença por switch gerenciado, inclusive de outros fabricantes."]], sources: [JN.apstra], notes: [DRAFT],
+});
+export const juniperMx = quick(J, {
+  id: "juniper-mx", name: "Juniper MX e ACX (roteamento)", technology: "Roteadores de borda, operadora e agregação", category: "networking", metric: "HARDWARE_ATTACHED", unit: ["roteador", "roteadores"], coverageLabel: "Licença Flex por roteador",
+  tiers: flex3, features: [["routing", "BGP, MPLS e serviços L2/L3", "*"], ["scale", "Escala de rotas, L3VPN e Segment Routing avançados", ["adv", "prem"]], ["services", "Serviços avançados (CGNAT, inline services)", ["prem"]]],
+  hardware: hwl([["MX104", "MX104 (geração anterior)", JOLD, "MX204"], ["MX204", "MX204", inLine([JN.mx.id])], ["MX304", "MX304", inLine([JN.mx.id])], ["MX480", "MX480 (chassi)", inLine([JN.mx.id])], ["MX960", "MX960 (chassi)", inLine([JN.mx.id])], ["MX10003", "MX10003", inLine([JN.mx.id])], ["ACX7100", "ACX7100", inLine([JN.mx.id]), undefined, ["ACX7100-48L", "ACX7100-32C"]], ["ACX5448", "ACX5448 (geração anterior)", JOLD, "ACX7100"]]),
+  parseSku: hwParser("juniper", "juniper-mx", /^(MX\d{3,5}|ACX\d{4})/, (m) => m[1], "Juniper", [JN.mx.id]),
+  rules: [["Licença por roteador", "Recursos de escala e serviços são licenças Flex por equipamento ou por banda."]], sources: [JN.mx, JN.eol], notes: [DRAFT],
+});
+export const juniperSsr = quick(J, {
+  id: "juniper-ssr", name: "Juniper Session Smart Router (SD-WAN)", technology: "SD-WAN por sessão (antiga 128 Technology)", category: "networking", metric: "PER_SITE", unit: ["site", "sites"],
+  tiers: [["std", "Standard"], ["adv", "Advanced"], ["prem", "Premium"]], features: [["sdwan", "Roteamento por sessão e WAN Assurance no Mist", "*"], ["security", "IDP e filtro de URL", ["adv", "prem"]]],
+  hardware: hwl([["SSR120", "SSR120", inLine([JN.ssr.id])], ["SSR130", "SSR130", inLine([JN.ssr.id])], ["SSR1200", "SSR1200", inLine([JN.ssr.id])], ["SSR1300", "SSR1300", inLine([JN.ssr.id])]]),
+  rules: [["Por site e banda", "Assinatura por roteador e faixa de banda."]], sources: [JN.ssr], notes: [DRAFT],
+});
+export const juniperSecureEdge = quick(J, {
+  id: "juniper-secure-edge", name: "Juniper Secure Edge", technology: "SSE: SWG, CASB e ZTNA", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
+  tiers: [["std", "Standard"], ["adv", "Advanced"]], features: [["swg", "SWG e filtro web em nuvem", "*"], ["casb", "CASB, DLP e ZTNA", ["adv"]]],
+  rules: [["Por usuário", "Licença por usuário."]], sources: [JN.sse], notes: [DRAFT],
+});
+
+/* ======================= Extreme ======================= */
+const ex = official("Extreme Networks");
+const X = { vendor: "extreme" as const, vendorName: "Extreme Networks" };
+const EX = {
+  fabric: ex("extreme-fabric", "Extreme Fabric Engine e Switch Engine (VSP e 7000)", "https://www.extremenetworks.com/products/switches"),
+  control: ex("extreme-control", "ExtremeControl / ExtremeCloud IQ NAC", "https://www.extremenetworks.com/products/network-access-control"),
+  sdwan: ex("extreme-sdwan", "ExtremeCloud SD-WAN", "https://www.extremenetworks.com/products/sd-wan"),
+  eol: ex("extreme-eol-2", "Extreme Networks End of Sale and End of Service Life", "https://www.extremenetworks.com/support/policies/end-of-life"),
+};
+export const extremeFabric = quick(X, {
+  id: "extreme-fabric", name: "Extreme Fabric Engine (VSP e 7000)", technology: "Switches de core e data center com Fabric Connect", category: "datacenter", metric: "HARDWARE_ATTACHED", unit: ["switch", "switches"], coverageLabel: "Suporte e licença por switch",
+  tiers: [["base", "Base"], ["prem", "Premier (Fabric e MACsec)"]], features: [["fabric", "Fabric Connect (SPB) e automação de borda", "*"], ["adv", "Recursos avançados e escala", ["prem"]]],
+  hardware: hwl([["VSP4900", "VSP 4900", inLine([EX.fabric.id]), undefined, ["VSP4900-48P", "VSP4900-24XE"]], ["VSP7400", "VSP 7400", inLine([EX.fabric.id]), undefined, ["VSP7400-48Y-8C", "VSP7400-32C"]], ["7520", "Extreme 7520", inLine([EX.fabric.id]), undefined, ["7520-48Y-8C"]], ["7720", "Extreme 7720", inLine([EX.fabric.id]), undefined, ["7720-32C"]], ["VSP4450", "VSP 4450 (geração anterior)", noDates([EX.eol.id]), "VSP4900", ["VSP4450GSX-PWR+"]]]),
+  rules: [["Licença por switch", "Recursos Premier são licenciados por switch."]], sources: [EX.fabric, EX.eol], notes: [DRAFT],
+});
+export const extremeControl = quick(X, {
+  id: "extreme-control", name: "ExtremeControl e ExtremeCloud IQ NAC", technology: "Controle de acesso à rede", category: "security", metric: "PER_ENDPOINT", unit: ["endpoint", "endpoints"],
+  tiers: [["nac", "NAC"]], features: [["nac", "802.1X, guest, onboarding e perfis de dispositivo", "*"]],
+  rules: [["Por endpoint", "Licença por endpoint simultâneo."]], sources: [EX.control], notes: [DRAFT],
+});
+export const extremeSdwan = quick(X, {
+  id: "extreme-sdwan", name: "ExtremeCloud SD-WAN", technology: "SD-WAN gerenciado em nuvem", category: "networking", metric: "PER_SITE", unit: ["site", "sites"],
+  tiers: [["std", "SD-WAN"]], features: [["sdwan", "Roteamento por aplicação e visibilidade de experiência", "*"]],
+  rules: [["Por site", "Assinatura por appliance e banda."]], sources: [EX.sdwan], notes: [DRAFT],
+});
