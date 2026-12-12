@@ -140,7 +140,7 @@ Duas tarefas agendadas mantêm o projeto atualizado, cada uma com o passo a pass
 - **Catálogo** (`docs/rotina-catalogo.md`): confere na internet um lote de famílias por dia, em fontes oficiais, e atualiza datas de fim de vida, sucessores, modelos e licenciamento. `npm run catalog:audit` mostra o lote do dia e as lacunas do catálogo. Histórico em `docs/registro-catalogo.md`.
 - **Segurança** (`docs/rotina-seguranca.md`): `npm audit`, avisos de segurança do Next.js e das dependências, revisão dos commits do dia e testes de segurança (`npm run security:check`). Histórico em `docs/registro-seguranca.md`.
 
-As duas abrem um PR e fazem o merge quando lint, testes e build passam; atualizações de versão maior ficam para revisão.
+As duas abrem um PR com o resumo, as fontes e o resultado de lint, testes e build; o merge fica com o dono do repositório.
 
 ## Segurança
 

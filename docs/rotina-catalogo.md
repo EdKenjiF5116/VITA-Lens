@@ -20,7 +20,7 @@ Instruções para a tarefa agendada que confere, todo dia, os itens do catálogo
 6. Para cada fato novo relevante (por exemplo, um aviso de fim de venda), acrescente um caso em `tests/portfolio.test.ts` ou `tests/catalog.test.ts`.
 7. Rode `npm run lint`, `npm test` e `npm run build`. Tudo precisa passar.
 8. Registre no topo de `docs/registro-catalogo.md` a data, as famílias conferidas, o que mudou e as fontes.
-9. Commit, push, PR com o resumo e as fontes. Faça o merge quando lint, testes e build passarem. Se algo falhar, deixe o PR aberto e avise o motivo.
+9. Commit, push e PR com o resumo e as fontes. O merge fica com o dono do repositório. Se lint, testes ou build falharem, diga no PR o que falhou.
 
 ## O que nunca fazer
 

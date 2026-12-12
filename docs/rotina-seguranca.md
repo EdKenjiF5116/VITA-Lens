@@ -16,7 +16,7 @@ Instruções para a tarefa agendada que verifica a segurança do VITA Lens todo 
    - URLs externas novas chamadas pelo servidor sem lista de hosts permitidos;
    - mudanças em `next.config.ts` que enfraqueçam os cabeçalhos de segurança.
 5. Rode `npm run security:check`, `npm run lint`, `npm test` e `npm run build`.
-6. Se houver vulnerabilidade com correção disponível, atualize a dependência na menor versão corrigida, rode tudo de novo e abra um PR. Faça o merge quando lint, testes e build passarem. Atualizações de versão maior (major) ficam em PR aberto para revisão.
+6. Se houver vulnerabilidade com correção disponível, atualize a dependência na menor versão corrigida, rode tudo de novo e abra um PR. O merge fica com o dono do repositório; atualizações de versão maior (major) são marcadas no PR como "precisa de revisão".
 7. Problemas de código encontrados na revisão viram PR com a correção e um teste em `tests/security.test.ts`.
 8. Registre no topo de `docs/registro-seguranca.md` a data, o resultado do audit, os avisos encontrados e o que foi feito.
 
