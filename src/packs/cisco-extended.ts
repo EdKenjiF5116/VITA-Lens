@@ -1,0 +1,471 @@
+import type { Source } from "@/domain/types";
+import { hwl, inLine, life, noDates, official, quick, to } from "./kit";
+
+/* Cisco: gerência de firewall, TelePresence e infraestrutura de colaboração, UCS completo,
+   HyperFlex, controladores, IoT industrial, segurança adicional e roteamento de operadora. */
+
+const D = "2026-12-12";
+const src = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: D, official: true, note });
+const ref = official("Cisco");
+const C = { vendor: "cisco" as const, vendorName: "Cisco" };
+
+const S = {
+  fmc1k: src("eol-fmc-1000", "End-of-Sale and End-of-Life Announcement for the Cisco Firepower Management Center FMC 1000, 2500, 4500", "https://cisco.com/c/en/us/products/collateral/security/firesight-management-center/eos-eol-notice-c51-742625.html", "Último pedido em 12/07/2019. Substitutos FMC 1600, 2600 e 4600."),
+  fmc1600: src("eol-fmc-1600", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Firewall Management Center FMC 1600, 2600, 4600 (EOL15179)", "https://www.cisco.com/c/en/us/products/collateral/security/firesight-management-center/secure-fmc-platforms-1600-2600-4600-eol.html", "Anúncio em 01/10/2023, último pedido em 30/11/2023. Substitutos FMC 1700, 2700 e 4700."),
+  fmc1700: src("eol-fmc-1700", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Firewall Management Center x700 Series (FMC 1700, 2700, 4700)", "https://www.cisco.com/c/en/us/products/collateral/security/firesight-management-center/fmc-x700-1700-2700-4700-eol.html", "Anúncio em 30/06/2026, último pedido em 20/12/2026. Migração para a série x800."),
+  fmcv: src("eol-fmcv-classic", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Firewall Management Center for Virtual Classic license (EOL14868)", "https://cisco.com/c/en/us/products/collateral/security/firesight-management-center/secure-firewall-mgmt-center-virtual-classic-license-eol.html", "FS-VMW-* e FS-KVM-* substituídos por SF-FMC-VMW-* e SF-FMC-KVM-* (Smart Licensing)."),
+  mx300: src("eol-mx300g2", "End-of-Sale and End-of-Life Announcement for the Cisco TelePresence MX300 G2", "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-mx-series/eos-eol-notice-c51-739932.html", "Último pedido em 02/05/2018."),
+  mx200: src("eol-mx200g2", "End-of-Sale and End-of-Life Announcement for the Cisco TelePresence MX200 G2", "https://cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-mx-series/eos-eol-notice-c51-739931.html", "A Cisco indica Room Kit e Board Pro 55 G2 na migração."),
+  sx: src("eol-sx-series", "Cisco TelePresence Quick Set Series (SX10, SX20, SX80): status e avisos de fim de vida", "https://www.cisco.com/c/zh_cn/support/collaboration-endpoints/telepresence-quick-set-series/series.html", "Série aposentada: a Cisco não dá mais suporte a SX10, SX20 e SX80."),
+  fi62: src("eol-ucs-fi-6200", "End-of-Sale and End-of-Life Announcement for the Cisco UCS 6200 Series Fabric Interconnects (EOL12960)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-b-series-blade-servers/eos-eol-notice-c51-742066.html", "UCS-FI-6248UP substituído por UCS-FI-6454."),
+  fi63: src("eol-ucs-fi-6332", "End-of-Sale and End-of-Life Announcement for the Cisco UCS Fabric Interconnect (FI 6332, FI 6332-16UP)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-fabric-interconnect-f1-6332-16up-eol.html", "Último pedido em 30/10/2023. FI 6536 como SKU de migração."),
+  fi63s: src("ucs-6300-series", "Cisco UCS 6300 Series Fabric Interconnects (status da série)", "https://www.cisco.com/c/ko_kr/support/servers-unified-computing/ucs-6300-series-fabric-interconnects/series.html", "Fim de venda da série em 30/01/2025 e fim de suporte em 31/12/2030 (modelo mais recente, 6324)."),
+  hxm4: src("eol-hx-m4", "End-of-Sale and End-of-Life Announcement for the Cisco HyperFlex HX-Series M4", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/eos-eol-notice-c51-741237.html", "Último pedido em 14/02/2019."),
+  hxm5: src("eol-hx-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Hyperconverged M5 (HX Hybrid, HX All Flash, HX Edge)", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperconverged-m5-eol.html"),
+  hxc5: src("eol-hx-compute-m5", "End-of-Sale and End-of-Life Announcement for the Cisco HyperFlex Compute M5", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperflex-compute-m5-eol.html", "Anúncio em 01/05/2023, último pedido em 30/10/2023, correções de segurança até 31/10/2028."),
+  hxm6: src("eol-hx-m6", "End-of-Sale and End-of-Life Announcement for the Cisco HyperFlex Converged and Compute M6 Platform", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperflex-conve-comp-m6-platform-eol.html", "Anúncio em 12/09/2023, última entrega em 10/06/2024."),
+  collab: ref("cisco-collab-onprem", "Cisco Unified Communications e Business Edition", "https://www.cisco.com/go/unified-communications", "CUCM, Expressway, Meeting Server e TMS, licenciados pelo Flex on-premises."),
+  ucs: ref("cisco-ucs", "Cisco Unified Computing System", "https://www.cisco.com/go/ucs"),
+  catc: ref("cisco-catalyst-center", "Cisco Catalyst Center (antigo DNA Center)", "https://www.cisco.com/go/catalystcenter", "Appliances de 2ª e 3ª geração (DN2 e DN3)."),
+  iiot: ref("cisco-industrial-iot", "Cisco Industrial IoT", "https://www.cisco.com/go/iot", "Switches IE, roteadores IR, wireless IW e Cyber Vision."),
+  spaces: ref("cisco-spaces", "Cisco Spaces", "https://www.cisco.com/go/spaces", "Licenças por AP: SEE, ACT e EXTEND."),
+  sna: ref("cisco-sna", "Cisco Secure Network Analytics", "https://www.cisco.com/go/secure-network-analytics", "Licenciado por taxa de fluxos (FPS), com níveis Essentials, Advantage e Premier."),
+  workload: ref("cisco-secure-workload", "Cisco Secure Workload", "https://www.cisco.com/go/secure-workload"),
+  malware: ref("cisco-malware-analytics", "Cisco Secure Malware Analytics", "https://www.cisco.com/go/secure-malware-analytics"),
+  appliances: ref("cisco-content-security", "Cisco Secure Email Gateway e Secure Web Appliance", "https://www.cisco.com/go/secure-email", "Appliances x90 substituídos pela série x95."),
+  mds: ref("cisco-mds", "Cisco MDS 9000 Series", "https://www.cisco.com/go/mds"),
+  aci: ref("cisco-aci-nd", "Cisco APIC e Nexus Dashboard", "https://www.cisco.com/go/aci"),
+  sp: ref("cisco-sp-routing", "Cisco ASR 9000, NCS e Cisco 8000", "https://www.cisco.com/go/asr9000", "Licenças IOS XR em Essentials e Advantage, com modelo de consumo flexível."),
+  appd: ref("cisco-appdynamics", "Splunk AppDynamics (Cisco)", "https://www.appdynamics.com/pricing", "Edições Infrastructure, Premium e Enterprise, por núcleo de CPU."),
+  sm: ref("meraki-sm", "Cisco Meraki Systems Manager", "https://meraki.cisco.com/products/systems-manager/", "Licença por dispositivo gerenciado."),
+};
+
+/* ======================= Segurança ======================= */
+
+const L_FMC1K = life([S.fmc1k.id], { eos: "2019-07-12" });
+const L_FMC16 = life([S.fmc1600.id], { ann: "2023-10-01", eos: "2023-11-30" });
+const L_FMC17 = life([S.fmc1700.id], { ann: "2026-06-30", eos: "2026-12-20" });
+const X800 = inLine([S.fmc1700.id], "Série x800, indicada como migração da x700.");
+const vmw = (n: string) => [`SF-FMC-VMW-${n}-K9`, `SF-FMC-KVM-${n}-K9`];
+
+export const ciscoFmc = quick(C, {
+  id: "cisco-fmc",
+  name: "Cisco Secure Firewall Management Center (FMC)",
+  technology: "Gerência centralizada de Secure Firewall/FTD (appliance ou virtual)",
+  category: "security",
+  line: "cisco-secure-firewall",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["appliance", "appliances"],
+  coverageLabel: "Smart Net e licença de gerência",
+  haHelp: "FMC em alta disponibilidade conta como dois appliances.",
+  tiers: [["mgmt", "FMC com suporte"]],
+  features: [["central", "Políticas, objetos, atualizações, eventos e relatórios de todos os FTD", "*"]],
+  hardware: hwl([
+    ["FMC1000", "FMC 1000", L_FMC1K, to("FMC1600", "FMC1600-K9", "Substituto indicado no aviso.", "validated"), ["FMC1000-K9"]],
+    ["FMC2500", "FMC 2500", L_FMC1K, to("FMC2600", "FMC2600-K9", "Substituto indicado no aviso.", "validated"), ["FMC2500-K9"]],
+    ["FMC4500", "FMC 4500", L_FMC1K, to("FMC4600", "FMC4600-K9", "Substituto indicado no aviso.", "validated"), ["FMC4500-K9"]],
+    ["FMC1600", "FMC 1600 (até 50 dispositivos)", L_FMC16, to("FMC1700", "FMC1700-K9", "Substituto indicado no aviso.", "validated"), ["FMC1600-K9"]],
+    ["FMC2600", "FMC 2600 (até 300 dispositivos)", L_FMC16, to("FMC2700", "FMC2700-K9", "Substituto indicado no aviso.", "validated"), ["FMC2600-K9"]],
+    ["FMC4600", "FMC 4600 (até 750 dispositivos)", L_FMC16, to("FMC4700", "FMC4700-K9", "Substituto indicado no aviso.", "validated"), ["FMC4600-K9"]],
+    ["FMC1700", "FMC 1700", L_FMC17, to("FMC1800", "FMC1800-K9", "Migração para a série x800 indicada no aviso.", "validated"), ["FMC1700-K9"]],
+    ["FMC2700", "FMC 2700", L_FMC17, to("FMC2800", "FMC2800-K9", "Migração para a série x800 indicada no aviso.", "validated"), ["FMC2700-K9"]],
+    ["FMC4700", "FMC 4700", L_FMC17, to("FMC4800", "FMC4800-K9", "Migração para a série x800 indicada no aviso.", "validated"), ["FMC4700-K9"]],
+    ["FMC1800", "FMC 1800", X800, undefined, ["FMC1800-K9"]],
+    ["FMC2800", "FMC 2800", X800, undefined, ["FMC2800-K9"]],
+    ["FMC4800", "FMC 4800", X800, undefined, ["FMC4800-K9"]],
+    ["FMCV-2", "FMCv para 2 dispositivos", inLine([S.fmcv.id]), undefined, vmw("2")],
+    ["FMCV-10", "FMCv para 10 dispositivos", inLine([S.fmcv.id]), undefined, vmw("10")],
+    ["FMCV-25", "FMCv para 25 dispositivos", inLine([S.fmcv.id]), undefined, ["SF-FMC-VMW-K9", "SF-FMC-KVM-K9"]],
+    ["FMCV-CLASSIC", "FMCv licença clássica (FS-VMW/FS-KVM)", noDates([S.fmcv.id], "Licença clássica com fim de venda (EOL14868). Datas no aviso."), to("FMCV-10", "SF-FMC-VMW-10-K9", "Substituto indicado no aviso.", "validated"), ["FS-VMW-2-SW-K9", "FS-VMW-10-SW-K9", "FS-VMW-SW-K9", "FS-KVM-2-SW-K9", "FS-KVM-10-SW-K9", "FS-KVM-SW-K9"]],
+  ]),
+  rules: [
+    ["Capacidade por modelo", "Cada FMC gerencia um número máximo de dispositivos (ex.: FMCv para 2, 10 ou 25). Crescimento do parque pode pedir modelo maior."],
+    ["x700 sai de venda em 20/12/2026", "FMC 1700, 2700 e 4700 saem de venda em 20/12/2026, com migração para 1800, 2800 e 4800."],
+    ["Gerência em nuvem", "O cdFMC (Security Cloud Control) é alternativa ao appliance e vale comparar na renovação."],
+  ],
+  hints: { refresh: "Na troca de FMC, conferir a versão de FTD suportada e o número de firewalls gerenciados." },
+  sources: [S.fmc1k, S.fmc1600, S.fmc1700, S.fmcv],
+  status: "validated",
+});
+
+export const ciscoContentSecurity = quick(C, {
+  id: "cisco-content-security-appliances",
+  name: "Cisco Secure Email Gateway e Secure Web Appliance",
+  technology: "Appliances de e-mail (ESA), web (WSA) e gerência (SMA)",
+  category: "security",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["appliance", "appliances"],
+  coverageLabel: "Bundle de segurança por appliance",
+  tiers: [["ess", "Essentials"], ["adv", "Advantage"], ["prem", "Premier"]],
+  features: [["filter", "Antispam, antivírus, filtros de URL e reputação", "*"], ["amp", "Proteção avançada contra malware e sandbox", ["adv", "prem"]], ["dlp", "DLP e criptografia", ["prem"]]],
+  hardware: hwl(
+    (["C190", "C390", "C690", "S190", "S390", "S690", "M190", "M390", "C195", "C395", "C695", "S195", "S395", "S695", "M195", "M395"] as const).map((m) => {
+      const kind = m.startsWith("C") ? "Secure Email Gateway" : m.startsWith("S") ? "Secure Web Appliance" : "Email and Web Manager";
+      const old = m.endsWith("90");
+      return [m, `${kind} ${m}`, old ? noDates([S.appliances.id], "Geração x90 com fim de venda. Conferir o aviso.") : inLine([S.appliances.id]), old ? `${m.slice(0, 2)}95` : undefined, [`${m}-K9`]];
+    }),
+  ),
+  rules: [["Bundle por appliance", "Os bundles de e-mail e web são assinaturas por usuário associadas aos appliances; o hardware tem suporte próprio."]],
+  sources: [S.appliances],
+});
+
+export const ciscoSna = quick(C, {
+  id: "cisco-secure-network-analytics",
+  name: "Cisco Secure Network Analytics (Stealthwatch)",
+  technology: "Visibilidade e detecção de ameaças por análise de fluxos",
+  category: "security",
+  metric: "PER_CAPACITY",
+  unit: ["fluxo por segundo (FPS)", "fluxos por segundo (FPS)"],
+  tiers: [["ess", "Essentials"], ["adv", "Advantage"], ["prem", "Premier"]],
+  features: [["visibility", "Coleta de NetFlow/IPFIX, visibilidade e segmentação", "*"], ["detection", "Detecção de ameaças por comportamento e ETA", ["adv", "prem"]], ["ndr", "Análise em nuvem e integração XDR", ["prem"]]],
+  rules: [["Capacidade em FPS", "Licença dimensionada pela taxa de fluxos por segundo coletada. Comparar com o pico real do Manager."]],
+  sources: [S.sna],
+  activeHelp: "Pico de fluxos por segundo nos últimos 90 dias.",
+});
+
+export const ciscoSecureWorkload = quick(C, {
+  id: "cisco-secure-workload",
+  name: "Cisco Secure Workload (Tetration)",
+  technology: "Microssegmentação de workloads",
+  category: "security",
+  metric: "PER_DEVICE",
+  unit: ["workload", "workloads"],
+  tiers: [["saas", "Secure Workload SaaS"], ["onprem", "Secure Workload on-premises"]],
+  features: [["microseg", "Visibilidade de dependências e microssegmentação por política", "*"]],
+  rules: [["Por workload", "Licença por workload (servidor, VM ou contêiner) com agente."]],
+  sources: [S.workload],
+});
+
+export const ciscoMalwareAnalytics = quick(C, {
+  id: "cisco-malware-analytics",
+  name: "Cisco Secure Malware Analytics (Threat Grid)",
+  technology: "Sandbox e inteligência de ameaças",
+  category: "security",
+  metric: "CONSUMPTION_BASED",
+  unit: ["amostra por dia", "amostras por dia"],
+  tiers: [["cloud", "Malware Analytics Cloud"], ["appliance", "Malware Analytics Appliance"]],
+  features: [["sandbox", "Análise dinâmica de arquivos e relatórios de comportamento", "*"]],
+  rules: [["Amostras por dia", "Contratado por volume diário de amostras. Comparar com o uso no portal."]],
+  sources: [S.malware],
+});
+
+export const ciscoMerakiSm = quick(C, {
+  id: "cisco-meraki-sm",
+  name: "Cisco Meraki Systems Manager",
+  technology: "Gerência de dispositivos móveis e estações (MDM/UEM)",
+  category: "security",
+  line: "cisco-meraki",
+  metric: "PER_DEVICE",
+  unit: ["dispositivo gerenciado", "dispositivos gerenciados"],
+  tiers: [["sm", "Systems Manager"]],
+  features: [["mdm", "Inventário, políticas, apps e postura integrada ao MR e MX", "*"]],
+  rules: [["Por dispositivo", "Uma licença por dispositivo gerenciado (celular, tablet ou computador)."]],
+  sources: [S.sm],
+});
+
+/* ======================= Colaboração ======================= */
+
+const SX = noDates([S.sx.id], "Série aposentada: a Cisco informa que não dá mais suporte. Data exata no aviso.");
+const OLD_TP = noDates([S.mx200.id], "Endpoint TelePresence de geração anterior. Conferir o aviso de fim de vida.");
+export const ciscoTelepresence = quick(C, {
+  id: "cisco-telepresence",
+  name: "Cisco TelePresence (endpoints de vídeo)",
+  technology: "Codecs e salas TelePresence: SX, MX, DX, EX, IX e codecs C",
+  category: "collaboration",
+  line: "cisco-webex",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["endpoint", "endpoints"],
+  coverageLabel: "Contrato de suporte do endpoint",
+  tiers: [["hw", "Endpoint com suporte"]],
+  features: [["video", "Videoconferência SIP/H.323 registrada no CUCM, VCS/Expressway ou Webex", "*"]],
+  hardware: hwl([
+    ["SX10", "SX10 Quick Set", SX, to("ROOM-BAR", "CS-BAR-K9"), ["CTS-SX10-K9", "CTS-SX10N-K9"]],
+    ["SX20", "SX20 Quick Set", SX, to("ROOM-KIT-EQ", "CS-KIT-EQ-K9"), ["CTS-SX20-PHD4X-K9", "CTS-SX20-PHD12X-K9", "CTS-SX20N-P40-K9"]],
+    ["SX80", "SX80 (codec para integradores)", SX, to("ROOM-KIT-PRO", "CS-KITPRO-K9"), ["CTS-SX80-K9", "CTS-SX80-IPST60-K9", "CTS-SX80-IP40-K9"]],
+    ["MX200-G2", "MX200 G2", noDates([S.mx200.id], "Fim de venda anunciado. Datas no aviso."), to("ROOM-KIT", "CS-KIT-K9", "Indicado no aviso de fim de vida.", "validated"), ["CTS-MX200-K9", "CS-MX200-K9"]],
+    ["MX300-G2", "MX300 G2", life([S.mx300.id], { eos: "2018-05-02" }), to("BOARD-PRO-55-G2", "CS-BRDP55-K9", "Indicado no aviso de fim de vida.", "validated"), ["CTS-MX300-K9", "CS-MX300-K9"]],
+    ["MX700", "MX700 (sala média)", OLD_TP, to("ROOM-KIT-PRO", "CS-KITPRO-K9"), ["CTS-MX700D-K9", "CTS-MX700-K9"]],
+    ["MX800", "MX800 (sala grande)", OLD_TP, to("ROOM-KIT-PRO", "CS-KITPRO-K9"), ["CTS-MX800-K9", "CTS-MX800D-K9"]],
+    ["DX70", "DX70 (mesa)", OLD_TP, to("DESK", "CS-DESK-K9"), ["CP-DX70-W-K9", "CP-DX70-K9"]],
+    ["EX60", "EX60 (mesa)", OLD_TP, to("DESK", "CS-DESK-K9"), ["CTS-EX60-K9"]],
+    ["EX90", "EX90 (mesa executiva)", OLD_TP, to("DESK-PRO", "CS-DESKPRO-K9"), ["CTS-EX90-K9"]],
+    ["IX5000", "IX5000 (TelePresence imersiva)", OLD_TP, undefined, ["CTS-IX5000-K9", "CTS-IX5200-K9"]],
+    ["C40", "Codec C40", OLD_TP, to("ROOM-KIT-EQ", "CS-KIT-EQ-K9"), ["CTS-C40-K9"]],
+    ["C60", "Codec C60", OLD_TP, to("ROOM-KIT-PRO", "CS-KITPRO-K9"), ["CTS-C60-K9"]],
+    ["C90", "Codec C90", OLD_TP, to("ROOM-KIT-PRO", "CS-KITPRO-K9"), ["CTS-C90-K9"]],
+  ]),
+  rules: [
+    ["Linha TelePresence em fim de vida", "SX10, SX20 e SX80 estão aposentados e sem suporte. MX200 G2 e MX300 G2 saíram de venda; a Cisco indica Room Kit e Board Pro 55 G2."],
+    ["Registro e licença de sala", "Endpoints novos registrados no Webex precisam de licença de dispositivo ou de sala; no CUCM, de licença Flex on-premises."],
+  ],
+  hints: { refresh: "Trocar SX e MX por Room Bar, Room Kit EQ, Room Kit Pro ou Board Pro. Conferir câmeras, microfones e telas reaproveitáveis." },
+  sources: [S.sx, S.mx200, S.mx300],
+});
+
+const COLLAB = [S.collab.id];
+const OLD_INFRA = noDates(COLLAB, "Plataforma de geração anterior. Conferir o aviso de fim de vida.");
+export const ciscoCollabInfra = quick(C, {
+  id: "cisco-collab-infra",
+  name: "Cisco Collaboration on-premises (CUCM, Expressway, Meeting Server)",
+  technology: "Servidores Business Edition, Expressway, Meeting Server, TMS e MCU",
+  category: "collaboration",
+  line: "cisco-webex",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["servidor ou appliance", "servidores ou appliances"],
+  coverageLabel: "Suporte e assinatura Flex on-premises",
+  tiers: [["flex", "Flex on-premises (CUCM, Expressway, Meeting Server)"]],
+  features: [["call-control", "Controle de chamadas, voicemail e presença (CUCM, Unity, IM&P)", "*"], ["edge", "Acesso remoto e B2B por Expressway", "*"], ["meetings", "Reuniões on-premises com Meeting Server", "*"]],
+  hardware: hwl([
+    ["BE6000-M5", "Business Edition 6000 M5", OLD_INFRA, "BE6000-M6", ["BE6M-M5-K9", "BE6H-M5-K9"]],
+    ["BE7000-M5", "Business Edition 7000 M5", OLD_INFRA, "BE7000-M6", ["BE7M-M5-K9", "BE7H-M5-K9"]],
+    ["BE6000-M6", "Business Edition 6000 M6", noDates(COLLAB), undefined, ["BE6M-M6-K9", "BE6H-M6-K9"]],
+    ["BE7000-M6", "Business Edition 7000 M6", noDates(COLLAB), undefined, ["BE7M-M6-K9", "BE7H-M6-K9"]],
+    ["EXPWY-CE1200", "Expressway CE1200 (appliance)", noDates(COLLAB), undefined, ["EXPWY-CE1200-K9"]],
+    ["CMS1000", "Meeting Server 1000", OLD_INFRA, undefined, ["CMS1000-M5-K9", "CMS1000-K9"]],
+    ["CMS2000", "Meeting Server 2000", OLD_INFRA, undefined, ["CMS2000-K9"]],
+    ["MCU5300", "TelePresence MCU 5300", OLD_INFRA, "CMS1000", ["CTI-5310-MCU-K9", "CTI-5320-MCU-K9"]],
+    ["TPS-7010", "TelePresence Server 7010", OLD_INFRA, "CMS1000", ["CTI-7010-TPSRV-K9"]],
+  ]),
+  rules: [
+    ["Licenças pelo Flex on-premises", "CUCM, Expressway e Meeting Server usam licenças Flex (Smart Licensing). Contar usuários ativos antes de renovar."],
+    ["MCU e TelePresence Server", "MCU 5300 e TelePresence Server já saíram de linha. O caminho é Meeting Server ou reuniões Webex."],
+  ],
+  sources: [S.collab],
+});
+
+/* ======================= Data Center ======================= */
+
+const L_FI62 = noDates([S.fi62.id], "Série 6200 fora de venda (EOL12960). Ainda suportada; data de fim de suporte no aviso.");
+const L_FI63 = life([S.fi63.id], { eos: "2023-10-30", note: "Fim de suporte: consultar o aviso." });
+const FI_NOW = inLine([S.ucs.id]);
+export const ciscoUcsFabric = quick(C, {
+  id: "cisco-ucs-fabric",
+  name: "Cisco UCS Fabric Interconnects",
+  technology: "Fabric Interconnects 6200, 6300, 6400 e 6500 (UCS Manager e Intersight)",
+  category: "datacenter",
+  line: "cisco-ucs",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["fabric interconnect", "fabric interconnects"],
+  coverageLabel: "Smart Net e licenças de porta",
+  tiers: [["hw", "FI com suporte"]],
+  features: [["fabric", "Conectividade unificada LAN/SAN e gerência UCS Manager ou IMM", "*"]],
+  hardware: hwl([
+    ["FI-6248UP", "FI 6248UP", L_FI62, to("FI-6454", "UCS-FI-6454", "Substituto indicado no aviso.", "validated"), ["UCS-FI-6248UP", "UCS-FI-6248UP-UPG"]],
+    ["FI-6296UP", "FI 6296UP", L_FI62, "FI-64108", ["UCS-FI-6296UP", "UCS-FI-6296E16-48P"]],
+    ["FI-6324", "FI 6324 (UCS Mini)", life([S.fi63s.id], { eos: "2025-01-30", eost: "2030-12-31", note: "Datas da página da série 6300.", status: "draft" })],
+    ["FI-6332", "FI 6332", L_FI63, to("FI-6536", "UCS-FI-6536", "SKU de migração indicado no aviso.", "validated"), ["UCS-FI-6332", "UCS-FI-6332-U"]],
+    ["FI-6332-16UP", "FI 6332-16UP", L_FI63, to("FI-6536", "UCS-FI-6536", "SKU de migração indicado no aviso.", "validated"), ["UCS-FI-6332-16UP", "UCS-FI-6332-16UP-U"]],
+    ["FI-6454", "FI 6454", FI_NOW, undefined, ["UCS-FI-6454", "UCS-FI-6454-U"]],
+    ["FI-64108", "FI 64108", FI_NOW, undefined, ["UCS-FI-64108", "UCS-FI-64108-U"]],
+    ["FI-6536", "FI 6536", FI_NOW, undefined, ["UCS-FI-6536", "UCS-FI-6536-U"]],
+    ["FI-9108-100G", "UCS X-Series Direct (FI 9108 100G)", FI_NOW, undefined, ["UCSX-S9108-100G"]],
+  ]),
+  parseSku: (sku) => {
+    const m = /^(?:UCS|HX)-FI-(6248UP|6296UP|6324|6332-16UP|6332|6454|64108|6536)/.exec(sku);
+    return m ? { vendor: "cisco", familyId: "cisco-ucs-fabric", sku, category: "HARDWARE", kind: "hardware", model: `FI-${m[1]}`, description: `Fabric Interconnect ${m[1]}`, status: "draft", sourceIds: [S.ucs.id] } : null;
+  },
+  rules: [
+    ["Par de FIs", "FIs trabalham em par (A e B); conte os dois na renovação."],
+    ["6200 e 6300 fora de venda", "FI 6248UP migra para 6454; FI 6332 e 6332-16UP saíram de venda em 30/10/2023 com 6536 como migração."],
+  ],
+  hints: { refresh: "A troca de FI pode exigir novos IOMs/FEX nos chassis e mudança de UCS Manager para Intersight Managed Mode." },
+  sources: [S.fi62, S.fi63, S.fi63s, S.ucs],
+  status: "validated",
+});
+
+const HX_M4 = life([S.hxm4.id], { eos: "2019-02-14" });
+const HX_M5 = noDates([S.hxm5.id], "Fim de venda anunciado para toda a linha M5. Datas exatas no aviso.");
+const HX_C5 = life([S.hxc5.id], { ann: "2023-05-01", eos: "2023-10-30", note: "Correções de segurança até 31/10/2028." });
+const HX_M6 = life([S.hxm6.id], { ann: "2023-09-12", note: "Última entrega em 10/06/2024. Fim de suporte no aviso." });
+const HCIX = to("C240-M7", "UCSC-C240-M7SX", "Sugestão: Cisco Compute Hyperconverged com Nutanix ou UCS com outro HCI.");
+export const ciscoHyperflex = quick(C, {
+  id: "cisco-hyperflex",
+  name: "Cisco HyperFlex",
+  technology: "Hiperconvergência HX (nós HX220c, HX240c, Edge e Compute)",
+  category: "datacenter",
+  line: "cisco-ucs",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["nó", "nós"],
+  coverageLabel: "HXDP e suporte por nó",
+  tiers: [["edge", "HXDP Edge"], ["dc-adv", "HXDP Datacenter Advantage"], ["dc-prem", "HXDP Datacenter Premier"]],
+  features: [["hci", "Storage distribuído, deduplicação e compressão", "*"], ["stretch", "Stretched cluster e replicação", ["dc-prem"]], ["sed", "Criptografia de software e recursos de escala", ["dc-adv", "dc-prem"]]],
+  hardware: hwl([
+    ["HX220C-M4", "HX220c M4", HX_M4, HCIX, ["HX220C-M4S", "HXAF220C-M4S"]],
+    ["HX240C-M4", "HX240c M4", HX_M4, HCIX, ["HX240C-M4SX", "HXAF240C-M4SX"]],
+    ["HX220C-M5", "HX220c M5 (Hybrid e All Flash)", HX_M5, HCIX, ["HX220C-M5SX", "HXAF220C-M5SX", "HXAF220C-M5SN", "HX-E-220M5SX"]],
+    ["HX240C-M5", "HX240c M5 (Hybrid e All Flash)", HX_M5, HCIX, ["HX240C-M5SX", "HX240C-M5L", "HXAF240C-M5SX", "HX-E-240-M5SX"]],
+    ["HX-COMPUTE-M5", "HX Compute M5 (B200, C220, C240, C480)", HX_C5, HCIX, ["HX-B200-M5", "HX-C220-M5SX", "HX-C240-M5SX", "HX-C480-M5"]],
+    ["HX220C-M6", "HX220c M6 (Hybrid, All Flash, Express)", HX_M6, HCIX, ["HX220C-M6S", "HXAF220C-M6S", "HXAF220C-M6SN", "HX220C-M6S-EXP", "HX-E-220M6S"]],
+    ["HX240C-M6", "HX240c M6 (Hybrid, All Flash, Express)", HX_M6, HCIX, ["HX240C-M6SX", "HX240C-M6L", "HXAF240C-M6SX", "HX240C-M6SX-EXP", "HX-E-240-M6SX"]],
+  ]),
+  rules: [
+    ["HyperFlex fora de venda", "Todas as gerações HX (M4, M5 e M6) têm aviso de fim de venda. O plano de renovação deve incluir a saída da plataforma."],
+    ["Licença HXDP por nó", "Cada nó tem licença HXDP (Edge, Datacenter Advantage ou Premier) e suporte do hardware."],
+  ],
+  hints: { refresh: "Avaliar Cisco Compute Hyperconverged com Nutanix ou UCS com storage externo. Considerar o licenciamento do hypervisor." },
+  sources: [S.hxm4, S.hxm5, S.hxc5, S.hxm6],
+  status: "validated",
+});
+
+const DC_OLD = noDates([S.aci.id], "Geração anterior. Conferir o aviso de fim de vida.");
+export const ciscoDcControllers = quick(C, {
+  id: "cisco-dc-controllers",
+  name: "Cisco APIC e Nexus Dashboard",
+  technology: "Controladores ACI e nós do Nexus Dashboard",
+  category: "datacenter",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["nó", "nós"],
+  coverageLabel: "Suporte do appliance",
+  tiers: [["hw", "Appliance com suporte"]],
+  features: [["controller", "Controle da fabric ACI e serviços do Nexus Dashboard (Insights, Orchestrator, Fabric Controller)", "*"]],
+  hardware: hwl([
+    ["APIC-M3", "APIC M3 (médio)", DC_OLD, "APIC-M4", ["APIC-M3", "APIC-SERVER-M3"]],
+    ["APIC-L3", "APIC L3 (grande)", DC_OLD, "APIC-L4", ["APIC-L3", "APIC-SERVER-L3"]],
+    ["APIC-M4", "APIC M4 (médio)", inLine([S.aci.id]), undefined, ["APIC-M4", "APIC-SERVER-M4"]],
+    ["APIC-L4", "APIC L4 (grande)", inLine([S.aci.id]), undefined, ["APIC-L4", "APIC-SERVER-L4"]],
+    ["ND-NODE-L4", "Nexus Dashboard (nó físico)", inLine([S.aci.id]), undefined, ["ND-NODE-L4", "ND-CLUSTERL4"]],
+    ["SE-NODE-G2", "Nexus Dashboard (nó SE-NODE-G2)", DC_OLD, "ND-NODE-L4", ["SE-NODE-G2", "SE-CL-L3"]],
+  ]),
+  rules: [["Cluster de controladores", "APIC trabalha em cluster de 3 ou mais nós; Nexus Dashboard físico em cluster de 3 nós."]],
+  sources: [S.aci],
+});
+
+export const ciscoMds = quick(C, {
+  id: "cisco-mds",
+  name: "Cisco MDS 9000 (SAN)",
+  technology: "Switches e diretores Fibre Channel",
+  category: "datacenter",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["switch SAN", "switches SAN"],
+  coverageLabel: "Licenças de porta e pacotes por switch",
+  tiers: [["std", "Licença padrão"], ["ent", "Enterprise Package"], ["adv", "SAN Analytics / NDFC SAN Advanced"]],
+  features: [["fc", "Fibre Channel, zoning e VSAN", "*"], ["ent", "Segurança e QoS avançados (Enterprise Package)", ["ent", "adv"]], ["analytics", "SAN Insights e telemetria", ["adv"]]],
+  hardware: hwl([
+    ["MDS-9148S", "MDS 9148S (16G)", noDates([S.mds.id], "Geração 16G. Conferir o aviso de fim de vida."), "MDS-9148V", ["DS-C9148S-12PK9", "DS-C9148S-48PK9"]],
+    ["MDS-9250I", "MDS 9250i (multiprotocolo)", noDates([S.mds.id], "Conferir o aviso de fim de vida."), "MDS-9220I", ["DS-C9250I-K9"]],
+    ["MDS-9396S", "MDS 9396S (16G)", noDates([S.mds.id], "Geração 16G. Conferir o aviso de fim de vida."), "MDS-9396V", ["DS-C9396S-48EK9", "DS-C9396S-96EK9"]],
+    ["MDS-9132T", "MDS 9132T (32G)", inLine([S.mds.id]), undefined, ["DS-C9132T-8PMESK9", "DS-C9132T-MEK9"]],
+    ["MDS-9148T", "MDS 9148T (32G)", inLine([S.mds.id]), undefined, ["DS-C9148T-24PETK9", "DS-C9148T-48PETK9"]],
+    ["MDS-9396T", "MDS 9396T (32G)", inLine([S.mds.id]), undefined, ["DS-C9396T-48EK9", "DS-C9396T-96EK9"]],
+    ["MDS-9124V", "MDS 9124V (64G)", inLine([S.mds.id]), undefined, ["DS-C9124V-8PEK9", "DS-C9124V-24PEK9"]],
+    ["MDS-9148V", "MDS 9148V (64G)", inLine([S.mds.id]), undefined, ["DS-C9148V-24PEK9", "DS-C9148V-48PEK9"]],
+    ["MDS-9396V", "MDS 9396V (64G)", inLine([S.mds.id]), undefined, ["DS-C9396V-48EK9", "DS-C9396V-96EK9"]],
+    ["MDS-9220I", "MDS 9220i (multiprotocolo)", inLine([S.mds.id]), undefined, ["DS-C9220I-K9"]],
+    ["MDS-9706", "MDS 9706 (diretor)", inLine([S.mds.id]), undefined, ["DS-C9706"]],
+    ["MDS-9710", "MDS 9710 (diretor)", inLine([S.mds.id]), undefined, ["DS-C9710"]],
+  ]),
+  parseSku: (sku) => {
+    const m = /^DS-C(9\d{3}[A-Z]?)-/.exec(sku);
+    return m ? { vendor: "cisco", familyId: "cisco-mds", sku, category: "HARDWARE", kind: "hardware", model: `MDS-${m[1]}`, description: `MDS ${m[1]}`, status: "draft", sourceIds: [S.mds.id] } : null;
+  },
+  rules: [["Licenças de porta", "Modelos com 'PK9'/'PEK9' trazem portas ativas parciais; portas adicionais são licenças de porta à parte."]],
+  sources: [S.mds],
+});
+
+/* ======================= Networking ======================= */
+
+export const ciscoCatalystCenter = quick(C, {
+  id: "cisco-catalyst-center",
+  name: "Cisco appliances do Catalyst Center",
+  technology: "Appliances do Catalyst Center (antigo DNA Center)",
+  category: "networking",
+  line: "cisco-catalyst",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["appliance", "appliances"],
+  coverageLabel: "Suporte do appliance",
+  tiers: [["hw", "Appliance com suporte"]],
+  features: [["mgmt", "Automação, assurance e SD-Access da rede Catalyst", "*"]],
+  hardware: hwl([
+    ["DN2-HW-APL", "Catalyst Center 2ª geração (44 núcleos)", noDates([S.catc.id], "Geração DN2 (base UCS M5). Conferir o aviso de fim de vida."), "DN3-HW-APL", ["DN2-HW-APL", "DN2-HW-APL-U"]],
+    ["DN2-HW-APL-L", "Catalyst Center 2ª geração (56 núcleos)", noDates([S.catc.id], "Geração DN2 (base UCS M5). Conferir o aviso de fim de vida."), "DN3-HW-APL-L", ["DN2-HW-APL-L", "DN2-HW-APL-L-U"]],
+    ["DN2-HW-APL-XL", "Catalyst Center 2ª geração (112 núcleos)", noDates([S.catc.id], "Geração DN2 (base UCS M5). Conferir o aviso de fim de vida."), "DN3-HW-APL-XL", ["DN2-HW-APL-XL", "DN2-HW-APL-XL-U"]],
+    ["DN3-HW-APL", "Catalyst Center 3ª geração", inLine([S.catc.id]), undefined, ["DN3-HW-APL", "DN3-HW-APL-U"]],
+    ["DN3-HW-APL-L", "Catalyst Center 3ª geração (L)", inLine([S.catc.id]), undefined, ["DN3-HW-APL-L", "DN3-HW-APL-L-U"]],
+    ["DN3-HW-APL-XL", "Catalyst Center 3ª geração (XL)", inLine([S.catc.id]), undefined, ["DN3-HW-APL-XL", "DN3-HW-APL-XL-U"]],
+  ]),
+  rules: [["Licença está no dispositivo", "O appliance não traz licença; Essentials ou Advantage vêm com a assinatura de cada switch, AP ou roteador."]],
+  sources: [S.catc],
+});
+
+const IOT = [S.iiot.id];
+const IOT_OLD = noDates(IOT, "Geração anterior. Conferir o aviso de fim de vida.");
+export const ciscoIndustrialIot = quick(C, {
+  id: "cisco-industrial-iot",
+  name: "Cisco Industrial IoT (IE, IR, IW e Cyber Vision)",
+  technology: "Switches industriais, roteadores industriais e wireless industrial",
+  category: "iot",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["equipamento", "equipamentos"],
+  coverageLabel: "Assinatura DNA/IoT por equipamento",
+  tiers: [["ess", "Network Essentials + DNA Essentials"], ["adv", "Network Advantage + DNA Advantage"]],
+  features: [["l2", "Switching e roteamento industrial, PoE e redundância (REP, PRP)", "*"], ["cv", "Sensor Cyber Vision e segmentação industrial", ["adv"]], ["iox", "Edge computing IOx", ["adv"]]],
+  hardware: hwl([
+    ["IE-2000", "IE 2000", IOT_OLD, "IE-3300", ["IE-2000-8TC-G-E", "IE-2000-16TC-G-E"]],
+    ["IE-4000", "IE 4000", IOT_OLD, "IE-3400", ["IE-4000-8GT4G-E", "IE-4000-16GT4G-E"]],
+    ["IE-3300", "IE 3300", inLine(IOT), undefined, ["IE-3300-8T2S-E", "IE-3300-8P2S-E", "IE-3300-8T2X-E"]],
+    ["IE-3400", "IE 3400", inLine(IOT), undefined, ["IE-3400-8T2S-E", "IE-3400-8P2S-E"]],
+    ["IE-9300", "IE 9300 (rack)", inLine(IOT), undefined, ["IE-9310-26S2C-E", "IE-9320-26S2C-E"]],
+    ["IR829", "IR829 (roteador veicular/industrial)", IOT_OLD, "IR1800", ["IR829GW-LTE-GA-ZK9", "IR829-2LTE-EA-BK9"]],
+    ["IR1101", "IR1101", inLine(IOT), undefined, ["IR1101-K9", "IR1101-A-K9"]],
+    ["IR1800", "IR1800 (IR1821, IR1831, IR1833, IR1835)", inLine(IOT), undefined, ["IR1821-K9", "IR1831-K9", "IR1833-K9", "IR1835-K9"]],
+    ["IW9165", "IW9165 (wireless industrial)", inLine(IOT), undefined, ["IW9165E-ROW-K9", "IW9165D-ROW-K9"]],
+    ["IW9167", "IW9167 (wireless industrial externo)", inLine(IOT), undefined, ["IW9167EH-ROW-K9", "IW9167IH-ROW-K9"]],
+  ]),
+  rules: [["Assinatura por equipamento", "Como no Catalyst, cada equipamento IE/IR tem Network stack perpétuo e assinatura DNA de 3, 5 ou 7 anos."]],
+  sources: [S.iiot],
+});
+
+export const ciscoSpaces = quick(C, {
+  id: "cisco-spaces",
+  name: "Cisco Spaces",
+  technology: "Plataforma de espaços inteligentes sobre a rede wireless",
+  category: "iot",
+  metric: "PER_AP",
+  unit: ["access point", "access points"],
+  tiers: [["see", "Spaces SEE"], ["act", "Spaces ACT"], ["extend", "Spaces EXTEND"]],
+  features: [["location", "Localização e análise de ocupação", "*"], ["engage", "Captive portal, engajamento e integrações", ["act", "extend"]], ["apps", "Apps de parceiros e IoT services", ["extend"]]],
+  rules: [["Por AP", "Licença por AP conectado ao Cisco Spaces, inclusive APs Meraki e Catalyst."]],
+  sources: [S.spaces],
+});
+
+const SP_OLD = noDates([S.sp.id], "Geração anterior. Conferir o aviso de fim de vida.");
+export const ciscoSpRouting = quick(C, {
+  id: "cisco-sp-routing",
+  name: "Cisco roteamento de operadora (ASR 9000, NCS, Cisco 8000)",
+  technology: "Roteadores de borda, agregação e core com IOS XR",
+  category: "networking",
+  metric: "HARDWARE_ATTACHED",
+  unit: ["roteador", "roteadores"],
+  coverageLabel: "Licença IOS XR (Essentials/Advantage)",
+  tiers: [["ess", "IOS XR Essentials"], ["adv", "IOS XR Advantage"]],
+  features: [["routing", "Roteamento, MPLS e serviços L2/L3 básicos", "*"], ["adv", "L3VPN em escala, Segment Routing avançado e recursos de operadora", ["adv"]]],
+  hardware: hwl([
+    ["ASR-9001", "ASR 9001", SP_OLD, "ASR-9901", ["ASR-9001", "ASR-9001-S"]],
+    ["ASR-9901", "ASR 9901", inLine([S.sp.id])],
+    ["ASR-9902", "ASR 9902", inLine([S.sp.id])],
+    ["ASR-9903", "ASR 9903", inLine([S.sp.id])],
+    ["ASR-9006", "ASR 9006 (chassi)", inLine([S.sp.id])],
+    ["ASR-9010", "ASR 9010 (chassi)", inLine([S.sp.id])],
+    ["NCS-540", "NCS 540 (acesso)", inLine([S.sp.id]), undefined, ["N540-24Z8Q2C-SYS", "N540X-12Z16G-SYS-A"]],
+    ["NCS-5501", "NCS 5501", inLine([S.sp.id]), undefined, ["NCS-5501", "NCS-5501-SE"]],
+    ["NCS-5508", "NCS 5508 (chassi)", inLine([S.sp.id])],
+    ["8201", "Cisco 8201", inLine([S.sp.id]), undefined, ["8201-SYS", "8201-32FH"]],
+  ]),
+  rules: [["Licença por porta ou banda", "IOS XR usa licenças Essentials/Advantage por porta ou capacidade, no modelo de consumo flexível."]],
+  sources: [S.sp],
+});
+
+/* ======================= Observabilidade ======================= */
+
+export const ciscoAppdynamics = quick(C, {
+  id: "cisco-appdynamics",
+  name: "Splunk AppDynamics",
+  technology: "Monitoramento de desempenho de aplicações (APM)",
+  category: "observability",
+  metric: "PER_CORE",
+  unit: ["núcleo de CPU", "núcleos de CPU"],
+  tiers: [["infra", "Infrastructure Monitoring"], ["premium", "Premium"], ["enterprise", "Enterprise"]],
+  features: [["infra", "Monitoramento de servidores, rede e banco", "*"], ["apm", "APM com rastreamento de transações", ["premium", "enterprise"]], ["biz", "Business iQ e análise de jornada", ["enterprise"]]],
+  rules: [["Por núcleo", "Licenciamento por núcleo de CPU monitorado (Infrastructure Based Licensing)."]],
+  sources: [S.appd],
+});
