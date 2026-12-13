@@ -39,6 +39,33 @@ const sources: Source[] = [
     note: "Portal com login. Política: fim de suporte 60 meses depois do fim de venda (EOO); última extensão (LSED) 12 meses antes do fim de suporte.",
   },
   {
+    id: "fortinet-g-series-2025-2026",
+    title: "Fortinet press releases: novos FortiGate G (700G em 05/2025, 3800G em 11/2025, 400G e 3500G em 05/2026, 1200G em 07/2026)",
+    publisher: "Fortinet",
+    url: "https://www.fortinet.com/corporate/about-us/newsroom/press-releases/2026/fortinet-expands-fortigate-g-series-to-secure-ai-from-data-center-to-modern-enterprise-edges",
+    accessedAt: "2026-12-13",
+    official: true,
+    note: "Datasheets oficiais: fortigate-1200g-series.pdf, fortigate-3000g-series.pdf, fortigate-3500g-series.pdf e fortigate-3800g-series.pdf em fortinet.com/content/dam/fortinet/assets/data-sheets/pdf/. O 1200G foi anunciado em 28/07/2026 com disponibilidade prevista para o 3º trimestre de 2026.",
+  },
+  {
+    id: "fortinet-fortiguard-bundles",
+    title: "FortiGuard Security Bundles for Network and AI Security",
+    publisher: "Fortinet",
+    url: "https://www.fortinet.com/support/support-services/fortiguard-security-subscriptions/fortigate-security-bundles",
+    accessedAt: "2026-12-13",
+    official: true,
+    note: "Bundles Enterprise AI Service e NGFW Service, com FortiCare Premium incluído e FortiCare Elite como upgrade. Exemplos de SKU no FortiGuard Ordering Guide: FG-70G-BDL-809-DD e FG-70G-BDL-950-DD.",
+  },
+  {
+    id: "fortinet-community-1100e",
+    title: "Our company bought FG1100E in 2026 (resposta da equipe Fortinet na Fortinet Community)",
+    publisher: "Fortinet Community (Staff)",
+    url: "https://community.fortinet.com/support-forum-92/our-company-bought-fg1100e-in-2026-229781",
+    accessedAt: "2026-12-13",
+    official: true,
+    note: "FG-1100E: fim de venda (EOO) em 13/09/2026, última extensão (LSED) em 13/09/2030 e fim de suporte em 13/09/2031, conforme resposta da equipe Fortinet.",
+  },
+  {
     id: "fortinet-lifecycle-mirror",
     title: "FortiGate appliances: datas de fim de suporte lidas do Product Life Cycle",
     publisher: "endoflife.ai",
@@ -130,6 +157,8 @@ const ACTIVE: Lifecycle = {
   status: "draft",
   note: "Sem data de fim de suporte publicada no Product Life Cycle (dez/2026). Confirmar no portal.",
 };
+/** Modelos G lançados em 2025-2026, conferidos em press release e datasheet oficiais. Código de serviço FC-10 ainda não carregado. */
+const NEW_G: Lifecycle = { sourceIds: ["fortinet-g-series-2025-2026"], status: "draft", note: "Lançamento recente da linha G. Código do modelo nos SKUs de serviço (FC-10-...) ainda não carregado: conferir no guia de pedidos." };
 const to = (model: string, note?: string): Successor => ({ model, sku: model, note: note ?? "Sugestão do pacote pela faixa de desempenho. Validar throughput com inspeção e portas.", status: "draft" });
 
 const HW: [string, string, Lifecycle, Successor[]?][] = [
@@ -155,6 +184,10 @@ const HW: [string, string, Lifecycle, Successor[]?][] = [
   ["FG-400G", "FortiGate 400G", ACTIVE],
   ["FG-700G", "FortiGate 700G", ACTIVE],
   ["FG-900G", "FortiGate 900G", ACTIVE],
+  ["FG-1200G", "FortiGate 1200G", NEW_G],
+  ["FG-3000G", "FortiGate 3000G", NEW_G],
+  ["FG-3500G", "FortiGate 3500G", NEW_G],
+  ["FG-3800G", "FortiGate 3800G", NEW_G],
   ["FWF-30G", "FortiWiFi 30G", ACTIVE],
   ["FWF-31G", "FortiWiFi 31G", ACTIVE],
   ["FWF-50G", "FortiWiFi 50G", ACTIVE],
@@ -219,7 +252,7 @@ const HW: [string, string, Lifecycle, Successor[]?][] = [
   ["FG-501E", "FortiGate 501E", life("2026-07-15"), [to("FG-700G")]],
   ["FG-600E", "FortiGate 600E", life("2032-02-13"), [to("FG-700G")]],
   ["FG-601E", "FortiGate 601E", life("2032-02-13"), [to("FG-700G")]],
-  ["FG-1100E", "FortiGate 1100E", life("2031-09-13"), [to("FG-1000F")]],
+  ["FG-1100E", "FortiGate 1100E", { endOfSaleAt: "2026-09-13", lastRenewalAt: "2030-09-13", endOfSupportAt: "2031-09-13", sourceIds: ["fortinet-community-1100e", "fortinet-lifecycle"], status: "validated", note: "Datas confirmadas pela equipe Fortinet (EOO, LSED e EOS)." }, [to("FG-1000F")]],
   ["FG-2000E", "FortiGate 2000E", life("2030-05-02"), [to("FG-1800F")]],
   ["FG-2500E", "FortiGate 2500E", life("2032-02-13"), [to("FG-2600F")]],
   ["FWF-30E", "FortiWiFi 30E", life("2026-10-15"), [to("FWF-30G")]],
@@ -383,5 +416,6 @@ export const fortinetFortigate: FamilyPack = {
     "Códigos de modelo e bundles Enterprise/UTP do guia de pedidos oficial. Conteúdo de ATP e UTP pela lista de preços transcrita.",
     "Datas de fim de suporte de fonte secundária: o pacote fica em rascunho até conferir no portal da Fortinet.",
     "Renovação reconhecida para qualquer código FC-10. Códigos fora da tabela aparecem como modelo não cadastrado.",
+    "Licenciamento em transição (dez/2026): a página FortiGuard Security Bundles e o FortiGuard Ordering Guide (FGD-OG-R33-20261120) usam os nomes Enterprise AI Service Bundle (código 809) e NGFW Service Bundle (código 950). O guia de NGFW de 28/08/2026 ainda lista Enterprise e UTP. Sem aviso oficial com data de troca: níveis mantidos.",
   ],
 };

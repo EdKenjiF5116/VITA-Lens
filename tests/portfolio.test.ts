@@ -223,3 +223,87 @@ describe("portfólio estendido", () => {
     expect(PACKS.length).toBeGreaterThanOrEqual(135);
   });
 });
+
+describe("rotina de catálogo de 13/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)!.hardware.find((x) => x.model === m);
+    expect(h, `${familyId} ${m}`).toBeDefined();
+    return h!;
+  };
+
+  it("Cisco: telefones 7841/7861 e Desk com fim de venda anunciado e sucessor oficial", () => {
+    const p7841 = model("cisco-collab-devices", "CP-7841");
+    expect(p7841.lifecycle?.announcedAt).toBe("2026-10-23");
+    expect(p7841.lifecycle?.endOfSaleAt).toBe("2027-01-23");
+    expect(p7841.lifecycle?.endOfSupportAt).toBe("2032-01-31");
+    expect(p7841.successors![0]).toMatchObject({ model: "CP-9841", status: "validated" });
+    const desk = model("cisco-collab-devices", "DESK");
+    expect(desk.lifecycle?.endOfSaleAt).toBe("2027-05-03");
+    expect(desk.successors![0]).toMatchObject({ sku: "CS-DESKP-C-K9", status: "validated" });
+    expect(model("cisco-collab-devices", "ROOM-KIT").successors![0].sku).toBe("CS-BARPRO-K9");
+    expect(model("cisco-collab-devices", "CP-8865").successors![0].sku).toBe("CP-8875-K9");
+  });
+
+  it("Cisco: UCS M6 e appliances de e-mail e web com datas oficiais", () => {
+    const c225 = model("cisco-ucs-intersight", "C225-M6");
+    expect(c225.lifecycle).toMatchObject({ endOfSaleAt: "2026-06-18", lastRenewalAt: "2030-09-13", endOfSupportAt: "2031-06-30", status: "validated" });
+    expect(c225.successors![0]).toMatchObject({ sku: "UCSC-C225-M8S", status: "validated" });
+    expect(model("cisco-ucs-intersight", "C220-M6").lifecycle?.endOfSaleAt).toBe("2025-09-29");
+    expect(model("cisco-ucs-intersight", "C125-M5").lifecycle?.endOfSupportAt).toBe("2030-02-28");
+    const s696 = model("cisco-content-security-appliances", "S696");
+    expect(s696.lifecycle?.endOfSaleAt).toBe("2026-06-17");
+    expect(s696.successors![0].sku).toBe("WSA-S698-K9");
+    expect(model("cisco-content-security-appliances", "C395").lifecycle?.endOfSupportAt).toBe("2028-10-31");
+    expect(model("cisco-content-security-appliances", "C395").successors).toBeUndefined();
+  });
+
+  it("Cisco: Business Edition M6 e Expressway CE1200 fora de venda", () => {
+    expect(model("cisco-collab-infra", "BE6000-M6").lifecycle?.endOfSaleAt).toBe("2025-09-29");
+    expect(model("cisco-collab-infra", "BE6000-M6").successors![0].sku).toBe("BE6K-M7-K9");
+    expect(model("cisco-collab-infra", "EXPWY-CE1200").successors![0].sku).toBe("EXPWY-1300-K9");
+  });
+
+  it("Check Point: 6700, 6900, 7000 e 28000 saem de venda em out/2026", () => {
+    for (const [m, s] of [["6700", "9400"], ["6900", "9700"], ["7000", "9800"], ["28000", "29100"]]) {
+      const h = model("checkpoint-quantum", m);
+      expect(h.lifecycle?.endOfSaleAt, m).toBe("2026-10-01");
+      expect(h.lifecycle?.endOfSupportAt, m).toBe("2031-10-01");
+      expect(h.successors![0].model, m).toBe(s);
+    }
+    expect(model("checkpoint-quantum", "23500").successors![0].model).toBe("19200");
+  });
+
+  it("Prisma SD-WAN: ION 1000, 2000, 3000 e 9000 com datas e sucessores oficiais", () => {
+    expect(model("paloalto-prisma-sdwan", "ION-2000").lifecycle).toMatchObject({ endOfSaleAt: "2024-02-01", endOfSupportAt: "2029-02-01" });
+    expect(model("paloalto-prisma-sdwan", "ION-2000").successors![0]).toMatchObject({ model: "ION-1200-S", status: "validated" });
+    expect(model("paloalto-prisma-sdwan", "ION-9000").lifecycle?.endOfSupportAt).toBe("2029-08-01");
+    expect(model("paloalto-prisma-sdwan", "ION-7000").lifecycle?.endOfSupportAt).toBe("2027-02-01");
+  });
+
+  it("Aruba: datas oficiais dos APs 305, 315 e 325 e do switch 3810M", () => {
+    expect(model("hpe-aruba-central-ap", "AP-315").lifecycle).toMatchObject({ endOfSaleAt: "2021-12-30", endOfSupportAt: "2026-12-30" });
+    expect(model("hpe-aruba-central-ap", "AP-325").lifecycle?.endOfSupportAt).toBe("2026-10-31");
+    expect(model("hpe-aruba-central-ap", "AP-305").successors![0]).toMatchObject({ model: "AP-505", status: "validated" });
+    expect(model("hpe-aruba-switching", "3810M-48").lifecycle).toMatchObject({ endOfSaleAt: "2025-01-31", endOfSupportAt: "2030-01-31" });
+    expect(model("hpe-aruba-switching", "2530-8").successors![0].sku).toBe("R8N89A");
+  });
+
+  it("Sophos: APX com fim de vida em 31/12/2027 e XGS 1U novos", () => {
+    const apx = model("sophos-switch-wifi", "APX320");
+    expect(apx.lifecycle?.endOfSupportAt).toBe("2027-12-31");
+    expect(apx.successors![0]).toMatchObject({ model: "AP6-420", status: "validated" });
+    expect(model("sophos-firewall", "XGS 4580").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("sophos-firewall", "XGS 87").lifecycle?.lastRenewalAt).toBe("2029-09-30");
+  });
+
+  it("Fortinet: FG-1100E confirmado e modelos G novos no catálogo", () => {
+    expect(model("fortinet-fortigate", "FG-1100E").lifecycle).toMatchObject({ endOfSaleAt: "2026-09-13", lastRenewalAt: "2030-09-13", endOfSupportAt: "2031-09-13", status: "validated" });
+    for (const m of ["FG-1200G", "FG-3000G", "FG-3500G", "FG-3800G"]) model("fortinet-fortigate", m);
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["eol-cp-7841-7861", "eol-ucs-c225-c245-m6", "eol-web-x96", "pan-eos-announcements", "aruba-eos-310", "sophos-ap-migration", "fortinet-community-1100e"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-13");
+  });
+});

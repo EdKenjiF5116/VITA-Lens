@@ -2,6 +2,8 @@ import type { HardwareModel, Source } from "@/domain/types";
 import { PORTFOLIO_DATE as D, defineFamily, feat, inLine, life, noDates, tier, to, years } from "./kit";
 
 const src = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: D, official: true, note });
+/** Data da conferência na rotina de catálogo. */
+const R13 = "2026-12-13";
 
 const S = {
   dcnOg: src("cisco-dcn-og", "Cisco Data Center Networking (DCN) Licensing Ordering Guide", "https://www.cisco.com/c/en/us/products/collateral/data-center-analytics/nexus-dashboard/guide-c07-744361.html", "Licença por switch: DCN Essentials, Advantage ou Premier, assinatura de 3, 5 ou 7 anos pedida com o Nexus 9000."),
@@ -9,10 +11,14 @@ const S = {
   aciOg: src("cisco-aci-og", "Cisco Application Centric Infrastructure Ordering Guide", "https://www.cisco.com/c/en/us/solutions/collateral/data-center-virtualization/application-centric-infrastructure/guide-c07-736255.html"),
   intersight: src("cisco-intersight-lic", "Cisco Intersight Licensing At a Glance", "https://www.cisco.com/c/en/us/products/collateral/computing/hybrid-cloud-operations/intersight-licensing-aag.html", "Dois níveis: Essentials e Advantage, por servidor."),
   intersightTiers: src("cisco-intersight-tiers", "Cisco Intersight Licenses (comparativo)", "https://www.cisco.com/site/us/en/products/computing/hybrid-cloud-operations/intersight-platform/licensing.html", "Essentials coleta dados a cada 10 minutos e guarda 90 dias; Advantage coleta a cada minuto e guarda 2 anos."),
-  m4: src("eol-ucs-m4", "End-of-Sale and End-of-Life Announcement for the Cisco UCS C-Series (C220 M4, C240 M4, C460 M4)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/eos-eol-notice-c51-741235.html"),
-  m5: src("eol-ucs-m5-rack", "End-of-Sale and End-of-Life Announcement for the Cisco UCS M5 Rack Servers (EOL15060)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-m5-rack-server-c220-c240-c480-eol.html", "Último pedido em 30/10/2023."),
-  b200m5: src("eol-ucs-b200m5", "End-of-Sale and End-of-Life Announcement for the Cisco UCS M5 Blade Server (EOL15068)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-b-series-blade-servers/ucs-m5-blade-server-b200-eol.html", "Último pedido em 30/10/2023. Migração para B200 M6 ou UCS X210c."),
-  b200m6: src("eol-ucs-b200m6", "End-of-Sale and End-of-Life Announcement for the Cisco UCS B200 M6 Blade Server and UCS 5108 Chassis", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-b-series-blade-servers/ucs-b200-m6-5108-blade-server-chassis-eol.html", "Último pedido em 31/12/2025. Chassi 5108 migra para UCS X9508."),
+  m4: { ...src("eol-ucs-m4", "End-of-Sale and End-of-Life Announcement for the Cisco UCS C-Series (C220 M4, C240 M4, C460 M4) (EOL12709)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/eos-eol-notice-c51-741235.html", "Anúncio em 16/08/2018, último pedido em 14/02/2019, última renovação em 12/05/2023, fim de suporte em 29/02/2024."), accessedAt: R13 },
+  m5: { ...src("eol-ucs-m5-rack", "End-of-Sale and End-of-Life Announcement for the Cisco UCS M5 Rack Servers (EOL15060)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-m5-rack-server-c220-c240-c480-eol.html", "Anúncio em 01/05/2023, último pedido em 30/10/2023, última renovação em 25/01/2028, fim de suporte em 31/10/2028."), accessedAt: R13 },
+  b200m5: { ...src("eol-ucs-b200m5", "End-of-Sale and End-of-Life Announcement for the Cisco UCS M5 Blade Server (EOL15068)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-b-series-blade-servers/ucs-m5-blade-server-b200-eol.html", "Anúncio em 01/05/2023, último pedido em 30/10/2023, última renovação em 25/01/2028, fim de suporte em 31/10/2028. Migração para B200 M6 ou UCS X210c M6/M7."), accessedAt: R13 },
+  b200m6: { ...src("eol-ucs-b200m6", "End-of-Sale and End-of-Life Announcement for the Cisco UCS B200 M6 Blade Server and UCS 5108 Chassis (EOL15630, emendado)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-b-series-blade-servers/ucs-b200-m6-5108-blade-server-chassis-eol.html", "Anúncio em 02/04/2025, último pedido em 31/12/2025, última renovação em 31/03/2030, fim de suporte em 31/12/2030. B200 M6 migra para UCSX-210C-M7 ou M8; chassi 5108 para UCS X9508."), accessedAt: R13 },
+  c125: { ...src("eol-ucs-c125", "End-of-Sale and End-of-Life Announcement for the Cisco UCS C4200 Series Rack Server Chassis and C125 Rack Server Node (EOL15460, emendado)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-c4200-chassis-c125-rack-ser-node-eol.html", "Anúncio em 05/08/2024, último pedido em 03/02/2025, última renovação em 01/05/2029, fim de suporte em 28/02/2030. Sem substituto."), accessedAt: R13 },
+  c2x5m6: { ...src("eol-ucs-c225-c245-m6", "End-of-Sale and End-of-Life Announcement for the Cisco UCS C225 M6 and C245 M6 Rack Servers (EOL15816)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-c225m6-c245m6-rack-servers-eol.html", "Anúncio em 18/12/2025, último pedido em 18/06/2026, última renovação em 13/09/2030, fim de suporte em 30/06/2031. Substitutos C225 M8 e C245 M8."), accessedAt: R13 },
+  c2x0m6: { ...src("eol-ucs-c220-c240-m6", "End-of-Sale and End-of-Life Announcement for the Cisco UCS C220 M6 and C240 M6 Rack Servers (EOL15631, emendado)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-c220-m6-c240-rack-server-eol.html", "Anúncio em 02/04/2025, último pedido em 29/09/2025, última renovação em 25/12/2029, fim de suporte em 30/09/2030. Substitutos M8 (e M7 para C220-M6N e C240-M6SN)."), accessedAt: R13 },
+  b480m5: { ...src("eol-ucs-b480m5", "End-of-Sale and End-of-Life Announcement for the Cisco UCS M5 Blade Server (B480 M5) (EOL15230)", "https://www.cisco.com/c/en/us/products/servers-unified-computing/ucs-b-series-blade-servers/ucs-m5-blade-server-b480-eol.html", "Anúncio em 30/11/2023, último pedido em 30/05/2024, última renovação em 25/08/2028, fim de suporte em 31/05/2029. Substituto UCSX-410C-M7."), accessedAt: R13 },
 };
 
 /* ======================= Nexus / DCN ======================= */
@@ -84,10 +90,13 @@ export const ciscoNexus = defineFamily({
 /* ======================= UCS e Intersight ======================= */
 
 const IS = [S.intersight.id, S.intersightTiers.id];
-const L_M5 = life([S.m5.id], { eos: "2023-10-30", note: "Fim de suporte: consultar o aviso EOL15060." });
-const L_B200M5 = life([S.b200m5.id], { eos: "2023-10-30", note: "Fim de suporte: consultar o aviso EOL15068." });
-const L_B200M6 = life([S.b200m6.id], { eos: "2025-12-31", note: "Fim de suporte: consultar o aviso." });
-const L_M4 = life([S.m4.id], { eos: "2019-02-14", note: "Fim de suporte: consultar o aviso." });
+const L_M5 = life([S.m5.id], { ann: "2023-05-01", eos: "2023-10-30", lr: "2028-01-25", eost: "2028-10-31", note: "Aviso EOL15060." });
+const L_B200M5 = life([S.b200m5.id], { ann: "2023-05-01", eos: "2023-10-30", lr: "2028-01-25", eost: "2028-10-31", note: "Aviso EOL15068." });
+const L_B200M6 = life([S.b200m6.id], { ann: "2025-04-02", eos: "2025-12-31", lr: "2030-03-31", eost: "2030-12-31", note: "Aviso EOL15630." });
+const L_M4 = life([S.m4.id], { ann: "2018-08-16", eos: "2019-02-14", lr: "2023-05-12", eost: "2024-02-29", note: "Aviso EOL12709. Suporte encerrado." });
+const L_C2X5M6 = life([S.c2x5m6.id], { ann: "2025-12-18", eos: "2026-06-18", lr: "2030-09-13", eost: "2031-06-30", note: "Aviso EOL15816." });
+const L_C2X0M6 = life([S.c2x0m6.id], { ann: "2025-04-02", eos: "2025-09-29", lr: "2029-12-25", eost: "2030-09-30", note: "Aviso EOL15631." });
+const okU = (model: string, sku: string, note = "Migração indicada no aviso de fim de venda da Cisco.") => to(model, sku, note, "validated");
 const UCS_NEW = inLine(IS, "Geração atual (M7/M8 e UCS X-Series).");
 
 export const ciscoUcs = defineFamily({
@@ -115,18 +124,18 @@ export const ciscoUcs = defineFamily({
     { model: "C220-M5", skus: ["UCSC-C220-M5SX", "UCSC-C220-M5L", "UCSC-C220-M5SN"], description: "UCS C220 M5", lifecycle: L_M5, successors: [to("C220-M7", "UCSC-C220-M7S", "A Cisco indica a linha M6/M7 no aviso.", "validated")] },
     { model: "C240-M5", skus: ["UCSC-C240-M5SX", "UCSC-C240-M5L", "UCSC-C240-M5SN"], description: "UCS C240 M5", lifecycle: L_M5, successors: [to("C240-M7", "UCSC-C240-M7SX", "A Cisco indica a linha M6/M7 no aviso.", "validated")] },
     { model: "B200-M5", skus: ["UCSB-B200-M5", "UCSB-B200-M5-U"], description: "UCS B200 M5 (blade)", lifecycle: L_B200M5, successors: [to("X210C-M7", "UCSX-210C-M7", "A Cisco indica B200 M6 ou UCS X210c no aviso.", "validated")] },
-    { model: "B200-M6", skus: ["UCSB-B200-M6", "UCSB-B200-M6-U"], description: "UCS B200 M6 (blade)", lifecycle: L_B200M6, successors: [to("X210C-M7", "UCSX-210C-M7")] },
+    { model: "B200-M6", skus: ["UCSB-B200-M6", "UCSB-B200-M6-U"], description: "UCS B200 M6 (blade)", lifecycle: L_B200M6, successors: [okU("X210C-M7", "UCSX-210C-M7", "O aviso indica UCSX-210C-M7 ou UCSX-210C-M8.")] },
     { model: "C480-M5", skus: ["UCSC-C480-M5"], description: "UCS C480 M5", lifecycle: L_M5, successors: [to("C240-M7", "UCSC-C240-M7SX")] },
-    { model: "C125-M5", skus: ["UCSC-C125"], description: "UCS C125 M5 (AMD, C4200)", lifecycle: noDates(IS) },
-    { model: "C225-M6", skus: ["UCSC-C225-M6S", "UCSC-C225-M6N"], description: "UCS C225 M6 (AMD)", lifecycle: noDates(IS), successors: [to("C225-M8", "UCSC-C225-M8S")] },
-    { model: "C245-M6", skus: ["UCSC-C245-M6SX"], description: "UCS C245 M6 (AMD)", lifecycle: noDates(IS), successors: [to("C245-M8", "UCSC-C245-M8SX")] },
+    { model: "C125-M5", skus: ["UCSC-C125"], description: "UCS C125 M5 (AMD, C4200)", lifecycle: life([S.c125.id], { ann: "2024-08-05", eos: "2025-02-03", lr: "2029-05-01", eost: "2030-02-28", note: "Aviso EOL15460. A Cisco não indica substituto." }) },
+    { model: "C225-M6", skus: ["UCSC-C225-M6S", "UCSC-C225-M6N"], description: "UCS C225 M6 (AMD)", lifecycle: L_C2X5M6, successors: [okU("C225-M8", "UCSC-C225-M8S", "Migração indicada no aviso (C225-M6N vai para UCSC-C225-M8N).")] },
+    { model: "C245-M6", skus: ["UCSC-C245-M6SX"], description: "UCS C245 M6 (AMD)", lifecycle: L_C2X5M6, successors: [okU("C245-M8", "UCSC-C245-M8SX")] },
     { model: "C225-M8", skus: ["UCSC-C225-M8S", "UCSC-C225-M8N"], description: "UCS C225 M8 (AMD)", lifecycle: UCS_NEW },
     { model: "C245-M8", skus: ["UCSC-C245-M8SX"], description: "UCS C245 M8 (AMD)", lifecycle: UCS_NEW },
-    { model: "B480-M5", skus: ["UCSB-B480-M5"], description: "UCS B480 M5 (blade 4 sockets)", lifecycle: noDates([S.b200m5.id], "Linha B-Series M5. Conferir o aviso de fim de vida."), successors: [to("X410C-M7", "UCSX-410C-M7")] },
+    { model: "B480-M5", skus: ["UCSB-B480-M5"], description: "UCS B480 M5 (blade 4 sockets)", lifecycle: life([S.b480m5.id], { ann: "2023-11-30", eos: "2024-05-30", lr: "2028-08-25", eost: "2029-05-31", note: "Aviso EOL15230." }), successors: [okU("X410C-M7", "UCSX-410C-M7")] },
     { model: "X410C-M7", skus: ["UCSX-410C-M7"], description: "UCS X410c M7 (4 sockets)", lifecycle: UCS_NEW },
     { model: "X215C-M8", skus: ["UCSX-215C-M8"], description: "UCS X215c M8 (AMD)", lifecycle: UCS_NEW },
-    { model: "C220-M6", skus: ["UCSC-C220-M6S", "UCSC-C220-M6N"], description: "UCS C220 M6", lifecycle: noDates(IS) },
-    { model: "C240-M6", skus: ["UCSC-C240-M6SX", "UCSC-C240-M6L"], description: "UCS C240 M6", lifecycle: noDates(IS) },
+    { model: "C220-M6", skus: ["UCSC-C220-M6S", "UCSC-C220-M6N"], description: "UCS C220 M6", lifecycle: L_C2X0M6, successors: [okU("C220-M8", "UCSC-C220-M8S", "Migração indicada no aviso (C220-M6N vai para UCSC-C220-M7N).")] },
+    { model: "C240-M6", skus: ["UCSC-C240-M6SX", "UCSC-C240-M6L"], description: "UCS C240 M6", lifecycle: L_C2X0M6, successors: [okU("C240-M8", "UCSC-C240-M8SX", "Migração indicada no aviso (C240-M6L vai para UCSC-C240-M8L).")] },
     { model: "C220-M7", skus: ["UCSC-C220-M7S", "UCSC-C220-M7N"], description: "UCS C220 M7", lifecycle: UCS_NEW },
     { model: "C240-M7", skus: ["UCSC-C240-M7SX", "UCSC-C240-M7SN"], description: "UCS C240 M7", lifecycle: UCS_NEW },
     { model: "C220-M8", skus: ["UCSC-C220-M8S", "UCSC-C220-M8E3S"], description: "UCS C220 M8", lifecycle: UCS_NEW },
@@ -143,12 +152,13 @@ export const ciscoUcs = defineFamily({
   rules: [
     { id: "UCS-01", name: "Intersight por servidor", description: "Intersight é licenciado por servidor gerenciado, em Essentials ou Advantage.", sourceIds: [S.intersight.id] },
     { id: "UCS-02", name: "M5 fora de venda", description: "UCS C220/C240/C480 M5 e B200 M5 saíram de venda em 30/10/2023. B200 M6 e o chassi 5108 saíram em 31/12/2025 (o chassi migra para o UCS X9508).", sourceIds: [S.m5.id, S.b200m5.id, S.b200m6.id] },
+    { id: "UCS-03", name: "M6 fora de venda", description: "UCS C220/C240 M6 saíram de venda em 29/09/2025 e C225/C245 M6 em 18/06/2026. Os substitutos indicados pela Cisco são da geração M8.", sourceIds: [S.c2x0m6.id, S.c2x5m6.id] },
   ],
   hints: {
     downgrade: "Advantage só se justifica com orquestração, servidores de terceiros ou gestão de virtualização em uso.",
     refresh: "Servidores M4/M5 e a linha B-Series migram para M7/M8 e UCS X-Series. Avaliar o impacto em licenças de VMware e sistemas operacionais.",
   },
-  sources: [S.intersight, S.intersightTiers, S.m4, S.m5, S.b200m5, S.b200m6],
+  sources: [S.intersight, S.intersightTiers, S.m4, S.m5, S.b200m5, S.b200m6, S.c125, S.c2x5m6, S.c2x0m6, S.b480m5],
   status: "draft",
   activeHelp: "Servidores em produção gerenciados pelo Intersight.",
   notes: ["HyperFlex está fora de venda. Clusters HyperFlex entram aqui como servidores UCS, com refresh a avaliar caso a caso."],

@@ -17,18 +17,37 @@ const sources: Source[] = [
     id: "sophos-xgs-gen1-eos",
     title: "End-of-Sale Announcement: Sophos XGS Gen.1 Desktop Appliances",
     publisher: "Sophos Partner News",
-    url: "https://partnernews.sophos.com/en-us/?p=9081",
-    accessedAt: ACCESSED,
+    url: "https://www.sophos.com/en-us/partner-news/end-of-sale-announcement-sophos-xgs-gen-1-desktop-appliances",
+    accessedAt: "2026-12-13",
     official: true,
+    note: "Fim de venda global da Gen.1 desktop enquanto houver estoque; fase pós-venda a partir de 30/09/2025, última renovação de 1 ano em 30/09/2029, fim de vida em 30/09/2030. Publicado antes em partnernews.sophos.com/en-us/?p=9081.",
   },
   {
     id: "sophos-hw-policy",
     title: "Sophos Network Security Hardware (política de fim de vida)",
     publisher: "Sophos",
     url: "https://doc.sophos.com/support/help/en-us/lifecycle/hardware/",
-    accessedAt: ACCESSED,
+    accessedAt: "2026-12-13",
     official: true,
     note: "XGS: suporte por pelo menos 5 anos depois do fim de venda. Última extensão 12 meses antes do fim de vida.",
+  },
+  {
+    id: "sophos-ai-era-launch",
+    title: "Securing the AI-era Network: launch of new Sophos Firewall software, hardware and licensing",
+    publisher: "Sophos Community (blog oficial)",
+    url: "https://community.sophos.com/sophos-xg-firewall/b/blog/posts/securing-the-ai-era-network-launch-new-sophos-firewall-software-hardware-and-licensing",
+    accessedAt: "2026-12-13",
+    official: true,
+    note: "04/11/2026: XGS 2380, 3380, 4580 e 5580 (1U) com SFOS v23, sem substituição um para um dos modelos atuais e sem anúncio de ciclo de vida para eles. Nova licença Xstream Plus (só a prazo, fora do MSP Flex).",
+  },
+  {
+    id: "sophos-how-to-buy",
+    title: "Sophos Firewall: How to buy",
+    publisher: "Sophos",
+    url: "https://www.sophos.com/en-us/products/next-gen-firewall/how-to-buy",
+    accessedAt: "2026-12-13",
+    official: true,
+    note: "Lista Base License, Xstream Protection e Xstream Plus. Standard Protection não aparece na página em 13/12/2026.",
   },
   {
     id: "sophos-skus-resellers",
@@ -53,13 +72,16 @@ const features = [
 
 const XG_EOL: Lifecycle = { endOfSaleAt: "2022-03-31", lastRenewalAt: "2024-03-31", endOfSupportAt: "2025-03-31", sourceIds: ["sophos-xg-eol"], status: "validated" };
 const GEN1: Lifecycle = { endOfSaleAt: "2025-09-30", lastRenewalAt: "2029-09-30", endOfSupportAt: "2030-09-30", sourceIds: ["sophos-xgs-gen1-eos"], status: "validated", note: "Fase pós-venda a partir de 30/09/2025. Alguns modelos saíram de venda antes, por estoque." };
-const ACTIVE: Lifecycle = { sourceIds: ["sophos-hw-policy"], status: "validated", note: "Sem anúncio de fim de venda conhecido (dez/2026)." };
+const ACTIVE: Lifecycle = { sourceIds: ["sophos-hw-policy", "sophos-ai-era-launch"], status: "validated", note: "Sem anúncio de fim de venda: a Sophos confirmou em 04/11/2026 que não há anúncio de ciclo de vida para os modelos atuais." };
+const NEW_1U: Lifecycle = { sourceIds: ["sophos-ai-era-launch"], status: "validated", note: "Lançado em 04/11/2026 com SFOS v23. Não substitui um para um os modelos atuais." };
 const to = (model: string, official = true): Successor => ({ model, sku: model.replace(" ", ""), note: official ? "Caminho de migração indicado pela Sophos." : "Sugestão do pacote pelo modelo equivalente.", status: official ? "validated" : "draft" });
 
 const LIST: [string, string, Lifecycle, Successor[]?][] = [
   // XGS atuais
   ...(["XGS 88", "XGS 88w", "XGS 108", "XGS 108w", "XGS 118", "XGS 118w", "XGS 128", "XGS 128w", "XGS 138", "XGS 138w"].map((m) => [m, `Sophos ${m} (desktop, Gen.2)`, ACTIVE] as [string, string, Lifecycle])),
   ...(["XGS 2100", "XGS 2300", "XGS 3100", "XGS 3300", "XGS 4300", "XGS 4500", "XGS 5500", "XGS 6500", "XGS 7500", "XGS 8500"].map((m) => [m, `Sophos ${m} (rack)`, ACTIVE] as [string, string, Lifecycle])),
+  // XGS 1U lançados em 04/11/2026
+  ...(["XGS 2380", "XGS 3380", "XGS 4580", "XGS 5580"].map((m) => [m, `Sophos ${m} (rack 1U, 2026)`, NEW_1U] as [string, string, Lifecycle])),
   // XGS Gen.1 desktop
   ["XGS 87", "Sophos XGS 87 (desktop, Gen.1)", GEN1, [to("XGS 88")]],
   ["XGS 87w", "Sophos XGS 87w (desktop, Gen.1)", GEN1, [to("XGS 88w")]],
@@ -153,5 +175,6 @@ export const sophosFirewall: FamilyPack = {
   notes: [
     "Ciclo de vida e caminhos de migração oficiais. Formato de SKU e conteúdo dos pacotes vistos em revendas: rascunho até conferir na lista de preços.",
     "Códigos de modelo de 3 dígitos (XGS 87, 108...) no SKU são inferidos como 0087, 0108.",
+    "Licenciamento em mudança (anúncio de 04/11/2026): nova licença Xstream Plus (Xstream Protection, Workspace Protection, Enhanced Plus Support e retenção de relatórios no Fusion). Standard Protection não aparece mais na página de compra. O nível Xstream Plus ainda não está no pacote: falta o formato de SKU oficial.",
   ],
 };

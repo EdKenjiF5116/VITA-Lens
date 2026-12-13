@@ -6,6 +6,7 @@ const ref = (id: string, title: string, url: string, note?: string): Source => (
 
 const S = {
   fsw: ref("fortinet-fortiswitch", "FortiSwitch (Secure Access Switches)", "https://www.fortinet.com/products/switches/fortiswitch", "Switches gerenciados pelo FortiGate via FortiLink, com FortiCare por equipamento."),
+  fswOg: { ...ref("fortinet-fortiswitch-og", "FortiSwitch Ordering Guide (FSW-OG-R24-20260921)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiswitch.pdf", "Ainda lista FS-248D e FS-224D-FPOE. Não lista 108D, 124D, 424D, 448D nem 524D."), accessedAt: "2026-12-13" },
   fap: ref("fortinet-fortiap", "FortiAP", "https://www.fortinet.com/products/wireless-access-points", "APs gerenciados pelo FortiGate (FortiLink) ou pelo FortiLAN Cloud."),
   eol: ref("fortinet-eol", "Fortinet Product Life Cycle", "https://support.fortinet.com/Information/ProductLifeCycle.aspx", "End of Order (EOO) e End of Support (EOS) por modelo."),
   fct: ref("fortinet-forticlient", "FortiClient e EMS", "https://www.fortinet.com/products/endpoint-security/forticlient", "Licenças por endpoint: ZTNA/VPN, EPP/ATP e Unified."),
@@ -26,6 +27,7 @@ const DRAFT_NOTE = "Pacote em rascunho: níveis e modelos conferidos nas página
 /* ======================= Secure LAN Edge: FortiSwitch e FortiAP ======================= */
 
 const D_SERIES = noDates([S.eol.id], "Série D com fim de venda (EOO). Datas não carregadas: conferir o Product Life Cycle.");
+const D_IN_OG = noDates([S.eol.id, S.fswOg.id], "Variantes deste modelo ainda aparecem no FortiSwitch Ordering Guide de 21/09/2026 (FS-248D e FS-224D-FPOE). Fim de venda não confirmado: conferir o Product Life Cycle.");
 const FS_NOW = inLine([S.fsw.id]);
 const fs = (model: string, desc: string, life = FS_NOW, successor?: string): HardwareModel => ({
   model,
@@ -65,18 +67,18 @@ export const fortinetFortiswitch = defineFamily({
     fs("FS-3032E", "FortiSwitch 3032E (core 100G)"),
     fs("FS-108D", "FortiSwitch 108D", D_SERIES, "FS-108F"),
     fs("FS-124D", "FortiSwitch 124D", D_SERIES, "FS-124F"),
-    fs("FS-224D", "FortiSwitch 224D", D_SERIES, "FS-224E"),
-    fs("FS-248D", "FortiSwitch 248D", D_SERIES, "FS-248E"),
+    fs("FS-224D", "FortiSwitch 224D", D_IN_OG, "FS-224E"),
+    fs("FS-248D", "FortiSwitch 248D", D_IN_OG, "FS-248E"),
     fs("FS-424D", "FortiSwitch 424D", D_SERIES, "FS-424E"),
     fs("FS-448D", "FortiSwitch 448D", D_SERIES, "FS-448E"),
   ],
   parseSku: hwParser("fortinet", "fortinet-fortiswitch", /^FS-(\d{3,4})([DEFG])\b/, (m) => `FS-${m[1]}${m[2]}`, "FortiSwitch", [S.fsw.id]),
   rules: [
     { id: "FSW-01", name: "FortiCare por switch", description: "Cada FortiSwitch tem o próprio contrato FortiCare. A gerência pelo FortiGate não exige licença adicional.", sourceIds: [S.fsw.id] },
-    { id: "FSW-02", name: "Série D em fim de vida", description: "A série D já tem fim de venda. A troca vai para as séries E e F, com FortiLink no mesmo FortiGate.", sourceIds: [S.eol.id] },
+    { id: "FSW-02", name: "Série D em fim de vida", description: "A maior parte da série D já saiu do guia de pedidos (FS-248D e FS-224D-FPOE ainda aparecem em set/2026). A troca vai para as séries E, F e G, com FortiLink no mesmo FortiGate.", sourceIds: [S.eol.id, S.fswOg.id] },
   ],
   hints: { refresh: "Na troca de série D, conferir a versão do FortiOS do FortiGate que gerencia os switches." },
-  sources: [S.fsw, S.eol],
+  sources: [S.fsw, S.eol, S.fswOg],
   status: "draft",
   notes: [DRAFT_NOTE, "Contratos FortiCare (FC-10-...) de switches entram pelo pacote FortiGate quando o código do modelo não é de firewall."],
 });

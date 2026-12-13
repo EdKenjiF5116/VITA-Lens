@@ -1,5 +1,5 @@
 import type { Source } from "@/domain/types";
-import { defineFamily, feat, hw, hwParser, firstOf, inLine, noDates, tier, to } from "./kit";
+import { defineFamily, feat, hw, hwParser, firstOf, inLine, life, noDates, tier, to } from "./kit";
 
 const ref = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Sophos", url, official: true, note });
 
@@ -10,6 +10,8 @@ const S = {
   switch: ref("sophos-switch", "Sophos Switch", "https://www.sophos.com/en-us/products/sophos-switch", "Switches gerenciados pelo Sophos Central."),
   wifi: ref("sophos-wireless", "Sophos Wireless", "https://www.sophos.com/en-us/products/sophos-wireless", "APs AP6 gerenciados pelo Sophos Central. Linha APX em fim de vida."),
   eol: ref("sophos-lifecycle", "Sophos Product Lifecycle", "https://www.sophos.com/en-us/support/product-lifecycle"),
+  apMigration: { ...ref("sophos-ap-migration", "Access point migration: Migration center", "https://docs.sophos.com/support/migration/en-us/accesspoints/accesspoints/", "A linha APX chega ao fim de vida em 31/12/2027. APX 120 e 320 migram para AP6 420; APX 530 para AP6 420E ou AP6 840; APX 740 para AP6 840 ou AP6 840E; APX 320X para AP6 420X."), accessedAt: "2026-12-13" },
+  wifiSpecs: { ...ref("sophos-wifi-tech-specs", "Sophos Wireless: especificações técnicas", "https://www.sophos.com/en-gb/products/secure-wifi/tech-specs", "Chama a linha APX de \"end-of-sale APX Series\", sem data de fim de venda."), accessedAt: "2026-12-13" },
 };
 
 const V = { vendor: "sophos" as const, vendorName: "Sophos" };
@@ -62,7 +64,8 @@ export const sophosEmail = defineFamily({
 
 const NOW_SW = inLine([S.switch.id]);
 const NOW_AP = inLine([S.wifi.id]);
-const APX = noDates([S.eol.id], "Linha APX em fim de vida. Conferir datas no Sophos Product Lifecycle.");
+const APX = life([S.apMigration.id, S.wifiSpecs.id], { eost: "2027-12-31", note: "Fim de vida da linha APX em 31/12/2027. Linha já fora de venda, sem data de fim de venda publicada." });
+const apx = (model: string, note?: string) => to(model, model, note ?? "Migração indicada pela Sophos no Migration Center.", "validated");
 export const sophosSwitchWifi = defineFamily({
   ...V,
   id: "sophos-switch-wifi",
@@ -83,10 +86,10 @@ export const sophosSwitchWifi = defineFamily({
     hw("AP6-420", "Sophos AP6 420 (Wi-Fi 6)", NOW_AP),
     hw("AP6-840", "Sophos AP6 840 (Wi-Fi 6)", NOW_AP),
     hw("AP6-420E", "Sophos AP6 420E (Wi-Fi 6E)", NOW_AP),
-    hw("APX120", "Sophos APX 120", APX, { successors: [to("AP6-420")] }),
-    hw("APX320", "Sophos APX 320", APX, { successors: [to("AP6-420")] }),
-    hw("APX530", "Sophos APX 530", APX, { successors: [to("AP6-840")] }),
-    hw("APX740", "Sophos APX 740", APX, { successors: [to("AP6-840")] }),
+    hw("APX120", "Sophos APX 120", APX, { successors: [apx("AP6-420")] }),
+    hw("APX320", "Sophos APX 320", APX, { successors: [apx("AP6-420")] }),
+    hw("APX530", "Sophos APX 530", APX, { successors: [apx("AP6-840", "Migração indicada pela Sophos: AP6 420E ou AP6 840.")] }),
+    hw("APX740", "Sophos APX 740", APX, { successors: [apx("AP6-840", "Migração indicada pela Sophos: AP6 840 ou AP6 840E.")] }),
   ],
   parseSku: firstOf(
     hwParser("sophos", "sophos-switch-wifi", /^CS(1\d{2}|2\d{2})-(\d{1,2})/, (m) => `CS${m[1]}-${m[2]}`, "Sophos Switch", [S.switch.id]),
@@ -94,7 +97,7 @@ export const sophosSwitchWifi = defineFamily({
   ),
   rules: [{ id: "SSW-01", name: "Gerência sem licença extra", description: "Switches e APs Sophos são gerenciados pelo Sophos Central; o contrato cobre suporte e troca de hardware.", sourceIds: [S.switch.id, S.wifi.id] }],
   hints: { refresh: "APX migra para AP6. Conferir a cobertura e o PoE disponível nos switches." },
-  sources: [S.switch, S.wifi, S.eol],
+  sources: [S.switch, S.wifi, S.eol, S.apMigration, S.wifiSpecs],
   status: "draft",
-  notes: [DRAFT_NOTE],
+  notes: [DRAFT_NOTE, "Fim de venda dos switches CS101, CS110 e CS210 não encontrado em fonte oficial (dez/2026)."],
 });

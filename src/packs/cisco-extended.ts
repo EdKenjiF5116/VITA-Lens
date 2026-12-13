@@ -7,6 +7,23 @@ import { hwl, inLine, life, noDates, official, quick, to } from "./kit";
 const D = "2026-12-12";
 const src = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: D, official: true, note });
 const ref = official("Cisco");
+/* Avisos conferidos em cisco.com na rotina de catálogo de 13/12/2026. */
+const R13 = "2026-12-13";
+const eol13 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R13, official: true, note });
+const E = {
+  x90: eol13("eol-content-x90", "End-of-Sale and End-of-Life Announcement for the Cisco Email, Web and Security Management x90 Hardware Appliances (EOL12972, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/eos-eol-notice-c51-742450.html", "Anúncio em 31/05/2019, último pedido em 12/06/2019, última renovação em 25/09/2023. Fim de suporte estendido para 30/09/2025 (C e M); S190/S390/S690 mantêm 30/06/2024. Substitutos da série x95."),
+  emailX95: eol13("eol-email-x95", "End-of-Sale and End-of-Life Announcement for the Cisco Email and Security Management x95 Hardware Appliances (EOL15099, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/email-security-x95-hardware-appliance-eol.html", "Anúncio em 01/08/2023, último pedido em 31/10/2023, última renovação em 26/01/2028, fim de suporte em 31/10/2028. Sem hardware substituto: a Cisco indica appliances virtuais, Secure Email Cloud ou Email Threat Defense."),
+  webX95: eol13("eol-web-x95", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Web x95 Hardware Appliances (EOL15242)", "https://www.cisco.com/c/en/us/products/collateral/security/web-security-appliance/secure-web-x95-hardware-app-eol.html", "Anúncio em 19/12/2023, último pedido em 19/03/2024, última renovação em 14/06/2028, fim de suporte em 31/03/2029. Substitutos S196, S396, S696 e S696F."),
+  webX96: eol13("eol-web-x96", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Web x96 Hardware Appliances (EOL15813, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/web-security-appliance/secure-web-x96-hardware-app-eol.html", "Anúncio em 17/12/2025, último pedido em 17/06/2026, última renovação em 12/09/2030, fim de suporte em 30/06/2031. Substitutos WSA-S198/S398/S698-K9, marcados como upcoming no aviso."),
+  be6kM5: eol13("eol-be6000-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Business Edition 6000M and 6000H M5 Appliances", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/business-edition-6000/business-edition-appliances-eol.html", "Anúncio em 01/12/2022, último pedido em 02/03/2023, fim de suporte em 29/02/2028. BE6M-M5-K9 migra para BE6K-M6-K9; o BE6H-M5 não tem substituto direto."),
+  be7kM5: eol13("eol-be7000-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Business Edition 7000M and 7000H M5 Appliances", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/business-edition-7000/business-edition-7000m-7000h-appliances-eol.html", "Anúncio em 01/12/2022, último pedido em 02/03/2023, fim de suporte em 29/02/2028. Migração para BE7M-M6-K9 e BE7H-M6-K9."),
+  be6kM6: eol13("eol-be6000-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Business Edition 6000 M6 Appliance", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/business-edition-6000/business-edition-6000-m6-appliance-eol.html", "Anúncio em 30/06/2025, último pedido em 29/09/2025, fim de suporte em 30/09/2030. Migração para BE6K-M7-K9 ou hardware virtualizado."),
+  be7kM6: eol13("eol-be7000-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Business Edition 7000M and 7000H M6 Appliances", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/business-edition-7000/business-edition-7000m-m6-7000h-appliances-eol.html", "Anúncio em 30/06/2025, último pedido em 29/09/2025, fim de suporte em 30/09/2030. Migração para BE7M-M7-K9 e BE7H-M7-K9 ou hardware virtualizado."),
+  ce1200: eol13("eol-expressway-ce1200", "End-of-Sale and End-of-Life Announcement for the Cisco Expressway CE1200 Appliance", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/expressway-series/expressway-ce1200-app-eol.html", "Anúncio em 31/07/2023, último pedido em 30/10/2023, fim de suporte em 31/10/2028. Substituído pelo Expressway CE1300 (EXPWY-1300-K9)."),
+  cms1kM6: eol13("eol-cms1000-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 1000 M6", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/meeting-server-1000-m6-eol.html", "Anúncio em 16/06/2025, último pedido em 15/09/2025, fim de suporte em 30/09/2030. Substituto CMS-S-M7-K9 (Meeting Server M7 Small)."),
+  cms2kM6: eol13("eol-cms2000-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 2000 M6", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/meeting-server-2000-m6-eol.html", "Anúncio em 01/10/2025, último pedido em 31/12/2025, fim de suporte em 31/12/2030. Substituto: Meeting Server Medium M8, sem bundle no CCW."),
+  cms2kM5: eol13("eol-cms2000-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 2000 M5", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/eos-eol-notice-c51-2358415.html", "Anúncio em 01/03/2021, último pedido em 30/08/2021, fim de suporte em 31/08/2026."),
+};
 const C = { vendor: "cisco" as const, vendorName: "Cisco" };
 
 const S = {
@@ -88,6 +105,7 @@ export const ciscoFmc = quick(C, {
   status: "validated",
 });
 
+type Row = Parameters<typeof hwl>[0][number];
 export const ciscoContentSecurity = quick(C, {
   id: "cisco-content-security-appliances",
   name: "Cisco Secure Email Gateway e Secure Web Appliance",
@@ -98,15 +116,34 @@ export const ciscoContentSecurity = quick(C, {
   coverageLabel: "Bundle de segurança por appliance",
   tiers: [["ess", "Essentials"], ["adv", "Advantage"], ["prem", "Premier"]],
   features: [["filter", "Antispam, antivírus, filtros de URL e reputação", "*"], ["amp", "Proteção avançada contra malware e sandbox", ["adv", "prem"]], ["dlp", "DLP e criptografia", ["prem"]]],
-  hardware: hwl(
-    (["C190", "C390", "C690", "S190", "S390", "S690", "M190", "M390", "C195", "C395", "C695", "S195", "S395", "S695", "M195", "M395"] as const).map((m) => {
+  hardware: hwl([
+    ...(["C190", "C390", "C690", "S190", "S390", "S690", "M190", "M390", "C195", "C395", "C695", "S195", "S395", "S695", "M195", "M395"] as const).map((m): Row => {
       const kind = m.startsWith("C") ? "Secure Email Gateway" : m.startsWith("S") ? "Secure Web Appliance" : "Email and Web Manager";
       const old = m.endsWith("90");
-      return [m, `${kind} ${m}`, old ? noDates([S.appliances.id], "Geração x90 com fim de venda. Conferir o aviso.") : inLine([S.appliances.id]), old ? `${m.slice(0, 2)}95` : undefined, [`${m}-K9`]];
+      const pre = m.startsWith("C") ? "ESA" : m.startsWith("S") ? "WSA" : "SMA";
+      const web = m.startsWith("S");
+      const lc = old
+        ? life([E.x90.id], { ann: "2019-05-31", eos: "2019-06-12", lr: "2023-09-25", eost: web ? "2024-06-30" : "2025-09-30", note: web ? "A extensão do fim de suporte não vale para S190/S390/S690." : "Fim de suporte estendido pela Cisco (data com asterisco no aviso)." })
+        : web
+          ? life([E.webX95.id], { ann: "2023-12-19", eos: "2024-03-19", lr: "2028-06-14", eost: "2029-03-31" })
+          : life([E.emailX95.id], { ann: "2023-08-01", eos: "2023-10-31", lr: "2028-01-26", eost: "2028-10-31", note: "Sem hardware substituto: a Cisco indica appliance virtual, Secure Email Cloud ou Email Threat Defense." });
+      const next = old ? `${m.slice(0, 2)}95` : web ? `${m.slice(0, 2)}96` : undefined;
+      const succ = next ? to(next, `${pre}-${next}-K9`, "Migração indicada no aviso de fim de venda da Cisco.", "validated") : undefined;
+      return [m, `${kind} ${m}`, lc, succ, [`${m}-K9`, `${pre}-${m}-K9`]];
     }),
-  ),
-  rules: [["Bundle por appliance", "Os bundles de e-mail e web são assinaturas por usuário associadas aos appliances; o hardware tem suporte próprio."]],
-  sources: [S.appliances],
+    ...(["S196", "S396", "S696"] as const).map((m): Row => [
+      m,
+      `Secure Web Appliance ${m}`,
+      life([E.webX96.id], { ann: "2025-12-17", eos: "2026-06-17", lr: "2030-09-12", eost: "2031-06-30", note: "Fim da manutenção de software em 17/06/2027." }),
+      to(`${m.slice(0, 2)}98`, `WSA-${m.slice(0, 2)}98-K9`, "Indicado no aviso EOL15813 como upcoming. Sem data sheet publicado até 13/12/2026.", "validated"),
+      [`WSA-${m}-K9`],
+    ]),
+  ]),
+  rules: [
+    ["Bundle por appliance", "Os bundles de e-mail e web são assinaturas por usuário associadas aos appliances; o hardware tem suporte próprio."],
+    ["Hardware físico em fim de vida", "As gerações x90 e x95 saíram de venda. Para e-mail não há hardware novo: a Cisco indica appliance virtual ou nuvem. Para web, a série x96 também saiu de venda em 17/06/2026."],
+  ],
+  sources: [S.appliances, E.x90, E.emailX95, E.webX95, E.webX96],
 });
 
 export const ciscoSna = quick(C, {
@@ -203,7 +240,6 @@ export const ciscoTelepresence = quick(C, {
 });
 
 const COLLAB = [S.collab.id];
-const OLD_INFRA = noDates(COLLAB, "Plataforma de geração anterior. Conferir o aviso de fim de vida.");
 export const ciscoCollabInfra = quick(C, {
   id: "cisco-collab-infra",
   name: "Cisco Collaboration on-premises (CUCM, Expressway, Meeting Server)",
@@ -216,21 +252,22 @@ export const ciscoCollabInfra = quick(C, {
   tiers: [["flex", "Flex on-premises (CUCM, Expressway, Meeting Server)"]],
   features: [["call-control", "Controle de chamadas, voicemail e presença (CUCM, Unity, IM&P)", "*"], ["edge", "Acesso remoto e B2B por Expressway", "*"], ["meetings", "Reuniões on-premises com Meeting Server", "*"]],
   hardware: hwl([
-    ["BE6000-M5", "Business Edition 6000 M5", OLD_INFRA, "BE6000-M6", ["BE6M-M5-K9", "BE6H-M5-K9"]],
-    ["BE7000-M5", "Business Edition 7000 M5", OLD_INFRA, "BE7000-M6", ["BE7M-M5-K9", "BE7H-M5-K9"]],
-    ["BE6000-M6", "Business Edition 6000 M6", noDates(COLLAB), undefined, ["BE6M-M6-K9", "BE6H-M6-K9"]],
-    ["BE7000-M6", "Business Edition 7000 M6", noDates(COLLAB), undefined, ["BE7M-M6-K9", "BE7H-M6-K9"]],
-    ["EXPWY-CE1200", "Expressway CE1200 (appliance)", noDates(COLLAB), undefined, ["EXPWY-CE1200-K9"]],
-    ["CMS1000", "Meeting Server 1000", OLD_INFRA, undefined, ["CMS1000-M5-K9", "CMS1000-K9"]],
-    ["CMS2000", "Meeting Server 2000", OLD_INFRA, undefined, ["CMS2000-K9"]],
-    ["MCU5300", "TelePresence MCU 5300", OLD_INFRA, "CMS1000", ["CTI-5310-MCU-K9", "CTI-5320-MCU-K9"]],
-    ["TPS-7010", "TelePresence Server 7010", OLD_INFRA, "CMS1000", ["CTI-7010-TPSRV-K9"]],
+    ["BE6000-M5", "Business Edition 6000 M5", life([E.be6kM5.id], { ann: "2022-12-01", eos: "2023-03-02", eost: "2028-02-29", note: "O BE6H-M5 não tem substituto direto: o aviso indica um BE7M-M6 ou um par de BE6K-M6." }), to("BE6000-M6", "BE6K-M6-K9", "Migração indicada no aviso para o BE6M-M5-K9.", "validated"), ["BE6M-M5-K9", "BE6H-M5-K9"]],
+    ["BE7000-M5", "Business Edition 7000 M5", life([E.be7kM5.id], { ann: "2022-12-01", eos: "2023-03-02", eost: "2028-02-29" }), to("BE7000-M6", "BE7M-M6-K9", "Migração indicada no aviso (BE7H-M5 migra para BE7H-M6).", "validated"), ["BE7M-M5-K9", "BE7H-M5-K9"]],
+    ["BE6000-M6", "Business Edition 6000 M6", life([E.be6kM6.id], { ann: "2025-06-30", eos: "2025-09-29", eost: "2030-09-30" }), to("BE6000-M7", "BE6K-M7-K9", "Migração indicada no aviso, ou hardware virtualizado.", "validated"), ["BE6M-M6-K9", "BE6H-M6-K9"]],
+    ["BE7000-M6", "Business Edition 7000 M6", life([E.be7kM6.id], { ann: "2025-06-30", eos: "2025-09-29", eost: "2030-09-30" }), to("BE7000-M7", "BE7M-M7-K9", "Migração indicada no aviso (BE7H-M6 migra para BE7H-M7), ou hardware virtualizado.", "validated"), ["BE7M-M6-K9", "BE7H-M6-K9"]],
+    ["EXPWY-CE1200", "Expressway CE1200 (appliance)", life([E.ce1200.id], { ann: "2023-07-31", eos: "2023-10-30", eost: "2028-10-31" }), to("EXPWY-CE1300", "EXPWY-1300-K9", "Substituto indicado no aviso de fim de venda.", "validated"), ["EXPWY-CE1200-K9"]],
+    ["CMS1000", "Meeting Server 1000", noDates([E.cms1kM6.id, ...COLLAB], "Datas dependem da geração. M4: suporte até 29/02/2024. M6: último pedido em 15/09/2025 e suporte até 30/09/2030. Para o M5 não foi encontrado aviso."), to("CMS-M7-SMALL", "CMS-S-M7-K9", "Substituto indicado no aviso do CMS 1000 M6.", "validated"), ["CMS1000-M5-K9", "CMS1000-K9"]],
+    ["CMS2000", "Meeting Server 2000", noDates([E.cms2kM5.id, E.cms2kM6.id, ...COLLAB], "Datas dependem da geração. M5: suporte até 31/08/2026 (encerrado). M6: último pedido em 31/12/2025 e suporte até 31/12/2030. Substituto do M6: Meeting Server Medium M8."), undefined, ["CMS2000-K9"]],
+    ["MCU5300", "TelePresence MCU 5300", noDates(COLLAB, "Listado como obsoleto no site da Cisco. O texto do aviso de fim de venda não foi encontrado; a Cisco indica a versão mais recente do Meeting Server."), "CMS1000", ["CTI-5310-MCU-K9", "CTI-5320-MCU-K9"]],
+    ["TPS-7010", "TelePresence Server 7010", noDates(COLLAB, "Listado como obsoleto no site da Cisco. O texto do aviso de fim de venda não foi encontrado; a Cisco indica a versão mais recente do Meeting Server."), "CMS1000", ["CTI-7010-TPSRV-K9"]],
   ]),
   rules: [
     ["Licenças pelo Flex on-premises", "CUCM, Expressway e Meeting Server usam licenças Flex (Smart Licensing). Contar usuários ativos antes de renovar."],
     ["MCU e TelePresence Server", "MCU 5300 e TelePresence Server já saíram de linha. O caminho é Meeting Server ou reuniões Webex."],
+    ["Appliances M5 e M6 fora de venda", "BE6000 e BE7000 M5 saíram de venda em 02/03/2023 e os M6 em 29/09/2025. Expressway CE1200 saiu em 30/10/2023 (substituto CE1300)."],
   ],
-  sources: [S.collab],
+  sources: [S.collab, E.be6kM5, E.be7kM5, E.be6kM6, E.be7kM6, E.ce1200, E.cms1kM6, E.cms2kM5, E.cms2kM6],
 });
 
 /* ======================= Data Center ======================= */

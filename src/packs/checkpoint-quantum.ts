@@ -9,7 +9,7 @@ const sources: Source[] = [
     title: "Support Life Cycle Policy (Latest Announcements)",
     publisher: "Check Point Software",
     url: "https://www.checkpoint.com/support-services/support-life-cycle-policy/",
-    accessedAt: ACCESSED,
+    accessedAt: "2026-12-13",
     official: true,
     note: "Datas publicadas só com mês e ano. O pacote usa o primeiro dia do mês.",
   },
@@ -56,7 +56,8 @@ const eol = (eos: string, eost: string, note?: string): Lifecycle => ({
   note: note ?? "Datas publicadas com mês e ano. Dia ajustado para o primeiro do mês.",
 });
 const ACTIVE: Lifecycle = { sourceIds: ["cp-lifecycle"], status: "validated", note: "Sem fim de venda publicado na política de ciclo de vida (dez/2026)." };
-const UNKNOWN: Lifecycle = { sourceIds: ["cp-lifecycle"], status: "draft", note: "Linha Spark sem data na página consultada. Conferir no Support Center." };
+const UNKNOWN: Lifecycle = { sourceIds: ["cp-lifecycle"], status: "draft", note: "Linha Spark: a seção Appliances Support da política de ciclo de vida não pôde ser lida literalmente em 13/12/2026. Conferir as datas no Support Center." };
+const NOTIF_JAN26 = "Aviso publicado em jan/2026. Datas publicadas com mês e ano; dia ajustado para o primeiro do mês.";
 const to = (model: string, note?: string): Successor => ({ model, sku: `CPAP-SG${model}-SNBT`, note: note ?? "Sucessor recomendado pela Check Point. Validar desempenho e portas.", status: "validated" });
 
 const LIST: [string, string, Lifecycle, Successor[]?][] = [
@@ -71,18 +72,17 @@ const LIST: [string, string, Lifecycle, Successor[]?][] = [
   ["16200", "Quantum 16200", eol("2026-10", "2031-10"), [to("19200")]],
   ["16600", "Quantum 16600 HyperScale", eol("2026-10", "2031-10"), [to("19100")]],
   ["26000", "Quantum 26000", eol("2026-10", "2031-10"), [to("19200", "Sucessor como publicado pela Check Point (19200). Para data center, avaliar também a linha 29000.")]],
-  // Sem anúncio
-  ["6700", "Quantum 6700", ACTIVE],
-  ["6900", "Quantum 6900", ACTIVE],
-  ["7000", "Quantum 7000", ACTIVE],
-  ["28000", "Quantum 28000", ACTIVE],
+  ["6700", "Quantum 6700", eol("2026-10", "2031-10", NOTIF_JAN26), [to("9400")]],
+  ["6900", "Quantum 6900", eol("2026-10", "2031-10", NOTIF_JAN26), [to("9700")]],
+  ["7000", "Quantum 7000", eol("2026-10", "2031-10", NOTIF_JAN26), [to("9800")]],
+  ["28000", "Quantum 28000", eol("2026-10", "2031-10", NOTIF_JAN26), [to("29100")]],
   // Fora de suporte ou perto
   ["16000", "16000 Appliance", eol("2022-03", "2027-03"), [to("19100")]],
   ["6800", "6800 Appliance", eol("2020-12", "2025-12"), [to("9800")]],
   ["3100", "3100 Appliance", eol("2020-12", "2025-12"), [to("3920", "A Check Point indicou o 3600, que também já tem fim de venda. Sugestão do pacote: 3920.")]],
   ["3200", "3200 Appliance", eol("2020-12", "2025-12"), [to("3950", "A Check Point indicou o 3800, que também já tem fim de venda. Sugestão do pacote: 3950.")]],
-  ["23500", "23500 Appliance", eol("2020-12", "2025-12", "Linha 23000: last time buy em dez/2020 e fim de suporte em dez/2025 (sk96246)."), [to("29100", "Sugestão do pacote para data center.")]],
-  ["23800", "23800 Appliance", eol("2020-12", "2025-12", "Linha 23000: last time buy em dez/2020 e fim de suporte em dez/2025 (sk96246)."), [to("29200", "Sugestão do pacote para data center.")]],
+  ["23500", "23500 Appliance", eol("2020-12", "2025-12", "Linha 23000: last time buy em dez/2020 e fim de suporte em dez/2025 (sk96246)."), [to("19200")]],
+  ["23800", "23800 Appliance", eol("2020-12", "2025-12", "Linha 23000: last time buy em dez/2020 e fim de suporte em dez/2025 (sk96246)."), [to("29100")]],
   // Quantum Spark (SMB)
   ...(["1530", "1550", "1570", "1590", "1600", "1800", "1900", "2000"].map((m) => [m, `Quantum Spark ${m}`, UNKNOWN] as [string, string, Lifecycle])),
 ];
