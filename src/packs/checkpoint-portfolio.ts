@@ -1,5 +1,5 @@
 import type { Source } from "@/domain/types";
-import { defineFamily, feat, hw, inLine, noDates, tier, to } from "./kit";
+import { defineFamily, feat, hw, inLine, life, noDates, tier, to } from "./kit";
 
 const ref = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Check Point", url, official: true, note });
 
@@ -9,7 +9,7 @@ const S = {
   sase: ref("cp-harmony-sase", "Check Point Harmony SASE", "https://www.checkpoint.com/harmony/sase/", "Acesso seguro à internet e a aplicações privadas, por usuário."),
   smart1: ref("cp-smart1", "Check Point Smart-1 Management", "https://www.checkpoint.com/quantum/smart-1-security-management/", "Appliances de gerência e Smart-1 Cloud, por gateway gerenciado."),
   cloudguard: ref("cp-cloudguard-network", "Check Point CloudGuard Network Security", "https://www.checkpoint.com/cloudguard/network-security/", "Gateways virtuais em nuvem pública e privada, por vCore."),
-  support: ref("cp-support-lifecycle", "Check Point Support Life Cycle Policy", "https://www.checkpoint.com/support-services/support-life-cycle-policy/"),
+  support: { ...ref("cp-support-lifecycle", "Check Point Support Life Cycle Policy", "https://www.checkpoint.com/support-services/support-life-cycle-policy/", "Tabela SMART-1 Appliances: datas só com mês e ano; o pacote usa o primeiro dia do mês. Em 14/12/2026 só as linhas 600-S, 600-M e 700/7000 foram lidas literalmente."), accessedAt: "2026-12-14" },
 };
 
 const V = { vendor: "checkpoint" as const, vendorName: "Check Point" };
@@ -74,7 +74,9 @@ export const checkpointHarmonySase = defineFamily({
   notes: [DRAFT_NOTE, "Nomes dos níveis a confirmar no guia de pedidos vigente."],
 });
 
-const MGMT_NOW = inLine([S.smart1.id]);
+/* Linhas lidas literalmente na tabela SMART-1 Appliances em 14/12/2026 (mês e ano; dia ajustado para o primeiro do mês). */
+const SM1_ACTIVE = life([S.support.id], { note: "Status Active, disponível desde mai/2025, sem fim de venda publicado (dez/2026).", status: "validated" });
+const SM1_PARTIAL = (note: string) => noDates([S.support.id], note);
 export const checkpointSmart1 = defineFamily({
   ...V,
   id: "checkpoint-smart1",
@@ -90,11 +92,16 @@ export const checkpointSmart1 = defineFamily({
     feat("smartevent", "SmartEvent (correlação de eventos)", ["mgmt-log"], [S.smart1.id]),
   ],
   hardware: [
-    hw("SMART-1-600-S", "Smart-1 600-S", MGMT_NOW, { skus: ["SMART-1-600-S", "SMART-1 600-S"] }),
-    hw("SMART-1-600-M", "Smart-1 600-M", MGMT_NOW, { skus: ["SMART-1-600-M", "SMART-1 600-M"] }),
-    hw("SMART-1-6000-L", "Smart-1 6000-L", MGMT_NOW, { skus: ["SMART-1-6000-L", "SMART-1 6000-L"] }),
-    hw("SMART-1-6000-XL", "Smart-1 6000-XL", MGMT_NOW, { skus: ["SMART-1-6000-XL", "SMART-1 6000-XL"] }),
-    hw("SMART-1-5050", "Smart-1 5050 (geração anterior)", noDates([S.support.id]), { skus: ["SMART-1-5050", "SMART-1 5050"], successors: [to("SMART-1-6000-L")] }),
+    hw("SMART-1-600-S", "Smart-1 600-S", life([S.support.id], { eos: "2026-07-01", eost: "2032-01-01", note: "Fim de venda em jul/2026 e fim de suporte em jan/2032 (fim do suporte de engenharia em jan/2030). Datas com mês e ano; dia ajustado para o primeiro do mês." }), { skus: ["SMART-1-600-S", "SMART-1 600-S"], successors: [to("SMART-1-700-S", "SMART-1-700-S", "Sucessor indicado na política de ciclo de vida da Check Point.", "validated")] }),
+    hw("SMART-1-600-M", "Smart-1 600-M", life([S.support.id], { eos: "2025-09-01", eost: "2032-01-01", note: "Fim de venda em set/2025 e fim de suporte em jan/2032 (fim do suporte de engenharia em jan/2030). Datas com mês e ano; dia ajustado para o primeiro do mês." }), { skus: ["SMART-1-600-M", "SMART-1 600-M"], successors: [to("SMART-1-700-M", "SMART-1-700-M", "Sucessor indicado na política de ciclo de vida da Check Point.", "validated")] }),
+    hw("SMART-1-6000-L", "Smart-1 6000-L", SM1_PARTIAL("A política marca o 6000-L como \"Successor Product Available\" (disponível desde mar/2021), mas as datas de fim de venda e de suporte não foram lidas literalmente em 14/12/2026. Conferir a tabela SMART-1 Appliances."), { skus: ["SMART-1-6000-L", "SMART-1 6000-L"], successors: [to("SMART-1-7000-L")] }),
+    hw("SMART-1-6000-XL", "Smart-1 6000-XL", SM1_PARTIAL("A linha do 6000-XL na tabela SMART-1 Appliances não foi lida literalmente em 14/12/2026. Há indício de fim de venda: conferir antes de cotar renovação longa."), { skus: ["SMART-1-6000-XL", "SMART-1 6000-XL"], successors: [to("SMART-1-7000-XL")] }),
+    hw("SMART-1-5050", "Smart-1 5050 (geração anterior)", SM1_PARTIAL("A linha do 5050 na tabela SMART-1 Appliances não foi lida literalmente em 14/12/2026. Conferir as datas na política de ciclo de vida."), { skus: ["SMART-1-5050", "SMART-1 5050"], successors: [to("SMART-1-6000-L")] }),
+    hw("SMART-1-700-S", "Smart-1 700-S", SM1_ACTIVE, { skus: ["SMART-1-700-S", "SMART-1 700-S"] }),
+    hw("SMART-1-700-M", "Smart-1 700-M", SM1_ACTIVE, { skus: ["SMART-1-700-M", "SMART-1 700-M"] }),
+    hw("SMART-1-7000-L", "Smart-1 7000-L", SM1_ACTIVE, { skus: ["SMART-1-7000-L", "SMART-1 7000-L"] }),
+    hw("SMART-1-7000-XL", "Smart-1 7000-XL", SM1_ACTIVE, { skus: ["SMART-1-7000-XL", "SMART-1 7000-XL"] }),
+    hw("SMART-1-7000-UL", "Smart-1 7000-UL", SM1_ACTIVE, { skus: ["SMART-1-7000-UL", "SMART-1 7000-UL"] }),
   ],
   rules: [{ id: "SM1-01", name: "Gateways gerenciados", description: "A licença de gerência define quantos gateways o servidor gerencia. Smart-1 Cloud é a alternativa em SaaS.", sourceIds: [S.smart1.id] }],
   sources: [S.smart1, S.support],

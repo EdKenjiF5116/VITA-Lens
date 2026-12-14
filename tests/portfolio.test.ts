@@ -307,3 +307,53 @@ describe("rotina de catálogo de 13/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-13");
   });
 });
+
+describe("rotina de catálogo de 14/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)!.hardware.find((x) => x.model === m);
+    expect(h, `${familyId} ${m}`).toBeDefined();
+    return h!;
+  };
+
+  it("Cisco: appliances DN3 do Catalyst Center saem de venda em 31/12/2026 e migram para DN4", () => {
+    for (const [m, s] of [["DN3-HW-APL", "DN4-HW-APL"], ["DN3-HW-APL-L", "DN4-HW-APL-L"], ["DN3-HW-APL-XL", "DN4-HW-APL-XL"]]) {
+      const h = model("cisco-catalyst-center", m);
+      expect(h.lifecycle, m).toMatchObject({ announcedAt: "2026-07-02", endOfSaleAt: "2026-12-31", lastRenewalAt: "2031-03-28", endOfSupportAt: "2031-12-31", status: "validated" });
+      expect(h.successors![0], m).toMatchObject({ model: s, status: "validated" });
+      model("cisco-catalyst-center", s);
+    }
+    expect(model("cisco-catalyst-center", "DN2-HW-APL").lifecycle).toMatchObject({ endOfSaleAt: "2024-03-30", endOfSupportAt: "2029-03-31" });
+  });
+
+  it("Cisco: APIC M4/L4 e Nexus Dashboard L4 fora de venda, com migração para G5", () => {
+    const m4 = model("cisco-dc-controllers", "APIC-M4");
+    expect(m4.lifecycle).toMatchObject({ endOfSaleAt: "2026-06-18", endOfSupportAt: "2031-06-30" });
+    expect(m4.successors![0]).toMatchObject({ model: "APIC-SERVER-G5", status: "validated" });
+    expect(model("cisco-dc-controllers", "ND-NODE-L4").successors![0].model).toBe("ND-NODE-G5S");
+    expect(model("cisco-dc-controllers", "APIC-M3").lifecycle?.endOfSupportAt).toBe("2028-10-31");
+    expect(model("cisco-dc-controllers", "SE-NODE-G2").successors![0]).toMatchObject({ model: "ND-NODE-L4", status: "validated" });
+  });
+
+  it("Cisco: MDS 16G com datas oficiais; 9396S migra para 9396T", () => {
+    expect(model("cisco-mds", "MDS-9148S").lifecycle).toMatchObject({ endOfSaleAt: "2023-08-15", endOfSupportAt: "2028-08-31" });
+    expect(model("cisco-mds", "MDS-9250I").successors![0]).toMatchObject({ model: "MDS-9220I", status: "validated" });
+    const s = model("cisco-mds", "MDS-9396S");
+    expect(s.lifecycle?.endOfSupportAt).toBe("2027-06-30");
+    expect(s.successors![0]).toMatchObject({ model: "MDS-9396T", sku: "DS-C9396T-48EK9", status: "validated" });
+  });
+
+  it("Cisco: IE 2000, IE 4000 e IR829 com avisos e substitutos oficiais", () => {
+    expect(model("cisco-industrial-iot", "IE-2000").successors![0]).toMatchObject({ model: "IE-3100", status: "validated" });
+    expect(model("cisco-industrial-iot", "IE-4000").successors![0]).toMatchObject({ sku: "IE-3505-8T3S-E", status: "validated" });
+    expect(model("cisco-industrial-iot", "IE-4000").lifecycle?.endOfSupportAt).toBe("2029-07-31");
+    expect(model("cisco-industrial-iot", "IR829").lifecycle?.endOfSupportAt).toBe("2028-02-29");
+    expect(model("cisco-industrial-iot", "IR829GW-LTE-GA").lifecycle?.endOfSupportAt).toBe("2026-07-31");
+  });
+
+  it("Check Point: Smart-1 600-S e 600-M fora de venda, com sucessores 700-S e 700-M", () => {
+    expect(model("checkpoint-smart1", "SMART-1-600-S").lifecycle).toMatchObject({ endOfSaleAt: "2026-07-01", endOfSupportAt: "2032-01-01", status: "validated" });
+    expect(model("checkpoint-smart1", "SMART-1-600-M").successors![0]).toMatchObject({ model: "SMART-1-700-M", status: "validated" });
+    expect(model("checkpoint-smart1", "SMART-1-7000-UL").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("checkpoint-smart1", "SMART-1-6000-L").lifecycle?.status).toBe("draft");
+  });
+});

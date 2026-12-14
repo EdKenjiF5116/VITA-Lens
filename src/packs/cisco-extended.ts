@@ -24,6 +24,22 @@ const E = {
   cms2kM6: eol13("eol-cms2000-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 2000 M6", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/meeting-server-2000-m6-eol.html", "Anúncio em 01/10/2025, último pedido em 31/12/2025, fim de suporte em 31/12/2030. Substituto: Meeting Server Medium M8, sem bundle no CCW."),
   cms2kM5: eol13("eol-cms2000-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 2000 M5", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/eos-eol-notice-c51-2358415.html", "Anúncio em 01/03/2021, último pedido em 30/08/2021, fim de suporte em 31/08/2026."),
 };
+/* Avisos conferidos em cisco.com na rotina de catálogo de 14/12/2026. */
+const R14 = "2026-12-14";
+const eol14 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R14, official: true, note });
+const E14 = {
+  dn2: eol14("eol-catc-dn2", "End-of-Sale and End-of-Life Announcement for the Cisco DNA Center Second Generation Appliance (EOL15177, emendado)", "https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/dna-center/dna-center-gen-appliance-eol.html", "Anúncio em 30/09/2023, último pedido em 30/03/2024, última renovação em 25/06/2028, fim de suporte em 31/03/2029. DN2-HW-APL, -L e -XL migram para DN3-HW-APL, -L e -XL."),
+  dn3: eol14("eol-catc-dn3", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst Center Third Generation Appliance (EOL15828)", "https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/dna-center/catalyst-center-3gen-appliance-eol.html", "Anúncio em 02/07/2026, último pedido em 31/12/2026, última entrega em 31/03/2027, última renovação em 28/03/2031, fim de suporte em 31/12/2031. Migração para DN4-HW-APL, DN4-HW-APL-L e DN4-HW-APL-XL."),
+  apic3: eol14("eol-apic-m3-l3", "End-of-Sale and End-of-Life Announcement for the Cisco APIC-M3, APIC-L3 and SE-NODE-G2 (EOL15070, emendado)", "https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/application-policy-infrastructure-controller-apic/apic-m3-l3-se-node-g2-eol.html", "Anúncio em 01/05/2023, último pedido em 30/10/2023, última renovação em 25/01/2028, fim de suporte em 31/10/2028. APIC-M3 vai para APIC-M4, APIC-L3 para APIC-L4 e SE-NODE-G2 para ND-NODE-L4."),
+  apicM6: eol14("eol-nd-apic-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Nexus Dashboard and APIC M6 Appliances (EOL15814, emendado)", "https://www.cisco.com/c/en/us/products/collateral/data-center-analytics/nexus-dashboard/nexus-dashboard-apic-m6-appliances-eol.html", "Anúncio em 18/12/2025, último pedido em 18/06/2026, última renovação em 13/09/2030, fim de suporte em 30/06/2031. APIC-M4 e APIC-L4 migram para APIC-SERVER-G5; ND-NODE-L4 para ND-NODE-G5S."),
+  mds9148s: eol14("eol-mds-9148s", "End-of-Sale and End-of-Life Announcement for the Cisco MDS 9148S 16G Multilayer Fabric Switch (EOL14731, emendado)", "https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9100-series-multilayer-fabric-switches/mds-9148s-16g-multilayer-switch-eol.html", "Anúncio em 15/11/2022, último pedido em 15/08/2023, última renovação em 10/11/2027, fim de suporte em 31/08/2028. Migração para DS-C9148V (por exemplo DS-C9148S-48PK9 para DS-C9148V-48PETK9)."),
+  mds9396s: eol14("eol-mds-9396s", "End-of-Sale and End-of-Life Announcement for the Cisco MDS 9396S 16G Multilayer Fabric Switch (EOL14577, emendado)", "https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9000-series-multilayer-switches/mds-9396s-16g-multilayer-fabric-switch-eol.html", "Anúncio em 10/12/2021, último pedido em 10/06/2022, última renovação em 05/09/2026, fim de suporte em 30/06/2027. Substitutos da série DS-C9396T (32G); DS-C9396S-96EK9 e DS-C9396S-96IK9 sem substituto."),
+  mds9250i: eol14("eol-mds-9250i", "End-of-Sale and End-of-Life Announcement for the Cisco MDS 9250i Multiservice Fabric Switch (EOL15093, emendado)", "https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9100-series-multilayer-fabric-switches/mds-9250i-fabric-switch-eol.pdf", "Anúncio em 20/06/2023, último pedido em 19/12/2023, última renovação em 15/03/2028, fim de suporte em 31/12/2028. Migração para o MDS 9220i."),
+  ie4000: eol14("eol-ie4000", "End-of-Sale and End-of-Life Announcement for the Cisco Industrial Ethernet 4000 Series Switches (EOL15265, emendado)", "https://cisco.com/c/en/us/products/switches/industrial-ethernet-4000-series-switches/industrial-ethernet-4000-series-switches-eol.html", "Anúncio em 26/01/2024, último pedido em 26/07/2024, última renovação em 21/10/2028, fim de suporte em 31/07/2029. IE-4000-8GT4G-E e IE-4000-16GT4G-E migram para IE-3505-8T3S-E."),
+  ie2000: eol14("eol-ie2000", "End-of-Sale and End-of-Life Announcement for the Cisco Industrial Ethernet 2000, 2000U and 2000-IP67-PoE Series Switches (EOL15266, emendado)", "https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-2000-series-switches/ind-ethernet-2000-2000u-ip67-poe-ser-switch-eol.html", "Anúncio em 26/01/2024, último pedido em 26/07/2024, última renovação em 21/10/2028, fim de suporte em 31/07/2029. IE-2000-8TC-G-E vai para IE-3100-8T2C-E e IE-2000-16TC-G-E para IE-3100-18T2C-E."),
+  ir829: eol14("eol-ir829", "End-of-Sale and End-of-Life Announcement for the Cisco 829 Industrial Integrated Services Routers (EOL14833)", "https://cisco.com/c/en/us/products/collateral/routers/829-industrial-router/829-industrial-integrated-services-routers.html", "Anúncio em 31/08/2022, último pedido em 01/03/2023, última renovação em 27/05/2027, fim de suporte em 29/02/2028. IR829-2LTE-EA-BK9 migra para IR1831-K9, IR1833-K9 ou IR1835-K9 (com WP-WIFI6-B)."),
+  ir829ga: eol14("eol-ir829gw-lte-ga", "End-of-Sale and End-of-Life Announcement for the Cisco IR829GW-LTE-GA-*K9 SKUs Only (EOL13745)", "https://www.cisco.com/c/en/us/products/collateral/routers/829-industrial-router/eos-eol-notice-c51-744742.html", "Anúncio em 11/01/2021, último pedido em 12/07/2021, última renovação em 07/10/2025, fim de suporte em 31/07/2026. Substitutos IR829B-LTE-LA-ZK9 (sem PoE) e IR829M-LTE-LA-ZK9 (com PoE)."),
+};
 const C = { vendor: "cisco" as const, vendorName: "Cisco" };
 
 const S = {
@@ -344,7 +360,10 @@ export const ciscoHyperflex = quick(C, {
   status: "validated",
 });
 
-const DC_OLD = noDates([S.aci.id], "Geração anterior. Conferir o aviso de fim de vida.");
+const APIC3 = life([E14.apic3.id], { ann: "2023-05-01", eos: "2023-10-30", lr: "2028-01-25", eost: "2028-10-31", note: "Aviso EOL15070. Fim das correções de vulnerabilidade em 31/10/2028." });
+const APIC_M6 = life([E14.apicM6.id], { ann: "2025-12-18", eos: "2026-06-18", lr: "2030-09-13", eost: "2031-06-30", note: "Aviso EOL15814 (appliances M6). Última entrega em 16/09/2026." });
+const G5 = inLine([E14.apicM6.id], "Modelo de migração indicado no aviso EOL15814 (dez/2025). Sem anúncio de fim de venda conhecido (dez/2026).");
+const dcTo = (model: string, sku: string, eol: string) => to(model, sku, `Migração indicada no aviso ${eol}.`, "validated");
 export const ciscoDcControllers = quick(C, {
   id: "cisco-dc-controllers",
   name: "Cisco APIC e Nexus Dashboard",
@@ -356,15 +375,20 @@ export const ciscoDcControllers = quick(C, {
   tiers: [["hw", "Appliance com suporte"]],
   features: [["controller", "Controle da fabric ACI e serviços do Nexus Dashboard (Insights, Orchestrator, Fabric Controller)", "*"]],
   hardware: hwl([
-    ["APIC-M3", "APIC M3 (médio)", DC_OLD, "APIC-M4", ["APIC-M3", "APIC-SERVER-M3"]],
-    ["APIC-L3", "APIC L3 (grande)", DC_OLD, "APIC-L4", ["APIC-L3", "APIC-SERVER-L3"]],
-    ["APIC-M4", "APIC M4 (médio)", inLine([S.aci.id]), undefined, ["APIC-M4", "APIC-SERVER-M4"]],
-    ["APIC-L4", "APIC L4 (grande)", inLine([S.aci.id]), undefined, ["APIC-L4", "APIC-SERVER-L4"]],
-    ["ND-NODE-L4", "Nexus Dashboard (nó físico)", inLine([S.aci.id]), undefined, ["ND-NODE-L4", "ND-CLUSTERL4"]],
-    ["SE-NODE-G2", "Nexus Dashboard (nó SE-NODE-G2)", DC_OLD, "ND-NODE-L4", ["SE-NODE-G2", "SE-CL-L3"]],
+    ["APIC-M3", "APIC M3 (médio)", APIC3, dcTo("APIC-M4", "APIC-M4", "EOL15070"), ["APIC-M3", "APIC-SERVER-M3"]],
+    ["APIC-L3", "APIC L3 (grande)", APIC3, dcTo("APIC-L4", "APIC-L4", "EOL15070"), ["APIC-L3", "APIC-SERVER-L3"]],
+    ["APIC-M4", "APIC M4 (médio)", APIC_M6, dcTo("APIC-SERVER-G5", "APIC-SERVER-G5", "EOL15814"), ["APIC-M4", "APIC-SERVER-M4"]],
+    ["APIC-L4", "APIC L4 (grande)", APIC_M6, dcTo("APIC-SERVER-G5", "APIC-SERVER-G5", "EOL15814"), ["APIC-L4", "APIC-SERVER-L4"]],
+    ["ND-NODE-L4", "Nexus Dashboard (nó físico)", APIC_M6, dcTo("ND-NODE-G5S", "ND-NODE-G5S", "EOL15814"), ["ND-NODE-L4", "ND-CLUSTERL4", "ND-CLUSTER-L4"]],
+    ["SE-NODE-G2", "Nexus Dashboard (nó SE-NODE-G2)", APIC3, dcTo("ND-NODE-L4", "ND-NODE-L4", "EOL15070"), ["SE-NODE-G2", "SE-CL-L3"]],
+    ["APIC-SERVER-G5", "APIC 5ª geração", G5, undefined, ["APIC-SERVER-G5", "APIC-CLUSTERG5"]],
+    ["ND-NODE-G5S", "Nexus Dashboard (nó físico G5S, base M8)", G5, undefined, ["ND-NODE-G5S", "ND-CLUSTERG5S"]],
   ]),
-  rules: [["Cluster de controladores", "APIC trabalha em cluster de 3 ou mais nós; Nexus Dashboard físico em cluster de 3 nós."]],
-  sources: [S.aci],
+  rules: [
+    ["Cluster de controladores", "APIC trabalha em cluster de 3 ou mais nós; Nexus Dashboard físico em cluster de 3 nós."],
+    ["Appliances M6 fora de venda", "APIC-M4, APIC-L4 e ND-NODE-L4 saíram de venda em 18/06/2026 (aviso EOL15814). Novos clusters vão para APIC-SERVER-G5 e ND-NODE-G5S."],
+  ],
+  sources: [S.aci, E14.apic3, E14.apicM6],
 });
 
 export const ciscoMds = quick(C, {
@@ -378,9 +402,9 @@ export const ciscoMds = quick(C, {
   tiers: [["std", "Licença padrão"], ["ent", "Enterprise Package"], ["adv", "SAN Analytics / NDFC SAN Advanced"]],
   features: [["fc", "Fibre Channel, zoning e VSAN", "*"], ["ent", "Segurança e QoS avançados (Enterprise Package)", ["ent", "adv"]], ["analytics", "SAN Insights e telemetria", ["adv"]]],
   hardware: hwl([
-    ["MDS-9148S", "MDS 9148S (16G)", noDates([S.mds.id], "Geração 16G. Conferir o aviso de fim de vida."), "MDS-9148V", ["DS-C9148S-12PK9", "DS-C9148S-48PK9"]],
-    ["MDS-9250I", "MDS 9250i (multiprotocolo)", noDates([S.mds.id], "Conferir o aviso de fim de vida."), "MDS-9220I", ["DS-C9250I-K9"]],
-    ["MDS-9396S", "MDS 9396S (16G)", noDates([S.mds.id], "Geração 16G. Conferir o aviso de fim de vida."), "MDS-9396V", ["DS-C9396S-48EK9", "DS-C9396S-96EK9"]],
+    ["MDS-9148S", "MDS 9148S (16G)", life([E14.mds9148s.id], { ann: "2022-11-15", eos: "2023-08-15", lr: "2027-11-10", eost: "2028-08-31", note: "Aviso EOL14731." }), to("MDS-9148V", "DS-C9148V-48PETK9", "Migração indicada no aviso EOL14731 (DS-C9148S-48PK9 para DS-C9148V-48PETK9; DS-C9148S-12PK9 para DS-C9148V-24EK9).", "validated"), ["DS-C9148S-12PK9", "DS-C9148S-48PK9"]],
+    ["MDS-9250I", "MDS 9250i (multiprotocolo)", life([E14.mds9250i.id], { ann: "2023-06-20", eos: "2023-12-19", lr: "2028-03-15", eost: "2028-12-31", note: "Aviso EOL15093." }), to("MDS-9220I", "DS-C9220I-K9", "Migração indicada no aviso EOL15093 (MDS 9220i).", "validated"), ["DS-C9250I-K9"]],
+    ["MDS-9396S", "MDS 9396S (16G)", life([E14.mds9396s.id], { ann: "2021-12-10", eos: "2022-06-10", lr: "2026-09-05", eost: "2027-06-30", note: "Aviso EOL14577. A última renovação de contrato já passou." }), to("MDS-9396T", "DS-C9396T-48EK9", "Substituto indicado no aviso EOL14577 (DS-C9396S-48EK9 para DS-C9396T-48EK9). O DS-C9396S-96EK9 não tem substituto no aviso.", "validated"), ["DS-C9396S-48EK9", "DS-C9396S-96EK9"]],
     ["MDS-9132T", "MDS 9132T (32G)", inLine([S.mds.id]), undefined, ["DS-C9132T-8PMESK9", "DS-C9132T-MEK9"]],
     ["MDS-9148T", "MDS 9148T (32G)", inLine([S.mds.id]), undefined, ["DS-C9148T-24PETK9", "DS-C9148T-48PETK9"]],
     ["MDS-9396T", "MDS 9396T (32G)", inLine([S.mds.id]), undefined, ["DS-C9396T-48EK9", "DS-C9396T-96EK9"]],
@@ -396,11 +420,15 @@ export const ciscoMds = quick(C, {
     return m ? { vendor: "cisco", familyId: "cisco-mds", sku, category: "HARDWARE", kind: "hardware", model: `MDS-${m[1]}`, description: `MDS ${m[1]}`, status: "draft", sourceIds: [S.mds.id] } : null;
   },
   rules: [["Licenças de porta", "Modelos com 'PK9'/'PEK9' trazem portas ativas parciais; portas adicionais são licenças de porta à parte."]],
-  sources: [S.mds],
+  sources: [S.mds, E14.mds9148s, E14.mds9396s, E14.mds9250i],
 });
 
 /* ======================= Networking ======================= */
 
+const DN2 = life([E14.dn2.id], { ann: "2023-09-30", eos: "2024-03-30", lr: "2028-06-25", eost: "2029-03-31", note: "Aviso EOL15177." });
+const DN3 = life([E14.dn3.id], { ann: "2026-07-02", eos: "2026-12-31", lr: "2031-03-28", eost: "2031-12-31", note: "Aviso EOL15828. Última entrega em 31/03/2027." });
+const DN4 = inLine([E14.dn3.id], "Modelo de migração indicado no aviso EOL15828 (jul/2026). Sem anúncio de fim de venda conhecido (dez/2026).");
+const catTo = (model: string, eol: string) => to(model, model, `Migração indicada no aviso ${eol}.`, "validated");
 export const ciscoCatalystCenter = quick(C, {
   id: "cisco-catalyst-center",
   name: "Cisco appliances do Catalyst Center",
@@ -413,19 +441,27 @@ export const ciscoCatalystCenter = quick(C, {
   tiers: [["hw", "Appliance com suporte"]],
   features: [["mgmt", "Automação, assurance e SD-Access da rede Catalyst", "*"]],
   hardware: hwl([
-    ["DN2-HW-APL", "Catalyst Center 2ª geração (44 núcleos)", noDates([S.catc.id], "Geração DN2 (base UCS M5). Conferir o aviso de fim de vida."), "DN3-HW-APL", ["DN2-HW-APL", "DN2-HW-APL-U"]],
-    ["DN2-HW-APL-L", "Catalyst Center 2ª geração (56 núcleos)", noDates([S.catc.id], "Geração DN2 (base UCS M5). Conferir o aviso de fim de vida."), "DN3-HW-APL-L", ["DN2-HW-APL-L", "DN2-HW-APL-L-U"]],
-    ["DN2-HW-APL-XL", "Catalyst Center 2ª geração (112 núcleos)", noDates([S.catc.id], "Geração DN2 (base UCS M5). Conferir o aviso de fim de vida."), "DN3-HW-APL-XL", ["DN2-HW-APL-XL", "DN2-HW-APL-XL-U"]],
-    ["DN3-HW-APL", "Catalyst Center 3ª geração", inLine([S.catc.id]), undefined, ["DN3-HW-APL", "DN3-HW-APL-U"]],
-    ["DN3-HW-APL-L", "Catalyst Center 3ª geração (L)", inLine([S.catc.id]), undefined, ["DN3-HW-APL-L", "DN3-HW-APL-L-U"]],
-    ["DN3-HW-APL-XL", "Catalyst Center 3ª geração (XL)", inLine([S.catc.id]), undefined, ["DN3-HW-APL-XL", "DN3-HW-APL-XL-U"]],
+    ["DN2-HW-APL", "Catalyst Center 2ª geração (44 núcleos)", DN2, catTo("DN3-HW-APL", "EOL15177"), ["DN2-HW-APL", "DN2-HW-APL-U"]],
+    ["DN2-HW-APL-L", "Catalyst Center 2ª geração (56 núcleos)", DN2, catTo("DN3-HW-APL-L", "EOL15177"), ["DN2-HW-APL-L", "DN2-HW-APL-L-U"]],
+    ["DN2-HW-APL-XL", "Catalyst Center 2ª geração (112 núcleos)", DN2, catTo("DN3-HW-APL-XL", "EOL15177"), ["DN2-HW-APL-XL", "DN2-HW-APL-XL-U"]],
+    ["DN3-HW-APL", "Catalyst Center 3ª geração (32 núcleos)", DN3, catTo("DN4-HW-APL", "EOL15828"), ["DN3-HW-APL", "DN3-HW-APL-U"]],
+    ["DN3-HW-APL-L", "Catalyst Center 3ª geração (56 núcleos)", DN3, catTo("DN4-HW-APL-L", "EOL15828"), ["DN3-HW-APL-L", "DN3-HW-APL-L-U"]],
+    ["DN3-HW-APL-XL", "Catalyst Center 3ª geração (80 núcleos)", DN3, catTo("DN4-HW-APL-XL", "EOL15828"), ["DN3-HW-APL-XL", "DN3-HW-APL-XL-U"]],
+    ["DN4-HW-APL", "Catalyst Center 4ª geração (32 núcleos)", DN4, undefined, ["DN4-HW-APL"]],
+    ["DN4-HW-APL-L", "Catalyst Center 4ª geração (48 núcleos)", DN4, undefined, ["DN4-HW-APL-L"]],
+    ["DN4-HW-APL-XL", "Catalyst Center 4ª geração (72 núcleos)", DN4, undefined, ["DN4-HW-APL-XL"]],
   ]),
-  rules: [["Licença está no dispositivo", "O appliance não traz licença; Essentials ou Advantage vêm com a assinatura de cada switch, AP ou roteador."]],
-  sources: [S.catc],
+  rules: [
+    ["Licença está no dispositivo", "O appliance não traz licença; Essentials ou Advantage vêm com a assinatura de cada switch, AP ou roteador."],
+    ["Geração DN3 sai de venda", "Os appliances DN3 têm último pedido em 31/12/2026 (aviso EOL15828). Compras novas vão para a geração DN4."],
+  ],
+  sources: [S.catc, E14.dn2, E14.dn3],
 });
 
 const IOT = [S.iiot.id];
-const IOT_OLD = noDates(IOT, "Geração anterior. Conferir o aviso de fim de vida.");
+const IE_OLD = (id: string, eol: string) => life([id], { ann: "2024-01-26", eos: "2024-07-26", lr: "2028-10-21", eost: "2029-07-31", note: `Aviso ${eol}.` });
+const IOT_NEW = (id: string, eol: string) => inLine([id], `Modelo de migração indicado no aviso ${eol}. Sem anúncio de fim de venda conhecido (dez/2026).`);
+const iotTo = (model: string, sku: string, eol: string, extra = "") => to(model, sku, `Migração indicada no aviso ${eol}.${extra}`, "validated");
 export const ciscoIndustrialIot = quick(C, {
   id: "cisco-industrial-iot",
   name: "Cisco Industrial IoT (IE, IR, IW e Cyber Vision)",
@@ -437,19 +473,22 @@ export const ciscoIndustrialIot = quick(C, {
   tiers: [["ess", "Network Essentials + DNA Essentials"], ["adv", "Network Advantage + DNA Advantage"]],
   features: [["l2", "Switching e roteamento industrial, PoE e redundância (REP, PRP)", "*"], ["cv", "Sensor Cyber Vision e segmentação industrial", ["adv"]], ["iox", "Edge computing IOx", ["adv"]]],
   hardware: hwl([
-    ["IE-2000", "IE 2000", IOT_OLD, "IE-3300", ["IE-2000-8TC-G-E", "IE-2000-16TC-G-E"]],
-    ["IE-4000", "IE 4000", IOT_OLD, "IE-3400", ["IE-4000-8GT4G-E", "IE-4000-16GT4G-E"]],
+    ["IE-2000", "IE 2000", IE_OLD(E14.ie2000.id, "EOL15266"), iotTo("IE-3100", "IE-3100-8T2C-E", "EOL15266", " IE-2000-16TC-G-E vai para IE-3100-18T2C-E."), ["IE-2000-8TC-G-E", "IE-2000-16TC-G-E"]],
+    ["IE-4000", "IE 4000", IE_OLD(E14.ie4000.id, "EOL15265"), iotTo("IE-3505", "IE-3505-8T3S-E", "EOL15265"), ["IE-4000-8GT4G-E", "IE-4000-16GT4G-E"]],
+    ["IE-3100", "IE 3100", IOT_NEW(E14.ie2000.id, "EOL15266"), undefined, ["IE-3100-8T2C-E", "IE-3100-18T2C-E"]],
+    ["IE-3505", "IE 3505", IOT_NEW(E14.ie4000.id, "EOL15265"), undefined, ["IE-3505-8T3S-E"]],
     ["IE-3300", "IE 3300", inLine(IOT), undefined, ["IE-3300-8T2S-E", "IE-3300-8P2S-E", "IE-3300-8T2X-E"]],
     ["IE-3400", "IE 3400", inLine(IOT), undefined, ["IE-3400-8T2S-E", "IE-3400-8P2S-E"]],
     ["IE-9300", "IE 9300 (rack)", inLine(IOT), undefined, ["IE-9310-26S2C-E", "IE-9320-26S2C-E"]],
-    ["IR829", "IR829 (roteador veicular/industrial)", IOT_OLD, "IR1800", ["IR829GW-LTE-GA-ZK9", "IR829-2LTE-EA-BK9"]],
+    ["IR829", "IR829 (roteador veicular/industrial)", life([E14.ir829.id], { ann: "2022-08-31", eos: "2023-03-01", lr: "2027-05-27", eost: "2028-02-29", note: "Aviso EOL14833." }), iotTo("IR1800", "IR1831-K9", "EOL14833", " Opções: IR1831-K9, IR1833-K9 ou IR1835-K9, com WP-WIFI6-B."), ["IR829-2LTE-EA-BK9"]],
+    ["IR829GW-LTE-GA", "IR829GW-LTE-GA (variante com aviso próprio)", life([E14.ir829ga.id], { ann: "2021-01-11", eos: "2021-07-12", lr: "2025-10-07", eost: "2026-07-31", note: "Aviso EOL13745. Suporte encerrado em 31/07/2026." }), iotTo("IR829", "IR829B-LTE-LA-ZK9", "EOL13745", " IR829B-LTE-LA-ZK9 sem PoE, IR829M-LTE-LA-ZK9 com PoE. A linha 829 também tem aviso de fim de venda (EOL14833): avaliar o IR1800."), ["IR829GW-LTE-GA-ZK9"]],
     ["IR1101", "IR1101", inLine(IOT), undefined, ["IR1101-K9", "IR1101-A-K9"]],
     ["IR1800", "IR1800 (IR1821, IR1831, IR1833, IR1835)", inLine(IOT), undefined, ["IR1821-K9", "IR1831-K9", "IR1833-K9", "IR1835-K9"]],
     ["IW9165", "IW9165 (wireless industrial)", inLine(IOT), undefined, ["IW9165E-ROW-K9", "IW9165D-ROW-K9"]],
     ["IW9167", "IW9167 (wireless industrial externo)", inLine(IOT), undefined, ["IW9167EH-ROW-K9", "IW9167IH-ROW-K9"]],
   ]),
   rules: [["Assinatura por equipamento", "Como no Catalyst, cada equipamento IE/IR tem Network stack perpétuo e assinatura DNA de 3, 5 ou 7 anos."]],
-  sources: [S.iiot],
+  sources: [S.iiot, E14.ie2000, E14.ie4000, E14.ir829, E14.ir829ga],
 });
 
 export const ciscoSpaces = quick(C, {

@@ -2,6 +2,63 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-14 (rotina diária)
+
+- Famílias conferidas (lote do dia, 14): Huawei NetEngine AR, Huawei OceanStor, Huawei HiSecEngine USG, Juniper MX e ACX, Juniper QFX, Cisco appliances do Catalyst Center, Cisco APIC e Nexus Dashboard, Cisco Industrial IoT, Cisco MDS 9000, Check Point Smart-1, Extreme Fabric Engine, FortiWeb, Huawei CloudEngine (data center), FortiSwitch.
+- Resultado: 1.113 modelos (eram 1.100), 390 sem data (eram 388; a conta sobe porque 12 dos 13 modelos novos estão em linha, sem data de fim de venda, e 6000-L e 6000-XL deixaram de contar como em linha), 140 fontes não conferidas (eram 141).
+- Base: a branch continua a de 13/12/2026, empilhada sobre `portfolio-completo` (PR #5).
+
+### Fins de venda e datas novas (avisos oficiais)
+
+- Cisco Catalyst Center:
+  - Appliances DN3 (DN3-HW-APL, -L e -XL): anúncio em 02/07/2026, último pedido em 31/12/2026, última renovação em 28/03/2031, suporte até 31/12/2031. Migração para DN4-HW-APL, -L e -XL (EOL15828).
+  - Appliances DN2: último pedido em 30/03/2024, última renovação em 25/06/2028, suporte até 31/03/2029. Migração para DN3 (EOL15177).
+  - Modelos novos no catálogo: DN4-HW-APL, DN4-HW-APL-L e DN4-HW-APL-XL.
+- Cisco APIC e Nexus Dashboard:
+  - APIC-M4, APIC-L4 e ND-NODE-L4 (base M6): anúncio em 18/12/2025, último pedido em 18/06/2026, última renovação em 13/09/2030, suporte até 30/06/2031. Migração para APIC-SERVER-G5 e ND-NODE-G5S (EOL15814).
+  - APIC-M3, APIC-L3 e SE-NODE-G2: último pedido em 30/10/2023, suporte até 31/10/2028. Sucessores oficiais APIC-M4, APIC-L4 e ND-NODE-L4 (EOL15070).
+  - Modelos novos no catálogo: APIC-SERVER-G5 e ND-NODE-G5S.
+- Cisco MDS:
+  - 9148S: último pedido em 15/08/2023, suporte até 31/08/2028, migração para 9148V (EOL14731).
+  - 9250i: último pedido em 19/12/2023, suporte até 31/12/2028, migração para 9220i (EOL15093).
+  - 9396S: último pedido em 10/06/2022, última renovação em 05/09/2026 (já passou), suporte até 30/06/2027. O sucessor oficial é o 9396T (DS-C9396T-48EK9), não o 9396V como o pacote sugeria (EOL14577).
+- Cisco Industrial IoT:
+  - IE 2000 e IE 4000: último pedido em 26/07/2024, suporte até 31/07/2029. Sucessores oficiais corrigidos: IE 2000 para IE 3100 (antes IE 3300) e IE 4000 para IE-3505-8T3S-E (antes IE 3400) (EOL15266 e EOL15265).
+  - IR829: o IR829-2LTE-EA-BK9 tem suporte até 29/02/2028, com migração para IR1831, IR1833 ou IR1835 (EOL14833).
+  - IR829GW-LTE-GA-ZK9 tem aviso próprio e virou modelo separado: suporte encerrado em 31/07/2026 (EOL13745).
+  - Modelos novos no catálogo: IE 3100 e IE 3505.
+- Check Point Smart-1 (tabela SMART-1 Appliances da política de ciclo de vida):
+  - 600-S: fim de venda em jul/2026, suporte até jan/2032, sucessor 700-S.
+  - 600-M: fim de venda em set/2025, suporte até jan/2032, sucessor 700-M.
+  - Modelos novos no catálogo: 700-S, 700-M, 7000-L, 7000-XL e 7000-UL, ativos desde mai/2025.
+  - 6000-L, 6000-XL e 5050: as linhas não foram lidas literalmente. Ficaram sem data, com nota, e o 6000-L deixou de aparecer como "em linha" (a política o marca como "Successor Product Available").
+
+### Sem mudança nesta execução (pendências)
+
+- Huawei (AR, OceanStor, USG e CloudEngine): a página de boletins não respondeu ao pedido de leitura e as páginas de produto vieram vazias (renderizadas por JavaScript). Nenhuma data carregada.
+- Juniper (MX, ACX e QFX): a página de EOL e as listas por série não puderam ser lidas (pedido de leitura expirou ou conteúdo só em JavaScript). O PDF 990833 é só a política geral de EOL, sem datas por modelo.
+- Extreme Fabric Engine: a lista de fim de venda cita avisos de "VSP 4450 products" (27/01/2022) e "VSP 4450GSX DC" (30/05/2019), mas os PDFs dos avisos não puderam ser abertos. VSP4450 continua sem datas.
+- FortiWeb e FortiSwitch: a página Product Life Cycle não respondeu ao pedido de leitura. Sem mudança.
+- Licenciamento: nenhuma mudança de nível ou SKU confirmada em fonte oficial nas famílias do lote.
+
+### Fontes
+
+- [EOL15828, Catalyst Center 3ª geração](https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/dna-center/catalyst-center-3gen-appliance-eol.html)
+- [EOL15177, DNA Center 2ª geração](https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/dna-center/dna-center-gen-appliance-eol.html)
+- [EOL15814, Nexus Dashboard e APIC M6](https://www.cisco.com/c/en/us/products/collateral/data-center-analytics/nexus-dashboard/nexus-dashboard-apic-m6-appliances-eol.html)
+- [EOL15070, APIC-M3, APIC-L3 e SE-NODE-G2](https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/application-policy-infrastructure-controller-apic/apic-m3-l3-se-node-g2-eol.html)
+- [EOL14731, MDS 9148S](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9100-series-multilayer-fabric-switches/mds-9148s-16g-multilayer-switch-eol.html)
+- [EOL14577, MDS 9396S](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9000-series-multilayer-switches/mds-9396s-16g-multilayer-fabric-switch-eol.html)
+- [EOL15093, MDS 9250i](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9100-series-multilayer-fabric-switches/mds-9250i-fabric-switch-eol.pdf)
+- [EOL15224, licenças de porta MDS 16G](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9100-series-multilayer-fabric-switches/mds-16g-fixed-switches-eol.html) (só licenças; conferido, sem mudança no pacote)
+- [EOL15265, IE 4000](https://cisco.com/c/en/us/products/switches/industrial-ethernet-4000-series-switches/industrial-ethernet-4000-series-switches-eol.html)
+- [EOL15266, IE 2000](https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-2000-series-switches/ind-ethernet-2000-2000u-ip67-poe-ser-switch-eol.html)
+- [EOL14833, IR829](https://cisco.com/c/en/us/products/collateral/routers/829-industrial-router/829-industrial-integrated-services-routers.html)
+- [EOL13745, IR829GW-LTE-GA](https://www.cisco.com/c/en/us/products/collateral/routers/829-industrial-router/eos-eol-notice-c51-744742.html)
+- [Check Point Support Life Cycle Policy](https://www.checkpoint.com/support-services/support-life-cycle-policy/)
+- [Extreme Networks End of Sale and End of Service Life](https://www.extremenetworks.com/support/end-of-sale-and-end-of-support-products)
+- [Juniper EOL Policy (PDF 990833)](https://support.juniper.net/support/pdf/eol/990833.pdf)
+
 ## 2026-12-13 (rotina diária)
 
 - Famílias conferidas (lote do dia, 14): FortiGate, Check Point Quantum, Cisco dispositivos de colaboração, HPE Aruba switches, Sophos Firewall, Extreme com ExtremeCloud IQ, HPE Aruba Central (APs), Cisco Collaboration on-premises, FortiSwitch, Juniper EX, Cisco Secure Email e Secure Web, Cisco UCS e Intersight, Sophos Switch e Wireless, Prisma SD-WAN.
