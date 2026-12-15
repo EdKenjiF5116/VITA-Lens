@@ -196,3 +196,77 @@ export const firstOf =
     }
     return null;
   };
+
+/* ---------- Forma compacta para famílias de portfólio ---------- */
+
+type Pair = [id: string, name: string];
+
+export interface QuickSpec {
+  id: string;
+  name: string;
+  technology: string;
+  category: Category;
+  line?: string;
+  metric: LicenseMetric;
+  unit: [singular: string, plural: string];
+  tiers: Pair[];
+  addons?: Pair[];
+  /** id, nome e níveis que incluem o recurso ("*" = todos). */
+  features: [id: string, name: string, tiers: string[] | "*"][];
+  hardware?: HardwareModel[];
+  skus?: SkuRecord[];
+  parseSku?: FamilySpec["parseSku"];
+  renewalSku?: FamilySpec["renewalSku"];
+  supportedTerms?: number[];
+  sources: Source[];
+  /** Regras do pacote: [nome, descrição]. */
+  rules: [name: string, description: string][];
+  status?: RecordStatus;
+  notes?: string[];
+  hints?: FamilySpec["hints"];
+  coverageLabel?: string;
+  activeHelp?: string;
+  registeredHelp?: string;
+  haHelp?: string;
+}
+
+/** Família descrita em poucas linhas: níveis em ordem, recursos por nível, regras e fontes. */
+export function quick(base: { vendor: VendorId; vendorName: string }, q: QuickSpec): FamilyPack {
+  const srcIds = q.sources.map((s) => s.id);
+  const tierIds = q.tiers.map(([id]) => id);
+  const prefix = q.id.split("-").slice(1).map((w) => w[0]).join("").toUpperCase().slice(0, 4) || "R";
+  return defineFamily({
+    ...base,
+    id: q.id,
+    name: q.name,
+    technology: q.technology,
+    category: q.category,
+    line: q.line,
+    metric: q.metric,
+    unit: { singular: q.unit[0], plural: q.unit[1] },
+    tiers: q.tiers.map(([id, name], i) => tier(id, name, i + 1)),
+    addons: q.addons?.map(([id, name], i) => tier(id, name, i + 1)),
+    features: q.features.map(([id, name, t]) => feat(id, name, t === "*" ? tierIds : t, [srcIds[0]])),
+    hardware: q.hardware,
+    skus: q.skus,
+    parseSku: q.parseSku,
+    renewalSku: q.renewalSku,
+    supportedTerms: q.supportedTerms,
+    coverageLabel: q.coverageLabel,
+    rules: q.rules.map(([name, description], i) => ({ id: `${prefix}-${String(i + 1).padStart(2, "0")}`, name, description, sourceIds: srcIds })),
+    hints: q.hints,
+    sources: q.sources,
+    status: q.status ?? "draft",
+    notes: q.notes,
+    activeHelp: q.activeHelp,
+    registeredHelp: q.registeredHelp,
+    haHelp: q.haHelp,
+  });
+}
+
+/** Hardware em tupla: modelo, descrição, ciclo de vida, sucessor e SKUs (padrão: o próprio modelo). */
+export const hwl = (rows: [model: string, description: string, lifecycle: Lifecycle, successor?: string | Successor, skus?: string[]][]): HardwareModel[] =>
+  rows.map(([model, description, lifecycle, s, skus]) => ({ model, skus: skus ?? [model], description, lifecycle, successors: s ? [typeof s === "string" ? to(s) : s] : undefined }));
+
+/** Fonte oficial indicada pelo fabricante; sem data de consulta até ser conferida item a item. */
+export const official = (publisher: string) => (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher, url, official: true, note });

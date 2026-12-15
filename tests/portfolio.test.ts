@@ -33,16 +33,16 @@ describe("catálogo por área e linha", () => {
     const meraki = networking.entries.filter((e) => e.name.includes("Meraki"));
     expect(meraki).toHaveLength(1);
     expect(meraki[0].kind).toBe("line");
-    expect(meraki[0].families.map((f) => f.id).sort()).toEqual(["cisco-meraki-mg", "cisco-meraki-mr", "cisco-meraki-ms", "cisco-meraki-mt", "cisco-meraki-mv", "cisco-meraki-mx"]);
+    expect(meraki[0].families.map((f) => f.id).sort()).toEqual(["cisco-meraki-mg", "cisco-meraki-mr", "cisco-meraki-ms", "cisco-meraki-mt", "cisco-meraki-mv", "cisco-meraki-mx", "cisco-meraki-sm"]);
     // nenhuma família Meraki aparece solta em outra área
     const loose = cisco.categories.flatMap((c) => c.entries).filter((e) => e.kind === "family" && e.id.startsWith("cisco-meraki"));
     expect(loose).toEqual([]);
   });
 
-  it("Cisco cobre Networking, Segurança, Data Center, Colaboração, Observabilidade e Serviços", () => {
+  it("Cisco cobre todas as áreas do portfólio", () => {
     const cisco = catalogTree().find((g) => g.vendor === "cisco")!;
-    expect(cisco.categories.map((c) => c.category)).toEqual(["networking", "security", "datacenter", "collaboration", "observability", "services"]);
-    expect(cisco.familyCount).toBeGreaterThanOrEqual(25);
+    expect(cisco.categories.map((c) => c.category)).toEqual(["networking", "security", "datacenter", "collaboration", "iot", "observability", "services"]);
+    expect(cisco.familyCount).toBeGreaterThanOrEqual(45);
   });
 
   it("todos os fabricantes conhecidos têm pacote", () => {
@@ -178,5 +178,48 @@ describe("nomes curtos no catálogo", () => {
     expect(familyShortName(getPack("paloalto-prisma-access")!, "Palo Alto Prisma SASE")).toBe("Access");
     expect(familyShortName(getPack("paloalto-ngfw")!, "Palo Alto Networks")).toBe("NGFW");
     expect(familyShortName(getPack("cisco-catalyst-switching")!, "Cisco Catalyst (campus)")).toBe("Switching");
+  });
+});
+
+describe("portfólio estendido", () => {
+  it("reconhece FMC, TelePresence, UCS completo, HyperFlex e demais fabricantes", () => {
+    const rows = resolveItems(
+      ["FMC2600-K9", "FMC1700-K9", "FS-VMW-10-SW-K9", "CTS-SX20-PHD4X-K9", "CTS-MX300-K9", "UCS-FI-6248UP", "UCS-FI-6332-16UP", "HX240C-M5SX", "HX-C220-M5SX", "DS-C9148S-48PK9", "DN2-HW-APL", "IE-3300-8T2S-E", "FEX-211F", "FSA-1000F", "GW-9004", "MX204", "QFX5120-48Y", "AR6280", "SD-RED20"].map((s) => item(s, 1)),
+    );
+    const map = Object.fromEntries(rows.map((r) => [r.effectiveSku, `${r.familyId}|${r.model ?? ""}`]));
+    expect(map["FMC2600-K9"]).toBe("cisco-fmc|FMC2600");
+    expect(map["FMC1700-K9"]).toBe("cisco-fmc|FMC1700");
+    expect(map["FS-VMW-10-SW-K9"]).toBe("cisco-fmc|FMCV-CLASSIC");
+    expect(map["CTS-SX20-PHD4X-K9"]).toBe("cisco-telepresence|SX20");
+    expect(map["CTS-MX300-K9"]).toBe("cisco-telepresence|MX300-G2");
+    expect(map["UCS-FI-6248UP"]).toBe("cisco-ucs-fabric|FI-6248UP");
+    expect(map["UCS-FI-6332-16UP"]).toBe("cisco-ucs-fabric|FI-6332-16UP");
+    expect(map["HX240C-M5SX"]).toBe("cisco-hyperflex|HX240C-M5");
+    expect(map["HX-C220-M5SX"]).toBe("cisco-hyperflex|HX-COMPUTE-M5");
+    expect(map["DS-C9148S-48PK9"]).toBe("cisco-mds|MDS-9148S");
+    expect(map["DN2-HW-APL"]).toBe("cisco-catalyst-center|DN2-HW-APL");
+    expect(map["IE-3300-8T2S-E"]).toBe("cisco-industrial-iot|IE-3300");
+    expect(map["FEX-211F"]).toBe("fortinet-fortiextender|FEX-211F");
+    expect(map["FSA-1000F"]).toBe("fortinet-fortisandbox|FSA-1000F");
+    expect(map["GW-9004"]).toBe("hpe-aruba-gateways|GW-9004");
+    expect(map["MX204"]).toBe("juniper-mx|MX204");
+    expect(map["QFX5120-48Y"]).toBe("juniper-qfx|QFX5120-48Y");
+    expect(map["AR6280"]).toBe("huawei-ar-router|AR6280");
+    expect(map["SD-RED20"]).toBe("sophos-sd-red|SD-RED20");
+  });
+
+  it("FMC 1700 sai de venda em 20/12/2026 e migra para o FMC 1800", () => {
+    const h = getPack("cisco-fmc")!.hardware.find((x) => x.model === "FMC1700")!;
+    expect(h.lifecycle?.endOfSaleAt).toBe("2026-12-20");
+    expect(h.successors![0].sku).toBe("FMC1800-K9");
+    const r = runAnalysis(input([item("FMC1600-K9", 2)]));
+    const life = r.families.find((x) => x.familyId === "cisco-fmc")!.findings.find((x) => x.key === "cisco-fmc:LIFE:FMC1600")!;
+    expect(["END_OF_SALE", "END_OF_SUPPORT", "EOS_ANNOUNCED"]).toContain(life.verdict);
+  });
+
+  it("linhas Cisco Secure Firewall e Cisco UCS agrupam as famílias", () => {
+    expect(lineFamilies("cisco-secure-firewall").map((p) => p.id).sort()).toEqual(["cisco-fmc", "cisco-secure-firewall"]);
+    expect(lineFamilies("cisco-ucs").map((p) => p.id).sort()).toEqual(["cisco-hyperflex", "cisco-ucs-fabric", "cisco-ucs-intersight"]);
+    expect(PACKS.length).toBeGreaterThanOrEqual(135);
   });
 });

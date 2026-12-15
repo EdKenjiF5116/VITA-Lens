@@ -25,6 +25,8 @@ import { watchguardAuthpoint, watchguardEndpoint, watchguardWifi } from "./watch
 import { checkpointCloudguard, checkpointHarmonyEmail, checkpointHarmonyEndpoint, checkpointHarmonySase, checkpointSmart1 } from "./checkpoint-portfolio";
 import { sophosEmail, sophosEndpoint, sophosSwitchWifi } from "./sophos-portfolio";
 import { extremeXiq, juniperEx, juniperMist, juniperSrx } from "./juniper-extreme";
+import { ciscoAppdynamics, ciscoCatalystCenter, ciscoCollabInfra, ciscoContentSecurity, ciscoDcControllers, ciscoFmc, ciscoHyperflex, ciscoIndustrialIot, ciscoMalwareAnalytics, ciscoMds, ciscoMerakiSm, ciscoSecureWorkload, ciscoSna, ciscoSpaces, ciscoSpRouting, ciscoTelepresence, ciscoUcsFabric } from "./cisco-extended";
+import { fortinetFortiextender, fortinetFortisandbox, fortinetFortiadc, fortinetFortiproxy, fortinetFortindr, fortinetFortiddos, fortinetFortisiem, fortinetFortisoar, fortinetFortipam, fortinetFortivoice, fortinetForticamera, fortinetFortiflex, paloaltoXsiam, paloaltoXsoar, paloaltoCortexCloud, paloaltoIot, paloaltoStrataCloud, paloaltoSaasSecurity, arubaGateways, arubaCxDatacenter, arubaUxi, arubaInstantOn, arubaSse, checkpointMaestro, checkpointHarmonyMobile, checkpointHarmonyBrowse, checkpointInfinityXdr, checkpointCloudguardWaf, checkpointIotProtect, sophosZtna, sophosMobile, sophosNdr, sophosPhishThreat, sophosCloud, sophosRed, watchguardFirecloud, watchguardThreatsync, watchguardFireboxVirtual, huaweiArRouter, huaweiOceanstor, huaweiNce, juniperQfx, juniperApstra, juniperMx, juniperSsr, juniperSecureEdge, extremeFabric, extremeControl, extremeSdwan } from "./vendors-extended";
 import { ciscoCollabDevices, ciscoServices, ciscoThousandEyes, ciscoWebex, ciscoWebexCc, splunkPlatform } from "./cisco-collab";
 
 /**
@@ -39,13 +41,19 @@ export const PACKS: FamilyPack[] = [
   ciscoMerakiMv,
   ciscoMerakiMt,
   ciscoMerakiMg,
+  ciscoMerakiSm,
   // Cisco: Networking
   ciscoCatalystSwitching,
   ciscoCatalystWireless,
   ciscoWlc,
   ciscoRouting,
+  ciscoCatalystCenter,
+  ciscoSpRouting,
+  ciscoIndustrialIot,
+  ciscoSpaces,
   // Cisco: Security
   ciscoSecureFirewall,
+  ciscoFmc,
   ciscoDuo,
   ciscoIse,
   ciscoIseAppliance,
@@ -55,13 +63,24 @@ export const PACKS: FamilyPack[] = [
   ciscoSecureEmail,
   ciscoSecureClient,
   ciscoXdr,
+  ciscoSna,
+  ciscoSecureWorkload,
+  ciscoMalwareAnalytics,
+  ciscoContentSecurity,
   // Cisco: Data center, Collaboration, Observabilidade e Serviços
   ciscoNexus,
   ciscoUcs,
+  ciscoUcsFabric,
+  ciscoHyperflex,
+  ciscoDcControllers,
+  ciscoMds,
   ciscoWebex,
   ciscoWebexCc,
   ciscoCollabDevices,
+  ciscoTelepresence,
+  ciscoCollabInfra,
   ciscoThousandEyes,
+  ciscoAppdynamics,
   splunkPlatform,
   ciscoServices,
   // Fortinet
@@ -76,6 +95,18 @@ export const PACKS: FamilyPack[] = [
   fortinetFortiauth,
   fortinetFortimail,
   fortinetFortiweb,
+  fortinetFortiextender,
+  fortinetFortisandbox,
+  fortinetFortiadc,
+  fortinetFortiproxy,
+  fortinetFortindr,
+  fortinetFortiddos,
+  fortinetFortisiem,
+  fortinetFortisoar,
+  fortinetFortipam,
+  fortinetFortivoice,
+  fortinetForticamera,
+  fortinetFortiflex,
   // Palo Alto Networks
   paloaltoNgfw,
   paloaltoPanorama,
@@ -83,16 +114,30 @@ export const PACKS: FamilyPack[] = [
   paloaltoPrismaAccess,
   paloaltoPrismaSdwan,
   paloaltoCortexXdr,
+  paloaltoXsiam,
+  paloaltoXsoar,
+  paloaltoCortexCloud,
+  paloaltoIot,
+  paloaltoStrataCloud,
+  paloaltoSaasSecurity,
   // HPE Aruba Networking
   arubaCentralAp,
   arubaCxSwitching,
   arubaClearpass,
   arubaEdgeconnect,
+  arubaGateways,
+  arubaCxDatacenter,
+  arubaUxi,
+  arubaInstantOn,
+  arubaSse,
   // WatchGuard
   watchguardFirebox,
   watchguardAuthpoint,
   watchguardEndpoint,
   watchguardWifi,
+  watchguardFirecloud,
+  watchguardThreatsync,
+  watchguardFireboxVirtual,
   // Check Point
   checkpointQuantum,
   checkpointSmart1,
@@ -100,21 +145,44 @@ export const PACKS: FamilyPack[] = [
   checkpointHarmonyEndpoint,
   checkpointHarmonyEmail,
   checkpointHarmonySase,
+  checkpointMaestro,
+  checkpointHarmonyMobile,
+  checkpointHarmonyBrowse,
+  checkpointInfinityXdr,
+  checkpointCloudguardWaf,
+  checkpointIotProtect,
   // Sophos
   sophosFirewall,
   sophosEndpoint,
   sophosEmail,
   sophosSwitchWifi,
+  sophosZtna,
+  sophosMobile,
+  sophosNdr,
+  sophosPhishThreat,
+  sophosCloud,
+  sophosRed,
   // Huawei
   huaweiWlan,
   huaweiCampusSwitch,
   huaweiCloudengine,
   huaweiFirewall,
+  huaweiArRouter,
+  huaweiOceanstor,
+  huaweiNce,
   // Juniper e Extreme
   juniperSrx,
   juniperEx,
   juniperMist,
+  juniperQfx,
+  juniperApstra,
+  juniperMx,
+  juniperSsr,
+  juniperSecureEdge,
   extremeXiq,
+  extremeFabric,
+  extremeControl,
+  extremeSdwan,
 ];
 
 const byId = new Map(PACKS.map((p) => [p.id, p]));
@@ -151,14 +219,16 @@ export interface ProductLine {
 }
 
 export const LINES: ProductLine[] = [
-  { id: "cisco-meraki", vendor: "cisco", name: "Cisco Meraki", category: "networking", description: "Plataforma em nuvem: wireless MR, switches MS, segurança e SD-WAN MX/Z, gateways MG, câmeras MV e sensores MT.", core: ["cisco-meraki-mr", "cisco-meraki-ms", "cisco-meraki-mx"] },
-  { id: "cisco-catalyst", vendor: "cisco", name: "Cisco Catalyst (campus)", category: "networking", description: "Switches Catalyst 9000 e anteriores, access points Catalyst/Aironet e controladoras wireless.", core: ["cisco-catalyst-switching", "cisco-catalyst-wireless"] },
+  { id: "cisco-meraki", vendor: "cisco", name: "Cisco Meraki", category: "networking", description: "Plataforma em nuvem: wireless MR, switches MS, segurança e SD-WAN MX/Z, gateways MG, câmeras MV, sensores MT e Systems Manager.", core: ["cisco-meraki-mr", "cisco-meraki-ms", "cisco-meraki-mx"] },
+  { id: "cisco-catalyst", vendor: "cisco", name: "Cisco Catalyst (campus)", category: "networking", description: "Switches Catalyst 9000 e anteriores, access points Catalyst/Aironet, controladoras wireless e appliances do Catalyst Center.", core: ["cisco-catalyst-switching", "cisco-catalyst-wireless"] },
   { id: "cisco-ise", vendor: "cisco", name: "Cisco ISE", category: "security", description: "Licenças por endpoint (Essentials, Advantage, Premier) e appliances SNS.", core: ["cisco-ise"] },
   { id: "fortinet-secure-lan", vendor: "fortinet", name: "Fortinet Secure LAN Edge", category: "networking", description: "FortiSwitch e FortiAP gerenciados pelo FortiGate (FortiLink) ou pela nuvem.", core: ["fortinet-fortiswitch", "fortinet-fortiap"] },
   { id: "paloalto-prisma-sase", vendor: "paloalto", name: "Palo Alto Prisma SASE", category: "security", description: "Prisma Access (SSE) e Prisma SD-WAN com appliances ION.", core: ["paloalto-prisma-access"] },
   { id: "hpe-aruba-central", vendor: "hpe-aruba", name: "HPE Aruba Networking Central", category: "networking", description: "Access points e switches CX/ArubaOS-Switch com assinatura Central.", core: ["hpe-aruba-central-ap", "hpe-aruba-switching"] },
   { id: "juniper-mist", vendor: "juniper", name: "Juniper Mist (AI-Driven Enterprise)", category: "networking", description: "APs Mist e switches EX com Wired Assurance.", core: ["juniper-mist-ap", "juniper-ex"] },
-  { id: "cisco-webex", vendor: "cisco", name: "Cisco Webex", category: "collaboration", description: "Webex Suite, Meetings e Calling, Contact Center e dispositivos de sala e telefones.", core: ["cisco-webex"] },
+  { id: "cisco-webex", vendor: "cisco", name: "Cisco Collaboration (Webex e TelePresence)", category: "collaboration", description: "Webex Suite, Meetings e Calling, Contact Center, dispositivos de sala, telefones, TelePresence e CUCM/Expressway on-premises.", core: ["cisco-webex"] },
+  { id: "cisco-secure-firewall", vendor: "cisco", name: "Cisco Secure Firewall", category: "security", description: "Firewalls Firepower, Secure Firewall e ASA, e a gerência pelo FMC.", core: ["cisco-secure-firewall"] },
+  { id: "cisco-ucs", vendor: "cisco", name: "Cisco UCS", category: "datacenter", description: "Servidores UCS com Intersight, Fabric Interconnects e HyperFlex.", core: ["cisco-ucs-intersight"] },
 ];
 
 const LINE_PREFIX = "line:";
@@ -314,16 +384,16 @@ export interface VendorInfo {
  * Permite separar "fabricante sem pacote" de "item desconhecido".
  */
 const VENDOR_PATTERNS: { vendor: VendorInfo; re: RegExp }[] = [
-  { vendor: { id: "cisco", name: "Cisco", hasPack: true }, re: /^(LIC-|DUO-|SVS-|MR\d|MS\d{2,3}|MX\d|MV\d|MT\d|MG\d|Z\d|CW9\d|C9\d{3}|C8\d{3}|C1\d{3}|CON-|E2SF|ISE-|L-ISE|L-FPR|L-CSF|L-ASA|L-AC-|FPR\d|CSF\d|ASA55|C1-|N[3579]K-|WS-C|AIR-|ISR\d|ASR\d|UCS[BCX]?-|SNS-|DNA-|DCN-|UMB-|SA-|A-FLEX|CS-|CP-\d|CP-DX|SECURE-|DC-MGT|TE-|SPLK-)/ },
-  { vendor: { id: "fortinet", name: "Fortinet", hasPack: true }, re: /^(FG-|FWF-|FC-?\d{1,2}-|FAP-|FS-\d|FAZ-|FMG-|FCT-|FSA-|FML-|FWB-|FNC-|FAC-|FTK|FEDR)/ },
+  { vendor: { id: "cisco", name: "Cisco", hasPack: true }, re: /^(LIC-|DUO-|SVS-|MR\d|MS\d{2,3}|MX\d|MV\d|MT\d|MG\d|Z\d|CW9\d|C9\d{3}|C8\d{3}|C1\d{3}|CON-|E2SF|ISE-|L-ISE|L-FPR|L-CSF|L-ASA|L-AC-|FPR\d|CSF\d|ASA55|C1-|N[3579]K-|WS-C|AIR-|ISR\d|ASR-?\d|UCS[BCX]?-|FMC\d|FS-(?:VMW|KVM)|SF-FMC|CTS-|CTI-|BE[67][MH]-|CMS\d|EXPWY|HX|DN[23]-|IE-\d|IR\d{3,4}|IW\d|APIC|ND-|SE-NODE|DS-C9|N540|NCS-|8201|[CSM][13-6]9[05]-K9|SNS-|DNA-|DCN-|UMB-|SA-|A-FLEX|CS-|CP-\d|CP-DX|SECURE-|DC-MGT|TE-|SPLK-)/ },
+  { vendor: { id: "fortinet", name: "Fortinet", hasPack: true }, re: /^(FG-|FWF-|FC-?\d{1,2}-|FAP-|FS-\d|FAZ-|FMG-|FCT-|FSA-|FML-|FWB-|FNC-|FAC-|FTK|FEDR|FEX-|FAD-|FPX-|FNR-|FDD-)/ },
   { vendor: { id: "paloalto", name: "Palo Alto Networks", hasPack: true }, re: /^(PAN-|ION-?\d)/ },
   { vendor: { id: "hpe-aruba", name: "HPE Aruba Networking", hasPack: true }, re: /^(AP-\d{3}|Q9Y\d{2}AAE|J[LWXZ]\d{3}A|J9\d{3}A|R[0-9][A-Z0-9]{2}\d{2}A|S[0-9][A-Z0-9]{3}A)/ },
-  { vendor: { id: "huawei", name: "Huawei", hasPack: true }, re: /^(AIRENGINE|AP\d{4}[A-Z]{2}|N1-|S5\d{3}|S6\d{3}|S7\d{3}|S12\d{3}|USG\d|CE\d{4}|02\d{6}|88\d{6})/ },
+  { vendor: { id: "huawei", name: "Huawei", hasPack: true }, re: /^(AIRENGINE|AP\d{4}[A-Z]{2}|N1-|S5\d{3}|S6\d{3}|S7\d{3}|S12\d{3}|USG\d|CE\d{4}|AR\d{3,4}|DORADO|OCEANSTOR|02\d{6}|88\d{6})/ },
   { vendor: { id: "watchguard", name: "WatchGuard", hasPack: true }, re: /^(WG[TMA]?\d{4,6}|FIREBOX|AP[1-4]\d{2}(CR)?$)/ },
-  { vendor: { id: "checkpoint", name: "Check Point", hasPack: true }, re: /^(CP(AP|SB|SM|ES|AC)-|CPCES|SMART-1)/ },
+  { vendor: { id: "checkpoint", name: "Check Point", hasPack: true }, re: /^(CP(AP|SB|SM|ES|AC)-|CPCES|SMART-1|MHO-)/ },
   { vendor: { id: "sophos", name: "Sophos", hasPack: true }, re: /^(XGS? ?\d{2,4}|SOPHOS|XT[A-Z]{2}\d|(SP|XS|ES|SS)\d{4}\d{2}ZZ|APX ?\d{3}|AP6-|CS[12]\d{2}-)/ },
-  { vendor: { id: "juniper", name: "Juniper Networks", hasPack: true }, re: /^(SRX\d{3,4}|EX\d{4}|QFX\d{4}|JNP|MIST-|SUB-|AP\d{2}E?-)/ },
-  { vendor: { id: "extreme", name: "Extreme Networks", hasPack: true }, re: /^(XIQ-|AP\d{3}C-|AP\d{4}-|5[345]20[FM]?-|X\d{3}-)/ },
+  { vendor: { id: "juniper", name: "Juniper Networks", hasPack: true }, re: /^(SRX\d{3,4}|EX\d{4}|QFX\d{4}|JNP|MIST-|SUB-|AP\d{2}E?-|ACX\d|SSR\d)/ },
+  { vendor: { id: "extreme", name: "Extreme Networks", hasPack: true }, re: /^(XIQ-|AP\d{3}C-|AP\d{4}-|5[345]20[FM]?-|X\d{3}-|VSP\d|7[57]20-)/ },
   { vendor: { id: "ruckus", name: "Ruckus (CommScope)", hasPack: false }, re: /^(901-|909-|ICX\d{4})/ },
   { vendor: { id: "dell", name: "Dell Technologies", hasPack: false }, re: /^(210-[A-Z0-9]{4}|S\d{4}-ON)/ },
 ];

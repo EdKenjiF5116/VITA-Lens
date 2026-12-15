@@ -28,29 +28,31 @@ O núcleo é o mesmo para todas as marcas. O conhecimento de cada uma fica em pa
 
 | Linha | Famílias |
 | --- | --- |
-| Cisco Meraki | MR, MX e Z, MS e Catalyst-M, MV, MT, MG |
-| Cisco Catalyst (campus) | Catalyst switching (9200 a 9600, 2960-X/XR, 3650, 3850), Catalyst wireless (C9100, Aironet 1800/2800/3800), controladoras (9800 e AireOS) |
+| Cisco Meraki | MR, MX/Z, MS e Catalyst-M, MV, MT, MG, Systems Manager |
+| Cisco Catalyst (campus) | Catalyst switching (9200 a 9600, 2960-X/XR, 3650, 3850), Catalyst wireless (C9100, Aironet 1800/2800/3800), controladoras (9800 e AireOS), appliances do Catalyst Center |
+| Cisco Secure Firewall | Firepower, Secure Firewall e ASA-X; Management Center (FMC 1000 a 4800 e FMCv) |
+| Cisco UCS | Servidores C, B e X-Series com Intersight, Fabric Interconnects (6200 a 6536) e HyperFlex |
 | Cisco ISE | Licenças por endpoint (Essentials, Advantage, Premier, conversão de Base/Plus/Apex) e appliances SNS |
-| Cisco Webex | Webex Suite/Meetings/Calling (Flex 3.0), Contact Center, dispositivos de sala e telefones IP |
-| Fortinet Secure LAN Edge | FortiSwitch e FortiAP |
+| Cisco Collaboration | Webex (Flex 3.0), Contact Center, dispositivos de sala e telefones, TelePresence (SX, MX, DX, EX, IX, codecs C) e on-premises (Business Edition/CUCM, Expressway, Meeting Server, MCU) |
+| Fortinet Secure LAN Edge | FortiSwitch, FortiAP e FortiExtender |
 | Palo Alto Prisma SASE | Prisma Access e Prisma SD-WAN (ION) |
-| HPE Aruba Networking Central | APs e switches CX/ArubaOS-Switch |
+| HPE Aruba Networking Central | APs, switches CX/ArubaOS-Switch e gateways |
 | Juniper Mist | APs Mist e switches EX |
 
-Portfólio por fabricante:
+Portfólio por fabricante (137 famílias):
 
-| Fabricante | Networking | Segurança | Data Center, Colaboração, Observabilidade e Serviços |
-| --- | --- | --- | --- |
-| Cisco | Meraki, Catalyst, roteamento e Catalyst SD-WAN (ISR, Catalyst 8000, ASR) | Secure Firewall, Duo, ISE, Secure Access, Umbrella, Secure Endpoint, Secure Email, Secure Client, XDR | Nexus (DCN), UCS e Intersight, Webex, ThousandEyes, Splunk, Smart Net e Solution Support (contratos `CON-`) |
-| Fortinet | FortiSwitch, FortiAP | FortiGate, FortiManager e FortiAnalyzer, FortiClient/EMS, FortiEDR, FortiSASE, FortiNAC, FortiAuthenticator e FortiToken, FortiMail, FortiWeb | |
-| Palo Alto Networks | Prisma SD-WAN | NGFW, Panorama, Software NGFW (VM-Series), Prisma Access, Cortex XDR | |
-| HPE Aruba Networking | Central (APs), switches CX e ArubaOS-Switch, EdgeConnect SD-WAN | ClearPass | |
-| Check Point | | Quantum, Smart-1, CloudGuard Network, Harmony Endpoint, Harmony Email & Collaboration, Harmony SASE | |
-| Sophos | Switch e Wireless | Firewall XGS/XG, Endpoint (Intercept X) e MDR, Email | |
-| WatchGuard | Secure Wi-Fi | Firebox, AuthPoint, Endpoint Security | |
-| Huawei | WLAN (CloudCampus N1), switches de campus | HiSecEngine USG | CloudEngine (data center) |
-| Juniper Networks | EX, Mist (APs) | SRX | |
-| Extreme Networks | Switches e APs com ExtremeCloud IQ | | |
+| Fabricante | Networking | Segurança | Data Center | Colaboração, IoT, Observabilidade e Serviços |
+| --- | --- | --- | --- | --- |
+| Cisco | Meraki, Catalyst, Catalyst Center, roteamento e Catalyst SD-WAN, roteamento de operadora (ASR 9000, NCS, 8000) | Secure Firewall e FMC, Duo, ISE, Secure Access, Umbrella, Secure Endpoint, Secure Email, Secure Client, XDR, Secure Network Analytics, Secure Workload, Malware Analytics, appliances de e-mail e web | Nexus, UCS e Intersight, Fabric Interconnects, HyperFlex, APIC e Nexus Dashboard, MDS | Webex, TelePresence, on-premises, dispositivos; Industrial IoT e Spaces; ThousandEyes, Splunk, AppDynamics; Smart Net e Solution Support |
+| Fortinet | FortiSwitch, FortiAP, FortiExtender | FortiGate, FortiManager/FortiAnalyzer, FortiClient, FortiEDR, FortiSASE, FortiNAC, FortiAuthenticator, FortiMail, FortiWeb, FortiSandbox, FortiProxy, FortiNDR, FortiDDoS, FortiSOAR, FortiPAM, FortiFlex | FortiADC | FortiVoice, FortiCamera, FortiSIEM |
+| Palo Alto Networks | Prisma SD-WAN | NGFW, Panorama, Software NGFW, Prisma Access, Cortex XDR, XSIAM, XSOAR, Cortex Cloud, SaaS Security | | IoT Security, Strata Cloud Manager |
+| HPE Aruba Networking | Central (APs), switches CX/ArubaOS-Switch, gateways, EdgeConnect, Instant On | ClearPass, SSE | CX data center | UXI |
+| Check Point | | Quantum, Maestro, Smart-1, CloudGuard Network e WAF, Harmony Endpoint/Email/SASE/Mobile/Browse, Infinity XDR | | IoT Protect |
+| Sophos | Switch e Wireless, SD-RED | Firewall, Endpoint e MDR, Email, ZTNA, Mobile, NDR, Phish Threat, Cloud Native Security | | |
+| WatchGuard | Secure Wi-Fi | Firebox, Firebox V/Cloud, AuthPoint, Endpoint, FireCloud, ThreatSync+ | | |
+| Huawei | WLAN, switches de campus, roteadores AR, iMaster NCE | HiSecEngine USG | CloudEngine, OceanStor | |
+| Juniper Networks | EX, Mist, MX/ACX, Session Smart Router | SRX, Secure Edge | QFX, Apstra | |
+| Extreme Networks | Switches e APs com ExtremeCloud IQ, SD-WAN | ExtremeControl | Fabric Engine (VSP e 7000) | |
 
 As famílias que já existiam (Meraki, Secure Firewall, Duo, Catalyst switching e wireless, controladoras, ISE e as de firewall dos demais fabricantes) estão conferidas em fontes oficiais. As famílias novas dos outros fabricantes entram como **rascunho**: níveis e modelos vêm das páginas oficiais, mas datas de fim de vida e SKUs de licença ainda precisam ser carregados. Sem data, o modelo aparece como "ciclo de vida não confirmado" e vira pendência; o motor não inventa datas.
 
@@ -130,6 +132,15 @@ Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Drizzle ORM com Postgre
 3. Escreva testes em `tests/` com um caso real da família.
 
 O motor, as telas e o relatório passam a reconhecer a família sem outras mudanças.
+
+## Rotinas diárias
+
+Duas tarefas agendadas mantêm o projeto atualizado, cada uma com o passo a passo em `docs/`:
+
+- **Catálogo** (`docs/rotina-catalogo.md`): confere na internet um lote de famílias por dia, em fontes oficiais, e atualiza datas de fim de vida, sucessores, modelos e licenciamento. `npm run catalog:audit` mostra o lote do dia e as lacunas do catálogo. Histórico em `docs/registro-catalogo.md`.
+- **Segurança** (`docs/rotina-seguranca.md`): `npm audit`, avisos de segurança do Next.js e das dependências, revisão dos commits do dia e testes de segurança (`npm run security:check`). Histórico em `docs/registro-seguranca.md`.
+
+As duas abrem um PR com o resumo, as fontes e o resultado de lint, testes e build; o merge fica com o dono do repositório.
 
 ## Segurança
 
