@@ -2,6 +2,63 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-15 (rotina diária)
+
+- Famílias conferidas (lote do dia, 14): Check Point Smart-1, Cisco roteamento de operadora (ASR 9000, NCS, Cisco 8000), Fortinet FortiExtender, Check Point CloudGuard Network, CloudGuard WAF, Harmony Browse, Harmony Email & Collaboration, Harmony Endpoint, Harmony Mobile, Harmony SASE, Infinity XDR e MDR, Quantum IoT Protect, Quantum Maestro, Splunk AppDynamics.
+- Resultado: 1.121 modelos (eram 1.113), 390 sem data (sem mudança: saíram da conta 6000-L, 6000-XL, 5050, ASR 9001, ASR 9901 e 8201, e entraram modelos em linha sem data de fim de venda), 138 fontes não conferidas (eram 140).
+- Base: a branch continua a de 13/12/2026 (PR #6), empilhada sobre `portfolio-completo` (PR #5).
+
+### Fins de venda e datas novas (fontes oficiais)
+
+- Check Point Smart-1 (tabela SMART-1 Appliances, lida literalmente; datas com mês e ano, dia ajustado para o primeiro do mês):
+  - 6000-L e 6000-XL: fim de venda em jul/2026, fim do suporte de engenharia em jan/2030 e fim de suporte em jan/2032. Sucessores oficiais 7000-L e 7000-XL.
+  - 5050 e 5150: fim de venda em set/2021 e fim de suporte em set/2026 (já encerrado). Sucessores 6000-L e 6000-XL.
+  - Modelos antigos incluídos com datas oficiais: 5150, 625 (sucessor 600-M), 525 (suporte até set/2024), 405 e 410 (sucessor 600-S, suporte até set/2026).
+- Check Point Quantum Maestro (tabela Scalable Platforms):
+  - MHO-140 e MHO-175 continuam Active, sem fim de venda.
+  - MHO-170 incluído: fim de venda em jul/2021 e fim de suporte em jul/2026 (já encerrado), sucessor MHO-175.
+  - Modelo novo: MHO-200, disponível desde out/2026 (também no data sheet atual dos orquestradores).
+- Check Point Quantum IoT Protect: a política lista o "IoT Protect Firmware" com fim de venda em set/2025 e fim de suporte em dez/2025. Ficou como nota na família.
+- Cisco roteamento de operadora:
+  - ASR 9001 e 9001-S: anúncio em 13/08/2021, último pedido em 11/02/2022, última renovação em 09/05/2026 (já passou), suporte até 28/02/2027 (EOL14473). O aviso indica ASR 9901 ou ASR 9902; o pacote aponta o 9902, porque o 9901 também saiu de venda.
+  - ASR 9901: anúncio em 15/03/2024, último pedido em 15/06/2024, última renovação em 09/09/2028, suporte até 15/06/2029. Migração para o ASR 9902 (EOL15320).
+  - Cisco 8201 e 8201-SYS: anúncio em 31/01/2024, último pedido em 30/01/2025, última renovação em 30/04/2029, suporte até 31/01/2030. O 8201-SYS migra para o 8201-32FH (EOL15236).
+  - Correção: o 8201-32FH estava como SKU do 8201, mas é o produto de migração e não tem aviso de fim de venda. Virou modelo próprio, em linha.
+  - ASR 9006, 9010, 9902, 9903, NCS 5501 e NCS 5508: nenhum aviso de fim de venda dos chassis nas listas oficiais. O EOL14930 (NCS 5500 de 1ª geração) cobre só ventiladores, fabric cards, fontes e RP.
+
+### Licenciamento
+
+- Harmony Endpoint: novo nível Elite (Posture Management, DLP & GenAI Security e Endpoint XDR). A tabela oficial tem ainda o pacote Data Protection, só de criptografia, que ficou citado na regra.
+- Harmony Email & Collaboration: os níveis corretos são Advanced Protect e Complete Protect (o Complete soma DLP), nos pacotes Email Only e Email & Collaboration. Os nomes antigos do pacote ("Email Protect Basic" e "Email & Collaboration Advanced") não constam da página. Add-ons cadastrados: Archiving, IRaaS, DMARC Management e AI Phishing Training.
+- Harmony SASE: o produto foi renomeado para Check Point SASE (formerly Harmony SASE). A página não lista planos e a de preços não carregou; os níveis Essentials, Premium e Enterprise seguem a confirmar.
+- Splunk AppDynamics: edições renomeadas para Infrastructure Edition, Premium Edition e Enterprise Edition. A documentação de licenciamento mede por núcleo de CPU, mas a página de preços cita Premium e Enterprise por host/mês. Ficou como regra para conferir no pedido.
+- FortiExtender: o FortiExtender Cloud License tem fim de pedido em 06/12/2026 e fim de suporte em 06/12/2027 (feed oficial de serviços). Ficou como nota.
+
+### Sem mudança nesta execução (pendências)
+
+- CloudGuard Network, CloudGuard WAF, Harmony Browse, Harmony Mobile, Infinity XDR e IoT Protect: as páginas de produto não puderam ser lidas (pedido de leitura sem resposta, ou página vazia). Níveis sem mudança.
+- Página de produto do Smart-1 e página do Harmony Endpoint: não puderam ser lidas. A família Smart-1 segue em rascunho (SKUs de licença não conferidos).
+- FortiExtender (FEX-201E e demais): as datas de hardware ficam na aba Hardware da página Product Life Cycle, que só carrega com JavaScript. Sem datas novas.
+- SKUs de pedido do MHO-170 e do MHO-200 não conferidos: o pacote usa o nome do modelo.
+
+### Fontes
+
+- [Check Point Support Life Cycle Policy](https://www.checkpoint.com/support-services/support-life-cycle-policy/)
+- [Maestro Hyperscale Orchestrator 140, 175 e 200 (data sheet)](https://www.checkpoint.com/downloads/products/maestro-hyperscale-orchestrator-datasheet.pdf)
+- [Harmony Endpoint Packages (PDF)](https://sc1.checkpoint.com/uc/pdf/Har_EP_Pricing_Packages.pdf)
+- [Email Security Plans](https://www.checkpoint.com/harmony/email-security/plans-and-packages/)
+- [Check Point SASE Platform (formerly Harmony SASE)](https://www.checkpoint.com/harmony/sase/)
+- [EOL14473, ASR 9001](https://www.cisco.com/c/en/us/products/collateral/routers/asr-9000-series-aggregation-services-routers/asr-9001-router-eol.html)
+- [EOL15320, ASR 9901](https://www.cisco.com/c/en/us/products/collateral/routers/asr-9000-series-aggregation-services-routers/asr-9901-router-eol.html)
+- [EOL15236, Cisco 8K de 1ª geração](https://www.cisco.com/c/en/us/products/collateral/routers/8000-series-routers/8k-1st-gen-products-eol.html)
+- [Lista de avisos do ASR 9000](https://www.cisco.com/c/en/us/products/routers/asr-9000-series-aggregation-services-routers/eos-eol-notice-listing.html)
+- [Lista de avisos do NCS 5500](https://www.cisco.com/c/en/us/products/routers/network-convergence-system-5500-series/eos-eol-notice-listing.html)
+- [EOL14930, NCS 5500 de 1ª geração (commons)](https://www.cisco.com/c/en/us/products/collateral/routers/network-convergence-system-5500-series/1-gen-ncs-5500-common-eol.html)
+- [EOL14800, ASR 9000 de 3ª geração](https://www.cisco.com/c/en/us/products/collateral/routers/asr-9000-series-aggregation-services-routers/selected-asr9000-3rd-generation-products-eol.html) (só placas; conferido, sem mudança no pacote)
+- [Splunk Observability: preços (AppDynamics)](https://www.splunk.com/en_us/products/pricing/observability.html)
+- [AppDynamics SaaS 26.1: direitos no Infrastructure Based Licensing](https://help.splunk.com/en/appdynamics-saas/licensing/26.1.0/license-entitlements-and-restrictions/license-entitlements-in-the-infrastructure-based-licensing-model/application-performance-monitoring)
+- [Fortinet Product Lifecycle (Services), RSS](https://support.fortinet.com/rss/Services.xml)
+
 ## 2026-12-14 (rotina diária)
 
 - Famílias conferidas (lote do dia, 14): Huawei NetEngine AR, Huawei OceanStor, Huawei HiSecEngine USG, Juniper MX e ACX, Juniper QFX, Cisco appliances do Catalyst Center, Cisco APIC e Nexus Dashboard, Cisco Industrial IoT, Cisco MDS 9000, Check Point Smart-1, Extreme Fabric Engine, FortiWeb, Huawei CloudEngine (data center), FortiSwitch.

@@ -354,6 +354,62 @@ describe("rotina de catálogo de 14/12/2026", () => {
     expect(model("checkpoint-smart1", "SMART-1-600-S").lifecycle).toMatchObject({ endOfSaleAt: "2026-07-01", endOfSupportAt: "2032-01-01", status: "validated" });
     expect(model("checkpoint-smart1", "SMART-1-600-M").successors![0]).toMatchObject({ model: "SMART-1-700-M", status: "validated" });
     expect(model("checkpoint-smart1", "SMART-1-7000-UL").lifecycle?.endOfSaleAt).toBeUndefined();
-    expect(model("checkpoint-smart1", "SMART-1-6000-L").lifecycle?.status).toBe("draft");
+    expect(model("checkpoint-smart1", "SMART-1-6000-L").successors![0].model).toBe("SMART-1-7000-L");
+  });
+});
+
+describe("rotina de catálogo de 15/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)!.hardware.find((x) => x.model === m);
+    expect(h, `${familyId} ${m}`).toBeDefined();
+    return h!;
+  };
+
+  it("Check Point: Smart-1 6000-L e 6000-XL saem de venda em jul/2026, com sucessores 7000-L e 7000-XL", () => {
+    for (const [m, s] of [["SMART-1-6000-L", "SMART-1-7000-L"], ["SMART-1-6000-XL", "SMART-1-7000-XL"]]) {
+      const h = model("checkpoint-smart1", m);
+      expect(h.lifecycle, m).toMatchObject({ endOfSaleAt: "2026-07-01", endOfSupportAt: "2032-01-01", status: "validated" });
+      expect(h.successors![0], m).toMatchObject({ model: s, status: "validated" });
+    }
+    for (const m of ["SMART-1-5050", "SMART-1-5150", "SMART-1-625", "SMART-1-405", "SMART-1-410"]) {
+      expect(model("checkpoint-smart1", m).lifecycle, m).toMatchObject({ endOfSaleAt: "2021-09-01", endOfSupportAt: "2026-09-01" });
+    }
+    expect(model("checkpoint-smart1", "SMART-1-5150").successors![0]).toMatchObject({ model: "SMART-1-6000-XL", status: "validated" });
+  });
+
+  it("Check Point: Maestro MHO-170 fora de suporte desde jul/2026 e MHO-200 no catálogo", () => {
+    const mho170 = model("checkpoint-maestro", "MHO-170");
+    expect(mho170.lifecycle).toMatchObject({ endOfSaleAt: "2021-07-01", endOfSupportAt: "2026-07-01" });
+    expect(mho170.successors![0]).toMatchObject({ model: "MHO-175", status: "validated" });
+    expect(model("checkpoint-maestro", "MHO-200").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("checkpoint-maestro", "MHO-140").lifecycle?.status).toBe("validated");
+  });
+
+  it("Check Point: Harmony Endpoint ganha o nível Elite e Email usa Advanced/Complete Protect", () => {
+    const ep = getPack("checkpoint-harmony-endpoint")!;
+    expect(ep.tiers.map((t) => t.name)).toContain("Harmony Endpoint Elite");
+    expect(ep.features.find((f) => f.id === "elite")?.tiers).toEqual(["elite"]);
+    const email = getPack("checkpoint-harmony-email")!;
+    expect(email.tiers.map((t) => t.name)).toEqual(["Advanced Protect", "Complete Protect"]);
+    expect(email.features.find((f) => f.id === "dlp")?.tiers).toEqual(["comp"]);
+    expect(getPack("checkpoint-harmony-sase")!.name).toContain("Check Point SASE");
+  });
+
+  it("Cisco: ASR 9001, ASR 9901 e 8201 com avisos de fim de venda e migração oficial", () => {
+    expect(model("cisco-sp-routing", "ASR-9001").lifecycle).toMatchObject({ endOfSaleAt: "2022-02-11", lastRenewalAt: "2026-05-09", endOfSupportAt: "2027-02-28", status: "validated" });
+    const a9901 = model("cisco-sp-routing", "ASR-9901");
+    expect(a9901.lifecycle).toMatchObject({ announcedAt: "2024-03-15", endOfSaleAt: "2024-06-15", endOfSupportAt: "2029-06-15" });
+    expect(a9901.successors![0]).toMatchObject({ model: "ASR-9902", status: "validated" });
+    const c8201 = model("cisco-sp-routing", "8201");
+    expect(c8201.lifecycle).toMatchObject({ endOfSaleAt: "2025-01-30", lastRenewalAt: "2029-04-30", endOfSupportAt: "2030-01-31" });
+    expect(c8201.successors![0]).toMatchObject({ model: "8201-32FH", status: "validated" });
+    expect(c8201.skus).not.toContain("8201-32FH");
+    expect(model("cisco-sp-routing", "8201-32FH").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["eol-asr-9001", "eol-asr-9901", "eol-8k-1st-gen", "cp-support-lifecycle", "cp-support-lifecycle-scalable", "cp-harmony-email-plans", "cp-harmony-endpoint-packages", "cisco-appdynamics", "fortinet-lifecycle-services"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-15");
   });
 });

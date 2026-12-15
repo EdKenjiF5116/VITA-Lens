@@ -1,4 +1,4 @@
-import { hwl, hwParser, inLine, noDates, official, quick } from "./kit";
+import { hwl, hwParser, inLine, life, noDates, official, quick, to } from "./kit";
 
 /* Portfólio complementar dos demais fabricantes. Tudo em rascunho: níveis e modelos das
    páginas oficiais; datas de fim de vida e SKUs de licença a carregar pela rotina de atualização. */
@@ -21,6 +21,7 @@ const FT = {
   voice: ft("fortinet-fortivoice", "FortiVoice e FortiFone", "https://www.fortinet.com/products/unified-communications"),
   cam: ft("fortinet-forticamera", "FortiCamera e FortiRecorder", "https://www.fortinet.com/products/network-based-video-security"),
   flex: ft("fortinet-fortiflex", "FortiFlex", "https://www.fortinet.com/products/fortiflex", "Programa de pontos para VMs e serviços em nuvem."),
+  services: { ...ft("fortinet-lifecycle-services", "Fortinet Product Lifecycle (Services), feed RSS", "https://support.fortinet.com/rss/Services.xml", "Ciclo de vida de serviços. Datas de hardware ficam na aba Hardware da página Product Life Cycle (support.fortinet.com/welcome/#/lifecycle), que só carrega com JavaScript."), accessedAt: "2026-12-15" },
 };
 
 export const fortinetFortiextender = quick(F, {
@@ -29,7 +30,7 @@ export const fortinetFortiextender = quick(F, {
   tiers: [["fcp", "FortiCare Premium"]], features: [["lte", "Link 4G/5G primário ou de contingência, gerenciado pelo FortiGate", "*"]],
   hardware: hwl([["FEX-201F", "FortiExtender 201F (4G)", inLine([FT.fex.id])], ["FEX-211F", "FortiExtender 211F (4G)", inLine([FT.fex.id])], ["FEX-311F", "FortiExtender 311F (5G)", inLine([FT.fex.id])], ["FEX-511G", "FortiExtender 511G (5G)", inLine([FT.fex.id])], ["FEX-201E", "FortiExtender 201E", noDates([FT.fex.id]), "FEX-201F"]]),
   parseSku: hwParser("fortinet", "fortinet-fortiextender", /^FEX-(\d{3}[A-Z])/, (m) => `FEX-${m[1]}`, "FortiExtender", [FT.fex.id]),
-  rules: [["Suporte por equipamento", "Cada FortiExtender tem FortiCare próprio; o plano de dados é contratado com a operadora."]], sources: [FT.fex], notes: [DRAFT],
+  rules: [["Suporte por equipamento", "Cada FortiExtender tem FortiCare próprio; o plano de dados é contratado com a operadora."]], sources: [FT.fex, FT.services], notes: [DRAFT, "FortiExtender Cloud License: fim de pedido e de extensão em 06/12/2026 e fim de suporte em 06/12/2027 (feed oficial de serviços, consulta em 15/12/2026). Quem gerencia extenders pela nuvem precisa planejar a troca antes da renovação.", "Datas de hardware (FEX-201E e demais) não carregadas: a aba Hardware da página Product Life Cycle não pôde ser lida."],
 });
 
 const applianceTiers = (std: string, adv: string): [string, string][] => [["std", std], ["adv", adv]];
@@ -175,12 +176,20 @@ const CP = {
   horizon: cp("cp-horizon", "Infinity XDR/XPR e MDR", "https://www.checkpoint.com/infinity/xdr-xpr/"),
   waf: cp("cp-cloudguard-waf", "CloudGuard WAF", "https://www.checkpoint.com/cloudguard/appsec/"),
   iot: cp("cp-iot-protect", "Quantum IoT Protect", "https://www.checkpoint.com/quantum/iot-protect/"),
+  lifecycle: { ...cp("cp-support-lifecycle-scalable", "Check Point Support Life Cycle Policy (Scalable Platforms: Chassis & Maestro)", "https://www.checkpoint.com/support-services/support-life-cycle-policy/", "Tabela Scalable Platforms (Chassis & Maestro), lida literalmente em 15/12/2026. Datas com mês e ano; o pacote usa o primeiro dia do mês."), accessedAt: "2026-12-15" },
+  maestroDs: { ...cp("cp-maestro-datasheet", "Maestro Hyperscale Orchestrator 140 | 175 | 200 (data sheet)", "https://www.checkpoint.com/downloads/products/maestro-hyperscale-orchestrator-datasheet.pdf", "Data sheet atual com os orquestradores MHO-140, MHO-175 e MHO-200."), accessedAt: "2026-12-15" },
 };
+const MHO_ACTIVE = (ga: string) => life([CP.lifecycle.id], { note: `Status Active na política de ciclo de vida, disponível desde ${ga}, sem fim de venda publicado (dez/2026).`, status: "validated" });
 export const checkpointMaestro = quick(K, {
   id: "checkpoint-maestro", name: "Check Point Quantum Maestro", technology: "Firewall em hyperscale com orquestradores", category: "security", metric: "HARDWARE_ATTACHED", unit: ["orquestrador", "orquestradores"], coverageLabel: "Suporte do orquestrador",
   tiers: [["hw", "Orquestrador com suporte"]], features: [["hyperscale", "Cluster ativo-ativo de gateways sob demanda", "*"]],
-  hardware: hwl([["MHO-140", "Maestro MHO-140", inLine([CP.maestro.id]), undefined, ["CPAP-MHO-140", "MHO-140"]], ["MHO-175", "Maestro MHO-175", inLine([CP.maestro.id]), undefined, ["CPAP-MHO-175", "MHO-175"]]]),
-  rules: [["Gateways contam à parte", "Os gateways do grupo de segurança têm licença própria no pacote Quantum."]], sources: [CP.maestro], notes: [DRAFT],
+  hardware: hwl([
+    ["MHO-140", "Maestro MHO-140", MHO_ACTIVE("jan/2019"), undefined, ["CPAP-MHO-140", "MHO-140"]],
+    ["MHO-175", "Maestro MHO-175", MHO_ACTIVE("abr/2021"), undefined, ["CPAP-MHO-175", "MHO-175"]],
+    ["MHO-200", "Maestro MHO-200", MHO_ACTIVE("out/2026"), undefined, ["MHO-200"]],
+    ["MHO-170", "Maestro MHO-170 (geração anterior)", life([CP.lifecycle.id], { eos: "2021-07-01", eost: "2026-07-01", note: "Fim de venda em jul/2021 e fim de suporte em jul/2026, já encerrado (fim do suporte de engenharia em jul/2024). Datas com mês e ano; dia ajustado para o primeiro do mês." }), to("MHO-175", "MHO-175", "Sucessor indicado na política de ciclo de vida da Check Point.", "validated"), ["MHO-170"]],
+  ]),
+  rules: [["Gateways contam à parte", "Os gateways do grupo de segurança têm licença própria no pacote Quantum."]], sources: [CP.maestro, CP.lifecycle, CP.maestroDs], notes: [DRAFT, "MHO-200 incluído em 15/12/2026 (disponível desde out/2026). SKU de pedido do MHO-200 e do MHO-170 não conferido: o pacote usa o nome do modelo."],
 });
 const cpUser = (id: string, name: string, technology: string, src: typeof CP.mobile, tiers: [string, string][], features: QuickFeatures, rule: string, metric: "PER_USER" | "PER_ENDPOINT" = "PER_USER") =>
   quick(K, { id, name, technology, category: "security", metric, unit: metric === "PER_USER" ? ["usuário", "usuários"] : ["endpoint", "endpoints"], tiers, features, rules: [["Licenciamento", rule]], sources: [src], notes: [DRAFT] });
@@ -195,7 +204,7 @@ export const checkpointCloudguardWaf = quick(K, {
 export const checkpointIotProtect = quick(K, {
   id: "checkpoint-iot-protect", name: "Check Point Quantum IoT Protect", technology: "Descoberta e segmentação de IoT/OT", category: "iot", metric: "HARDWARE_ATTACHED", unit: ["gateway", "gateways"], coverageLabel: "Assinatura por gateway",
   tiers: [["iot", "IoT Protect"]], features: [["iot", "Descoberta de dispositivos, políticas e IPS para IoT", "*"]],
-  rules: [["Por gateway", "Assinatura adicionada a cada gateway Quantum."]], sources: [CP.iot], notes: [DRAFT],
+  rules: [["Por gateway", "Assinatura adicionada a cada gateway Quantum."]], sources: [CP.iot, CP.lifecycle], notes: [DRAFT, "A política de ciclo de vida da Check Point lista o \"Check Point IoT Protect Firmware\" com fim de venda em set/2025 e fim de suporte em dez/2025 (consulta em 15/12/2026). Conferir se o cliente usa esse firmware antes de renovar."],
 });
 
 /* ======================= Sophos ======================= */

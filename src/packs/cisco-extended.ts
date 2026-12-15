@@ -69,7 +69,8 @@ const S = {
   mds: ref("cisco-mds", "Cisco MDS 9000 Series", "https://www.cisco.com/go/mds"),
   aci: ref("cisco-aci-nd", "Cisco APIC e Nexus Dashboard", "https://www.cisco.com/go/aci"),
   sp: ref("cisco-sp-routing", "Cisco ASR 9000, NCS e Cisco 8000", "https://www.cisco.com/go/asr9000", "Licenças IOS XR em Essentials e Advantage, com modelo de consumo flexível."),
-  appd: ref("cisco-appdynamics", "Splunk AppDynamics (Cisco)", "https://www.appdynamics.com/pricing", "Edições Infrastructure, Premium e Enterprise, por núcleo de CPU."),
+  appd: { ...ref("cisco-appdynamics", "Splunk AppDynamics: preços (Splunk Observability)", "https://www.splunk.com/en_us/products/pricing/observability.html", "Edições Infrastructure, Premium e Enterprise. A página de preços cobra o Infrastructure por vCPU ou núcleo e o Premium e o Enterprise por host/mês. O endereço antigo appdynamics.com/pricing redireciona para cá."), accessedAt: "2026-12-15" },
+  appdIbl: { ...ref("cisco-appdynamics-ibl", "Splunk AppDynamics SaaS 26.1: License Entitlements in the Infrastructure Based Licensing Model (APM)", "https://help.splunk.com/en/appdynamics-saas/licensing/26.1.0/license-entitlements-and-restrictions/license-entitlements-in-the-infrastructure-based-licensing-model/application-performance-monitoring", "Direitos Enterprise, Premium, Infrastructure Monitoring e Enterprise Edition for SAP Solutions, cada unidade cobrindo até 1 núcleo de CPU."), accessedAt: "2026-12-15" },
   sm: ref("meraki-sm", "Cisco Meraki Systems Manager", "https://meraki.cisco.com/products/systems-manager/", "Licença por dispositivo gerenciado."),
 };
 
@@ -504,7 +505,17 @@ export const ciscoSpaces = quick(C, {
   sources: [S.spaces],
 });
 
-const SP_OLD = noDates([S.sp.id], "Geração anterior. Conferir o aviso de fim de vida.");
+/* Avisos conferidos em cisco.com na rotina de catálogo de 15/12/2026. */
+const R15 = "2026-12-15";
+const eol15 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R15, official: true, note });
+const E15 = {
+  asr9001: eol15("eol-asr-9001", "End-of-Sale and End-of-Life Announcement for the Cisco ASR 9001 Router (EOL14473, emendado)", "https://www.cisco.com/c/en/us/products/collateral/routers/asr-9000-series-aggregation-services-routers/asr-9001-router-eol.html", "Anúncio em 13/08/2021, último pedido em 11/02/2022, última renovação em 09/05/2026, fim de suporte em 28/02/2027. ASR-9001 e ASR-9001-S migram para ASR-9901 ou ASR-9902."),
+  asr9901: eol15("eol-asr-9901", "End-of-Sale and End-of-Life Announcement for the Cisco ASR 9901 Router (EOL15320)", "https://www.cisco.com/c/en/us/products/collateral/routers/asr-9000-series-aggregation-services-routers/asr-9901-router-eol.html", "Anúncio em 15/03/2024, último pedido em 15/06/2024, última renovação em 09/09/2028, fim de suporte em 15/06/2029. ASR-9901 migra para ASR-9902; ASR-9901-FC e ASR-9901-256G para ASR-9902-FC; ASR-9901-120G para ASR-9902-200G-FC."),
+  c8k1: eol15("eol-8k-1st-gen", "End-of-Sale and End-of-Life Announcement for the Cisco Select 8K 1st Gen Products (EOL15236, emendado)", "https://www.cisco.com/c/en/us/products/collateral/routers/8000-series-routers/8k-1st-gen-products-eol.html", "Anúncio em 31/01/2024, último pedido em 30/01/2025, última renovação em 30/04/2029, fim de suporte em 31/01/2030. 8201-SYS migra para 8201-32FH; o 8201 sem sufixo não tem migração indicada. Última versão do IOS XR: 25.4.x."),
+  asr9kList: eol15("eol-asr9k-listing", "Cisco ASR 9000 Series: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/routers/asr-9000-series-aggregation-services-routers/eos-eol-notice-listing.html", "Nenhum aviso para os chassis ASR 9006, ASR 9010, ASR 9902 e ASR 9903 (consulta em 15/12/2026)."),
+  ncs5500List: eol15("eol-ncs5500-listing", "Cisco NCS 5500 Series: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/routers/network-convergence-system-5500-series/eos-eol-notice-listing.html", "Nenhum aviso para NCS-5501, NCS-5501-SE ou o chassi NCS-5508. O aviso EOL14930 (1st generation NCS-5500 Commons) cobre só ventiladores, fabric cards, fontes e RP do 5504/5508 (consulta em 15/12/2026)."),
+};
+const SP_LIST = (srcId: string) => inLine([S.sp.id, srcId], "Em linha: nenhum aviso de fim de venda para o chassi na lista oficial da Cisco (consulta em 15/12/2026).");
 export const ciscoSpRouting = quick(C, {
   id: "cisco-sp-routing",
   name: "Cisco roteamento de operadora (ASR 9000, NCS, Cisco 8000)",
@@ -516,19 +527,20 @@ export const ciscoSpRouting = quick(C, {
   tiers: [["ess", "IOS XR Essentials"], ["adv", "IOS XR Advantage"]],
   features: [["routing", "Roteamento, MPLS e serviços L2/L3 básicos", "*"], ["adv", "L3VPN em escala, Segment Routing avançado e recursos de operadora", ["adv"]]],
   hardware: hwl([
-    ["ASR-9001", "ASR 9001", SP_OLD, "ASR-9901", ["ASR-9001", "ASR-9001-S"]],
-    ["ASR-9901", "ASR 9901", inLine([S.sp.id])],
-    ["ASR-9902", "ASR 9902", inLine([S.sp.id])],
-    ["ASR-9903", "ASR 9903", inLine([S.sp.id])],
-    ["ASR-9006", "ASR 9006 (chassi)", inLine([S.sp.id])],
-    ["ASR-9010", "ASR 9010 (chassi)", inLine([S.sp.id])],
+    ["ASR-9001", "ASR 9001", life([E15.asr9001.id], { ann: "2021-08-13", eos: "2022-02-11", lr: "2026-05-09", eost: "2027-02-28", note: "Aviso EOL14473. A última renovação de contrato já passou." }), to("ASR-9902", "ASR-9902", "Migração indicada no aviso EOL14473 (ASR 9901 ou ASR 9902). O ASR 9901 também já saiu de venda (EOL15320), por isso o pacote aponta o ASR 9902.", "validated"), ["ASR-9001", "ASR-9001-S"]],
+    ["ASR-9901", "ASR 9901", life([E15.asr9901.id], { ann: "2024-03-15", eos: "2024-06-15", lr: "2028-09-09", eost: "2029-06-15", note: "Aviso EOL15320. Última versão de IOS XR 64 bits suportada: 25.4.2." }), to("ASR-9902", "ASR-9902", "Migração indicada no aviso EOL15320 (versões FC e PayG migram para ASR-9902-FC ou ASR-9902-200G-FC).", "validated"), ["ASR-9901", "ASR-9901-FC", "ASR-9901-120G", "ASR-9901-256G"]],
+    ["ASR-9902", "ASR 9902", SP_LIST(E15.asr9kList.id), undefined, ["ASR-9902", "ASR-9902-FC", "ASR-9902-200G-FC"]],
+    ["ASR-9903", "ASR 9903", SP_LIST(E15.asr9kList.id)],
+    ["ASR-9006", "ASR 9006 (chassi)", SP_LIST(E15.asr9kList.id)],
+    ["ASR-9010", "ASR 9010 (chassi)", SP_LIST(E15.asr9kList.id)],
     ["NCS-540", "NCS 540 (acesso)", inLine([S.sp.id]), undefined, ["N540-24Z8Q2C-SYS", "N540X-12Z16G-SYS-A"]],
-    ["NCS-5501", "NCS 5501", inLine([S.sp.id]), undefined, ["NCS-5501", "NCS-5501-SE"]],
-    ["NCS-5508", "NCS 5508 (chassi)", inLine([S.sp.id])],
-    ["8201", "Cisco 8201", inLine([S.sp.id]), undefined, ["8201-SYS", "8201-32FH"]],
+    ["NCS-5501", "NCS 5501", SP_LIST(E15.ncs5500List.id), undefined, ["NCS-5501", "NCS-5501-SE"]],
+    ["NCS-5508", "NCS 5508 (chassi)", SP_LIST(E15.ncs5500List.id)],
+    ["8201", "Cisco 8201 (1ª geração)", life([E15.c8k1.id], { ann: "2024-01-31", eos: "2025-01-30", lr: "2029-04-30", eost: "2030-01-31", note: "Aviso EOL15236 (8201 e 8201-SYS). Última versão do IOS XR: 25.4.x." }), to("8201-32FH", "8201-32FH", "Migração indicada no aviso EOL15236 para o 8201-SYS. O 8201 sem sufixo não tem migração indicada.", "validated"), ["8201-SYS", "8201"]],
+    ["8201-32FH", "Cisco 8201-32FH (32x400G)", inLine([E15.c8k1.id], "Modelo de migração indicado no aviso EOL15236 (jan/2024). Sem anúncio de fim de venda conhecido (dez/2026)."), undefined, ["8201-32FH"]],
   ]),
   rules: [["Licença por porta ou banda", "IOS XR usa licenças Essentials/Advantage por porta ou capacidade, no modelo de consumo flexível."]],
-  sources: [S.sp],
+  sources: [S.sp, E15.asr9001, E15.asr9901, E15.c8k1, E15.asr9kList, E15.ncs5500List],
 });
 
 /* ======================= Observabilidade ======================= */
@@ -540,8 +552,9 @@ export const ciscoAppdynamics = quick(C, {
   category: "observability",
   metric: "PER_CORE",
   unit: ["núcleo de CPU", "núcleos de CPU"],
-  tiers: [["infra", "Infrastructure Monitoring"], ["premium", "Premium"], ["enterprise", "Enterprise"]],
+  tiers: [["infra", "Infrastructure Edition"], ["premium", "Premium Edition"], ["enterprise", "Enterprise Edition"]],
   features: [["infra", "Monitoramento de servidores, rede e banco", "*"], ["apm", "APM com rastreamento de transações", ["premium", "enterprise"]], ["biz", "Business iQ e análise de jornada", ["enterprise"]]],
-  rules: [["Por núcleo", "Licenciamento por núcleo de CPU monitorado (Infrastructure Based Licensing)."]],
-  sources: [S.appd],
+  rules: [["Por núcleo", "Licenciamento por núcleo de CPU monitorado (Infrastructure Based Licensing). A página de preços também cita Premium e Enterprise por host/mês: conferir a unidade no pedido."], ["Add-ons à parte", "Application Security e SAP por núcleo de CPU, Real User Monitoring por tokens e Browser Synthetics por local de teste."]],
+  sources: [S.appd, S.appdIbl],
+  notes: ["Nomes das edições conferidos em 15/12/2026 na página de preços da Splunk (antes Infrastructure Monitoring, Premium e Enterprise). Existe também a Enterprise Edition for SAP Solutions."],
 });

@@ -6,10 +6,12 @@ const ref = (id: string, title: string, url: string, note?: string): Source => (
 const S = {
   endpoint: ref("cp-harmony-endpoint", "Check Point Harmony Endpoint", "https://www.checkpoint.com/harmony/endpoint/", "Basic, Advanced e Complete, por usuário ou endpoint."),
   email: ref("cp-harmony-email", "Check Point Harmony Email & Collaboration", "https://www.checkpoint.com/harmony/email-security/", "Proteção de e-mail e apps de colaboração em nuvem, por usuário."),
-  sase: ref("cp-harmony-sase", "Check Point Harmony SASE", "https://www.checkpoint.com/harmony/sase/", "Acesso seguro à internet e a aplicações privadas, por usuário."),
+  sase: { ...ref("cp-harmony-sase", "Check Point SASE Platform (antigo Harmony SASE)", "https://www.checkpoint.com/harmony/sase/", "A página foi renomeada para Check Point SASE (formerly Harmony SASE). Componentes: Private Access, Internet Access, SaaS Security e SD-WAN; a página não mostra nomes de planos (dez/2026)."), accessedAt: "2026-12-15" },
   smart1: ref("cp-smart1", "Check Point Smart-1 Management", "https://www.checkpoint.com/quantum/smart-1-security-management/", "Appliances de gerência e Smart-1 Cloud, por gateway gerenciado."),
   cloudguard: ref("cp-cloudguard-network", "Check Point CloudGuard Network Security", "https://www.checkpoint.com/cloudguard/network-security/", "Gateways virtuais em nuvem pública e privada, por vCore."),
-  support: { ...ref("cp-support-lifecycle", "Check Point Support Life Cycle Policy", "https://www.checkpoint.com/support-services/support-life-cycle-policy/", "Tabela SMART-1 Appliances: datas só com mês e ano; o pacote usa o primeiro dia do mês. Em 14/12/2026 só as linhas 600-S, 600-M e 700/7000 foram lidas literalmente."), accessedAt: "2026-12-14" },
+  support: { ...ref("cp-support-lifecycle", "Check Point Support Life Cycle Policy", "https://www.checkpoint.com/support-services/support-life-cycle-policy/", "Tabela SMART-1 Appliances: datas só com mês e ano; o pacote usa o primeiro dia do mês. Em 15/12/2026 todas as linhas da tabela (600/700, 6000/7000, 5050/5150, 625, 525, 405 e 410) foram lidas literalmente."), accessedAt: "2026-12-15" },
+  epPackages: { ...ref("cp-harmony-endpoint-packages", "Harmony Endpoint Packages (PDF)", "https://sc1.checkpoint.com/uc/pdf/Har_EP_Pricing_Packages.pdf", "Tabela de pacotes com cinco colunas: Data Protection, Basic, Advanced, Complete e Elite. Elite é o único com Posture Management, DLP & GenAI Security e Endpoint XDR."), accessedAt: "2026-12-15" },
+  emailPlans: { ...ref("cp-harmony-email-plans", "Email Security Plans (Harmony Email & Collaboration)", "https://www.checkpoint.com/harmony/email-security/plans-and-packages/", "Pacotes Email Only e Email & Collaboration, cada um com Advanced Protect e Complete Protect (Complete = Advanced + DLP)."), accessedAt: "2026-12-15" },
 };
 
 const V = { vendor: "checkpoint" as const, vendorName: "Check Point" };
@@ -23,16 +25,17 @@ export const checkpointHarmonyEndpoint = defineFamily({
   category: "security",
   metric: "PER_ENDPOINT",
   unit: { singular: "endpoint", plural: "endpoints" },
-  tiers: [tier("basic", "Harmony Endpoint Basic", 1), tier("adv", "Harmony Endpoint Advanced", 2), tier("comp", "Harmony Endpoint Complete", 3)],
+  tiers: [tier("basic", "Harmony Endpoint Basic", 1), tier("adv", "Harmony Endpoint Advanced", 2), tier("comp", "Harmony Endpoint Complete", 3), tier("elite", "Harmony Endpoint Elite", 4)],
   features: [
-    feat("epp", "Antimalware, anti-ransomware e EDR", ["basic", "adv", "comp"], [S.endpoint.id]),
-    feat("threat-extraction", "Threat Emulation e Threat Extraction (sandbox e CDR)", ["adv", "comp"], [S.endpoint.id]),
-    feat("data", "Criptografia de disco, controle de mídia e acesso remoto", ["comp"], [S.endpoint.id]),
+    feat("epp", "Antimalware, anti-ransomware e EDR", ["basic", "adv", "comp", "elite"], [S.endpoint.id, S.epPackages.id]),
+    feat("threat-extraction", "Threat Emulation e Threat Extraction (sandbox e CDR)", ["adv", "comp", "elite"], [S.endpoint.id, S.epPackages.id]),
+    feat("data", "Criptografia de disco, controle de mídia e acesso remoto", ["comp", "elite"], [S.endpoint.id, S.epPackages.id]),
+    feat("elite", "Posture Management, DLP & GenAI Security e Endpoint XDR", ["elite"], [S.epPackages.id]),
   ],
-  rules: [{ id: "HEP-01", name: "Por endpoint", description: "Licença por endpoint protegido, no nível contratado.", sourceIds: [S.endpoint.id] }],
-  sources: [S.endpoint],
+  rules: [{ id: "HEP-01", name: "Por endpoint", description: "Licença por endpoint protegido, no nível contratado. Há ainda o pacote Data Protection (criptografia de disco e de mídia, sem prevenção de ameaças), fora da escada de níveis.", sourceIds: [S.endpoint.id, S.epPackages.id] }],
+  sources: [S.endpoint, S.epPackages],
   status: "draft",
-  notes: [DRAFT_NOTE],
+  notes: [DRAFT_NOTE, "Nível Elite incluído em 15/12/2026 a partir da tabela oficial de pacotes. Posture Management, DLP e Infinity XDR for Endpoint também são vendidos como add-on."],
 });
 
 export const checkpointHarmonyEmail = defineFamily({
@@ -43,21 +46,22 @@ export const checkpointHarmonyEmail = defineFamily({
   category: "security",
   metric: "PER_USER",
   unit: { singular: "usuário", plural: "usuários" },
-  tiers: [tier("basic", "Email Protect Basic", 1), tier("adv", "Email & Collaboration Advanced", 2)],
+  tiers: [tier("adv", "Advanced Protect", 1), tier("comp", "Complete Protect", 2)],
+  addons: [tier("archiving", "Archiving", 1), tier("iraas", "Incident Response as a Service (IRaaS)", 2), tier("dmarc", "DMARC Management", 3), tier("training", "AI Phishing Training", 4)],
   features: [
-    feat("anti-phishing", "Anti-phishing, antimalware e proteção de contas", ["basic", "adv"], [S.email.id]),
-    feat("collab-dlp", "Proteção de OneDrive, SharePoint, Teams e Slack, DLP e criptografia", ["adv"], [S.email.id]),
+    feat("anti-phishing", "Anti-phishing, antimalware, proteção de URL, sandbox, CDR e proteção contra sequestro de contas", ["adv", "comp"], [S.emailPlans.id]),
+    feat("dlp", "Data Loss Prevention (DLP)", ["comp"], [S.emailPlans.id]),
   ],
-  rules: [{ id: "HEM-01", name: "Por usuário protegido", description: "Licença por caixa de correio ou usuário do tenant.", sourceIds: [S.email.id] }],
-  sources: [S.email],
+  rules: [{ id: "HEM-01", name: "Por usuário protegido", description: "Licença por usuário, no pacote Email Only (Microsoft 365 e Gmail) ou Email & Collaboration (também OneDrive, SharePoint, Teams, Slack, Box, Dropbox e ShareFile). Cada pacote tem os níveis Advanced Protect e Complete Protect.", sourceIds: [S.email.id, S.emailPlans.id] }],
+  sources: [S.email, S.emailPlans],
   status: "draft",
-  notes: [DRAFT_NOTE, "Nomes dos níveis a confirmar na tabela de preços vigente."],
+  notes: [DRAFT_NOTE, "Níveis corrigidos em 15/12/2026 pela página oficial de planos: Advanced Protect e Complete Protect (antes Email Protect Basic e Email & Collaboration Advanced, nomes que não constam da página)."],
 });
 
 export const checkpointHarmonySase = defineFamily({
   ...V,
   id: "checkpoint-harmony-sase",
-  name: "Check Point Harmony SASE",
+  name: "Check Point SASE (antigo Harmony SASE)",
   technology: "SASE: acesso à internet e ZTNA",
   category: "security",
   metric: "PER_USER",
@@ -71,12 +75,13 @@ export const checkpointHarmonySase = defineFamily({
   rules: [{ id: "HSASE-01", name: "Por usuário", description: "Licença por usuário, com gateways adicionais à parte.", sourceIds: [S.sase.id] }],
   sources: [S.sase],
   status: "draft",
-  notes: [DRAFT_NOTE, "Nomes dos níveis a confirmar no guia de pedidos vigente."],
+  notes: [DRAFT_NOTE, "Nomes dos níveis a confirmar no guia de pedidos vigente: a página oficial (consultada em 15/12/2026) não lista planos, e a página de preços não carregou.", "O produto foi renomeado para Check Point SASE (formerly Harmony SASE)."],
 });
 
-/* Linhas lidas literalmente na tabela SMART-1 Appliances em 14/12/2026 (mês e ano; dia ajustado para o primeiro do mês). */
+/* Linhas lidas literalmente na tabela SMART-1 Appliances (14 e 15/12/2026; mês e ano, dia ajustado para o primeiro do mês). */
 const SM1_ACTIVE = life([S.support.id], { note: "Status Active, disponível desde mai/2025, sem fim de venda publicado (dez/2026).", status: "validated" });
-const SM1_PARTIAL = (note: string) => noDates([S.support.id], note);
+const SM1_EOL = (eos: string, eost: string, text: string) => life([S.support.id], { eos, eost, note: `${text} Datas com mês e ano; dia ajustado para o primeiro do mês.` });
+const SM1_TO = (model: string) => to(model, model, "Sucessor indicado na política de ciclo de vida da Check Point.", "validated");
 export const checkpointSmart1 = defineFamily({
   ...V,
   id: "checkpoint-smart1",
@@ -94,9 +99,14 @@ export const checkpointSmart1 = defineFamily({
   hardware: [
     hw("SMART-1-600-S", "Smart-1 600-S", life([S.support.id], { eos: "2026-07-01", eost: "2032-01-01", note: "Fim de venda em jul/2026 e fim de suporte em jan/2032 (fim do suporte de engenharia em jan/2030). Datas com mês e ano; dia ajustado para o primeiro do mês." }), { skus: ["SMART-1-600-S", "SMART-1 600-S"], successors: [to("SMART-1-700-S", "SMART-1-700-S", "Sucessor indicado na política de ciclo de vida da Check Point.", "validated")] }),
     hw("SMART-1-600-M", "Smart-1 600-M", life([S.support.id], { eos: "2025-09-01", eost: "2032-01-01", note: "Fim de venda em set/2025 e fim de suporte em jan/2032 (fim do suporte de engenharia em jan/2030). Datas com mês e ano; dia ajustado para o primeiro do mês." }), { skus: ["SMART-1-600-M", "SMART-1 600-M"], successors: [to("SMART-1-700-M", "SMART-1-700-M", "Sucessor indicado na política de ciclo de vida da Check Point.", "validated")] }),
-    hw("SMART-1-6000-L", "Smart-1 6000-L", SM1_PARTIAL("A política marca o 6000-L como \"Successor Product Available\" (disponível desde mar/2021), mas as datas de fim de venda e de suporte não foram lidas literalmente em 14/12/2026. Conferir a tabela SMART-1 Appliances."), { skus: ["SMART-1-6000-L", "SMART-1 6000-L"], successors: [to("SMART-1-7000-L")] }),
-    hw("SMART-1-6000-XL", "Smart-1 6000-XL", SM1_PARTIAL("A linha do 6000-XL na tabela SMART-1 Appliances não foi lida literalmente em 14/12/2026. Há indício de fim de venda: conferir antes de cotar renovação longa."), { skus: ["SMART-1-6000-XL", "SMART-1 6000-XL"], successors: [to("SMART-1-7000-XL")] }),
-    hw("SMART-1-5050", "Smart-1 5050 (geração anterior)", SM1_PARTIAL("A linha do 5050 na tabela SMART-1 Appliances não foi lida literalmente em 14/12/2026. Conferir as datas na política de ciclo de vida."), { skus: ["SMART-1-5050", "SMART-1 5050"], successors: [to("SMART-1-6000-L")] }),
+    hw("SMART-1-6000-L", "Smart-1 6000-L", SM1_EOL("2026-07-01", "2032-01-01", "Fim de venda em jul/2026 e fim de suporte em jan/2032 (fim do suporte de engenharia em jan/2030)."), { skus: ["SMART-1-6000-L", "SMART-1 6000-L"], successors: [SM1_TO("SMART-1-7000-L")] }),
+    hw("SMART-1-6000-XL", "Smart-1 6000-XL", SM1_EOL("2026-07-01", "2032-01-01", "Fim de venda em jul/2026 e fim de suporte em jan/2032 (fim do suporte de engenharia em jan/2030)."), { skus: ["SMART-1-6000-XL", "SMART-1 6000-XL"], successors: [SM1_TO("SMART-1-7000-XL")] }),
+    hw("SMART-1-5050", "Smart-1 5050 (geração anterior)", SM1_EOL("2021-09-01", "2026-09-01", "Fim de venda em set/2021 e fim de suporte em set/2026, já encerrado (fim do suporte de engenharia em set/2024)."), { skus: ["SMART-1-5050", "SMART-1 5050"], successors: [SM1_TO("SMART-1-6000-L")] }),
+    hw("SMART-1-5150", "Smart-1 5150 (geração anterior)", SM1_EOL("2021-09-01", "2026-09-01", "Fim de venda em set/2021 e fim de suporte em set/2026, já encerrado (fim do suporte de engenharia em set/2024)."), { skus: ["SMART-1-5150", "SMART-1 5150"], successors: [SM1_TO("SMART-1-6000-XL")] }),
+    hw("SMART-1-625", "Smart-1 625 (geração anterior)", SM1_EOL("2021-09-01", "2026-09-01", "Fim de venda em set/2021 e fim de suporte em set/2026, já encerrado (fim do suporte de engenharia em set/2024)."), { skus: ["SMART-1-625", "SMART-1 625"], successors: [SM1_TO("SMART-1-600-M")] }),
+    hw("SMART-1-525", "Smart-1 525 (geração anterior)", SM1_EOL("2019-11-01", "2024-09-01", "Fim de venda em nov/2019 e fim de suporte em set/2024, já encerrado (fim do suporte de engenharia em set/2022)."), { skus: ["SMART-1-525", "SMART-1 525"], successors: [SM1_TO("SMART-1-625")] }),
+    hw("SMART-1-405", "Smart-1 405 (geração anterior)", SM1_EOL("2021-09-01", "2026-09-01", "Fim de venda em set/2021 e fim de suporte em set/2026, já encerrado (fim do suporte de engenharia em set/2024)."), { skus: ["SMART-1-405", "SMART-1 405"], successors: [SM1_TO("SMART-1-600-S")] }),
+    hw("SMART-1-410", "Smart-1 410 (geração anterior)", SM1_EOL("2021-09-01", "2026-09-01", "Fim de venda em set/2021 e fim de suporte em set/2026, já encerrado (fim do suporte de engenharia em set/2024)."), { skus: ["SMART-1-410", "SMART-1 410"], successors: [SM1_TO("SMART-1-600-S")] }),
     hw("SMART-1-700-S", "Smart-1 700-S", SM1_ACTIVE, { skus: ["SMART-1-700-S", "SMART-1 700-S"] }),
     hw("SMART-1-700-M", "Smart-1 700-M", SM1_ACTIVE, { skus: ["SMART-1-700-M", "SMART-1 700-M"] }),
     hw("SMART-1-7000-L", "Smart-1 7000-L", SM1_ACTIVE, { skus: ["SMART-1-7000-L", "SMART-1 7000-L"] }),
