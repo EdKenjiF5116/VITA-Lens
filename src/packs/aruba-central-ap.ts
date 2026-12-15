@@ -38,6 +38,42 @@ const sources: Source[] = [
     note: "Fim de suporte de engenharia em geral 5 anos depois do fim de venda.",
   },
   {
+    id: "aruba-eos-300",
+    title: "EOS-AP-2101: End of Sale (EOS) & End of Support Life (EOSL) Announcement, Aruba 300 Series Campus APs (v1.3)",
+    publisher: "HPE Aruba Networking",
+    url: "https://asp-documents.arubanetworks.com/portals/0/el/EOS_Notice_300_Series_Campus_APs.pdf",
+    accessedAt: "2026-12-13",
+    official: true,
+    note: "AP-304/305: fim de venda em 31/12/2021 e fim de suporte em 31/12/2026. Substitutos AP-504/505.",
+  },
+  {
+    id: "aruba-eos-310",
+    title: "EOS-AP-2102: End of Sale (EOS) & End of Support Life (EOSL) Announcement, Aruba 310 Series Campus APs (v1.3)",
+    publisher: "HPE Aruba Networking",
+    url: "https://asp-documents.arubanetworks.com/portals/0/el/EOS_Notice_310_Series_Campus_APs.pdf",
+    accessedAt: "2026-12-13",
+    official: true,
+    note: "AP-314/315: fim de venda em 30/12/2021 e fim de suporte em 30/12/2026. Substitutos AP-514/515.",
+  },
+  {
+    id: "aruba-eos-320",
+    title: "End of Sale (EOS) & End of Support Life (EOSL) Announcement, Aruba 320 Series Campus APs (v1.2)",
+    publisher: "HPE Aruba Networking",
+    url: "https://asp-documents.arubanetworks.com/portals/0/el/EOS_Notice_320_Series_Campus_APs.pdf",
+    accessedAt: "2026-12-13",
+    official: true,
+    note: "AP-324/325: fim de venda em 31/10/2021 e fim de suporte em 31/10/2026. Substitutos AP-534/535.",
+  },
+  {
+    id: "aruba-eos-303p",
+    title: "End of Sale (EOS) & End of Support Life (EOSL) Announcement, Aruba AP-303P Campus APs",
+    publisher: "HPE Aruba Networking",
+    url: "https://asp-documents.arubanetworks.com/portals/0/el/EOS_Notice_303P_Campus_APs.pdf",
+    accessedAt: "2026-12-13",
+    official: true,
+    note: "AP-303/303P: anúncio em 31/03/2022, fim de venda em 31/03/2023, fim de suporte em 31/03/2028. A Warranty Quick Reference (out/2024) traz outras datas para o AP-303 (31/01/2025 e 31/01/2030).",
+  },
+  {
     id: "aruba-eos",
     title: "Avisos de fim de venda (EOS Notices) HPE Aruba Networking",
     publisher: "HPE Aruba Networking",
@@ -64,16 +100,17 @@ const features = [
   { id: "sse-cloud-connect", name: "Integração SSE via Cloud Connect (SD-Branch)", tiers: A, needsService: true, sourceIds: ["aruba-ap-features"] },
 ];
 
-const UNKNOWN = { sourceIds: ["aruba-eos"], status: "draft" as const, note: "Sem data carregada. Consultar o EOS Notice do modelo no portal da HPE." };
 const NO_EOS = { sourceIds: ["aruba-eos"], status: "draft" as const, note: "Sem anúncio de fim de venda conhecido em dez/2026. Confirmar nos EoX Announcements da HPE." };
 /** Datas transcritas de listas de EoX (fonte secundária). Fim de suporte: 5 anos depois do fim de venda (política HPE). */
-const eosx = (announcedAt: string, endOfSaleAt: string, endOfSupportAt: string) => ({ announcedAt, endOfSaleAt, endOfSupportAt, sourceIds: ["aruba-eox-list", "hpe-eol-policy"], status: "draft" as const });
+const eosOfficial = (src: string, d: { ann?: string; eos: string; eost: string; note?: string }) => ({ announcedAt: d.ann, endOfSaleAt: d.eos, endOfSupportAt: d.eost, sourceIds: [src], status: "validated" as const, note: d.note });
+const hpeSucc = (model: string) => ({ model, sku: model, note: "Substituto indicado no aviso de fim de venda da HPE Aruba Networking.", status: "validated" as const });
 const succ = (model: string) => ({ model, sku: model, note: "Sugestão do pacote pela mesma faixa (Wi-Fi 6/6E). Validar rádios e PoE.", status: "draft" as const });
 
 const hardware: HardwareModel[] = [
-  { model: "AP-315", skus: ["AP-315", "JW797A"], description: "Access point Wi-Fi 5 (802.11ac wave 2)", lifecycle: eosx("2021-03-31", "2024-01-01", "2029-01-01"), successors: [succ("AP-515")] },
-  { model: "AP-325", skus: ["AP-325", "JW186A"], description: "Access point Wi-Fi 5 4x4", lifecycle: eosx("2021-01-31", "2022-08-01", "2027-08-01"), successors: [succ("AP-535")] },
-  ...["AP-303", "AP-305"].map((model) => ({ model, skus: [model], description: "Access point Wi-Fi 5 (802.11ac wave 2)", lifecycle: UNKNOWN, successors: [succ("AP-505")] })),
+  { model: "AP-315", skus: ["AP-315", "JW797A"], description: "Access point Wi-Fi 5 (802.11ac wave 2)", lifecycle: eosOfficial("aruba-eos-310", { eos: "2021-12-30", eost: "2026-12-30", note: "Aviso EOS-AP-2102. Corrige as datas da lista de revenda usadas antes (2024/2029)." }), successors: [hpeSucc("AP-515")] },
+  { model: "AP-325", skus: ["AP-325", "JW186A"], description: "Access point Wi-Fi 5 4x4", lifecycle: eosOfficial("aruba-eos-320", { eos: "2021-10-31", eost: "2026-10-31", note: "Suporte encerrado. Corrige as datas da lista de revenda usadas antes (2022/2027)." }), successors: [hpeSucc("AP-535")] },
+  { model: "AP-303", skus: ["AP-303"], description: "Access point Wi-Fi 5 (802.11ac wave 2)", lifecycle: { ...eosOfficial("aruba-eos-303p", { ann: "2022-03-31", eos: "2023-03-31", eost: "2028-03-31", note: "Datas do aviso do AP-303P. A Warranty Quick Reference (out/2024) indica 31/01/2025 e 31/01/2030 para o AP-303: confirmar com a HPE." }), status: "draft" as const }, successors: [succ("AP-505")] },
+  { model: "AP-305", skus: ["AP-305"], description: "Access point Wi-Fi 5 (802.11ac wave 2)", lifecycle: eosOfficial("aruba-eos-300", { eos: "2021-12-31", eost: "2026-12-31", note: "Aviso EOS-AP-2101." }), successors: [hpeSucc("AP-505")] },
   ...["AP-503", "AP-505", "AP-515", "AP-535", "AP-555", "AP-565", "AP-575", "AP-584", "AP-585", "AP-587"].map((model) => ({ model, skus: [model], description: "Access point Wi-Fi 6", lifecycle: NO_EOS })),
   ...["AP-615", "AP-635", "AP-655"].map((model) => ({ model, skus: [model], description: "Access point Wi-Fi 6E", lifecycle: NO_EOS })),
   ...["AP-735", "AP-755"].map((model) => ({ model, skus: [model], description: "Access point Wi-Fi 7", lifecycle: NO_EOS })),

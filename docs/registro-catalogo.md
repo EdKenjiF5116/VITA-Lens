@@ -2,6 +2,219 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-15 (rotina diária)
+
+- Famílias conferidas (lote do dia, 14): Check Point Smart-1, Cisco roteamento de operadora (ASR 9000, NCS, Cisco 8000), Fortinet FortiExtender, Check Point CloudGuard Network, CloudGuard WAF, Harmony Browse, Harmony Email & Collaboration, Harmony Endpoint, Harmony Mobile, Harmony SASE, Infinity XDR e MDR, Quantum IoT Protect, Quantum Maestro, Splunk AppDynamics.
+- Resultado: 1.121 modelos (eram 1.113), 390 sem data (sem mudança: saíram da conta 6000-L, 6000-XL, 5050, ASR 9001, ASR 9901 e 8201, e entraram modelos em linha sem data de fim de venda), 138 fontes não conferidas (eram 140).
+- Base: a branch continua a de 13/12/2026 (PR #6), empilhada sobre `portfolio-completo` (PR #5).
+
+### Fins de venda e datas novas (fontes oficiais)
+
+- Check Point Smart-1 (tabela SMART-1 Appliances, lida literalmente; datas com mês e ano, dia ajustado para o primeiro do mês):
+  - 6000-L e 6000-XL: fim de venda em jul/2026, fim do suporte de engenharia em jan/2030 e fim de suporte em jan/2032. Sucessores oficiais 7000-L e 7000-XL.
+  - 5050 e 5150: fim de venda em set/2021 e fim de suporte em set/2026 (já encerrado). Sucessores 6000-L e 6000-XL.
+  - Modelos antigos incluídos com datas oficiais: 5150, 625 (sucessor 600-M), 525 (suporte até set/2024), 405 e 410 (sucessor 600-S, suporte até set/2026).
+- Check Point Quantum Maestro (tabela Scalable Platforms):
+  - MHO-140 e MHO-175 continuam Active, sem fim de venda.
+  - MHO-170 incluído: fim de venda em jul/2021 e fim de suporte em jul/2026 (já encerrado), sucessor MHO-175.
+  - Modelo novo: MHO-200, disponível desde out/2026 (também no data sheet atual dos orquestradores).
+- Check Point Quantum IoT Protect: a política lista o "IoT Protect Firmware" com fim de venda em set/2025 e fim de suporte em dez/2025. Ficou como nota na família.
+- Cisco roteamento de operadora:
+  - ASR 9001 e 9001-S: anúncio em 13/08/2021, último pedido em 11/02/2022, última renovação em 09/05/2026 (já passou), suporte até 28/02/2027 (EOL14473). O aviso indica ASR 9901 ou ASR 9902; o pacote aponta o 9902, porque o 9901 também saiu de venda.
+  - ASR 9901: anúncio em 15/03/2024, último pedido em 15/06/2024, última renovação em 09/09/2028, suporte até 15/06/2029. Migração para o ASR 9902 (EOL15320).
+  - Cisco 8201 e 8201-SYS: anúncio em 31/01/2024, último pedido em 30/01/2025, última renovação em 30/04/2029, suporte até 31/01/2030. O 8201-SYS migra para o 8201-32FH (EOL15236).
+  - Correção: o 8201-32FH estava como SKU do 8201, mas é o produto de migração e não tem aviso de fim de venda. Virou modelo próprio, em linha.
+  - ASR 9006, 9010, 9902, 9903, NCS 5501 e NCS 5508: nenhum aviso de fim de venda dos chassis nas listas oficiais. O EOL14930 (NCS 5500 de 1ª geração) cobre só ventiladores, fabric cards, fontes e RP.
+
+### Licenciamento
+
+- Harmony Endpoint: novo nível Elite (Posture Management, DLP & GenAI Security e Endpoint XDR). A tabela oficial tem ainda o pacote Data Protection, só de criptografia, que ficou citado na regra.
+- Harmony Email & Collaboration: os níveis corretos são Advanced Protect e Complete Protect (o Complete soma DLP), nos pacotes Email Only e Email & Collaboration. Os nomes antigos do pacote ("Email Protect Basic" e "Email & Collaboration Advanced") não constam da página. Add-ons cadastrados: Archiving, IRaaS, DMARC Management e AI Phishing Training.
+- Harmony SASE: o produto foi renomeado para Check Point SASE (formerly Harmony SASE). A página não lista planos e a de preços não carregou; os níveis Essentials, Premium e Enterprise seguem a confirmar.
+- Splunk AppDynamics: edições renomeadas para Infrastructure Edition, Premium Edition e Enterprise Edition. A documentação de licenciamento mede por núcleo de CPU, mas a página de preços cita Premium e Enterprise por host/mês. Ficou como regra para conferir no pedido.
+- FortiExtender: o FortiExtender Cloud License tem fim de pedido em 06/12/2026 e fim de suporte em 06/12/2027 (feed oficial de serviços). Ficou como nota.
+
+### Sem mudança nesta execução (pendências)
+
+- CloudGuard Network, CloudGuard WAF, Harmony Browse, Harmony Mobile, Infinity XDR e IoT Protect: as páginas de produto não puderam ser lidas (pedido de leitura sem resposta, ou página vazia). Níveis sem mudança.
+- Página de produto do Smart-1 e página do Harmony Endpoint: não puderam ser lidas. A família Smart-1 segue em rascunho (SKUs de licença não conferidos).
+- FortiExtender (FEX-201E e demais): as datas de hardware ficam na aba Hardware da página Product Life Cycle, que só carrega com JavaScript. Sem datas novas.
+- SKUs de pedido do MHO-170 e do MHO-200 não conferidos: o pacote usa o nome do modelo.
+
+### Fontes
+
+- [Check Point Support Life Cycle Policy](https://www.checkpoint.com/support-services/support-life-cycle-policy/)
+- [Maestro Hyperscale Orchestrator 140, 175 e 200 (data sheet)](https://www.checkpoint.com/downloads/products/maestro-hyperscale-orchestrator-datasheet.pdf)
+- [Harmony Endpoint Packages (PDF)](https://sc1.checkpoint.com/uc/pdf/Har_EP_Pricing_Packages.pdf)
+- [Email Security Plans](https://www.checkpoint.com/harmony/email-security/plans-and-packages/)
+- [Check Point SASE Platform (formerly Harmony SASE)](https://www.checkpoint.com/harmony/sase/)
+- [EOL14473, ASR 9001](https://www.cisco.com/c/en/us/products/collateral/routers/asr-9000-series-aggregation-services-routers/asr-9001-router-eol.html)
+- [EOL15320, ASR 9901](https://www.cisco.com/c/en/us/products/collateral/routers/asr-9000-series-aggregation-services-routers/asr-9901-router-eol.html)
+- [EOL15236, Cisco 8K de 1ª geração](https://www.cisco.com/c/en/us/products/collateral/routers/8000-series-routers/8k-1st-gen-products-eol.html)
+- [Lista de avisos do ASR 9000](https://www.cisco.com/c/en/us/products/routers/asr-9000-series-aggregation-services-routers/eos-eol-notice-listing.html)
+- [Lista de avisos do NCS 5500](https://www.cisco.com/c/en/us/products/routers/network-convergence-system-5500-series/eos-eol-notice-listing.html)
+- [EOL14930, NCS 5500 de 1ª geração (commons)](https://www.cisco.com/c/en/us/products/collateral/routers/network-convergence-system-5500-series/1-gen-ncs-5500-common-eol.html)
+- [EOL14800, ASR 9000 de 3ª geração](https://www.cisco.com/c/en/us/products/collateral/routers/asr-9000-series-aggregation-services-routers/selected-asr9000-3rd-generation-products-eol.html) (só placas; conferido, sem mudança no pacote)
+- [Splunk Observability: preços (AppDynamics)](https://www.splunk.com/en_us/products/pricing/observability.html)
+- [AppDynamics SaaS 26.1: direitos no Infrastructure Based Licensing](https://help.splunk.com/en/appdynamics-saas/licensing/26.1.0/license-entitlements-and-restrictions/license-entitlements-in-the-infrastructure-based-licensing-model/application-performance-monitoring)
+- [Fortinet Product Lifecycle (Services), RSS](https://support.fortinet.com/rss/Services.xml)
+
+## 2026-12-14 (rotina diária)
+
+- Famílias conferidas (lote do dia, 14): Huawei NetEngine AR, Huawei OceanStor, Huawei HiSecEngine USG, Juniper MX e ACX, Juniper QFX, Cisco appliances do Catalyst Center, Cisco APIC e Nexus Dashboard, Cisco Industrial IoT, Cisco MDS 9000, Check Point Smart-1, Extreme Fabric Engine, FortiWeb, Huawei CloudEngine (data center), FortiSwitch.
+- Resultado: 1.113 modelos (eram 1.100), 390 sem data (eram 388; a conta sobe porque 12 dos 13 modelos novos estão em linha, sem data de fim de venda, e 6000-L e 6000-XL deixaram de contar como em linha), 140 fontes não conferidas (eram 141).
+- Base: a branch continua a de 13/12/2026, empilhada sobre `portfolio-completo` (PR #5).
+
+### Fins de venda e datas novas (avisos oficiais)
+
+- Cisco Catalyst Center:
+  - Appliances DN3 (DN3-HW-APL, -L e -XL): anúncio em 02/07/2026, último pedido em 31/12/2026, última renovação em 28/03/2031, suporte até 31/12/2031. Migração para DN4-HW-APL, -L e -XL (EOL15828).
+  - Appliances DN2: último pedido em 30/03/2024, última renovação em 25/06/2028, suporte até 31/03/2029. Migração para DN3 (EOL15177).
+  - Modelos novos no catálogo: DN4-HW-APL, DN4-HW-APL-L e DN4-HW-APL-XL.
+- Cisco APIC e Nexus Dashboard:
+  - APIC-M4, APIC-L4 e ND-NODE-L4 (base M6): anúncio em 18/12/2025, último pedido em 18/06/2026, última renovação em 13/09/2030, suporte até 30/06/2031. Migração para APIC-SERVER-G5 e ND-NODE-G5S (EOL15814).
+  - APIC-M3, APIC-L3 e SE-NODE-G2: último pedido em 30/10/2023, suporte até 31/10/2028. Sucessores oficiais APIC-M4, APIC-L4 e ND-NODE-L4 (EOL15070).
+  - Modelos novos no catálogo: APIC-SERVER-G5 e ND-NODE-G5S.
+- Cisco MDS:
+  - 9148S: último pedido em 15/08/2023, suporte até 31/08/2028, migração para 9148V (EOL14731).
+  - 9250i: último pedido em 19/12/2023, suporte até 31/12/2028, migração para 9220i (EOL15093).
+  - 9396S: último pedido em 10/06/2022, última renovação em 05/09/2026 (já passou), suporte até 30/06/2027. O sucessor oficial é o 9396T (DS-C9396T-48EK9), não o 9396V como o pacote sugeria (EOL14577).
+- Cisco Industrial IoT:
+  - IE 2000 e IE 4000: último pedido em 26/07/2024, suporte até 31/07/2029. Sucessores oficiais corrigidos: IE 2000 para IE 3100 (antes IE 3300) e IE 4000 para IE-3505-8T3S-E (antes IE 3400) (EOL15266 e EOL15265).
+  - IR829: o IR829-2LTE-EA-BK9 tem suporte até 29/02/2028, com migração para IR1831, IR1833 ou IR1835 (EOL14833).
+  - IR829GW-LTE-GA-ZK9 tem aviso próprio e virou modelo separado: suporte encerrado em 31/07/2026 (EOL13745).
+  - Modelos novos no catálogo: IE 3100 e IE 3505.
+- Check Point Smart-1 (tabela SMART-1 Appliances da política de ciclo de vida):
+  - 600-S: fim de venda em jul/2026, suporte até jan/2032, sucessor 700-S.
+  - 600-M: fim de venda em set/2025, suporte até jan/2032, sucessor 700-M.
+  - Modelos novos no catálogo: 700-S, 700-M, 7000-L, 7000-XL e 7000-UL, ativos desde mai/2025.
+  - 6000-L, 6000-XL e 5050: as linhas não foram lidas literalmente. Ficaram sem data, com nota, e o 6000-L deixou de aparecer como "em linha" (a política o marca como "Successor Product Available").
+
+### Sem mudança nesta execução (pendências)
+
+- Huawei (AR, OceanStor, USG e CloudEngine): a página de boletins não respondeu ao pedido de leitura e as páginas de produto vieram vazias (renderizadas por JavaScript). Nenhuma data carregada.
+- Juniper (MX, ACX e QFX): a página de EOL e as listas por série não puderam ser lidas (pedido de leitura expirou ou conteúdo só em JavaScript). O PDF 990833 é só a política geral de EOL, sem datas por modelo.
+- Extreme Fabric Engine: a lista de fim de venda cita avisos de "VSP 4450 products" (27/01/2022) e "VSP 4450GSX DC" (30/05/2019), mas os PDFs dos avisos não puderam ser abertos. VSP4450 continua sem datas.
+- FortiWeb e FortiSwitch: a página Product Life Cycle não respondeu ao pedido de leitura. Sem mudança.
+- Licenciamento: nenhuma mudança de nível ou SKU confirmada em fonte oficial nas famílias do lote.
+
+### Fontes
+
+- [EOL15828, Catalyst Center 3ª geração](https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/dna-center/catalyst-center-3gen-appliance-eol.html)
+- [EOL15177, DNA Center 2ª geração](https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/dna-center/dna-center-gen-appliance-eol.html)
+- [EOL15814, Nexus Dashboard e APIC M6](https://www.cisco.com/c/en/us/products/collateral/data-center-analytics/nexus-dashboard/nexus-dashboard-apic-m6-appliances-eol.html)
+- [EOL15070, APIC-M3, APIC-L3 e SE-NODE-G2](https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/application-policy-infrastructure-controller-apic/apic-m3-l3-se-node-g2-eol.html)
+- [EOL14731, MDS 9148S](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9100-series-multilayer-fabric-switches/mds-9148s-16g-multilayer-switch-eol.html)
+- [EOL14577, MDS 9396S](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9000-series-multilayer-switches/mds-9396s-16g-multilayer-fabric-switch-eol.html)
+- [EOL15093, MDS 9250i](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9100-series-multilayer-fabric-switches/mds-9250i-fabric-switch-eol.pdf)
+- [EOL15224, licenças de porta MDS 16G](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9100-series-multilayer-fabric-switches/mds-16g-fixed-switches-eol.html) (só licenças; conferido, sem mudança no pacote)
+- [EOL15265, IE 4000](https://cisco.com/c/en/us/products/switches/industrial-ethernet-4000-series-switches/industrial-ethernet-4000-series-switches-eol.html)
+- [EOL15266, IE 2000](https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-2000-series-switches/ind-ethernet-2000-2000u-ip67-poe-ser-switch-eol.html)
+- [EOL14833, IR829](https://cisco.com/c/en/us/products/collateral/routers/829-industrial-router/829-industrial-integrated-services-routers.html)
+- [EOL13745, IR829GW-LTE-GA](https://www.cisco.com/c/en/us/products/collateral/routers/829-industrial-router/eos-eol-notice-c51-744742.html)
+- [Check Point Support Life Cycle Policy](https://www.checkpoint.com/support-services/support-life-cycle-policy/)
+- [Extreme Networks End of Sale and End of Service Life](https://www.extremenetworks.com/support/end-of-sale-and-end-of-support-products)
+- [Juniper EOL Policy (PDF 990833)](https://support.juniper.net/support/pdf/eol/990833.pdf)
+
+## 2026-12-13 (rotina diária)
+
+- Famílias conferidas (lote do dia, 14): FortiGate, Check Point Quantum, Cisco dispositivos de colaboração, HPE Aruba switches, Sophos Firewall, Extreme com ExtremeCloud IQ, HPE Aruba Central (APs), Cisco Collaboration on-premises, FortiSwitch, Juniper EX, Cisco Secure Email e Secure Web, Cisco UCS e Intersight, Sophos Switch e Wireless, Prisma SD-WAN.
+- Resultado: 1.100 modelos (eram 1.085), 388 sem data (eram 421), 141 fontes não conferidas (eram 143).
+- Base: a branch saiu de `portfolio-completo` (PR #5), porque a `main` ainda não tem `catalog:audit` nem estes documentos.
+
+### Fins de venda e datas novas (avisos oficiais)
+
+- Cisco, colaboração:
+  - Telefones 7841 e 7861: anúncio em 23/10/2026, último pedido em 23/01/2027, suporte até 31/01/2032. Sucessores: Desk Phone 9841 e 9851.
+  - Telefone 7821: último pedido em 28/10/2026, suporte até 31/10/2031. Sucessor: 9841.
+  - Desk: anúncio em 02/11/2026, último pedido em 03/05/2027, suporte até 31/05/2032.
+  - Desk Mini: último pedido em 13/07/2026, suporte até 31/07/2031.
+  - Desk Pro: último pedido em 16/03/2026, suporte até 31/03/2031.
+  - Desk, Desk Mini e Desk Pro migram para o Desk Pro G2 (CS-DESKP-C-K9).
+  - Room Kit Pro: último pedido em 19/05/2026, migra para o Room Kit G2 (CS-KPRO-Q-L-K9).
+  - Board Pro 55/75 de 1ª geração: último pedido em 26/11/2024, migram para o Board Pro G2.
+  - Datas e sucessores oficiais também para Room Kit (sucessor Room Bar Pro, não Room Bar), Room Kit Mini, Room Kit Plus, Room 55, Webex Board 55, DX80, 8845 e 8865 (o 8865 migra para o Video Phone 8875).
+  - Modelos novos no catálogo: Desk Pro G2 e Video Phone 8875.
+- Cisco, infraestrutura de colaboração:
+  - BE6000 e BE7000 M5: último pedido em 02/03/2023. Os M6 em 29/09/2025, com migração para M7.
+  - Expressway CE1200: último pedido em 30/10/2023, substituto CE1300.
+  - Meeting Server 1000/2000: datas por geração na nota do modelo.
+- Cisco, UCS:
+  - C225 M6 e C245 M6: último pedido em 18/06/2026, suporte até 30/06/2031.
+  - C220 M6 e C240 M6: último pedido em 29/09/2025, suporte até 30/09/2030.
+  - C125 M5: último pedido em 03/02/2025, sem substituto.
+  - B480 M5: último pedido em 30/05/2024, substituto X410c M7.
+  - Última renovação e fim de suporte preenchidos para M4, M5 e B200 M6.
+- Cisco, Secure Email e Secure Web:
+  - x90: suporte até 30/09/2025 (C e M) e 30/06/2024 (S).
+  - x95 de e-mail e gerência: último pedido em 31/10/2023, suporte até 31/10/2028, sem hardware substituto.
+  - x95 web: último pedido em 19/03/2024, substitutos x96.
+  - Modelos novos S196, S396 e S696, já com fim de venda em 17/06/2026 e substitutos S198/S398/S698 marcados como "upcoming" no aviso.
+- Check Point (tabela Latest Announcements, conferida em texto literal):
+  - 6700, 6900, 7000 e 28000 saem de venda em out/2026, com suporte até out/2031. Sucessores: 9400, 9700, 9800 e 29100.
+  - Sucessores oficiais da linha 23000 corrigidos: 23500 vai para 19200 e 23800 para 29100.
+- Palo Alto Prisma SD-WAN:
+  - Datas oficiais de ION 1000, 2000, 3000, 7000 e 9000.
+  - Sucessor do ION 2000 corrigido para ION 1200-S.
+  - Modelos novos no catálogo: ION 1200-S e ION 3200H.
+  - Variantes celulares do ION 1200 e do 1200-S saíram de venda em 01/09/2026.
+- HPE Aruba:
+  - AP-315 e AP-325 corrigidos pelos avisos oficiais: fim de suporte em 30/12/2026 e 31/10/2026. Antes estavam com datas de uma lista de revenda.
+  - AP-305: suporte até 31/12/2026.
+  - AP-303: datas do aviso do 303P, com conflito registrado na nota.
+  - 3810M: fim de venda em 31/01/2025, suporte até 31/01/2030, migra para CX 6300M.
+  - 2530: fim de venda em 2021, substitutos CX 6000.
+  - CX 6200F de 1ª geração (SKUs A): fim de venda em 31/07/2024.
+- Sophos:
+  - Linha APX com fim de vida em 31/12/2027 e sucessores AP6 oficiais.
+  - XGS 2380, 3380, 4580 e 5580 lançados em 04/11/2026.
+- Fortinet:
+  - FG-1100E confirmado pela equipe Fortinet: EOO em 13/09/2026, LSED em 13/09/2030, EOS em 13/09/2031.
+  - Modelos G novos: FG-1200G, 3000G, 3500G e 3800G.
+- Extreme: avisos de fim de venda do AP4000 (17/04/2026) e do AP460C (09/06/2026) registrados como anúncio, sem datas.
+- Juniper: o EX4300 saiu do portfólio da HPE, sem aviso de fim de vida lido. EX5200 lançado em out/2026, registrado só em nota.
+
+### Licenciamento (registrado em nota, níveis não alterados)
+
+- Sophos: nova licença Xstream Plus. Standard Protection não aparece mais na página de compra.
+- Fortinet: bundles com nomes novos, Enterprise AI Service (809) e NGFW Service (950), sem aviso com data de troca.
+- Extreme: renomeado para Extreme Platform ONE Networking, com os níveis CoPilot, NAC e Standard Networking.
+- Check Point: Firewall-as-a-Subscription lançado em 26/10/2026. Não entrou no pacote.
+
+### Pendências
+
+- Sem acesso nesta execução, porque o pedido de permissão de leitura expirou:
+  - Fortinet Product Life Cycle (support.fortinet.com);
+  - página de EOL da Juniper (support.juniper.net);
+  - PDFs dos boletins da Extreme (sitecorecontenthub.cloud).
+  - As datas de FortiGate F, FortiSwitch D, Juniper EX e dos boletins da Extreme continuam sem data.
+- Check Point Spark (1530 a 2000): a seção Appliances Support não pôde ser lida em texto literal, então as datas ficaram de fora.
+- Telefones CP-8811, 8841 e 8851: sem aviso de fim de venda. A Cisco ainda os lista como disponíveis.
+
+### Fontes principais
+
+- Cisco: avisos EOL em cisco.com (EOL12709, EOL15060, EOL15068, EOL15230, EOL15460, EOL15630, EOL15631, EOL15816, EOL12972, EOL15099, EOL15242, EOL15813, EOL15218, EOL15929 e os avisos de Room Kit, Room 55, Board 55S, Board Pro, Desk Pro, Desk Mini, DX80, 7821, 7841/7861, 8845, 8865, BE6000/BE7000, CE1200 e CMS). As URLs estão nas fontes de cada pacote.
+- Check Point: https://www.checkpoint.com/support-services/support-life-cycle-policy/
+- Palo Alto Networks:
+  - https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates
+  - https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale
+  - https://docs.paloaltonetworks.com/compatibility-matrix/reference/prisma-sd-wan-compatibility-matrix
+- HPE Aruba: avisos em asp-documents.arubanetworks.com (300, 310, 320, 303P, 2530, 3810 e 6200F).
+- Sophos:
+  - https://docs.sophos.com/support/migration/en-us/accesspoints/accesspoints/
+  - https://community.sophos.com/sophos-xg-firewall/b/blog/posts/securing-the-ai-era-network-launch-new-sophos-firewall-software-hardware-and-licensing
+- Fortinet:
+  - press releases de 2025 e 2026;
+  - https://www.fortinet.com/support/support-services/fortiguard-security-subscriptions/fortigate-security-bundles
+  - https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiswitch.pdf
+  - https://community.fortinet.com/support-forum-92/our-company-bought-fg1100e-in-2026-229781
+- Extreme:
+  - https://www.extremenetworks.com/support/end-of-sale-and-end-of-support-products
+  - guia de licenciamento v25.13.0
+- Juniper/HPE:
+  - https://www.hpe.com/us/en/juniper-ex-series-switches.html
+  - https://community.hpe.com/t5/networking/meet-the-hpe-networking-ex5200-switch-series-for-the-modern/ba-p/7273604
+
 ## 2026-12-12 (carga inicial do portfólio estendido)
 
 - Situação de partida: 137 famílias (16 validadas), 1.085 modelos (421 sem data de fim de venda ou suporte), 143 fontes ainda não conferidas.

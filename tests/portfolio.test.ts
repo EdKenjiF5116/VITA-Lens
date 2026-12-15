@@ -223,3 +223,193 @@ describe("portfólio estendido", () => {
     expect(PACKS.length).toBeGreaterThanOrEqual(135);
   });
 });
+
+describe("rotina de catálogo de 13/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)!.hardware.find((x) => x.model === m);
+    expect(h, `${familyId} ${m}`).toBeDefined();
+    return h!;
+  };
+
+  it("Cisco: telefones 7841/7861 e Desk com fim de venda anunciado e sucessor oficial", () => {
+    const p7841 = model("cisco-collab-devices", "CP-7841");
+    expect(p7841.lifecycle?.announcedAt).toBe("2026-10-23");
+    expect(p7841.lifecycle?.endOfSaleAt).toBe("2027-01-23");
+    expect(p7841.lifecycle?.endOfSupportAt).toBe("2032-01-31");
+    expect(p7841.successors![0]).toMatchObject({ model: "CP-9841", status: "validated" });
+    const desk = model("cisco-collab-devices", "DESK");
+    expect(desk.lifecycle?.endOfSaleAt).toBe("2027-05-03");
+    expect(desk.successors![0]).toMatchObject({ sku: "CS-DESKP-C-K9", status: "validated" });
+    expect(model("cisco-collab-devices", "ROOM-KIT").successors![0].sku).toBe("CS-BARPRO-K9");
+    expect(model("cisco-collab-devices", "CP-8865").successors![0].sku).toBe("CP-8875-K9");
+  });
+
+  it("Cisco: UCS M6 e appliances de e-mail e web com datas oficiais", () => {
+    const c225 = model("cisco-ucs-intersight", "C225-M6");
+    expect(c225.lifecycle).toMatchObject({ endOfSaleAt: "2026-06-18", lastRenewalAt: "2030-09-13", endOfSupportAt: "2031-06-30", status: "validated" });
+    expect(c225.successors![0]).toMatchObject({ sku: "UCSC-C225-M8S", status: "validated" });
+    expect(model("cisco-ucs-intersight", "C220-M6").lifecycle?.endOfSaleAt).toBe("2025-09-29");
+    expect(model("cisco-ucs-intersight", "C125-M5").lifecycle?.endOfSupportAt).toBe("2030-02-28");
+    const s696 = model("cisco-content-security-appliances", "S696");
+    expect(s696.lifecycle?.endOfSaleAt).toBe("2026-06-17");
+    expect(s696.successors![0].sku).toBe("WSA-S698-K9");
+    expect(model("cisco-content-security-appliances", "C395").lifecycle?.endOfSupportAt).toBe("2028-10-31");
+    expect(model("cisco-content-security-appliances", "C395").successors).toBeUndefined();
+  });
+
+  it("Cisco: Business Edition M6 e Expressway CE1200 fora de venda", () => {
+    expect(model("cisco-collab-infra", "BE6000-M6").lifecycle?.endOfSaleAt).toBe("2025-09-29");
+    expect(model("cisco-collab-infra", "BE6000-M6").successors![0].sku).toBe("BE6K-M7-K9");
+    expect(model("cisco-collab-infra", "EXPWY-CE1200").successors![0].sku).toBe("EXPWY-1300-K9");
+  });
+
+  it("Check Point: 6700, 6900, 7000 e 28000 saem de venda em out/2026", () => {
+    for (const [m, s] of [["6700", "9400"], ["6900", "9700"], ["7000", "9800"], ["28000", "29100"]]) {
+      const h = model("checkpoint-quantum", m);
+      expect(h.lifecycle?.endOfSaleAt, m).toBe("2026-10-01");
+      expect(h.lifecycle?.endOfSupportAt, m).toBe("2031-10-01");
+      expect(h.successors![0].model, m).toBe(s);
+    }
+    expect(model("checkpoint-quantum", "23500").successors![0].model).toBe("19200");
+  });
+
+  it("Prisma SD-WAN: ION 1000, 2000, 3000 e 9000 com datas e sucessores oficiais", () => {
+    expect(model("paloalto-prisma-sdwan", "ION-2000").lifecycle).toMatchObject({ endOfSaleAt: "2024-02-01", endOfSupportAt: "2029-02-01" });
+    expect(model("paloalto-prisma-sdwan", "ION-2000").successors![0]).toMatchObject({ model: "ION-1200-S", status: "validated" });
+    expect(model("paloalto-prisma-sdwan", "ION-9000").lifecycle?.endOfSupportAt).toBe("2029-08-01");
+    expect(model("paloalto-prisma-sdwan", "ION-7000").lifecycle?.endOfSupportAt).toBe("2027-02-01");
+  });
+
+  it("Aruba: datas oficiais dos APs 305, 315 e 325 e do switch 3810M", () => {
+    expect(model("hpe-aruba-central-ap", "AP-315").lifecycle).toMatchObject({ endOfSaleAt: "2021-12-30", endOfSupportAt: "2026-12-30" });
+    expect(model("hpe-aruba-central-ap", "AP-325").lifecycle?.endOfSupportAt).toBe("2026-10-31");
+    expect(model("hpe-aruba-central-ap", "AP-305").successors![0]).toMatchObject({ model: "AP-505", status: "validated" });
+    expect(model("hpe-aruba-switching", "3810M-48").lifecycle).toMatchObject({ endOfSaleAt: "2025-01-31", endOfSupportAt: "2030-01-31" });
+    expect(model("hpe-aruba-switching", "2530-8").successors![0].sku).toBe("R8N89A");
+  });
+
+  it("Sophos: APX com fim de vida em 31/12/2027 e XGS 1U novos", () => {
+    const apx = model("sophos-switch-wifi", "APX320");
+    expect(apx.lifecycle?.endOfSupportAt).toBe("2027-12-31");
+    expect(apx.successors![0]).toMatchObject({ model: "AP6-420", status: "validated" });
+    expect(model("sophos-firewall", "XGS 4580").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("sophos-firewall", "XGS 87").lifecycle?.lastRenewalAt).toBe("2029-09-30");
+  });
+
+  it("Fortinet: FG-1100E confirmado e modelos G novos no catálogo", () => {
+    expect(model("fortinet-fortigate", "FG-1100E").lifecycle).toMatchObject({ endOfSaleAt: "2026-09-13", lastRenewalAt: "2030-09-13", endOfSupportAt: "2031-09-13", status: "validated" });
+    for (const m of ["FG-1200G", "FG-3000G", "FG-3500G", "FG-3800G"]) model("fortinet-fortigate", m);
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["eol-cp-7841-7861", "eol-ucs-c225-c245-m6", "eol-web-x96", "pan-eos-announcements", "aruba-eos-310", "sophos-ap-migration", "fortinet-community-1100e"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-13");
+  });
+});
+
+describe("rotina de catálogo de 14/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)!.hardware.find((x) => x.model === m);
+    expect(h, `${familyId} ${m}`).toBeDefined();
+    return h!;
+  };
+
+  it("Cisco: appliances DN3 do Catalyst Center saem de venda em 31/12/2026 e migram para DN4", () => {
+    for (const [m, s] of [["DN3-HW-APL", "DN4-HW-APL"], ["DN3-HW-APL-L", "DN4-HW-APL-L"], ["DN3-HW-APL-XL", "DN4-HW-APL-XL"]]) {
+      const h = model("cisco-catalyst-center", m);
+      expect(h.lifecycle, m).toMatchObject({ announcedAt: "2026-07-02", endOfSaleAt: "2026-12-31", lastRenewalAt: "2031-03-28", endOfSupportAt: "2031-12-31", status: "validated" });
+      expect(h.successors![0], m).toMatchObject({ model: s, status: "validated" });
+      model("cisco-catalyst-center", s);
+    }
+    expect(model("cisco-catalyst-center", "DN2-HW-APL").lifecycle).toMatchObject({ endOfSaleAt: "2024-03-30", endOfSupportAt: "2029-03-31" });
+  });
+
+  it("Cisco: APIC M4/L4 e Nexus Dashboard L4 fora de venda, com migração para G5", () => {
+    const m4 = model("cisco-dc-controllers", "APIC-M4");
+    expect(m4.lifecycle).toMatchObject({ endOfSaleAt: "2026-06-18", endOfSupportAt: "2031-06-30" });
+    expect(m4.successors![0]).toMatchObject({ model: "APIC-SERVER-G5", status: "validated" });
+    expect(model("cisco-dc-controllers", "ND-NODE-L4").successors![0].model).toBe("ND-NODE-G5S");
+    expect(model("cisco-dc-controllers", "APIC-M3").lifecycle?.endOfSupportAt).toBe("2028-10-31");
+    expect(model("cisco-dc-controllers", "SE-NODE-G2").successors![0]).toMatchObject({ model: "ND-NODE-L4", status: "validated" });
+  });
+
+  it("Cisco: MDS 16G com datas oficiais; 9396S migra para 9396T", () => {
+    expect(model("cisco-mds", "MDS-9148S").lifecycle).toMatchObject({ endOfSaleAt: "2023-08-15", endOfSupportAt: "2028-08-31" });
+    expect(model("cisco-mds", "MDS-9250I").successors![0]).toMatchObject({ model: "MDS-9220I", status: "validated" });
+    const s = model("cisco-mds", "MDS-9396S");
+    expect(s.lifecycle?.endOfSupportAt).toBe("2027-06-30");
+    expect(s.successors![0]).toMatchObject({ model: "MDS-9396T", sku: "DS-C9396T-48EK9", status: "validated" });
+  });
+
+  it("Cisco: IE 2000, IE 4000 e IR829 com avisos e substitutos oficiais", () => {
+    expect(model("cisco-industrial-iot", "IE-2000").successors![0]).toMatchObject({ model: "IE-3100", status: "validated" });
+    expect(model("cisco-industrial-iot", "IE-4000").successors![0]).toMatchObject({ sku: "IE-3505-8T3S-E", status: "validated" });
+    expect(model("cisco-industrial-iot", "IE-4000").lifecycle?.endOfSupportAt).toBe("2029-07-31");
+    expect(model("cisco-industrial-iot", "IR829").lifecycle?.endOfSupportAt).toBe("2028-02-29");
+    expect(model("cisco-industrial-iot", "IR829GW-LTE-GA").lifecycle?.endOfSupportAt).toBe("2026-07-31");
+  });
+
+  it("Check Point: Smart-1 600-S e 600-M fora de venda, com sucessores 700-S e 700-M", () => {
+    expect(model("checkpoint-smart1", "SMART-1-600-S").lifecycle).toMatchObject({ endOfSaleAt: "2026-07-01", endOfSupportAt: "2032-01-01", status: "validated" });
+    expect(model("checkpoint-smart1", "SMART-1-600-M").successors![0]).toMatchObject({ model: "SMART-1-700-M", status: "validated" });
+    expect(model("checkpoint-smart1", "SMART-1-7000-UL").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("checkpoint-smart1", "SMART-1-6000-L").successors![0].model).toBe("SMART-1-7000-L");
+  });
+});
+
+describe("rotina de catálogo de 15/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)!.hardware.find((x) => x.model === m);
+    expect(h, `${familyId} ${m}`).toBeDefined();
+    return h!;
+  };
+
+  it("Check Point: Smart-1 6000-L e 6000-XL saem de venda em jul/2026, com sucessores 7000-L e 7000-XL", () => {
+    for (const [m, s] of [["SMART-1-6000-L", "SMART-1-7000-L"], ["SMART-1-6000-XL", "SMART-1-7000-XL"]]) {
+      const h = model("checkpoint-smart1", m);
+      expect(h.lifecycle, m).toMatchObject({ endOfSaleAt: "2026-07-01", endOfSupportAt: "2032-01-01", status: "validated" });
+      expect(h.successors![0], m).toMatchObject({ model: s, status: "validated" });
+    }
+    for (const m of ["SMART-1-5050", "SMART-1-5150", "SMART-1-625", "SMART-1-405", "SMART-1-410"]) {
+      expect(model("checkpoint-smart1", m).lifecycle, m).toMatchObject({ endOfSaleAt: "2021-09-01", endOfSupportAt: "2026-09-01" });
+    }
+    expect(model("checkpoint-smart1", "SMART-1-5150").successors![0]).toMatchObject({ model: "SMART-1-6000-XL", status: "validated" });
+  });
+
+  it("Check Point: Maestro MHO-170 fora de suporte desde jul/2026 e MHO-200 no catálogo", () => {
+    const mho170 = model("checkpoint-maestro", "MHO-170");
+    expect(mho170.lifecycle).toMatchObject({ endOfSaleAt: "2021-07-01", endOfSupportAt: "2026-07-01" });
+    expect(mho170.successors![0]).toMatchObject({ model: "MHO-175", status: "validated" });
+    expect(model("checkpoint-maestro", "MHO-200").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("checkpoint-maestro", "MHO-140").lifecycle?.status).toBe("validated");
+  });
+
+  it("Check Point: Harmony Endpoint ganha o nível Elite e Email usa Advanced/Complete Protect", () => {
+    const ep = getPack("checkpoint-harmony-endpoint")!;
+    expect(ep.tiers.map((t) => t.name)).toContain("Harmony Endpoint Elite");
+    expect(ep.features.find((f) => f.id === "elite")?.tiers).toEqual(["elite"]);
+    const email = getPack("checkpoint-harmony-email")!;
+    expect(email.tiers.map((t) => t.name)).toEqual(["Advanced Protect", "Complete Protect"]);
+    expect(email.features.find((f) => f.id === "dlp")?.tiers).toEqual(["comp"]);
+    expect(getPack("checkpoint-harmony-sase")!.name).toContain("Check Point SASE");
+  });
+
+  it("Cisco: ASR 9001, ASR 9901 e 8201 com avisos de fim de venda e migração oficial", () => {
+    expect(model("cisco-sp-routing", "ASR-9001").lifecycle).toMatchObject({ endOfSaleAt: "2022-02-11", lastRenewalAt: "2026-05-09", endOfSupportAt: "2027-02-28", status: "validated" });
+    const a9901 = model("cisco-sp-routing", "ASR-9901");
+    expect(a9901.lifecycle).toMatchObject({ announcedAt: "2024-03-15", endOfSaleAt: "2024-06-15", endOfSupportAt: "2029-06-15" });
+    expect(a9901.successors![0]).toMatchObject({ model: "ASR-9902", status: "validated" });
+    const c8201 = model("cisco-sp-routing", "8201");
+    expect(c8201.lifecycle).toMatchObject({ endOfSaleAt: "2025-01-30", lastRenewalAt: "2029-04-30", endOfSupportAt: "2030-01-31" });
+    expect(c8201.successors![0]).toMatchObject({ model: "8201-32FH", status: "validated" });
+    expect(c8201.skus).not.toContain("8201-32FH");
+    expect(model("cisco-sp-routing", "8201-32FH").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["eol-asr-9001", "eol-asr-9901", "eol-8k-1st-gen", "cp-support-lifecycle", "cp-support-lifecycle-scalable", "cp-harmony-email-plans", "cp-harmony-endpoint-packages", "cisco-appdynamics", "fortinet-lifecycle-services"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-15");
+  });
+});

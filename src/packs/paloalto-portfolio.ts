@@ -1,5 +1,5 @@
 import type { Source } from "@/domain/types";
-import { defineFamily, feat, hw, hwParser, inLine, noDates, tier, to } from "./kit";
+import { defineFamily, feat, hw, hwParser, inLine, life, noDates, tier, to } from "./kit";
 
 const ref = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Palo Alto Networks", url, official: true, note });
 
@@ -9,7 +9,10 @@ const S = {
   xdr: ref("pan-cortex-xdr", "Cortex XDR", "https://www.paloaltonetworks.com/cortex/cortex-xdr", "Prevent e Pro por endpoint; Pro por TB para fontes de rede e nuvem."),
   pano: ref("pan-panorama", "Panorama", "https://www.paloaltonetworks.com/network-security/panorama", "Gerência centralizada, licenciada pelo número de firewalls gerenciados."),
   vm: ref("pan-software-ngfw", "Software NGFW (VM-Series) com créditos flexíveis", "https://www.paloaltonetworks.com/network-security/software-firewalls", "Créditos consumidos por vCPU e serviços de segurança."),
-  eol: ref("pan-eol", "Palo Alto Networks End-of-Life Summary", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates"),
+  eol: { ...ref("pan-eol", "Palo Alto Networks End-of-Life Summary", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates", "Datas de fim de venda e fim de vida dos ION 1000, 2000, 3000, 7000 e 9000 e das variantes celulares do ION 1200."), accessedAt: "2026-12-13" },
+  eosAnn: { ...ref("pan-eos-announcements", "Palo Alto Networks End-of-Sale Announcements", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale", "ION 1000/2000 anunciados em 01/08/2023; ION 3000/9000 em 18/12/2023."), accessedAt: "2026-12-13" },
+  ion7000: { ...ref("pan-ion7000-eol", "End-of-Life Announcement: ION 7000 Hardware (LIVEcommunity, Palo Alto Networks)", "https://live.paloaltonetworks.com/t5/community-blogs/end-of-life-announcement-ion-7000-hardware/ba-p/453987", "Fim de vida em 01/02/2027. O anúncio indica o ION 9000, que também saiu de venda."), accessedAt: "2026-12-13" },
+  sdwanCompat: { ...ref("pan-prisma-sdwan-compat", "Prisma SD-WAN Compatibility Matrix", "https://docs.paloaltonetworks.com/compatibility-matrix/reference/prisma-sd-wan-compatibility-matrix", "Modelos atuais: ION 1200, 1200-S, 3200, 3200H, 5200 e 9200 (e variantes celulares). Último release para o ION 7000: 6.3.x."), accessedAt: "2026-12-13" },
 };
 
 const V = { vendor: "paloalto" as const, vendorName: "Palo Alto Networks" };
@@ -57,19 +60,21 @@ export const paloaltoPrismaSdwan = defineFamily({
     feat("cloudblades", "CloudBlades e integração com Prisma Access", ["sec"], [S.sdwan.id], { needsService: true }),
   ],
   hardware: [
-    hw("ION-1000", "ION 1000 (filial pequena)", noDates([S.eol.id]), { successors: [to("ION-1200")] }),
-    hw("ION-1200", "ION 1200", ION_NOW),
-    hw("ION-2000", "ION 2000", noDates([S.eol.id]), { successors: [to("ION-3200")] }),
-    hw("ION-3000", "ION 3000", noDates([S.eol.id]), { successors: [to("ION-3200")] }),
+    hw("ION-1000", "ION 1000 (filial pequena)", life([S.eol.id, S.eosAnn.id], { ann: "2023-08-01", eos: "2024-02-01", eost: "2029-02-01" }), { successors: [to("ION-1200", "ION-1200", "Substituto indicado pela Palo Alto Networks.", "validated")] }),
+    hw("ION-1200", "ION 1200", inLine([S.sdwan.id, S.eol.id], "Modelo base sem fim de venda. As variantes celulares 1200-C-ROW/NA e 1200-C5G-EXP saíram de venda em 01/09/2026 (fim de vida em 31/08/2031) e migram para o ION 1200-C5G-WW.")),
+    hw("ION-1200-S", "ION 1200-S", inLine([S.sdwanCompat.id, S.eol.id], "Modelo base sem fim de venda. As variantes 1200-S-C-ROW/NA saíram de venda em 01/09/2026 e migram para o ION 1200-S-C5G-WW.")),
+    hw("ION-2000", "ION 2000", life([S.eol.id, S.eosAnn.id], { ann: "2023-08-01", eos: "2024-02-01", eost: "2029-02-01" }), { successors: [to("ION-1200-S", "ION-1200-S", "Substituto indicado pela Palo Alto Networks.", "validated")] }),
+    hw("ION-3000", "ION 3000", life([S.eol.id, S.eosAnn.id], { ann: "2023-12-18", eos: "2024-03-15", eost: "2029-08-01" }), { successors: [to("ION-3200", "ION-3200", "Substituto indicado pela Palo Alto Networks.", "validated")] }),
     hw("ION-3200", "ION 3200", ION_NOW),
+    hw("ION-3200H", "ION 3200H (filial, versão robusta)", inLine([S.sdwanCompat.id], "Listado na matriz de compatibilidade. Data de lançamento não encontrada.")),
     hw("ION-5200", "ION 5200", ION_NOW),
-    hw("ION-7000", "ION 7000 (data center)", noDates([S.eol.id])),
-    hw("ION-9000", "ION 9000 (data center)", noDates([S.eol.id])),
+    hw("ION-7000", "ION 7000 (data center)", life([S.eol.id, S.ion7000.id], { eos: "2022-02-01", eost: "2027-02-01", note: "Último release de software: 6.3.x." }), { successors: [to("ION-9200", "ION-9200", "O anúncio de 2022 indicava o ION 9000, que também saiu de venda. O ION 9200 é o sucessor do 9000.")] }),
+    hw("ION-9000", "ION 9000 (data center)", life([S.eol.id, S.eosAnn.id], { ann: "2023-12-18", eos: "2024-06-15", eost: "2029-08-01" }), { successors: [to("ION-9200", "ION-9200", "Substituto indicado pela Palo Alto Networks.", "validated")] }),
     hw("ION-9200", "ION 9200 (data center)", ION_NOW),
   ],
   parseSku: hwParser("paloalto", "paloalto-prisma-sdwan", /^(?:PAN-)?ION-?(\d{4})\b/, (m) => `ION-${m[1]}`, "Prisma SD-WAN", [S.sdwan.id]),
   rules: [{ id: "PSD-01", name: "Assinatura por site", description: "A assinatura é por site e faixa de banda. O appliance ION tem suporte próprio.", sourceIds: [S.sdwan.id] }],
-  sources: [S.sdwan, S.eol],
+  sources: [S.sdwan, S.eol, S.eosAnn, S.ion7000, S.sdwanCompat],
   status: "draft",
   activeHelp: "Sites com ION em produção.",
   notes: [DRAFT_NOTE, "Os modelos ION são reconhecidos pelo nome (ex.: ION-3200 ou PAN-ION-3200)."],
