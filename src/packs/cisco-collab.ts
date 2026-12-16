@@ -15,9 +15,20 @@ const S = {
   solution: ref("cisco-solution-support", "Cisco Solution Support", "https://www.cisco.com/go/solutionsupport", "Suporte por solução, com ponto único de contato no TAC."),
 };
 
+/* Documentos oficiais conferidos na rotina de catálogo de 16/12/2026. */
+const HOJE = "2026-12-16";
+const chk = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: HOJE, official: true, note });
+const R = {
+  flex3: chk("cisco-flex3-ds", "Cisco Collaboration Flex Plan 3.0 and Webex Suite Data Sheet (atualizado em 18/06/2026)", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/collaboration-flex-plan3-data-sheet.html", "Webex Suite em dois níveis (Suite e Suite Essentials, só nuvem). Compra por Enterprise Agreement (mínimo de 250 knowledge workers, 15% de margem de crescimento), Named User (mínimo de 5 para a Suite) ou Active User (só Meetings, mínimo de 40)."),
+  wxNuEol: chk("eol-webex-named-user", "End-of-Sale and End-of-Life Announcement for the Cisco Webex-Named User (A-WX-NAMED-USER) Offer", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/webex-named-user-offer-eol.html", "Anúncio em 25/05/2022, último pedido e última alteração ou renovação em 23/11/2022, fim de suporte em 30/11/2025. Migração indicada: Collaboration Flex Plan 3.0 (A-FLEX-3)."),
+  ccDs: chk("cisco-flex3-cc-ds", "Cisco Collaboration Flex 3.0 Contact Center Data Sheet (atualizado em 11/06/2026)", "https://www.cisco.com/c/en/us/products/collateral/customer-collaboration/collab-flex-3-contact-center-ds.html", "Standard Agent e Premium Agent. Contagem Concurrent Agent (todas as plataformas) ou Named Agent (só Webex Contact Center). Supervisores e administradores sempre Premium. IA vendida em unidades."),
+  teOg: chk("cisco-thousandeyes-og", "Cisco ThousandEyes Ordering Guide (atualizado em 27/08/2026)", "https://www.cisco.com/c/en/us/products/collateral/security/cisco-thousandeyes-og.html", "Endpoint Experience e Cloud Insights em dois níveis, Essentials e Advantage. TE-UNITS com mínimo de 2.000 unidades (500 quando combinado com usuários ou Internet Insights). Internet Insights em pacotes à parte (TE-INSIGHTS)."),
+};
+
 /* ======================= Webex ======================= */
 
 const FLEX = [S.flex.id];
+const FLEX3 = [S.flex.id, R.flex3.id];
 
 export const ciscoWebex = defineFamily({
   vendor: "cisco",
@@ -37,13 +48,25 @@ export const ciscoWebex = defineFamily({
     feat("meetings", "Reuniões com gravação, transcrição e AI Assistant", ["meet", "suite"], FLEX),
     feat("large-meetings", "Reuniões grandes e eventos", ["meet", "suite"], FLEX),
   ],
-  skus: [rec("cisco", "cisco-webex", "A-FLEX-3", { category: "SUBSCRIPTION", kind: "wrapper", description: "Collaboration Flex Plan 3.0 (guarda-chuva do pedido)", sourceIds: FLEX })],
+  skus: [
+    rec("cisco", "cisco-webex", "A-FLEX-3", { category: "SUBSCRIPTION", kind: "wrapper", description: "Collaboration Flex Plan 3.0 (guarda-chuva do pedido)", sourceIds: FLEX }),
+    rec("cisco", "cisco-webex", "A-WX-NAMED-USER", {
+      category: "SUBSCRIPTION",
+      kind: "wrapper",
+      description: "Webex Named User (oferta antiga, fim de suporte em 30/11/2025)",
+      legacy: { replacedBy: "A-FLEX-3", note: "Aviso de fim de venda da Cisco: último pedido e última renovação em 23/11/2022, suporte até 30/11/2025. Migração indicada para o Collaboration Flex Plan 3.0." },
+      status: "validated",
+      sourceIds: [R.wxNuEol.id],
+    }),
+  ],
   rules: [
-    { id: "WX-01", name: "Named user ou Enterprise", description: "No Flex 3.0 o cliente compra por usuário nomeado ou para todos os knowledge workers (Enterprise Agreement).", sourceIds: FLEX },
+    { id: "WX-01", name: "Enterprise, Named User ou Active User", description: "No Flex 3.0 o cliente compra por Enterprise Agreement (todos os knowledge workers, mínimo de 250, com 15% de margem de crescimento), por Named User (sem mínimo, exceto 5 usuários para a Webex Suite) ou por Active User (só Webex Meetings, mínimo de 40 usuários ativos).", sourceIds: FLEX3 },
     { id: "WX-02", name: "Suite em vez de dois produtos", description: "Quem usa Meetings e Calling para os mesmos usuários costuma pagar menos na Webex Suite.", sourceIds: FLEX },
+    { id: "WX-03", name: "Dois níveis de Webex Suite", description: "A Webex Suite é vendida em dois níveis no Flex 3.0: Webex Suite (nuvem e on-premises) e Webex Suite Essentials (só nuvem). Conferir qual o cliente tem antes de comparar recursos.", sourceIds: [R.flex3.id] },
+    { id: "WX-04", name: "Named User antigo fora de suporte", description: "A oferta A-WX-NAMED-USER saiu de venda em 23/11/2022 e o suporte terminou em 30/11/2025. Quem ainda tem essa assinatura precisa migrar para o Flex 3.0 (A-FLEX-3).", sourceIds: [R.wxNuEol.id] },
   ],
   hints: { downgrade: "Usuários que só usam mensagens e reuniões pequenas podem não precisar de licença paga de Meetings." },
-  sources: [S.flex],
+  sources: [S.flex, R.flex3, R.wxNuEol],
   status: "draft",
   registeredHelp: "Usuários licenciados no Control Hub.",
 });
@@ -60,11 +83,15 @@ export const ciscoWebexCc = defineFamily({
   unit: { singular: "agente", plural: "agentes" },
   tiers: [tier("std", "Agente Standard", 1), tier("prem", "Agente Premium", 2)],
   features: [
-    feat("voice", "Voz, roteamento e relatórios", ["std", "prem"], [S.wxcc.id]),
-    feat("digital", "Canais digitais (chat, e-mail, WhatsApp) e IA para agentes", ["prem"], [S.wxcc.id]),
+    feat("voice", "Voz, roteamento e relatórios", ["std", "prem"], [S.wxcc.id, R.ccDs.id]),
+    feat("digital", "Canais digitais com agente (SMS, WhatsApp, Facebook Messenger), relatórios multicanal e privilégios de supervisor", ["prem"], [S.wxcc.id, R.ccDs.id]),
   ],
-  rules: [{ id: "WXCC-01", name: "Agentes nomeados ou simultâneos", description: "O contrato define se a contagem é por agente nomeado ou simultâneo. Conferir no pedido.", sourceIds: [S.wxcc.id] }],
-  sources: [S.wxcc],
+  rules: [
+    { id: "WXCC-01", name: "Agentes simultâneos ou nomeados", description: "Concurrent Agent conta o máximo de usuários do contact center logados ao mesmo tempo (vale para todas as plataformas). Named Agent conta cada usuário único que entra no mês (só Webex Contact Center). Conferir no pedido.", sourceIds: [S.wxcc.id, R.ccDs.id] },
+    { id: "WXCC-02", name: "Supervisor e administrador são Premium", description: "Supervisores e administradores sempre precisam de licença Premium Agent, em qualquer plataforma.", sourceIds: [R.ccDs.id] },
+    { id: "WXCC-03", name: "IA vendida em unidades", description: "Webex AI Agent (Scripted ou Autonomous), Cisco AI Assistant e Webex AI QM são vendidos em unidades à parte, fora dos níveis Standard e Premium.", sourceIds: [R.ccDs.id] },
+  ],
+  sources: [S.wxcc, R.ccDs],
   status: "draft",
   activeHelp: "Pico de agentes logados ao mesmo tempo no último trimestre.",
 });
@@ -160,14 +187,25 @@ export const ciscoThousandEyes = defineFamily({
   category: "observability",
   metric: "CONSUMPTION_BASED",
   unit: { singular: "unidade de teste", plural: "unidades de teste" },
-  tiers: [tier("ess", "Essentials", 1), tier("adv", "Advantage", 2), tier("prem", "Premier", 3)],
+  tiers: [tier("ess", "Essentials", 1), tier("adv", "Advantage", 2)],
+  addons: [tier("insights", "Internet Insights", 1)],
   features: [
-    feat("cloud-agents", "Testes a partir de cloud agents e enterprise agents", ["ess", "adv", "prem"], [S.te.id]),
-    feat("endpoint", "Endpoint agents (experiência do usuário final)", ["adv", "prem"], [S.te.id]),
-    feat("internet-insights", "Internet Insights e visibilidade de interrupções de provedores", ["prem"], [S.te.id]),
+    feat("cloud-agents", "Testes a partir de cloud agents e enterprise agents, debitados em ThousandEyes Units", ["ess", "adv"], [S.te.id, R.teOg.id]),
+    feat("endpoint", "Endpoint Experience por usuário (Essentials: até 4 testes por licença e 14 dias de retenção)", ["ess", "adv"], [R.teOg.id]),
+    feat("endpoint-adv", "Endpoint Experience Advantage: até 10 testes por licença e 30 dias de retenção", ["adv"], [R.teOg.id]),
   ],
-  rules: [{ id: "TE-01", name: "Consumo de unidades", description: "Testes consomem unidades conforme frequência e tipo. Sobra ou falta aparece no consumo mensal do portal.", sourceIds: [S.te.id] }],
-  sources: [S.te],
+  skus: [
+    rec("cisco", "cisco-thousandeyes", "TE-SUB", { category: "SUBSCRIPTION", kind: "wrapper", description: "ThousandEyes (guarda-chuva da assinatura)", sourceIds: [R.teOg.id] }),
+    rec("cisco", "cisco-thousandeyes", "TE-USERS-ES", { category: "SUBSCRIPTION", kind: "base", tierId: "ess", description: "Endpoint Experience Essentials, por usuário", sourceIds: [R.teOg.id] }),
+    rec("cisco", "cisco-thousandeyes", "TE-USERS", { category: "SUBSCRIPTION", kind: "base", tierId: "adv", description: "Endpoint Experience Advantage, por usuário", sourceIds: [R.teOg.id] }),
+    rec("cisco", "cisco-thousandeyes", "TE-INSIGHTS", { category: "SUBSCRIPTION", kind: "addon", entitlements: ["insights"], description: "Internet Insights (pacotes por tipo de provedor e região)", sourceIds: [R.teOg.id] }),
+  ],
+  rules: [
+    { id: "TE-01", name: "Consumo de unidades", description: "Testes consomem unidades conforme frequência e tipo. Sobra ou falta aparece no consumo mensal do portal.", sourceIds: [S.te.id, R.teOg.id] },
+    { id: "TE-02", name: "Mínimo de unidades", description: "TE-UNITS exige no mínimo 2.000 unidades, ou 500 quando o pedido também tem licenças de usuário ou Internet Insights.", sourceIds: [R.teOg.id] },
+    { id: "TE-03", name: "Sem nível Premier", description: "O guia de pedidos de 27/08/2026 tem só Essentials e Advantage (Endpoint Experience e Cloud Insights, TE-CLOUD-ES ou TE-CLOUD-ADV). Internet Insights é um pacote à parte (TE-INSIGHTS). Contratos antigos com o nome Premier devem ser conferidos no pedido.", sourceIds: [R.teOg.id] },
+  ],
+  sources: [S.te, R.teOg],
   status: "draft",
   activeHelp: "Média de unidades consumidas por mês (relatório de uso do ThousandEyes).",
 });

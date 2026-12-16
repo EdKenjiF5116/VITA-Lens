@@ -2,6 +2,59 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-16 (rotina diária)
+
+- Famílias conferidas (lote do dia, 14): Cisco ThousandEyes, Cisco Webex (Flex 3.0), Webex Contact Center, Cisco XDR, ExtremeControl e ExtremeCloud IQ NAC, ExtremeCloud SD-WAN, Fortinet FortiADC, FortiAuthenticator e FortiToken, FortiCamera e FortiRecorder, FortiClient e EMS, FortiDDoS, FortiEDR, FortiFlex e FortiMail.
+- Resultado: 1.129 modelos (eram 1.121), 404 sem data (eram 390: os modelos novos estão em linha, sem data de fim de venda), 138 fontes não conferidas (sem mudança: as páginas de produto não puderam ser lidas; as fontes conferidas hoje são guias de pedidos, data sheets e avisos novos).
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+
+### Fins de venda e avisos novos (fontes oficiais)
+
+- Extreme: a lista oficial de avisos traz o fim de venda das assinaturas ExtremeControl NAC e ExtremeCloud UZTNA (publicado em 07/10/2026), das assinaturas ExtremeCloud SD-WAN e dos appliances associados (12/05/2026) e dos appliances e bundles baseados no IPE-40ax-V2 (28/09/2026). As datas acima são de publicação. Os boletins não puderam ser lidos, então as datas efetivas e os substitutos não foram carregados; ficaram como nota, regra e dica de troca nas duas famílias.
+- Cisco XDR (EOL15661, emendado): os PIDs com preço regional (XDR-ESS/ADV/PRE com sufixo -AP ou -EU) e os add-ons XDR-DATARET-180/365 e XDR-ING-1GB saíram de venda em 04/08/2025, com suporte até 31/08/2030. Substitutos oficiais: XDR-ESS, XDR-ADV e XDR-PRE, e os add-ons XDR-DR e XDR-AING. Os seis PIDs regionais entraram como SKUs antigos com substituto.
+- Webex: a oferta A-WX-NAMED-USER saiu de venda em 23/11/2022 e o suporte acabou em 30/11/2025. Migração indicada: Collaboration Flex Plan 3.0 (A-FLEX-3). Entrou como SKU antigo com substituto.
+
+### Modelos novos
+
+- FortiADC (guia FADC-OG-R21-20260806): FAD-320F, FAD-1000G, FAD-2000G, FAD-4000G e FAD-5000G. FAD-120F e FAD-1200F não constam do guia; ficaram sem data, com nota, porque não há aviso de fim de venda lido.
+- FortiMail (guia FML-OG-R21-20260202): FML-3000F e FML-3000FH. O data sheet de 14/01/2026 cita FML-900G, mas o guia ainda vende o FML-900F; ficou como nota.
+- FortiDDoS (guia FDD-OG-R13-20261020): FDD-3000G. O FDD-1500F-LR entrou como SKU do FDD-1500F.
+
+### Licenciamento
+
+- ThousandEyes (guia de 27/08/2026): só há Essentials e Advantage (Endpoint Experience e Cloud Insights). O nível Premier saiu do pacote, e Internet Insights virou pacote à parte. TE-UNITS exige no mínimo 2.000 unidades (500 se combinado com usuários ou Internet Insights). SKUs TE-SUB, TE-USERS-ES, TE-USERS e TE-INSIGHTS cadastrados.
+- Webex Flex 3.0 (data sheet de 18/06/2026): três formas de compra, Enterprise Agreement (mínimo de 250 knowledge workers), Named User (mínimo de 5 para a Suite) e Active User (só Meetings, mínimo de 40). A Webex Suite tem dois níveis: Suite e Suite Essentials (só nuvem).
+- Webex Contact Center (data sheet de 11/06/2026): canais digitais com agente, relatórios multicanal e supervisão só no Premium; supervisores e administradores sempre Premium; contagem Concurrent Agent ou Named Agent; IA vendida em unidades à parte.
+- Cisco XDR: a visão geral oficial confirma Essentials, Advantage e Premier, mas não cita a métrica de licença. A regra por usuário ficou marcada para conferir no pedido.
+- ExtremeCloud IQ NAC (guia de licenciamento 25.13.0): assinatura por end-system em pacotes de 1K, 10K e 100K por um ano. Seis SKUs XIQ-NAC-S cadastrados.
+- FortiClient (guia FC-OG-R27-20260429): licença por dispositivo; ofertas VPN/ZTNA, EPP/ATP e Managed (só nuvem). Não existe oferta Unified: o nível ficou com nota para remapear. SKUs EMS01/EMS03 não têm upgrade direto para EMS04/EMS05.
+- FortiEDR (guia FED-OG-R37-20260625): níveis com os nomes de bundle (EPP/EDR-Basic e EDR-Complete), um bundle por conta e BPS obrigatório com EDR ou XDR. O nível XDR e as opções gerenciadas ficaram como nota.
+- FortiADC: o guia vende os bundles Network Security, Application Security e AI Security. Como o guia não deixa claro se são cumulativos, os níveis Standard e Advanced ficaram, com nota para remapear.
+- FortiMail: o guia tem só Basic Hardware Bundle (640) e Advanced Hardware Bundle (1290, renovação 641), sem ATP intermediário. Regra nova.
+- FortiAuthenticator (guia FAC-OG-R26-20261103): a partir da versão 8.0.4, conta usuários únicos autenticados em 30 dias corridos, com 10% de tolerância. FortiToken Cloud virou FortiIdentity Cloud (guia FTK-OG-R19-20260929). FAC-3000G previsto para o 1º trimestre de 2027.
+- FortiCamera e FortiRecorder (guia FCM-OG-R14-20260720): capacidades dos gravadores, licença FRC-EXC para câmeras ONVIF de terceiros e assinatura anual por câmera no FortiCamera Cloud.
+- FortiFlex (guia FVM-OG-R11-20260922): Enterprise pré-pago por pontos e MSSP pós-pago (mínimo anual de 50.000 pontos), carência de 90 dias e registro em até 365 dias.
+
+### Sem mudança nesta execução (pendências)
+
+- As páginas de produto de todas as famílias do lote recusaram a leitura; as fontes de página seguem sem data de consulta.
+- Boletins da Extreme (NAC/UZTNA e SD-WAN): datas efetivas e substitutos a carregar.
+- Datas de hardware Fortinet: a página Product Life Cycle não foi lida; nenhum modelo Fortinet ganhou data.
+
+### Fontes
+
+- [Cisco ThousandEyes Ordering Guide](https://www.cisco.com/c/en/us/products/collateral/security/cisco-thousandeyes-og.html)
+- [Cisco Collaboration Flex Plan 3.0 and Webex Suite Data Sheet](https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/collaboration-flex-plan3-data-sheet.html)
+- [EoS/EoL Webex-Named User (A-WX-NAMED-USER)](https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/webex-named-user-offer-eol.html)
+- [Cisco Collaboration Flex 3.0 Contact Center Data Sheet](https://www.cisco.com/c/en/us/products/collateral/customer-collaboration/collab-flex-3-contact-center-ds.html)
+- [EoS/EoL XDR regional uplift PIDs e add-ons (EOL15661)](https://www.cisco.com/c/en/us/products/collateral/security/xdr/xdr-essentials-addons-eol.html)
+- [Cisco XDR At-a-Glance](https://www.cisco.com/c/en/us/products/collateral/security/xdr/xdr-aag.html)
+- [Extreme End of Sale and End of Service Life](https://www.extremenetworks.com/support/end-of-sale-and-end-of-support-products)
+- [Extreme Platform ONE Networking e ExtremeCloud IQ 25.13.0, guia de licenciamento](https://documentation.extremenetworks.com/Extreme_Platform_ONE_Networking_and_ExtremeCloud_IQ_25_13_0_Subscription_Licensing_Guide.pdf)
+- [ExtremeCloud SD-WAN 26.1.0 Release Notes](https://documentation.extremenetworks.com/SD-WAN/latest/ExtremeCloud_SD_WAN_v26_1_0_Release_Notes.pdf)
+- Guias de pedidos Fortinet: [FortiADC](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiadc.pdf), [FortiMail](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortimail.pdf), [FortiDDoS](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiddos.pdf), [FortiClient](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-forticlient.pdf), [FortiEDR](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiedr.pdf), [FortiEndpoint](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiendpoint.pdf), [FortiAuthenticator](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiauthenticator.pdf), [FortiToken](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortitoken.pdf), [FortiCamera e FortiRecorder](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-forticam.pdf), [FortiFlex](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-flex-vm.pdf)
+- Data sheets Fortinet: [FortiADC](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiADC.pdf), [FortiMail](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiMail.pdf), [FortiDDoS](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/fortiddos.pdf)
+
 ## 2026-12-15 (rotina diária)
 
 - Famílias conferidas (lote do dia, 14): Check Point Smart-1, Cisco roteamento de operadora (ASR 9000, NCS, Cisco 8000), Fortinet FortiExtender, Check Point CloudGuard Network, CloudGuard WAF, Harmony Browse, Harmony Email & Collaboration, Harmony Endpoint, Harmony Mobile, Harmony SASE, Infinity XDR e MDR, Quantum IoT Protect, Quantum Maestro, Splunk AppDynamics.
