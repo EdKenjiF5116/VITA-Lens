@@ -20,6 +20,18 @@ const S = {
   faz: ref("fortinet-fortianalyzer", "FortiAnalyzer", "https://www.fortinet.com/products/management/fortianalyzer", "Licenciado por volume de logs (GB/dia)."),
 };
 
+/* Guias de pedidos oficiais conferidos na rotina de catálogo de 16/12/2026 (código e data de revisão no rodapé de cada PDF). */
+const OG_CHK = "2026-12-16";
+const og = (id: string, title: string, url: string, note?: string): Source => ({ ...ref(id, title, url, note), accessedAt: OG_CHK });
+const OG = {
+  fct: og("fortinet-forticlient-og", "FortiClient Ordering Guide (FC-OG-R27-20260429)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-forticlient.pdf", "Licença por dispositivo em pacotes de 25, 500, 2.000 e 10.000, de 1 a 5 anos. Ofertas VPN/ZTNA, EPP/ATP e Managed (só nuvem). Não lista oferta Unified."),
+  edr: og("fortinet-fortiedr-og", "FortiEDR Ordering Guide (FED-OG-R37-20260625)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiedr.pdf", "Discover & Protect (EPP/EDR-Basic), Discover, Protect & Respond (EDR-Complete) e Discover, Protect & Respond with XDR, com opções gerenciadas em todos os níveis. Um bundle por conta; BPS obrigatório com EDR ou XDR."),
+  fep: og("fortinet-fortiendpoint-og", "FortiEndpoint Ordering Guide (FEP-OG-R11-20260925)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiendpoint.pdf", "Agente unificado FortiClient + FortiEDR."),
+  fac: og("fortinet-fortiauthenticator-og", "FortiAuthenticator Ordering Guide (FAC-OG-R26-20261103)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiauthenticator.pdf", "Hardware FAC-300G, FAC-800G, FAC-3000F e FAC-3000G (disponível no 1º trimestre de 2027), VM por assinatura (por usuário) e VM perpétua. A partir da versão 8.0.4, a licença conta usuários únicos autenticados em 30 dias corridos."),
+  ftk: og("fortinet-fortitoken-og", "FortiToken Ordering Guide (FTK-OG-R19-20260929)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortitoken.pdf", "FortiIdentity Cloud (antigo FortiToken Cloud) por usuário, ou tokens gerenciados no FortiGate/FortiAuthenticator (FTM-ELIC e FTK-210/310/41x)."),
+  fml: og("fortinet-fortimail-og", "FortiMail Ordering Guide (FML-OG-R21-20260202)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortimail.pdf", "Hardware FML-200F, 400F, 900F, 2000F, 3000F e 3000FH, com Basic Hardware Bundle (640) ou Advanced Hardware Bundle (1290). VM perpétua (VM01 a VM32) ou por assinatura (Base ou Enterprise ATP)."),
+};
+
 const V = { vendor: "fortinet" as const, vendorName: "Fortinet" };
 const LAN = "fortinet-secure-lan";
 const DRAFT_NOTE = "Pacote em rascunho: níveis e modelos conferidos nas páginas do fabricante; datas de EOO/EOS e SKUs de licença a carregar.";
@@ -135,10 +147,14 @@ export const fortinetForticlient = defineFamily({
     feat("epp", "Antivírus, anti-exploit e filtro web no endpoint", ["epp", "unified"], [S.fct.id]),
     feat("vuln", "Gestão de vulnerabilidades e patches", ["epp", "unified"], [S.fct.id]),
   ],
-  rules: [{ id: "FCT-01", name: "Por endpoint gerenciado no EMS", description: "Cada endpoint registrado no EMS consome uma licença do nível contratado.", sourceIds: [S.fct.id] }],
-  sources: [S.fct],
+  rules: [
+    { id: "FCT-01", name: "Por endpoint gerenciado no EMS", description: "Cada endpoint registrado no EMS consome uma licença do nível contratado. A licença é por dispositivo, em pacotes de 25, 500, 2.000 e 10.000.", sourceIds: [S.fct.id, OG.fct.id] },
+    { id: "FCT-02", name: "SKUs antigos sem upgrade direto", description: "Os SKUs EMS01 e EMS03 não têm upgrade direto para os atuais (EMS04 on-premises e EMS05 nuvem): na renovação, cotar os SKUs novos. Também não há upgrade entre EMS on-premises e nuvem.", sourceIds: [OG.fct.id] },
+    { id: "FCT-03", name: "FortiToken à parte", description: "A licença do FortiClient não inclui FortiToken, que é comprado separadamente.", sourceIds: [OG.fct.id] },
+  ],
+  sources: [S.fct, OG.fct, OG.fep],
   status: "draft",
-  notes: [DRAFT_NOTE],
+  notes: [DRAFT_NOTE, "O guia de pedidos FC-OG-R27-20260429 vende VPN/ZTNA, EPP/ATP e Managed (serviço gerenciado pela Fortinet, só na nuvem). Não há oferta chamada Unified: o nível Unified deste pacote precisa ser remapeado quando a composição das ofertas for confirmada.", "Para o agente unificado (FortiClient + FortiEDR), ver o FortiEndpoint."],
 });
 
 export const fortinetFortiedr = defineFamily({
@@ -149,16 +165,20 @@ export const fortinetFortiedr = defineFamily({
   category: "security",
   metric: "PER_ENDPOINT",
   unit: { singular: "endpoint", plural: "endpoints" },
-  tiers: [tier("dp", "Discover & Protect", 1), tier("dpr", "Discover, Protect & Respond", 2), tier("mdr", "Com MDR (serviço gerenciado)", 3)],
+  tiers: [tier("dp", "Discover & Protect (EPP/EDR-Basic)", 1), tier("dpr", "Discover, Protect & Respond (EDR-Complete)", 2), tier("mdr", "Com MDR (serviço gerenciado)", 3)],
   features: [
     feat("prevent", "Prevenção pré e pós-execução e inventário de aplicações", ["dp", "dpr", "mdr"], [S.edr.id]),
     feat("respond", "Resposta e remediação automatizadas, threat hunting", ["dpr", "mdr"], [S.edr.id]),
     feat("mdr", "Monitoramento 24x7 pelo time da Fortinet", ["mdr"], [S.edr.id]),
   ],
-  rules: [{ id: "FEDR-01", name: "Por endpoint protegido", description: "Licença por endpoint com o coletor instalado.", sourceIds: [S.edr.id] }],
-  sources: [S.edr],
+  rules: [
+    { id: "FEDR-01", name: "Por endpoint protegido", description: "Licença por endpoint com o coletor instalado, em pacotes de 25, 500, 2.000 e 10.000, de 1 a 5 anos.", sourceIds: [S.edr.id, OG.edr.id] },
+    { id: "FEDR-02", name: "Um bundle por conta", description: "O FortiEDR aceita um único bundle por conta de cliente: não misturar níveis na mesma conta.", sourceIds: [OG.edr.id] },
+    { id: "FEDR-03", name: "BPS obrigatório com EDR ou XDR", description: "Toda implantação nova com EDR ou XDR exige o FortiCare Best Practice Service (BPS), cotado por faixa de endpoints.", sourceIds: [OG.edr.id] },
+  ],
+  sources: [S.edr, OG.edr, OG.fep],
   status: "draft",
-  notes: [DRAFT_NOTE],
+  notes: [DRAFT_NOTE, "O guia FED-OG-R37-20260625 tem ainda o nível Discover, Protect & Respond with XDR (bundle XDR) e opções gerenciadas em todos os níveis (Managed EPP/EDR-Basic, Managed EDR-Complete e Managed XDR). Este pacote ainda não modela o nível XDR.", "O FortiEDR continua vendido sozinho ou dentro do FortiEndpoint. O guia diz que o FortiEndpoint ainda não aceita upgrade a partir do FortiEDR."],
 });
 
 export const fortinetFortisase = defineFamily({
@@ -214,10 +234,14 @@ export const fortinetFortiauth = defineFamily({
     feat("radius-sso", "RADIUS, LDAP, SAML e SSO no Security Fabric", ["auth", "auth-mfa"], [S.fac.id]),
     feat("mfa", "MFA com FortiToken Mobile ou físico", ["auth-mfa"], [S.fac.id]),
   ],
-  rules: [{ id: "FAC-01", name: "Usuários e tokens contados à parte", description: "O FortiAuthenticator é licenciado por usuários; cada token FortiToken é uma licença separada.", sourceIds: [S.fac.id] }],
-  sources: [S.fac],
+  rules: [
+    { id: "FAC-01", name: "Usuários e tokens contados à parte", description: "O FortiAuthenticator é licenciado por usuários; cada token FortiToken é uma licença separada.", sourceIds: [S.fac.id, OG.fac.id, OG.ftk.id] },
+    { id: "FAC-02", name: "Usuários ativos em 30 dias (8.0.4 ou superior)", description: "A partir do FortiAuthenticator 8.0.4, a licença conta usuários únicos que se autenticaram nos últimos 30 dias corridos, com 10% de tolerância e 30 dias de carência. Acima de 110% da licença, as autenticações passam a falhar.", sourceIds: [OG.fac.id] },
+    { id: "FAC-03", name: "FortiToken Cloud virou FortiIdentity Cloud", description: "Tokens gerenciados na nuvem são licenciados por usuário no FortiIdentity Cloud (antigo FortiToken Cloud), com mínimo de 25. Tokens gerenciados no FortiGate ou no FortiAuthenticator usam FTM-ELIC (software) ou FTK-210, FTK-310 e FTK-41x (hardware).", sourceIds: [OG.ftk.id] },
+  ],
+  sources: [S.fac, OG.fac, OG.ftk],
   status: "draft",
-  notes: [DRAFT_NOTE],
+  notes: [DRAFT_NOTE, "Formas de compra no guia FAC-OG-R26-20261103: appliance FAC-300G, FAC-800G ou FAC-3000F (o FAC-3000G fica disponível no 1º trimestre de 2027), VM por assinatura por usuário ou VM perpétua (FAC-VM-Base com upgrades)."],
 });
 
 /* ======================= E-mail, WAF e gerência ======================= */
@@ -238,12 +262,23 @@ export const fortinetFortimail = defineFamily({
     feat("sandbox", "Sandbox em nuvem e desarme de conteúdo (CDR)", ["atp", "eatp"], [S.fml.id]),
     feat("dlp-impersonation", "DLP, criptografia e proteção contra fraude de identidade", ["eatp"], [S.fml.id]),
   ],
-  hardware: [hw("FML-200F", "FortiMail 200F", FML_NOW), hw("FML-400F", "FortiMail 400F", FML_NOW), hw("FML-900F", "FortiMail 900F", FML_NOW), hw("FML-2000F", "FortiMail 2000F", FML_NOW), hw("FML-VM", "FortiMail VM", FML_NOW)],
+  hardware: [
+    hw("FML-200F", "FortiMail 200F", FML_NOW),
+    hw("FML-400F", "FortiMail 400F", FML_NOW),
+    hw("FML-900F", "FortiMail 900F", FML_NOW),
+    hw("FML-2000F", "FortiMail 2000F", FML_NOW),
+    hw("FML-3000F", "FortiMail 3000F", inLine([OG.fml.id], "No guia de pedidos FML-OG-R21-20260202, sem anúncio de fim de venda.")),
+    hw("FML-3000FH", "FortiMail 3000FH", inLine([OG.fml.id], "No guia de pedidos FML-OG-R21-20260202, sem anúncio de fim de venda.")),
+    hw("FML-VM", "FortiMail VM", FML_NOW),
+  ],
   parseSku: hwParser("fortinet", "fortinet-fortimail", /^FML-(\d{3,4}[A-Z])\b/, (m) => `FML-${m[1]}`, "FortiMail", [S.fml.id]),
-  rules: [{ id: "FML-01", name: "Bundle por appliance", description: "O bundle é contratado por appliance ou VM, com capacidade conforme o modelo.", sourceIds: [S.fml.id] }],
-  sources: [S.fml],
+  rules: [
+    { id: "FML-01", name: "Bundle por appliance", description: "O bundle é contratado por appliance ou VM, com capacidade conforme o modelo.", sourceIds: [S.fml.id, OG.fml.id] },
+    { id: "FML-02", name: "Dois bundles de hardware no guia atual", description: "O guia de pedidos FML-OG-R21-20260202 lista só o Basic Hardware Bundle (SKU 640, renovação 640) e o Advanced Hardware Bundle (SKU 1290, renovação 641). Não há ATP Bundle intermediário: quem renova ATP precisa escolher entre Basic e Advanced.", sourceIds: [OG.fml.id] },
+  ],
+  sources: [S.fml, OG.fml],
   status: "draft",
-  notes: [DRAFT_NOTE, "FortiMail Cloud (por caixa de correio) não está neste pacote."],
+  notes: [DRAFT_NOTE, "FortiMail Cloud (por caixa de correio) não está neste pacote.", "O data sheet de 14/01/2026 lista FML-900G, mas o guia de pedidos de 02/02/2026 ainda vende o FML-900F. Conferir o modelo de 900 no pedido.", "A equivalência entre o Advanced Hardware Bundle do guia e o Enterprise ATP Bundle do data sheet é provável, mas não está escrita no guia."],
 });
 
 const FWB_NOW = inLine([S.fwb.id]);

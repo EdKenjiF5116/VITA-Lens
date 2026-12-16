@@ -413,3 +413,77 @@ describe("rotina de catálogo de 15/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-15");
   });
 });
+
+describe("rotina de catálogo de 16/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)!.hardware.find((x) => x.model === m);
+    expect(h, `${familyId} ${m}`).toBeDefined();
+    return h!;
+  };
+
+  it("Cisco XDR: PIDs regionais -AP e -EU fora de venda desde 04/08/2025, com substituto oficial", () => {
+    const rows = resolveItems([item("XDR-ADV-EU", 100), item("XDR-PRE-AP", 50)]);
+    expect(rows[0].record).toMatchObject({ familyId: "cisco-xdr", tierId: "adv", status: "validated", legacy: { replacedBy: "XDR-ADV" } });
+    expect(rows[1].record?.legacy?.replacedBy).toBe("XDR-PRE");
+    expect(resolveItems([item("XDR-ESS", 10)])[0].record).toMatchObject({ familyId: "cisco-xdr", tierId: "ess" });
+    expect(getPack("cisco-xdr")!.rules.find((r) => r.id === "XDR-02")?.description).toContain("31/08/2030");
+  });
+
+  it("Webex: oferta A-WX-NAMED-USER fora de suporte desde 30/11/2025 migra para o Flex 3.0", () => {
+    const rec = resolveItems([item("A-WX-NAMED-USER", 1)])[0].record;
+    expect(rec).toMatchObject({ familyId: "cisco-webex", status: "validated", legacy: { replacedBy: "A-FLEX-3" } });
+    const rules = getPack("cisco-webex")!.rules.map((r) => r.id);
+    expect(rules).toEqual(expect.arrayContaining(["WX-01", "WX-03", "WX-04"]));
+  });
+
+  it("Webex Contact Center: canais digitais só no Premium e supervisor sempre Premium", () => {
+    const cc = getPack("cisco-webex-cc")!;
+    expect(cc.features.find((f) => f.id === "digital")?.tiers).toEqual(["prem"]);
+    expect(cc.rules.find((r) => r.id === "WXCC-02")?.name).toContain("Premium");
+  });
+
+  it("ThousandEyes: só Essentials e Advantage, com Internet Insights como pacote à parte", () => {
+    const te = getPack("cisco-thousandeyes")!;
+    expect(te.tiers.map((t) => t.id)).toEqual(["ess", "adv"]);
+    expect(te.addons?.map((a) => a.id)).toEqual(["insights"]);
+    expect(resolveItems([item("TE-USERS-ES", 100)])[0].record).toMatchObject({ familyId: "cisco-thousandeyes", tierId: "ess" });
+    expect(resolveItems([item("TE-INSIGHTS", 1)])[0].record?.entitlements).toEqual(["insights"]);
+  });
+
+  it("FortiADC: modelos G e 320F do guia atual; 120F e 1200F fora do guia, sem data inventada", () => {
+    for (const m of ["FAD-320F", "FAD-1000G", "FAD-2000G", "FAD-4000G", "FAD-5000G"]) expect(model("fortinet-fortiadc", m).lifecycle?.endOfSaleAt, m).toBeUndefined();
+    for (const m of ["FAD-120F", "FAD-1200F"]) {
+      const lc = model("fortinet-fortiadc", m).lifecycle!;
+      expect(lc.endOfSaleAt, m).toBeUndefined();
+      expect(lc.status, m).toBe("draft");
+      expect(lc.note, m).toContain("Não consta do guia de pedidos");
+    }
+  });
+
+  it("FortiMail 3000F/3000FH e FortiDDoS 3000G entram no catálogo; 1500F-LR é SKU do 1500F", () => {
+    expect(model("fortinet-fortimail", "FML-3000F").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("fortinet-fortimail", "FML-3000FH").skus).toEqual(["FML-3000FH"]);
+    expect(model("fortinet-fortiddos", "FDD-3000G").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("fortinet-fortiddos", "FDD-1500F").skus).toContain("FDD-1500F-LR");
+    expect(resolveItems([item("FDD-1500F-LR", 1)])[0].record?.model).toBe("FDD-1500F");
+  });
+
+  it("Extreme: NAC por end-system e avisos de fim de venda registrados sem datas efetivas", () => {
+    expect(resolveItems([item("XIQ-NAC-S-10K-EW", 1)])[0].record).toMatchObject({ familyId: "extreme-control", tierId: "nac", termMonths: 12 });
+    expect(getPack("extreme-control")!.notes?.join(" ")).toContain("07/10/2026");
+    const sdwan = getPack("extreme-sdwan")!;
+    expect(sdwan.notes?.join(" ")).toContain("12/05/2026");
+    expect(sdwan.hints?.refresh).toContain("fim de venda");
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = [
+      "cisco-flex3-ds", "eol-webex-named-user", "cisco-flex3-cc-ds", "cisco-thousandeyes-og", "eol-xdr-regional-uplift", "cisco-xdr-aag",
+      "fortinet-forticlient-og", "fortinet-fortiedr-og", "fortinet-fortiendpoint-og", "fortinet-fortiauthenticator-og", "fortinet-fortitoken-og", "fortinet-fortimail-og",
+      "fortinet-fortiadc-og", "fortinet-fortiadc-ds", "fortinet-fortiddos-og", "fortinet-forticam-og", "fortinet-fortiflex-og",
+      "extreme-eos-list", "extreme-xiq-licensing-25-13", "extreme-sdwan-rn-26-1",
+    ];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-16");
+  });
+});

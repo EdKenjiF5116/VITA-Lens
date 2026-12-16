@@ -24,6 +24,17 @@ const FT = {
   services: { ...ft("fortinet-lifecycle-services", "Fortinet Product Lifecycle (Services), feed RSS", "https://support.fortinet.com/rss/Services.xml", "Ciclo de vida de serviços. Datas de hardware ficam na aba Hardware da página Product Life Cycle (support.fortinet.com/welcome/#/lifecycle), que só carrega com JavaScript."), accessedAt: "2026-12-15" },
 };
 
+/* Guias de pedidos e data sheets oficiais conferidos na rotina de catálogo de 16/12/2026. */
+const FT_CHK = "2026-12-16";
+const ftc = (id: string, title: string, url: string, note?: string) => ({ ...ft(id, title, url, note), accessedAt: FT_CHK });
+const FTO = {
+  adc: ftc("fortinet-fortiadc-og", "FortiADC Ordering Guide (FADC-OG-R21-20260806)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiadc.pdf", "Hardware FAD-220F, 320F, 420F, 1000G, 2000G, 4000G e 5000G; VM FAD-VM01 a VM32 e VMUL. Bundles Network Security (730), Application Security (731) e AI Security (732)."),
+  adcDs: ftc("fortinet-fortiadc-ds", "FortiADC Data Sheet (FAD-DAT-R66-20261006)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/FortiADC.pdf"),
+  ddos: ftc("fortinet-fortiddos-og", "FortiDDoS Ordering Guide (FDD-OG-R13-20261020)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiddos.pdf", "Hardware FDD-200F, 1500F, 1500F-LR, 2000F e 3000G; VM FDD-VM04, VM08 e VM16. Reputação de IP e de domínio são opcionais."),
+  cam: ftc("fortinet-forticam-og", "FortiCamera and FortiRecorder Ordering Guide (FCM-OG-R14-20260720)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-forticam.pdf", "Gravadores FRC-400F (até 64 câmeras), FRC-100G (até 16) e FRC-VM-BASE (10 câmeras, com FRC-VM-10/50/100). Câmeras ONVIF de terceiros com FRC-EXC-1/5/10/20. FortiCamera Cloud por câmera, anual."),
+  flex: ftc("fortinet-fortiflex-og", "The FortiFlex Program Ordering Guide (FVM-OG-R11-20260922)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-flex-vm.pdf", "FortiFlex Enterprise pré-pago por pontos; FortiFlex MSSP pós-pago por consumo, com mínimo anual de 50.000 pontos. Cobre VMs, appliances e serviços de nuvem e SaaS."),
+};
+
 export const fortinetFortiextender = quick(F, {
   id: "fortinet-fortiextender", name: "Fortinet FortiExtender", technology: "WAN 4G/5G gerenciada pelo FortiGate", category: "networking", line: "fortinet-secure-lan",
   metric: "HARDWARE_ATTACHED", unit: ["extender", "extenders"], coverageLabel: "FortiCare por equipamento",
@@ -45,10 +56,46 @@ const fortiAppliance = (id: string, name: string, technology: string, category: 
 type QuickFeatures = [string, string, string[] | "*"][];
 
 export const fortinetFortisandbox = fortiAppliance("fortinet-fortisandbox", "Fortinet FortiSandbox", "Sandbox para o Security Fabric", "security", FT.fsa, "FSA", ["500G", "1000F", "2000E", "3000F"], applianceTiers("Threat Intelligence", "Threat Intelligence + inspeção estendida"), [["sandbox", "Análise dinâmica de arquivos integrada a FortiGate, FortiMail e FortiClient", "*"]], "Capacidade de VMs de análise conforme o modelo; assinatura de inteligência por appliance.");
-export const fortinetFortiadc = fortiAppliance("fortinet-fortiadc", "Fortinet FortiADC", "Balanceamento de carga e entrega de aplicações", "datacenter", FT.adc, "FAD", ["120F", "220F", "420F", "1200F"], applianceTiers("Standard", "Advanced (WAF e segurança)"), [["lb", "Balanceamento L4/L7, GSLB e offload SSL", "*"], ["waf", "WAF e proteção de API", ["adv"]]], "Bundle por appliance ou VM.");
+const ADC_OG = inLine([FTO.adc.id], "No guia de pedidos FADC-OG-R21-20260806, sem anúncio de fim de venda.");
+const ADC_OUT = noDates([FT.adc.id, FTO.adc.id], "Não consta do guia de pedidos FADC-OG-R21-20260806. Fim de venda não confirmado: conferir o Product Life Cycle.");
+export const fortinetFortiadc = quick(F, {
+  id: "fortinet-fortiadc", name: "Fortinet FortiADC", technology: "Balanceamento de carga e entrega de aplicações", category: "datacenter", metric: "HARDWARE_ATTACHED", unit: ["appliance", "appliances"], coverageLabel: "Bundle ou FortiCare por appliance",
+  tiers: applianceTiers("Standard", "Advanced (WAF e segurança)"), features: [["lb", "Balanceamento L4/L7, GSLB e offload SSL", "*"], ["waf", "WAF e proteção de API", ["adv"]]],
+  hardware: hwl([
+    ["FAD-120F", "FortiADC 120F", ADC_OUT],
+    ["FAD-220F", "FortiADC 220F", ADC_OG],
+    ["FAD-320F", "FortiADC 320F", ADC_OG],
+    ["FAD-420F", "FortiADC 420F", ADC_OG],
+    ["FAD-1000G", "FortiADC 1000G", ADC_OG],
+    ["FAD-1200F", "FortiADC 1200F", ADC_OUT],
+    ["FAD-2000G", "FortiADC 2000G", ADC_OG],
+    ["FAD-4000G", "FortiADC 4000G", ADC_OG],
+    ["FAD-5000G", "FortiADC 5000G", ADC_OG],
+    ["FAD-VM", "FortiADC VM", inLine([FT.adc.id, FTO.adc.id], "VM por assinatura (FAD-VM01 a VM32 e VMUL).")],
+  ]),
+  parseSku: hwParser("fortinet", "fortinet-fortiadc", /^FAD-(\d{3,4}[A-Z])\b/, (m) => `FAD-${m[1]}`, "FortiADC", [FT.adc.id]),
+  rules: [["Por appliance", "Bundle por appliance ou VM."], ["Bundles do guia atual", "O guia de pedidos de 06/08/2026 vende três bundles por appliance ou VM: Network Security (SKU 730), Application Security (731) e AI Security (732)."]],
+  sources: [FT.adc, FTO.adc, FTO.adcDs],
+  notes: [DRAFT, "Os níveis Standard e Advanced deste pacote não existem no guia atual, que vende Network Security, Application Security e AI Security. O guia não deixa claro se os bundles são cumulativos; remapear os níveis quando isso for confirmado.", "FAD-120F e FAD-1200F ficaram fora do guia de pedidos atual, sem data de fim de venda carregada."],
+});
 export const fortinetFortiproxy = fortiAppliance("fortinet-fortiproxy", "Fortinet FortiProxy", "Secure web gateway em appliance", "security", FT.proxy, "FPX", ["400G", "2000G", "4000G"], applianceTiers("Unified Threat Protection", "Enterprise Protection"), [["swg", "Proxy web com filtro, antivírus e inspeção SSL", "*"], ["dlp", "DLP, CASB e isolamento", ["adv"]]], "Licenciado por appliance e usuários.");
 export const fortinetFortindr = fortiAppliance("fortinet-fortindr", "Fortinet FortiNDR", "Detecção e resposta de rede", "security", FT.ndr, "FNR", ["1000F", "3500F"], applianceTiers("NDR", "NDR com resposta automatizada"), [["ndr", "Detecção de ameaças por IA no tráfego de rede", "*"]], "Assinatura por appliance ou capacidade virtual.");
-export const fortinetFortiddos = fortiAppliance("fortinet-fortiddos", "Fortinet FortiDDoS", "Proteção contra DDoS", "security", FT.ddos, "FDD", ["200F", "1500F", "2000F"], [["std", "FortiCare + assinaturas de ameaça"]], [["ddos", "Mitigação de DDoS L3, L4 e L7 em linha", "*"]], "Suporte e assinaturas por appliance.");
+const DDOS_NOW = inLine([FT.ddos.id]);
+export const fortinetFortiddos = quick(F, {
+  id: "fortinet-fortiddos", name: "Fortinet FortiDDoS", technology: "Proteção contra DDoS", category: "security", metric: "HARDWARE_ATTACHED", unit: ["appliance", "appliances"], coverageLabel: "Bundle ou FortiCare por appliance",
+  tiers: [["std", "FortiCare + assinaturas de ameaça"]], features: [["ddos", "Mitigação de DDoS L3, L4 e L7 em linha", "*"]],
+  hardware: hwl([
+    ["FDD-200F", "FortiDDoS 200F", DDOS_NOW],
+    ["FDD-1500F", "FortiDDoS 1500F", DDOS_NOW, undefined, ["FDD-1500F", "FDD-1500F-LR"]],
+    ["FDD-2000F", "FortiDDoS 2000F", DDOS_NOW],
+    ["FDD-3000G", "FortiDDoS 3000G", inLine([FTO.ddos.id], "No guia de pedidos FDD-OG-R13-20261020, sem anúncio de fim de venda.")],
+    ["FDD-VM", "FortiDDoS VM", inLine([FT.ddos.id, FTO.ddos.id], "VM perpétua FDD-VM04, VM08 e VM16. O data sheet diz que a VM não serve para ambientes de nuvem pública.")],
+  ]),
+  parseSku: hwParser("fortinet", "fortinet-fortiddos", /^FDD-(\d{3,4}[A-Z])\b/, (m) => `FDD-${m[1]}`, "FortiDDoS", [FT.ddos.id]),
+  rules: [["Por appliance", "Suporte e assinaturas por appliance."], ["Reputação opcional", "Os serviços de reputação de IP (SKU 140) e de domínio (191) são opcionais e não são exigidos para a mitigação de DDoS. O suporte 24x7 é o SKU 247 (hardware) ou 248 (VM)."]],
+  sources: [FT.ddos, FTO.ddos],
+  notes: [DRAFT, "O guia pede contato com a Fortinet (CSE/PLM) antes de cotar ou responder RFP."],
+});
 
 export const fortinetFortisiem = quick(F, {
   id: "fortinet-fortisiem", name: "Fortinet FortiSIEM", technology: "SIEM e UEBA", category: "observability", metric: "PER_DEVICE", unit: ["dispositivo monitorado", "dispositivos monitorados"],
@@ -73,12 +120,24 @@ export const fortinetFortivoice = quick(F, {
 export const fortinetForticamera = quick(F, {
   id: "fortinet-forticamera", name: "Fortinet FortiCamera e FortiRecorder", technology: "Videomonitoramento", category: "iot", metric: "PER_DEVICE", unit: ["câmera", "câmeras"],
   tiers: [["std", "FortiRecorder"], ["cloud", "FortiCamera Cloud"]], features: [["vms", "Gravação, visualização e eventos", "*"], ["cloud", "Gerência e armazenamento em nuvem", ["cloud"]]],
-  rules: [["Por câmera", "Licença de canal por câmera no FortiRecorder ou assinatura de nuvem."]], sources: [FT.cam], notes: [DRAFT],
+  rules: [
+    ["Por câmera", "Licença de canal por câmera no FortiRecorder ou assinatura de nuvem."],
+    ["Capacidade do gravador", "FRC-400F grava até 64 câmeras e FRC-100G até 16. O FRC-VM-BASE inclui 10 câmeras e cresce com FRC-VM-10, FRC-VM-50 e FRC-VM-100."],
+    ["Câmeras de terceiros", "Câmeras ONVIF de outros fabricantes precisam de licença FRC-EXC (1, 5, 10 ou 20 câmeras, empilháveis)."],
+    ["Nuvem por câmera", "Cada câmera no FortiCamera Cloud precisa de assinatura anual ativa, de 1, 3 ou 5 anos."],
+  ],
+  sources: [FT.cam, FTO.cam], notes: [DRAFT, "O FortiCentral é o software gratuito de gerência de vídeo. O guia de 20/07/2026 não traz aviso de fim de venda."],
 });
 export const fortinetFortiflex = quick(F, {
   id: "fortinet-fortiflex", name: "Fortinet FortiFlex", technology: "Pontos para FortiGate VM e serviços virtuais", category: "security", metric: "CONSUMPTION_BASED", unit: ["ponto", "pontos"],
   tiers: [["points", "FortiFlex"]], features: [["vm", "FortiGate VM, FortiWeb VM e outros, debitados de um saldo de pontos", "*"]],
-  rules: [["Consumo de pontos", "Cada configuração consome pontos por dia. Comparar o saldo contratado com o consumo no portal."]], sources: [FT.flex], notes: [DRAFT], activeHelp: "Pontos consumidos por mês (portal FortiFlex).",
+  rules: [
+    ["Consumo de pontos", "Cada configuração consome pontos por dia. Comparar o saldo contratado com o consumo no portal."],
+    ["Pré-pago ou pós-pago", "FortiFlex Enterprise é pré-pago por pontos; FortiFlex MSSP é pós-pago, com fatura mensal e mínimo anual de 50.000 pontos."],
+    ["Carência de 90 dias", "No pré-pago, se o consumo passar do saldo há 90 dias de carência; depois disso os serviços são suspensos."],
+    ["SKU do programa e registro", "Toda ativação ou renovação exige o SKU do programa FortiFlex, e os SKUs comprados precisam ser registrados em até 365 dias. Pacotes de pontos (LIC-FLXPTS) valem 3 anos (1K e 50K) ou 5 anos (1M) a partir do registro."],
+  ],
+  sources: [FT.flex, FTO.flex], notes: [DRAFT, "Transferência de FortiPoints para FortiFlex: abaixo de 50.000 pontos, 1 ponto FortiFlex custa 1,2 FortiPoints; a transferência é definitiva."], activeHelp: "Pontos consumidos por mês (portal FortiFlex).",
 });
 
 /* ======================= Palo Alto Networks ======================= */
@@ -341,7 +400,24 @@ const EX = {
   control: ex("extreme-control", "ExtremeControl / ExtremeCloud IQ NAC", "https://www.extremenetworks.com/products/network-access-control"),
   sdwan: ex("extreme-sdwan", "ExtremeCloud SD-WAN", "https://www.extremenetworks.com/products/sd-wan"),
   eol: ex("extreme-eol-2", "Extreme Networks End of Sale and End of Service Life", "https://www.extremenetworks.com/support/policies/end-of-life"),
+  eosList: { ...ex("extreme-eos-list", "Extreme Networks End of Sale and End of Service Life (lista de avisos)", "https://www.extremenetworks.com/support/end-of-sale-and-end-of-support-products", "Avisos publicados: ExtremeControl NAC Subscriptions e ExtremeCloud UZTNA Subscriptions (07/10/2026); ExtremeCloud SDWAN subscriptions and associated appliances (12/05/2026); ExtremeCloud SDWAN IPE-40ax-V2 based appliances and bundles (28/09/2026). A lista mostra a data de publicação, não a data efetiva."), accessedAt: "2026-12-16" },
+  xiqLic: { ...ex("extreme-xiq-licensing-25-13", "Extreme Platform ONE Networking and ExtremeCloud IQ v25.13.0 Subscription and Licensing Guide", "https://documentation.extremenetworks.com/Extreme_Platform_ONE_Networking_and_ExtremeCloud_IQ_25_13_0_Subscription_Licensing_Guide.pdf", "ExtremeCloud IQ NAC por end-system: XIQ-NAC-S-1K, 10K e 100K, com suporte PartnerWorks Plus (-PWP) ou ExtremeWorks (-EW), por um ano. Compatível com ExtremeCloud A3 4.0+ e Site Engine 21.9+."), accessedAt: "2026-12-16" },
+  sdwanRn: { ...ex("extreme-sdwan-rn-26-1", "ExtremeCloud SD-WAN v26.1.0 Release Notes", "https://documentation.extremenetworks.com/SD-WAN/latest/ExtremeCloud_SD_WAN_v26_1_0_Release_Notes.pdf", "Notas de 24/06/2026, com licenciamento Standard e Advanced para MSP na Extreme Platform ONE."), accessedAt: "2026-12-16" },
 };
+const XIQ_NAC = (["1K", "10K", "100K"] as const).flatMap((q) =>
+  (["PWP", "EW"] as const).map((sup) => ({
+    vendor: "extreme" as const,
+    familyId: "extreme-control",
+    sku: `XIQ-NAC-S-${q}-${sup}`,
+    category: "SUBSCRIPTION" as const,
+    kind: "base" as const,
+    tierId: "nac",
+    termMonths: 12,
+    description: `ExtremeCloud IQ NAC, ${q} end-systems por um ano, suporte ${sup === "PWP" ? "PartnerWorks Plus" : "ExtremeWorks"}`,
+    status: "draft" as const,
+    sourceIds: ["extreme-xiq-licensing-25-13"],
+  })),
+);
 export const extremeFabric = quick(X, {
   id: "extreme-fabric", name: "Extreme Fabric Engine (VSP e 7000)", technology: "Switches de core e data center com Fabric Connect", category: "datacenter", metric: "HARDWARE_ATTACHED", unit: ["switch", "switches"], coverageLabel: "Suporte e licença por switch",
   tiers: [["base", "Base"], ["prem", "Premier (Fabric e MACsec)"]], features: [["fabric", "Fabric Connect (SPB) e automação de borda", "*"], ["adv", "Recursos avançados e escala", ["prem"]]],
@@ -351,10 +427,21 @@ export const extremeFabric = quick(X, {
 export const extremeControl = quick(X, {
   id: "extreme-control", name: "ExtremeControl e ExtremeCloud IQ NAC", technology: "Controle de acesso à rede", category: "security", metric: "PER_ENDPOINT", unit: ["endpoint", "endpoints"],
   tiers: [["nac", "NAC"]], features: [["nac", "802.1X, guest, onboarding e perfis de dispositivo", "*"]],
-  rules: [["Por endpoint", "Licença por endpoint simultâneo."]], sources: [EX.control], notes: [DRAFT],
+  skus: XIQ_NAC,
+  rules: [
+    ["Por endpoint", "Licença por endpoint simultâneo."],
+    ["ExtremeCloud IQ NAC por end-system", "A assinatura ExtremeCloud IQ NAC é vendida em pacotes de 1K, 10K e 100K end-systems por um ano (XIQ-NAC-S-<qtd>-PWP ou -EW)."],
+    ["Aviso de fim de venda", "Em 07/10/2026 a Extreme publicou o aviso de fim de venda das assinaturas ExtremeControl NAC e ExtremeCloud UZTNA. As datas efetivas e o substituto estão no boletim, que não pôde ser lido nesta conferência."],
+  ],
+  sources: [EX.control, EX.xiqLic, EX.eosList], notes: [DRAFT, "Fim de venda das assinaturas ExtremeControl NAC e ExtremeCloud UZTNA anunciado em 07/10/2026 (data de publicação). Datas efetivas não carregadas: conferir o boletim antes de renovar."],
 });
 export const extremeSdwan = quick(X, {
   id: "extreme-sdwan", name: "ExtremeCloud SD-WAN", technology: "SD-WAN gerenciado em nuvem", category: "networking", metric: "PER_SITE", unit: ["site", "sites"],
   tiers: [["std", "SD-WAN"]], features: [["sdwan", "Roteamento por aplicação e visibilidade de experiência", "*"]],
-  rules: [["Por site", "Assinatura por appliance e banda."]], sources: [EX.sdwan], notes: [DRAFT],
+  rules: [
+    ["Por site", "Assinatura por appliance e banda."],
+    ["Aviso de fim de venda", "Em 12/05/2026 a Extreme publicou o aviso de fim de venda das assinaturas ExtremeCloud SD-WAN e dos appliances associados; em 28/09/2026, o dos appliances e bundles baseados no IPE-40ax-V2. Datas efetivas e substitutos estão nos boletins, que não puderam ser lidos nesta conferência."],
+  ],
+  hints: { refresh: "A Extreme anunciou o fim de venda das assinaturas ExtremeCloud SD-WAN e dos appliances. Planejar a migração antes da próxima renovação." },
+  sources: [EX.sdwan, EX.eosList, EX.sdwanRn], notes: [DRAFT, "Fim de venda anunciado em 12/05/2026 (assinaturas e appliances) e 28/09/2026 (IPE-40ax-V2), pelas datas de publicação. Datas efetivas não carregadas.", "A página de produto do ExtremeCloud SD-WAN no site da Extreme responde com página não encontrada."],
 });

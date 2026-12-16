@@ -19,6 +19,27 @@ const S = {
   xdr: ref("cisco-xdr", "Cisco XDR", "https://www.cisco.com/go/xdr", "Essentials, Advantage e Premier."),
 };
 
+/* Documentos oficiais do Cisco XDR conferidos na rotina de catálogo de 16/12/2026. */
+const XDR_CHK = "2026-12-16";
+const XR = {
+  eol: { ...src("eol-xdr-regional-uplift", "End-of-Sale and End-of-Life Announcement for the Cisco Regional uplift pricing for XDR Essentials, Advantage, and Premier PIDs & XDR Add ons (EOL15661, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/xdr/xdr-essentials-addons-eol.html", "Anúncio em 14/05/2025, último pedido e última renovação em 04/08/2025, fim de suporte em 31/08/2030. PIDs regionais -AP e -EU migram para XDR-ESS, XDR-ADV e XDR-PRE; add-ons XDR-DATARET e XDR-ING migram para XDR-DR e XDR-AING."), accessedAt: XDR_CHK },
+  aag: { ...src("cisco-xdr-aag", "Cisco XDR At-a-Glance (atualizado em 24/08/2024)", "https://www.cisco.com/c/en/us/products/collateral/security/xdr/xdr-aag.html", "Essentials (portfólio Cisco), Advantage (integrações de terceiros) e Premier (Advantage como serviço MXDR, com Talos IR). Retenção de 90 dias em todos os níveis. Não cita a métrica de licença."), accessedAt: XDR_CHK },
+};
+const XDR_EDITION: Record<string, string> = { ess: "XDR-ESS", adv: "XDR-ADV", prem: "XDR-PRE" };
+const xdrRegional = (["ess", "adv", "prem"] as const).flatMap((t) =>
+  (["AP", "EU"] as const).map((r) =>
+    rec("cisco", "cisco-xdr", `${XDR_EDITION[t]}-${r}`, {
+      category: "SUBSCRIPTION",
+      kind: "base",
+      tierId: t,
+      description: `XDR ${{ ess: "Essentials", adv: "Advantage", prem: "Premier" }[t]} com preço regional ${r === "AP" ? "APJC" : "EMEA"} (fim de venda em 04/08/2025)`,
+      legacy: { replacedBy: XDR_EDITION[t], note: "Aviso EOL15661: último pedido e última renovação em 04/08/2025, suporte até 31/08/2030. Migração indicada para o PID sem sufixo regional." },
+      status: "validated",
+      sourceIds: [XR.eol.id],
+    }),
+  ),
+);
+
 const LINE_ISE = "cisco-ise";
 
 /* ======================= ISE ======================= */
@@ -255,11 +276,18 @@ export const ciscoXdr = defineFamily({
   unit: { singular: "usuário", plural: "usuários" },
   tiers: tiers3("XDR"),
   features: [
-    feat("correlation", "Correlação de incidentes entre produtos Cisco", ["ess", "adv", "prem"], [S.xdr.id]),
-    feat("third-party", "Integrações com fontes de terceiros e automação", ["adv", "prem"], [S.xdr.id]),
-    feat("mxdr", "Serviço gerenciado (MXDR) e threat hunting", ["prem"], [S.xdr.id]),
+    feat("correlation", "Correlação de incidentes entre produtos Cisco", ["ess", "adv", "prem"], [S.xdr.id, XR.aag.id]),
+    feat("third-party", "Integrações com fontes de terceiros e automação", ["adv", "prem"], [S.xdr.id, XR.aag.id]),
+    feat("mxdr", "Serviço gerenciado (MXDR) e threat hunting", ["prem"], [S.xdr.id, XR.aag.id]),
   ],
-  rules: [{ id: "XDR-01", name: "Por usuário da organização", description: "Licenciado pelo número de usuários (knowledge workers) da organização.", sourceIds: [S.xdr.id] }],
-  sources: [S.xdr],
+  skus: [
+    ...(["ess", "adv", "prem"] as const).map((t) => rec("cisco", "cisco-xdr", XDR_EDITION[t], { category: "SUBSCRIPTION", kind: "base", tierId: t, description: `Cisco XDR ${{ ess: "Essentials", adv: "Advantage", prem: "Premier" }[t]}`, sourceIds: [XR.eol.id] })),
+    ...xdrRegional,
+  ],
+  rules: [
+    { id: "XDR-01", name: "Por usuário da organização", description: "Licenciado pelo número de usuários (knowledge workers) da organização. A visão geral oficial não cita a métrica: conferir no pedido.", sourceIds: [S.xdr.id, XR.aag.id] },
+    { id: "XDR-02", name: "PIDs regionais fora de venda", description: "Os PIDs com preço regional (sufixos -AP e -EU) e os add-ons XDR-DATARET-180/365 e XDR-ING-1GB saíram de venda em 04/08/2025, com suporte até 31/08/2030. Na renovação, usar XDR-ESS, XDR-ADV ou XDR-PRE e os add-ons XDR-DR e XDR-AING.", sourceIds: [XR.eol.id] },
+  ],
+  sources: [S.xdr, XR.eol, XR.aag],
   status: "draft",
 });
