@@ -12,6 +12,14 @@ const S = {
   eol: { ...ref("pan-eol", "Palo Alto Networks End-of-Life Summary", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates", "Datas de fim de venda e fim de vida dos ION 1000, 2000, 3000, 7000 e 9000 e das variantes celulares do ION 1200."), accessedAt: "2026-12-13" },
   eosAnn: { ...ref("pan-eos-announcements", "Palo Alto Networks End-of-Sale Announcements", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale", "ION 1000/2000 anunciados em 01/08/2023; ION 3000/9000 em 18/12/2023."), accessedAt: "2026-12-13" },
   ion7000: { ...ref("pan-ion7000-eol", "End-of-Life Announcement: ION 7000 Hardware (LIVEcommunity, Palo Alto Networks)", "https://live.paloaltonetworks.com/t5/community-blogs/end-of-life-announcement-ion-7000-hardware/ba-p/453987", "Fim de vida em 01/02/2027. O anúncio indica o ION 9000, que também saiu de venda."), accessedAt: "2026-12-13" },
+  paLic: { ...ref("pan-prisma-access-license", "Your Prisma Access License", "https://docs.paloaltonetworks.com/prisma-access/administration/your-prisma-access-license", "Edições atuais: Secure Web Gateway, ZTNA e Enterprise (Core, Pro ou Platinum). Usuário móvel = 1 unidade; rede remota = 1 Mbps. Alguns SKUs saíram de venda e migram para SKUs alternativos, sem lista publicada."), accessedAt: "2026-12-17" },
+  xdrPlans: { ...ref("pan-cortex-xdr-license-plans", "Cortex XDR license plan", "https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan", "Planos atuais: Cortex XDR ONE, Cortex XDR Pro EP (hosts on-premises) e Cortex XDR EP Cloud (hosts em nuvem e contêineres)."), accessedAt: "2026-12-17" },
+  xdrPlans3: { ...ref("pan-cortex-xdr-3x-license-plans", "Understand Cortex XDR license plans (Cortex XDR 3.x)", "https://cortex-docs.paloaltonetworks.com/cortex-xdr-3.x/cortex-xdr-3.x-documentation/readme/understand-cortex-xdr-license-plans", "Planos anteriores: Prevent, Pro per Endpoint, Cloud per Host e Pro per GB."), accessedAt: "2026-12-17" },
+  xdrOne: { ...ref("pan-cortex-xdr-one-blog", "Reinventing Endpoint Security with Cortex XDR One (blog de 19/10/2026)", "https://www.paloaltonetworks.com/blog/2026/10/reinventing-endpoint-security-with-cortex-xdr-one/", "XDR One integra Cortex XDR e Cortex Agentic Endpoint Security com um único sensor e console."), accessedAt: "2026-12-17" },
+  eolSw: { ...ref("pan-eol-summary", "Palo Alto Networks End-of-Life Summary", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary", "VM-50, VM-100, VM-200, VM-300, VM-500, VM-700 e VM-1000-HV: fim de venda em 31/07/2021 e fim de vida em 31/07/2024; usar Software NGFW Credits. Também traz o fim de vida das versões do agente Cortex XDR."), accessedAt: "2026-12-17" },
+  vmLic: { ...ref("pan-vm-series-licensing", "VM-Series Firewall Licensing", "https://docs.paloaltonetworks.com/vm-series/activation-and-onboarding/vm-series-firewall-licensing", "Licenças de capacidade novas (fora dos Software NGFW Credits) não são mais vendidas; continuam as renovações de 1 ano das licenças perpétuas e por prazo."), accessedAt: "2026-12-17" },
+  vmCredits: { ...ref("pan-software-ngfw-credits", "Software NGFW Credits", "https://docs.paloaltonetworks.com/vm-series/10-1/vm-series-deployment/license-the-vm-series-firewall/software-ngfw", "Créditos para VM-Series, CN-Series, serviços de segurança e Panorama virtual, por deployment profile (vCPUs, firewalls e serviços). Até 64 vCPUs por profile; prazo de 1 a 5 anos; créditos expiram no fim do prazo."), accessedAt: "2026-12-17" },
+  cnLic: { ...ref("pan-cn-series-license", "License the CN-Series Firewall", "https://docs.paloaltonetworks.com/cn-series/getting-started/cn-series-deployment-prereq/license-the-cn-series-firewall", "CN-Series licenciado pelo total de vCPUs usados pelos pods CN-NGFW, debitado do pool de créditos."), accessedAt: "2026-12-17" },
   sdwanCompat: { ...ref("pan-prisma-sdwan-compat", "Prisma SD-WAN Compatibility Matrix", "https://docs.paloaltonetworks.com/compatibility-matrix/reference/prisma-sd-wan-compatibility-matrix", "Modelos atuais: ION 1200, 1200-S, 3200, 3200H, 5200 e 9200 (e variantes celulares). Último release para o ION 7000: 6.3.x."), accessedAt: "2026-12-13" },
 };
 
@@ -28,7 +36,7 @@ export const paloaltoPrismaAccess = defineFamily({
   line: SASE,
   metric: "PER_USER",
   unit: { singular: "usuário móvel", plural: "usuários móveis" },
-  tiers: [tier("bus", "Business", 1), tier("busp", "Business Premium", 2), tier("ent", "Enterprise", 3)],
+  tiers: [tier("bus", "Business (edição anterior)", 1), tier("busp", "Secure Web Gateway (antigo Business Premium)", 2), tier("ent", "Enterprise (Core, Pro ou Platinum)", 3)],
   addons: [tier("adem", "Autonomous DEM", 1), tier("dlp", "Enterprise DLP", 2), tier("casb", "SaaS Security (CASB)", 3)],
   features: [
     feat("swg-ztna", "GlobalProtect em nuvem, SWG, ZTNA e serviços de ameaça", ["bus", "busp", "ent"], [S.pa.id]),
@@ -37,11 +45,12 @@ export const paloaltoPrismaAccess = defineFamily({
   ],
   rules: [
     { id: "PRA-01", name: "Usuários móveis e redes remotas", description: "Usuários móveis são contados por usuário; filiais por banda alocada (Mbps). As duas contagens são independentes.", sourceIds: [S.pa.id] },
+    { id: "PRA-02", name: "Edições atuais", description: "A documentação de licenças vende três edições: Secure Web Gateway (acesso à internet), ZTNA (aplicações privadas) e Enterprise (todas as aplicações, em Core, Pro ou Platinum). Para clientes atuais, o conjunto Business Premium corresponde ao Secure Web Gateway. Um usuário móvel é uma unidade (inclui usuários de VPN clientless); uma rede remota conta por Mbps.", sourceIds: [S.paLic.id] },
   ],
-  sources: [S.pa],
+  sources: [S.pa, S.paLic],
   status: "draft",
   registeredHelp: "Usuários únicos conectados nos últimos 90 dias (Strata Cloud Manager).",
-  notes: [DRAFT_NOTE],
+  notes: [DRAFT_NOTE, "A edição Business não aparece na documentação de licenças lida em 17/12/2026, e a edição ZTNA ainda não é um nível deste pacote. O fabricante diz que alguns SKUs do Prisma Access saíram de venda e migram para SKUs alternativos, mas não publica a lista nem as datas: conferir no pedido de renovação."],
 });
 
 const ION_NOW = inLine([S.sdwan.id]);
@@ -88,16 +97,19 @@ export const paloaltoCortexXdr = defineFamily({
   category: "security",
   metric: "PER_ENDPOINT",
   unit: { singular: "endpoint", plural: "endpoints" },
-  tiers: [tier("prevent", "Cortex XDR Prevent", 1), tier("pro", "Cortex XDR Pro por endpoint", 2)],
-  addons: [tier("host-insights", "Host Insights", 1), tier("pro-tb", "Cortex XDR Pro por TB (rede e nuvem)", 2)],
+  tiers: [tier("prevent", "Cortex XDR Prevent", 1), tier("pro", "Cortex XDR Pro EP (antigo Pro por endpoint)", 2)],
+  addons: [tier("host-insights", "Host Insights", 1), tier("pro-tb", "Cortex XDR Pro por GB (rede e nuvem, plano anterior)", 2)],
   features: [
     feat("epp", "Prevenção de malware, exploits e ransomware", ["prevent", "pro"], [S.xdr.id]),
     feat("edr", "EDR, investigação e resposta, análise comportamental", ["pro"], [S.xdr.id]),
   ],
-  rules: [{ id: "XDR-01", name: "Por endpoint", description: "Prevent e Pro por endpoint. Dados de rede e nuvem contam à parte, por TB.", sourceIds: [S.xdr.id] }],
-  sources: [S.xdr],
+  rules: [
+    { id: "XDR-01", name: "Por endpoint", description: "Prevent e Pro por endpoint. Dados de rede e nuvem contam à parte, por GB no plano anterior (Pro per GB).", sourceIds: [S.xdr.id, S.xdrPlans3.id] },
+    { id: "XDR-02", name: "Planos atuais", description: "A documentação atual vende Cortex XDR ONE, Cortex XDR Pro EP (hosts on-premises) e Cortex XDR EP Cloud (hosts em nuvem e contêineres). Quando as licenças Pro acabam, os endpoints excedentes caem para a política Prevent.", sourceIds: [S.xdrPlans.id, S.xdrOne.id] },
+  ],
+  sources: [S.xdr, S.xdrPlans, S.xdrPlans3, S.xdrOne, S.eolSw],
   status: "draft",
-  notes: [DRAFT_NOTE],
+  notes: [DRAFT_NOTE, "Cortex XDR ONE (blog de 19/10/2026) junta o Cortex XDR e o Cortex Agentic Endpoint Security num único sensor. O fabricante não publicou data de disponibilidade, SKUs nem a relação com Prevent e Pro; não há aviso de fim de venda de Prevent ou Pro.", "Agente Cortex XDR (End-of-Life Summary): a versão 9.1 teve fim de vida em 22/11/2026; 9.2 vai até 28/02/2027, 9.3 até 16/05/2027 e 9.4 até 22/08/2027. As versões CE vão mais longe (8.7 CE até 02/07/2027, 9.1 CE até 22/06/2028)."],
 });
 
 const PANO_NOW = inLine([S.pano.id]);
@@ -137,9 +149,17 @@ export const paloaltoSoftwareNgfw = defineFamily({
     feat("vcpu", "Firewall virtual dimensionado por vCPU", ["credits"], [S.vm.id]),
     feat("services", "Serviços de segurança (Threat, URL, WildFire, DNS) debitados dos créditos", ["credits"], [S.vm.id]),
   ],
-  rules: [{ id: "VMS-01", name: "Consumo de créditos", description: "Cada firewall consome créditos conforme vCPU e serviços ativos. Sobra ou falta aparece no portal de créditos.", sourceIds: [S.vm.id] }],
-  sources: [S.vm],
+  hardware: (["VM-50", "VM-100", "VM-200", "VM-300", "VM-500", "VM-700", "VM-1000-HV"] as const).map((m) =>
+    hw(m, `VM-Series ${m} (licença de capacidade fixa)`, life([S.eolSw.id], { eos: "2021-07-31", eost: "2024-07-31", note: "O fabricante indica usar Software NGFW Credits no lugar." })),
+  ),
+  rules: [
+    { id: "VMS-01", name: "Consumo de créditos", description: "Cada firewall consome créditos conforme vCPU e serviços ativos. Sobra ou falta aparece no portal de créditos.", sourceIds: [S.vm.id] },
+    { id: "VMS-02", name: "Capacidade fixa fora de venda", description: "Licenças de capacidade novas (VM-50 a VM-1000-HV) não são mais vendidas: fim de venda em 31/07/2021 e fim de vida em 31/07/2024. Só restam renovações de 1 ano das licenças perpétuas e por prazo já existentes; o caminho indicado é Software NGFW Credits.", sourceIds: [S.eolSw.id, S.vmLic.id] },
+    { id: "VMS-03", name: "Deployment profile", description: "Os créditos são alocados em deployment profiles (vCPUs, número de firewalls e serviços), com até 64 vCPUs por profile. O prazo vai de 1 a 5 anos e o saldo expira no fim do prazo. CN-Series conta o total de vCPUs dos pods CN-NGFW.", sourceIds: [S.vmCredits.id, S.cnLic.id] },
+  ],
+  sources: [S.vm, S.eolSw, S.vmLic, S.vmCredits, S.cnLic],
   status: "draft",
   activeHelp: "Créditos alocados hoje nos deployment profiles.",
-  notes: [DRAFT_NOTE],
+  hints: { refresh: "VM-Series de capacidade fixa (VM-50 a VM-1000-HV) está fora de venda desde 31/07/2021 e fora de vida desde 31/07/2024. A migração indicada é para Software NGFW Credits, dimensionados no Credit Estimator do fabricante." },
+  notes: [DRAFT_NOTE, "O valor em créditos por vCPU e por serviço só aparece no Credit Estimator do fabricante; não foi carregado."],
 });
