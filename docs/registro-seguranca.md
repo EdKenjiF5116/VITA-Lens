@@ -2,6 +2,22 @@
 
 Entradas mais recentes no topo. O procedimento está em `docs/rotina-seguranca.md`.
 
+## 2026-12-17
+
+- Rotina da manhã (07:20 UTC), main em `cdce51f` (next 16.5.2):
+  - `npm audit --omit=dev`: 5 moderadas (as do `glob` via `exceljs`, já registradas como sem correção sem versão maior). `npm audit`: 9 moderadas e 1 crítica.
+  - Crítica (só desenvolvimento): `vite` 8.3.5, trazido pelo `vitest`, afetado pela GHSA-p4f5-76q4-ffq7 / CVE-2026-140097 (RCE no servidor de desenvolvimento exposto na rede com `--host`; na lista KEV da CISA desde 11/12/2026). O VITA Lens não roda o servidor do Vite, só o Vitest, mas a dependência foi corrigida: `overrides` para `vite@8.3.7` (menor versão corrigida da linha 8.3; o `rolldown` subiu de 1.2.14 para 1.2.19).
+  - Alta (produção, fora do `npm audit`): `papaparse` 5.7.0 afetado pela CVE-2026-127056 (OSV, publicada em 12/11/2026): DoS por tempo quadrático com CSV entre aspas sem delimitador, corrigido na 5.7.1. O `parseFileAction` passa o CSV enviado pelo usuário ao `Papa.parse`. Atualizado para `papaparse@5.7.1` (patch).
+  - Efeito colateral no lockfile: `postcss` 8.5.31 → 8.5.35 e `source-map-js` 1.2.2 → 1.3.0 (exigidos pelo vite 8.3.7; patch e minor).
+  - Testes novos em `tests/security.test.ts`: versão mínima do PapaParse e do Vite, leitura de CSV com detecção de separador e entrada do ataque terminando rápido.
+  - Depois da correção: `npm audit --omit=dev` com 5 moderadas e `npm audit` com 9 moderadas, todas já registradas. Lint, 663 testes (19 de segurança) e build passaram.
+  - `npm run security:check` sai com código 1 porque o `npm audit` falha com as 5 moderadas já registradas (o mesmo acontece na main); os testes de segurança passam rodados à parte. Fica para o dono decidir se o script deve usar `--audit-level=high`.
+  - Next.js: a 16.5.2 é a versão corrigida da release de 15/12/2026 (5 altas e 3 médias na lista de avisos; nextjs.org e Netlify). A 16.5.3 saiu no npm hoje às 05:48 UTC, sem aviso de segurança encontrado; não foi aplicada.
+  - Node.js: a release de 09/12/2026 corrige 17 CVEs; o servidor de produção precisa estar na 22.24.0 ou mais nova.
+  - ExcelJS 4.4.0: CVE-2026-128346 (vazamento de arquivos temporários no `WorkbookReader` de streaming), sem correção. O app usa `wb.xlsx.load` em memória, não o leitor de streaming. Fica registrada como sem correção.
+  - Drizzle ORM 0.45.4 está fora da CVE-2026-39356 (corrigida na 0.45.2). React 19.3.1 e Next 16.5.2 estão fora do aviso de RCE de Server Components (CVE-2026-126187). Nada novo para PGlite.
+  - Commits das últimas 24 horas na main (PRs #10 e #11, rotina de catálogo): só dados de catálogo, documentação e testes. Nenhuma server action, chamada externa, segredo ou mudança em `next.config.ts`. Nenhum PR aberto.
+
 ## 2026-12-15
 
 - Rotina da manhã (07:17 UTC):
