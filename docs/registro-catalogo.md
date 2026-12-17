@@ -2,6 +2,55 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-17 (rotina diária)
+
+- Famílias conferidas (lote do dia, 14): HPE Aruba Networking SSE, HPE Aruba Networking UXI, Huawei iMaster NCE, Juniper Apstra, Juniper Secure Edge, Juniper Session Smart Router, Palo Alto Cortex Cloud, Cortex XDR, Cortex XSIAM, Cortex XSOAR, IoT Security (Device Security), Prisma Access, SaaS Security e Enterprise DLP, Software NGFW (VM-Series e CN-Series).
+- Resultado: 1.145 modelos (eram 1.129), 412 sem data (eram 404: os modelos novos estão em linha ou sem fim de venda confirmado), 138 fontes não conferidas (sem mudança: as páginas de produto antigas não foram relidas; as fontes conferidas hoje são documentação de licenças, QuickSpecs e avisos).
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+
+### Fins de venda e avisos (fontes oficiais)
+
+- Palo Alto VM-Series de capacidade fixa (VM-50, VM-100, VM-200, VM-300, VM-500, VM-700 e VM-1000-HV): fim de venda em 31/07/2021 e fim de vida em 31/07/2024 (End-of-Life Summary). O fabricante manda usar Software NGFW Credits; não há modelo sucessor, então ficou como dica de troca, sem SKU sucessor. Licenças de capacidade novas não são mais vendidas, só renovações de 1 ano.
+- HPE Aruba UXI série F (Q9X65A e Q9X68A): anunciado em 05/02/2021, fim de venda em 31/07/2021, fim de suporte em 31/07/2026 (já passou). Substitutos do aviso: R3R67A e R3S69A (série G), marcados como validados.
+- Cortex XSOAR: o End-of-Life Summary traz fim de vida das versões on-premises (8.11 em 13/11/2026, 8.12 em 25/01/2027, 8.13 em 22/05/2027, 8.14 em 10/08/2027), mas também diz 30/09/2029 para todo o 8.x on-premises. Ficou como nota, com a divergência.
+- Cortex XDR: fim de vida das versões do agente (9.1 em 22/11/2026; 9.2 até 28/02/2027; 9.3 até 16/05/2027; 9.4 até 22/08/2027). Nota na família.
+- Nenhum aviso de fim de venda encontrado para Apstra, SSR, Secure Edge, HPE Aruba SSE, Prisma Access (o fabricante diz que "alguns SKUs" saíram de venda, sem lista), SaaS Security, Device Security, XSIAM ou Cortex Cloud.
+
+### Modelos novos
+
+- Juniper SSR: SSR400, SSR440, SSR1400 e SSR1500 (lista de hardware suportado do HPE Mist), em linha.
+- HPE Aruba UXI: sensores 6 GHz 11ax (S0U51A, S0U52A) e Wi-Fi 7 (S4W52A, S4W53A) da QuickSpecs V18. Série G e G6/G6C entraram sem data, porque estão fora da tabela de pedidos e sem aviso lido.
+
+### Licenciamento
+
+- Cortex XSIAM: níveis NG-SIEM, Enterprise e Premium (antes um nível só). Analytics com mínimo de 100 GB/dia, Cortex Data Lake 50 GB/dia, Cloud Runtime 200 workloads; endpoints 1:1.
+- Cortex XSOAR: edição Threat Intel Management (só TIM) entre Starter e Enterprise. Cortex AgentiX é apresentado como a próxima geração do XSOAR (comunicado de 28/10/2025): dica de troca, sem sucessor validado, porque não há aviso de fim de venda.
+- Cortex XDR: planos atuais XDR ONE, Pro EP e EP Cloud; o add-on de rede e nuvem do plano anterior era Pro per GB (o pacote dizia TB). XDR ONE ficou como nota (sem data de disponibilidade nem SKUs).
+- Cortex Cloud: planos Cloud Posture Management e Cloud Runtime Security, métrica de workload protegido (média de 90 dias). O nível "Plataforma completa" não existe na documentação; ficou com nota para remapear.
+- Prisma Access: edições atuais Secure Web Gateway (antigo Business Premium), ZTNA e Enterprise (Core, Pro ou Platinum). A edição Business não aparece mais; nomes ajustados e regra nova.
+- SaaS Security: a licença API se chama Data Security All Apps; Inline tem várias formas de compra (CASB-X, CASB-PA, por NGFW, créditos); Enterprise DLP é por canal.
+- Device Security (antigo IoT Security, desde agosto de 2025): Enterprise, Medical e OT por firewall; Device Security X por dispositivo.
+- Software NGFW: deployment profiles com até 64 vCPUs, prazo de 1 a 5 anos, créditos expiram no fim do prazo; CN-Series por vCPU dos pods.
+- Apstra: agora Apstra Data Center Director. SKUs S-APSTRA-S/A/P (1, 3, 5 e 7 anos) e add-ons S-APSTRA-VM-S e S-APSTRA-FLOW cadastrados, com SKU de renovação.
+- Juniper SSR: Standard (L3NID), Advanced (A1/A2) e Premium (P1/P2; P3 no AI-WAN), por banda máxima por roteador; nó HA secundário com licença própria. Reconhecimento dos SKUs S-SSN, S-WAN e S-AIWAN pelo padrão.
+- Juniper Secure Edge: por usuário, Standard e Advanced, prazos de 1 e 3 anos.
+- HPE Aruba SSE: níveis Foundation (ZTNA), Foundation (SWG), Foundation Plus, Advanced e Advanced Plus, mais SWG por site. SKUs não cadastrados (a tabela da QuickSpecs não pôde ser lida linha a linha).
+- HPE Aruba UXI: SKUs de assinatura Cloud, LTE e agente cadastrados; prazo carregado só no UXI Cloud E-STU.
+
+### Sem mudança nesta execução (pendências)
+
+- A lista oficial de End-of-Sale Announcements da Palo Alto não foi lida: a leitura foi bloqueada pela verificação automática do ambiente ou ficou sem resposta de permissão. Nenhuma data de fim de venda de edições Palo Alto foi carregada por ela.
+- Huawei iMaster NCE: o portal de suporte da Huawei (avisos de ciclo de vida e guias de licença) recusou a leitura; níveis e métrica seguem sem conferência. A página da família não lista mais o NCE-WAN.
+- Páginas de fim de vida da Juniper e da HPE (networkingsupport.hpe.com) não carregaram; nenhuma data de fim de venda de SSR conferida.
+
+### Fontes
+
+- Palo Alto: [End-of-Life Summary](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary), [VM-Series Firewall Licensing](https://docs.paloaltonetworks.com/vm-series/activation-and-onboarding/vm-series-firewall-licensing), [Software NGFW Credits](https://docs.paloaltonetworks.com/vm-series/10-1/vm-series-deployment/license-the-vm-series-firewall/software-ngfw), [License the CN-Series Firewall](https://docs.paloaltonetworks.com/cn-series/getting-started/cn-series-deployment-prereq/license-the-cn-series-firewall), [Your Prisma Access License](https://docs.paloaltonetworks.com/prisma-access/administration/your-prisma-access-license), [SaaS Security License Types](https://docs.paloaltonetworks.com/saas-security/activation-and-onboarding/license-types), [Enterprise DLP Licenses](https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses), [Licenses and Activation for Device Security](https://docs.paloaltonetworks.com/iot/activation-and-onboarding/licenses-and-activation-for-iot-security), [Device Security, agosto de 2025](https://docs.paloaltonetworks.com/iot/release-notes/new-features-in-2025/new-features-in-august-2025)
+- Cortex: [XDR license plan](https://cortex-docs.paloaltonetworks.com/cortex-xdr/learn-about-cortex-xdr/cortex-xdr-license-plan), [XDR 3.x license plans](https://cortex-docs.paloaltonetworks.com/cortex-xdr-3.x/cortex-xdr-3.x-documentation/readme/understand-cortex-xdr-license-plans), [Cortex XDR One (blog)](https://www.paloaltonetworks.com/blog/2026/10/reinventing-endpoint-security-with-cortex-xdr-one/), [XSIAM license tiers](https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses), [XSIAM license allocation](https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses/license-allocation), [XSOAR licenses](https://cortex-docs.paloaltonetworks.com/cortex-xsoar-8-saas/investigate-and-respond-to-threats/threat-intel-management/get-started-with-threat-intel-management/understand-cortex-xsoar-licenses), [Cortex AgentiX (comunicado)](https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-unveils-cortex-agentix-to-build--deploy-and-govern-the-agentic-workforce-of-the-future), [AgentiX licenses](https://cortex-docs.paloaltonetworks.com/cortex-agentix/learn-about-cortex-agentix/understand-cortex-agentix-licenses), [Cortex Cloud license plans](https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans.md), [Cortex Cloud (comunicado)](https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security)
+- Juniper/HPE: [Apstra Data Center Director licenses](https://networkingdocs.hpe.com/documentation/us/en/software/license/juniper-licensing-user-guide/topics/concept/licenses-for-juniper-apstra.html), [Apstra 6.1 Product Usage](https://www.juniper.net/documentation/us/en/software/apstra6.1/apstra-user-guide/topics/topic-map/product-usage.html), [HPE Mist Supported Hardware](https://networkingdocs.hpe.com/documentation/us/en/software/mist/content/mist-supported-hardware.html), [Subscription Types for HPE Mist](https://www.juniper.net/documentation/us/en/software/mist/mist-management/topics/topic-map/mist-subscription-types.html), [Secure Edge Cloud Services Description](https://support.juniper.net/sites/support/pdf/guidelines/juniper-secure-edge-cloud-services-description.pdf)
+- HPE Aruba: [SSE QuickSpecs](https://www.hpe.com/us/en/collaterals/collateral.a50009212enw.html), [UXI QuickSpecs](https://www.hpe.com/us/en/collaterals/collateral.a00067750enw.html), [Aviso EOS/EOSL UXI série F](https://asp-documents.arubanetworks.com/portals/0/el/EOS_Notice_UXI-F-Series-Sensors.pdf)
+- Huawei: [iMaster NCE, família de produtos](https://e.huawei.com/en/products/network-analysis)
+
 ## 2026-12-16 (rotina diária)
 
 - Famílias conferidas (lote do dia, 14): Cisco ThousandEyes, Cisco Webex (Flex 3.0), Webex Contact Center, Cisco XDR, ExtremeControl e ExtremeCloud IQ NAC, ExtremeCloud SD-WAN, Fortinet FortiADC, FortiAuthenticator e FortiToken, FortiCamera e FortiRecorder, FortiClient e EMS, FortiDDoS, FortiEDR, FortiFlex e FortiMail.

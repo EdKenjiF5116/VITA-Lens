@@ -487,3 +487,79 @@ describe("rotina de catálogo de 16/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-16");
   });
 });
+
+describe("rotina de catálogo de 17/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const hw = getPack(familyId)!.hardware.find((h) => h.model === m);
+    expect(hw, `${familyId} ${m}`).toBeTruthy();
+    return hw!;
+  };
+
+  it("VM-Series de capacidade fixa: fim de venda em 31/07/2021 e fim de vida em 31/07/2024, sem sucessor inventado", () => {
+    for (const m of ["VM-50", "VM-100", "VM-200", "VM-300", "VM-500", "VM-700", "VM-1000-HV"]) {
+      const h = model("paloalto-software-ngfw", m);
+      expect(h.lifecycle).toMatchObject({ endOfSaleAt: "2021-07-31", endOfSupportAt: "2024-07-31", status: "validated" });
+      expect(h.successors, m).toBeUndefined();
+    }
+    expect(resolveItems([item("VM-300", 2)])[0].record).toMatchObject({ familyId: "paloalto-software-ngfw", model: "VM-300" });
+    expect(getPack("paloalto-software-ngfw")!.hints?.refresh).toContain("Software NGFW Credits");
+  });
+
+  it("Cortex XSIAM tem os níveis NG-SIEM, Enterprise e Premium", () => {
+    const x = getPack("paloalto-cortex-xsiam")!;
+    expect(x.tiers.map((t) => t.id)).toEqual(["ngsiem", "ent", "prem"]);
+    expect(x.features.find((f) => f.id === "agents")?.tiers).toEqual(["ent", "prem"]);
+  });
+
+  it("Cortex XSOAR: edição Threat Intel Management e AgentiX como próxima geração", () => {
+    const x = getPack("paloalto-cortex-xsoar")!;
+    expect(x.tiers.map((t) => t.id)).toEqual(["starter", "tim-ed", "ent"]);
+    expect(x.hints?.refresh).toContain("AgentiX");
+  });
+
+  it("Cortex Cloud mede workloads protegidos e Device Security X é por dispositivo", () => {
+    expect(getPack("paloalto-cortex-cloud")!.unit.singular).toBe("workload protegido");
+    expect(getPack("paloalto-iot-security")!.addons?.map((a) => a.id)).toEqual(["x"]);
+  });
+
+  it("Apstra Data Center Director: SKUs S-APSTRA por nível e prazo, com renovação reconhecida", () => {
+    const p = getPack("juniper-apstra")!;
+    expect(p.supportedTerms).toEqual([12, 36, 60, 84]);
+    expect(p.renewalSku({ tierId: "adv", termMonths: 36 })).toBe("S-APSTRA-A-3");
+    expect(resolveItems([item("S-APSTRA-P-7", 40)])[0].record).toMatchObject({ familyId: "juniper-apstra", tierId: "prem", termMonths: 84 });
+    expect(resolveItems([item("S-APSTRA-FLOW-1", 1)])[0].record?.entitlements).toEqual(["flow"]);
+  });
+
+  it("Session Smart Router: modelos novos e licença por banda reconhecida pelo padrão do SKU", () => {
+    for (const m of ["SSR400", "SSR440", "SSR1400", "SSR1500"]) expect(model("juniper-ssr", m).lifecycle?.endOfSaleAt, m).toBeUndefined();
+    expect(resolveItems([item("S-SSN-P1-100M-3", 2)])[0].record).toMatchObject({ familyId: "juniper-ssr", tierId: "prem", termMonths: 36 });
+    expect(resolveItems([item("S-WAN-A2-500M-1", 1)])[0].record).toMatchObject({ familyId: "juniper-ssr", tierId: "adv", termMonths: 12 });
+    expect(getPack("juniper-ssr")!.parseSku?.("S-WAN-S-100M-1")).toBeNull();
+  });
+
+  it("UXI: série F fora de suporte desde 31/07/2026 com substituto do aviso; sensores Wi-Fi 7 em linha", () => {
+    const f = model("hpe-aruba-uxi", "UXI-F");
+    expect(f.lifecycle).toMatchObject({ announcedAt: "2021-02-05", endOfSaleAt: "2021-07-31", endOfSupportAt: "2026-07-31", status: "validated" });
+    expect(f.successors?.[0]).toMatchObject({ model: "UXI-G", sku: "R3R67A", status: "validated" });
+    expect(resolveItems([item("Q9X68A", 3)])[0].record).toMatchObject({ familyId: "hpe-aruba-uxi", model: "UXI-F" });
+    expect(model("hpe-aruba-uxi", "UXI-G6").lifecycle).toMatchObject({ status: "draft", endOfSaleAt: undefined });
+    expect(resolveItems([item("S4W53A", 1)])[0].record?.model).toBe("UXI-WIFI7");
+    expect(resolveItems([item("R4W98AAE", 10)])[0].record).toMatchObject({ familyId: "hpe-aruba-uxi", tierId: "uxi", termMonths: 36 });
+  });
+
+  it("HPE Aruba SSE: níveis Foundation, Foundation Plus, Advanced e Advanced Plus", () => {
+    expect(getPack("hpe-aruba-sse")!.tiers.map((t) => t.name)).toEqual(["SSE Foundation (ZTNA)", "SSE Foundation (SWG)", "SSE Foundation Plus", "SSE Advanced", "SSE Advanced Plus"]);
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = [
+      "pan-xsiam-license-tiers", "pan-xsiam-license-allocation", "pan-xsoar-licenses", "pan-agentix-press-2025", "pan-agentix-licenses", "pan-eol-summary-software",
+      "pan-cortex-cloud-license-plans", "pan-cortex-cloud-press-2025", "pan-device-security-licenses", "pan-device-security-launch", "pan-saas-security-license-types", "pan-enterprise-dlp-licenses",
+      "pan-prisma-access-license", "pan-cortex-xdr-license-plans", "pan-cortex-xdr-3x-license-plans", "pan-cortex-xdr-one-blog", "pan-eol-summary", "pan-vm-series-licensing", "pan-software-ngfw-credits", "pan-cn-series-license",
+      "hpe-apstra-dcd-licenses", "juniper-apstra-61-usage", "hpe-mist-supported-hardware", "hpe-mist-subscription-types", "juniper-secure-edge-csd",
+      "hpe-aruba-sse-quickspecs", "hpe-aruba-uxi-quickspecs", "hpe-aruba-uxi-eos-f-series", "huawei-network-analysis",
+    ];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-17");
+  });
+});

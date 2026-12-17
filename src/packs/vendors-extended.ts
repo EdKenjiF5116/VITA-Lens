@@ -151,25 +151,69 @@ const PA = {
   scm: pa("pan-scm", "Strata Cloud Manager e Strata Logging Service", "https://www.paloaltonetworks.com/network-security/strata-cloud-manager"),
   saas: pa("pan-saas-security", "SaaS Security e Enterprise DLP", "https://www.paloaltonetworks.com/sase/saas-security"),
 };
+
+/* Documentação oficial de licenciamento conferida na rotina de catálogo de 17/12/2026. */
+const PA_CHK = "2026-12-17";
+const pac = (id: string, title: string, url: string, note?: string) => ({ ...pa(id, title, url, note), accessedAt: PA_CHK });
+const PAD = {
+  xsiamLic: pac("pan-xsiam-license-tiers", "Cortex XSIAM license tiers and product licenses", "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses", "Níveis NG-SIEM (sem agentes), Enterprise (agentes XDR, Host Insights e XTH) e Premium (Cloud Posture, Cloud Runtime, XTI, TIM e ASM). Analytics com mínimo de 100 GB/dia; Cloud Runtime com mínimo de 200 workloads."),
+  xsiamAlloc: pac("pan-xsiam-license-allocation", "Cortex XSIAM license allocation", "https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses/license-allocation", "Endpoints licenciados na proporção 1:1. A página também cita um nível Enterprise Plus."),
+  xsoarLic: pac("pan-xsoar-licenses", "Understand Cortex XSOAR licenses (Cortex XSOAR 8 SaaS)", "https://cortex-docs.paloaltonetworks.com/cortex-xsoar-8-saas/investigate-and-respond-to-threats/threat-intel-management/get-started-with-threat-intel-management/understand-cortex-xsoar-licenses", "Edições Starter (SOAR Enterprise), Threat Intel Management (TIM Enterprise) e Enterprise (SOAR + TIM). Licença anual por usuário."),
+  agentix: pac("pan-agentix-press-2025", "Palo Alto Networks Unveils Cortex AgentiX (comunicado de 28/10/2025)", "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-unveils-cortex-agentix-to-build--deploy-and-govern-the-agentic-workforce-of-the-future", "Apresenta o AgentiX como a próxima geração do Cortex XSOAR."),
+  agentixLic: pac("pan-agentix-licenses", "Understand Cortex AgentiX licenses", "https://cortex-docs.paloaltonetworks.com/cortex-agentix/learn-about-cortex-agentix/understand-cortex-agentix-licenses", "AgentiX Base (2 usuários, 400 compute units por ano) e AgentiX Enterprise com threat intel (4 usuários, 800 compute units por ano). Licença anual por usuário."),
+  eolSummary: pac("pan-eol-summary-software", "Palo Alto Networks End-of-Life Summary (software)", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary", "Fim de vida por versão: Cortex XSOAR 8.11 em 13/11/2026, 8.12 em 25/01/2027, 8.13 em 22/05/2027 e 8.14 em 10/08/2027; VM-Series de capacidade fixa com fim de venda em 31/07/2021 e fim de vida em 31/07/2024."),
+  cloudLic: pac("pan-cortex-cloud-license-plans", "Cortex Cloud: Understand license plans", "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans.md", "Planos Cloud Posture Management e Cloud Runtime Security. Métrica: workload protegido (1 VM, 10 contêineres gerenciados, 10 buckets, 10 usuários SaaS), pela média de 90 dias."),
+  cloudPress: pac("pan-cortex-cloud-press-2025", "Palo Alto Networks Introduces Cortex Cloud (comunicado de 13/02/2025)", "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security", "Prisma Cloud foi unido ao Cortex CDR para formar o Cortex Cloud, com upgrade para os clientes atuais."),
+  devLic: pac("pan-device-security-licenses", "Licenses and Activation for Device Security", "https://docs.paloaltonetworks.com/iot/activation-and-onboarding/licenses-and-activation-for-iot-security", "Assinaturas Enterprise, Medical e OT por firewall que envia logs; Device Security X por dispositivo aprendido."),
+  devLaunch: pac("pan-device-security-launch", "Device Security: New Features in August 2025", "https://docs.paloaltonetworks.com/iot/release-notes/new-features-in-2025/new-features-in-august-2025", "Lançamento do Device Security em agosto de 2025, como evolução do IoT/OT Security."),
+  saasLic: pac("pan-saas-security-license-types", "SaaS Security License Types", "https://docs.paloaltonetworks.com/saas-security/activation-and-onboarding/license-types", "Data Security All Apps por usuário (1 ou 3 anos), SSPM por usuário, Public Cloud Storage por volume. SaaS Security Inline em CASB-X, CASB-PA, Prisma Access Enterprise, add-on (mínimo de 200 usuários), por NGFW ou em créditos do VM-Series."),
+  dlpLic: pac("pan-enterprise-dlp-licenses", "Enterprise DLP Licenses", "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses", "Licença separada por canal (ponto de aplicação): CASB-X, CASB-PA, AI Access Security, Data Security, Enterprise DLP standalone (1, 3 ou 5 anos), Email DLP, Endpoint DLP e ELA."),
+};
+
 export const paloaltoXsiam = quick(P, {
   id: "paloalto-cortex-xsiam", name: "Palo Alto Cortex XSIAM", technology: "Plataforma de SOC com SIEM, XDR e automação", category: "security", metric: "PER_ENDPOINT", unit: ["endpoint", "endpoints"],
-  tiers: [["xsiam", "Cortex XSIAM"]], features: [["soc", "Ingestão de dados, detecção por IA, XDR e automação", "*"]],
-  rules: [["Por endpoint e ingestão", "Licenciado por endpoints e volume de dados (GB/dia)."]], sources: [PA.xsiam], notes: [DRAFT],
+  tiers: [["ngsiem", "NG-SIEM"], ["ent", "Enterprise"], ["prem", "Premium"]],
+  features: [["soc", "Ingestão de dados, detecção por IA e automação", "*"], ["agents", "Agentes XDR, Host Insights e Extended Threat Hunting", ["ent", "prem"]], ["cloud", "Cloud Posture, Cloud Runtime, XTI, TIM e ASM", ["prem"]]],
+  rules: [
+    ["Por endpoint e ingestão", "Licenciado por endpoints e volume de dados (GB/dia)."],
+    ["Níveis do XSIAM", "NG-SIEM não inclui agentes. Enterprise inclui agentes XDR, Host Insights e XTH. Premium soma Cloud Posture, Cloud Runtime, XTI, TIM e ASM."],
+    ["Mínimos de contratação", "O nível Analytics de ingestão tem mínimo de 100 GB/dia e o add-on Cortex Data Lake, 50 GB/dia. Cloud Runtime (Premium) tem mínimo de 200 workloads. Endpoints são contados 1:1."],
+  ],
+  sources: [PA.xsiam, PAD.xsiamLic, PAD.xsiamAlloc], notes: [DRAFT, "A página de alocação de licenças cita também um nível Enterprise Plus, sem descrição nas páginas lidas em 17/12/2026."],
 });
 export const paloaltoXsoar = quick(P, {
   id: "paloalto-cortex-xsoar", name: "Palo Alto Cortex XSOAR", technology: "Orquestração e resposta de segurança", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
-  tiers: [["starter", "Starter"], ["ent", "Enterprise"]], addons: [["tim", "Threat Intel Management"]], features: [["playbooks", "Playbooks e casos", "*"], ["marketplace", "Marketplace completo e multi-tenant", ["ent"]]],
-  rules: [["Por usuário", "Licença por usuário do SOC e edição."]], sources: [PA.xsoar], notes: [DRAFT],
+  tiers: [["starter", "Starter"], ["tim-ed", "Threat Intel Management Edition"], ["ent", "Enterprise"]], addons: [["tim", "Threat Intel Management"]],
+  features: [["playbooks", "Playbooks e casos", ["starter", "ent"]], ["tim", "Threat Intel Management (TIM Enterprise)", ["tim-ed", "ent"]], ["marketplace", "Marketplace completo e multi-tenant", ["ent"]]],
+  rules: [
+    ["Por usuário", "Licença por usuário do SOC e edição."],
+    ["Edições", "Starter inclui só SOAR Enterprise; Threat Intel Management Edition inclui só TIM Enterprise; Enterprise inclui SOAR e TIM. A licença é anual, por usuário."],
+  ],
+  sources: [PA.xsoar, PAD.xsoarLic, PAD.agentix, PAD.agentixLic, PAD.eolSummary],
+  hints: { refresh: "Cortex AgentiX é apresentado pela Palo Alto Networks como a próxima geração do Cortex XSOAR (Base: 2 usuários e 400 compute units por ano; Enterprise: 4 usuários e 800). Não há aviso de fim de venda do XSOAR: avaliar a migração na renovação." },
+  notes: [DRAFT, "Fim de vida das versões on-premises (End-of-Life Summary, 17/12/2026): 8.11 em 13/11/2026 (já passou), 8.12 em 25/01/2027, 8.13 em 22/05/2027 e 8.14 em 10/08/2027. A mesma página também diz que o XSOAR 8.x on-premises tem fim de vida em 30/09/2029; as duas informações não batem, conferir com o fabricante."],
 });
 export const paloaltoCortexCloud = quick(P, {
-  id: "paloalto-cortex-cloud", name: "Palo Alto Cortex Cloud (Prisma Cloud)", technology: "CNAPP: postura, workloads e código", category: "security", metric: "CONSUMPTION_BASED", unit: ["crédito", "créditos"],
-  tiers: [["posture", "Cloud Posture"], ["runtime", "Cloud Runtime (workloads)"], ["full", "Plataforma completa"]], features: [["cspm", "Postura e conformidade de nuvem (CSPM)", "*"], ["cwp", "Proteção de workloads e contêineres", ["runtime", "full"]], ["code", "Segurança de código e pipelines", ["full"]]],
-  rules: [["Créditos", "Cada recurso de nuvem consome créditos. Comparar o consumo com o contratado no console."]], sources: [PA.cloud], notes: [DRAFT],
+  id: "paloalto-cortex-cloud", name: "Palo Alto Cortex Cloud (Prisma Cloud)", technology: "CNAPP: postura, workloads e código", category: "security", metric: "CONSUMPTION_BASED", unit: ["workload protegido", "workloads protegidos"],
+  tiers: [["posture", "Cloud Posture Management"], ["runtime", "Cloud Runtime Security"], ["full", "Plataforma completa"]], addons: [["appsec", "Application Security"]],
+  features: [["cspm", "Postura de nuvem: CSPM, CIEM, DSPM e AI-SPM, sem agente", "*"], ["cwp", "Proteção de workloads (CWP) e WAAS", ["runtime", "full"]], ["code", "Segurança de código e pipelines", ["full"]]],
+  rules: [
+    ["Créditos", "Cada recurso de nuvem consome créditos. Comparar o consumo com o contratado no console."],
+    ["Workload protegido", "A métrica oficial é o workload protegido: 1 VM, 10 contêineres gerenciados, 10 buckets ou 10 usuários SaaS contam como um workload, pela média de 90 dias."],
+  ],
+  sources: [PA.cloud, PAD.cloudLic, PAD.cloudPress],
+  notes: [DRAFT, "Os planos oficiais são Cloud Posture Management e Cloud Runtime Security (que inclui o Posture). O nível \"Plataforma completa\" não aparece na documentação lida em 17/12/2026; segurança de código é o add-on Application Security. Remapear quando houver guia de pedidos.", "O Prisma Cloud virou Cortex Cloud (comunicado de 13/02/2025); o tenant Prisma Cloud segue ativo durante o período de upgrade combinado. Sem data de fim de venda publicada."],
 });
 export const paloaltoIot = quick(P, {
-  id: "paloalto-iot-security", name: "Palo Alto IoT Security", technology: "Visibilidade e segurança de dispositivos IoT/OT", category: "iot", metric: "HARDWARE_ATTACHED", unit: ["firewall", "firewalls"], coverageLabel: "Assinatura por firewall",
-  tiers: [["ent", "Enterprise IoT"], ["med", "Medical IoT"], ["ind", "Industrial OT"]], features: [["discovery", "Descoberta e perfil de dispositivos", "*"], ["policy", "Recomendação de políticas Device-ID", "*"]],
-  rules: [["Por firewall", "Assinatura associada a cada firewall ou ao Prisma Access."]], sources: [PA.iot], notes: [DRAFT],
+  id: "paloalto-iot-security", name: "Palo Alto IoT Security", technology: "Visibilidade e segurança de dispositivos IoT/OT (Device Security)", category: "iot", metric: "HARDWARE_ATTACHED", unit: ["firewall", "firewalls"], coverageLabel: "Assinatura por firewall",
+  tiers: [["ent", "Enterprise Device Security (Enterprise IoT)"], ["med", "Medical Device Security (Medical IoT)"], ["ind", "OT Device Security (Industrial OT)"]], addons: [["x", "Device Security X (por dispositivo)"]],
+  features: [["discovery", "Descoberta e perfil de dispositivos", "*"], ["policy", "Recomendação de políticas Device-ID", "*"]],
+  rules: [
+    ["Por firewall", "Assinatura associada a cada firewall ou ao Prisma Access."],
+    ["Device Security X por dispositivo", "Enterprise, Medical e OT são licenciados por firewall que envia logs (NGFW, VM-Series, CN-Series ou Prisma Access). Device Security X é licenciado por dispositivo aprendido, independentemente do número de firewalls."],
+  ],
+  sources: [PA.iot, PAD.devLic, PAD.devLaunch],
+  notes: [DRAFT, "IoT Security evoluiu para Device Security em agosto de 2025; o portal antigo aparece como \"(Legacy) IoT Security\". Não há aviso de fim de venda das assinaturas IoT Security nas páginas lidas em 17/12/2026."],
 });
 export const paloaltoStrataCloud = quick(P, {
   id: "paloalto-strata-cloud", name: "Palo Alto Strata Cloud Manager e Logging", technology: "Gerência em nuvem, AIOps e armazenamento de logs", category: "observability", metric: "PER_CAPACITY", unit: ["TB de logs", "TB de logs"],
@@ -178,8 +222,14 @@ export const paloaltoStrataCloud = quick(P, {
 });
 export const paloaltoSaasSecurity = quick(P, {
   id: "paloalto-saas-security", name: "Palo Alto SaaS Security e Enterprise DLP", technology: "CASB e DLP", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
-  tiers: [["inline", "SaaS Security Inline"], ["api", "SaaS Security API"], ["dlp", "Enterprise DLP"]], features: [["casb", "Visibilidade e controle de apps SaaS", ["inline", "api"]], ["dlp", "DLP para web, SaaS e e-mail", ["dlp"]]],
-  rules: [["Por usuário", "Assinaturas por usuário, em firewalls ou no Prisma Access."]], sources: [PA.saas], notes: [DRAFT],
+  tiers: [["inline", "SaaS Security Inline"], ["api", "Data Security (antigo SaaS Security API)"], ["dlp", "Enterprise DLP"]], addons: [["sspm", "SSPM"], ["storage", "Public Cloud Storage"]],
+  features: [["casb", "Visibilidade e controle de apps SaaS", ["inline", "api"]], ["dlp", "DLP para web, SaaS e e-mail", ["dlp"]]],
+  rules: [
+    ["Por usuário", "Assinaturas por usuário, em firewalls ou no Prisma Access."],
+    ["Formas de compra do Inline", "SaaS Security Inline vem nos bundles CASB-X (Prisma Access e NGFW) e CASB-PA (Prisma Access), incluído no Prisma Access Enterprise, como add-on do Prisma Access (mínimo de 200 usuários), por NGFW ou em créditos do VM-Series (20% dos créditos do firewall). Nem sempre é por usuário."],
+    ["DLP por canal", "Enterprise DLP exige uma licença por canal de aplicação (Prisma Access, NGFW, e-mail, endpoint, SaaS). O standalone é vendido por 1, 3 ou 5 anos. Data Security All Apps é por usuário, por 1 ou 3 anos; Public Cloud Storage é por volume."],
+  ],
+  sources: [PA.saas, PAD.saasLic, PAD.dlpLic], notes: [DRAFT, "A licença da parte API se chama hoje Data Security All Apps. Não há aviso de fim de venda do SaaS Security API nas páginas lidas em 17/12/2026."],
 });
 
 /* ======================= HPE Aruba Networking ======================= */
@@ -193,6 +243,24 @@ const AR = {
   sse: ar("aruba-sse", "HPE Aruba Networking SSE", "https://www.arubanetworks.com/products/security/sse/"),
   eol: ar("aruba-eol-2", "HPE Aruba Networking End-of-Life Products", "https://www.arubanetworks.com/support-services/end-of-life/"),
 };
+
+/* Documentação oficial conferida na rotina de catálogo de 17/12/2026. */
+const arc = (id: string, title: string, url: string, note?: string) => ({ ...ar(id, title, url, note), accessedAt: "2026-12-17" });
+const ARD = {
+  sseQs: arc("hpe-aruba-sse-quickspecs", "HPE Aruba Networking SSE QuickSpecs (a50009212enw, V8, 17/08/2026)", "https://www.hpe.com/us/en/collaterals/collateral.a50009212enw.html", "Assinatura por usuário: SSE Foundation (ZTNA), Foundation (SWG), Foundation Plus, Advanced e Advanced Plus, mais SWG por site (10 Mbps empilháveis). Faixas de 1-999, 1K-9999 e 10K+ usuários; 1, 3 ou 5 anos; suporte Basic, Select ou Premier CSP."),
+  uxiQs: arc("hpe-aruba-uxi-quickspecs", "HPE Aruba Networking User Experience Insight QuickSpecs (a00067750enw, V18, 06/07/2026)", "https://www.hpe.com/us/en/collaterals/collateral.a00067750enw.html", "Sensores à venda: S0U51A e S0U52A (6 GHz, 11ax; o segundo com celular) e S4W52A e S4W53A (Wi-Fi 7; o segundo com celular). Assinatura de nuvem por sensor; sensor celular precisa também de assinatura LTE; agente por dispositivo."),
+  uxiEosF: arc("hpe-aruba-uxi-eos-f-series", "End of Sale (EOS) & End of Support Life (EOSL) Announcement: Aruba UXI F-Series Sensor", "https://asp-documents.arubanetworks.com/portals/0/el/EOS_Notice_UXI-F-Series-Sensors.pdf", "Anunciado em 05/02/2021. Q9X65A e Q9X68A: fim de venda em 31/07/2021 e fim de suporte em 31/07/2026. Substitutos R3R67A (G-Series .11ac+Eth) e R3S69A (.11ac+Eth+Cell)."),
+};
+const uxiSub = (sku: string, description: string, extra: { kind: "base" | "addon"; tierId?: string; termMonths?: number; entitlements?: string[] }) => ({
+  vendor: "hpe-aruba" as const, familyId: "hpe-aruba-uxi", sku, category: "SUBSCRIPTION" as const, description, status: "draft" as const, sourceIds: [ARD.uxiQs.id], ...extra,
+});
+const UXI_SKUS = [
+  ...(["R4W97AAE", "R4W98AAE", "R4W99AAE"] as const).map((sku, i) => uxiSub(sku, `UXI Cloud, assinatura por sensor (E-STU), ${[1, 3, 5][i]} ${i ? "anos" : "ano"}`, { kind: "base", tierId: "uxi", termMonths: [12, 36, 60][i] })),
+  ...(["R4X00AAE", "R4X01AAE", "R4X02AAE"] as const).map((sku) => uxiSub(sku, "UXI LTE, assinatura de dados para sensor celular (E-STU)", { kind: "addon", entitlements: ["lte"] })),
+  ...(["S3M51AAS", "S3M52AAS", "S3M53AAS"] as const).map((sku) => uxiSub(sku, "UXI Cloud, assinatura por sensor (SaaS)", { kind: "base", tierId: "uxi" })),
+  ...(["S3M56AAS", "S3M57AAS", "S3M58AAS"] as const).map((sku) => uxiSub(sku, "UXI LTE, assinatura de dados para sensor celular (SaaS)", { kind: "addon", entitlements: ["lte"] })),
+  ...(["S2D97AAE", "S2D98AAE", "S2D99AAE", "S2D97AAS", "S2D98AAS", "S2D99AAS"] as const).map((sku) => uxiSub(sku, `Agente UXI, licença por dispositivo (${sku.endsWith("AAE") ? "E-STU" : "SaaS"})`, { kind: "addon", entitlements: ["agent"] })),
+];
 const AOLD = noDates([AR.eol.id], "Geração anterior. Conferir o aviso de fim de venda.");
 export const arubaGateways = quick(A, {
   id: "hpe-aruba-gateways", name: "HPE Aruba Networking Gateways", technology: "Gateways de campus e SD-Branch (7000 e 9000)", category: "networking", line: "hpe-aruba-central",
@@ -211,8 +279,21 @@ export const arubaCxDatacenter = quick(A, {
 });
 export const arubaUxi = quick(A, {
   id: "hpe-aruba-uxi", name: "HPE Aruba Networking UXI", technology: "Sensores de experiência do usuário", category: "observability", metric: "PER_DEVICE", unit: ["sensor", "sensores"],
-  tiers: [["uxi", "UXI"]], features: [["tests", "Testes contínuos de Wi-Fi, rede e aplicações", "*"]],
-  rules: [["Por sensor", "Assinatura por sensor ou agente UXI."]], sources: [AR.uxi], notes: [DRAFT],
+  tiers: [["uxi", "UXI"]], addons: [["lte", "UXI LTE (sensor celular)"], ["agent", "Agente UXI"]], features: [["tests", "Testes contínuos de Wi-Fi, rede e aplicações", "*"]],
+  hardware: hwl([
+    ["UXI-F", "Sensor UXI série F (LTE)", life([ARD.uxiEosF.id], { ann: "2021-02-05", eos: "2021-07-31", eost: "2026-07-31" }), to("UXI-G", "R3R67A", "Substitutos indicados no aviso: R3R67A (G-Series .11ac+Eth) e R3S69A (.11ac+Eth+Cell).", "validated"), ["Q9X65A", "Q9X68A"]],
+    ["UXI-G", "Sensor UXI série G (11ac)", noDates([ARD.uxiEosF.id, ARD.uxiQs.id], "Substituto da série F. Não consta da tabela de pedidos da QuickSpecs V18; fim de venda não confirmado."), undefined, ["R3R67A", "R3S69A"]],
+    ["UXI-G6", "Sensor UXI G6 e G6C", noDates([ARD.uxiQs.id], "Citado na QuickSpecs V18 só nas especificações, fora da tabela de pedidos. Fim de venda não confirmado."), undefined, ["R7H75A", "R7H76A"]],
+    ["UXI-6GHZ", "Sensor UXI 6 GHz 11ax (S0U51A; S0U52A com celular)", inLine([ARD.uxiQs.id], "Na tabela de pedidos da QuickSpecs V18, sem aviso de fim de venda."), undefined, ["S0U51A", "S0U52A"]],
+    ["UXI-WIFI7", "Sensor UXI Wi-Fi 7 (S4W52A; S4W53A com celular)", inLine([ARD.uxiQs.id], "Modelo novo na QuickSpecs V18, sem aviso de fim de venda."), undefined, ["S4W52A", "S4W53A"]],
+  ]),
+  skus: UXI_SKUS,
+  rules: [
+    ["Por sensor", "Assinatura por sensor ou agente UXI."],
+    ["Nuvem, LTE e agente", "Cada sensor em uso precisa de assinatura UXI Cloud. Sensores com celular precisam também da assinatura LTE. O agente UXI é licenciado por dispositivo."],
+  ],
+  sources: [AR.uxi, ARD.uxiQs, ARD.uxiEosF],
+  notes: [DRAFT, "Sensores série F (Q9X65A e Q9X68A) estão sem suporte desde 31/07/2026.", "SKUs de assinatura da QuickSpecs V18 cadastrados; o prazo só foi carregado no UXI Cloud E-STU, o único com prazo lido. Os SKUs do agente Zebra não foram cadastrados."],
 });
 export const arubaInstantOn = quick(A, {
   id: "hpe-aruba-instant-on", name: "HPE Aruba Networking Instant On", technology: "APs e switches para pequenas empresas", category: "networking", metric: "HARDWARE_ATTACHED", unit: ["equipamento", "equipamentos"], coverageLabel: "Garantia",
@@ -221,8 +302,17 @@ export const arubaInstantOn = quick(A, {
 });
 export const arubaSse = quick(A, {
   id: "hpe-aruba-sse", name: "HPE Aruba Networking SSE", technology: "SSE: ZTNA, SWG e CASB (antiga Axis)", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
-  tiers: [["ztna", "ZTNA"], ["sse", "SSE completo"]], features: [["ztna", "Acesso a aplicações privadas sem VPN", "*"], ["swg", "SWG, CASB e DLP", ["sse"]]],
-  rules: [["Por usuário", "Licença por usuário."]], sources: [AR.sse], notes: [DRAFT],
+  tiers: [["ztna", "SSE Foundation (ZTNA)"], ["fswg", "SSE Foundation (SWG)"], ["sse", "SSE Foundation Plus"], ["adv", "SSE Advanced"], ["advp", "SSE Advanced Plus"]],
+  addons: [["sandbox", "Sandbox"], ["site-swg", "SWG por site (banda)"]],
+  features: [["ztna", "Acesso a aplicações privadas sem VPN", ["ztna", "sse", "adv", "advp"]], ["swg", "SWG, CASB e DLP", ["sse", "adv", "advp"]], ["swg-only", "Secure Web Gateway", ["fswg", "sse", "adv", "advp"]], ["advanced", "DLP avançado, ZTNA local (edge), sandbox e segurança avançada", ["adv", "advp"]]],
+  supportedTerms: [12, 36, 60],
+  rules: [
+    ["Por usuário", "Licença por usuário."],
+    ["Níveis da QuickSpecs", "Foundation vem em ZTNA ou SWG. Foundation Plus soma ZTNA, SWG, CASB, DLP e DEM. Advanced acrescenta DLP avançado, ZTNA local, sandbox e recursos avançados de segurança. Faixas de 1-999, 1K-9999 e 10K+ usuários, por 1, 3 ou 5 anos, com suporte Basic, Select ou Premier."],
+    ["SWG por site", "Há também SWG por site, em blocos empilháveis de 10 Mbps."],
+  ],
+  sources: [AR.sse, ARD.sseQs],
+  notes: [DRAFT, "A QuickSpecs V8 (17/08/2026) lista cerca de 295 SKUs, mas a tabela não pôde ser lida linha a linha; SKUs não cadastrados. O site da HPE chama o produto de HPE Networking SSE. Nenhum aviso de fim de venda encontrado em 17/12/2026.", "O nível Advanced Plus não tem descrição na parte da QuickSpecs que pôde ser lida."],
 });
 
 /* ======================= Check Point ======================= */
@@ -345,7 +435,9 @@ export const huaweiOceanstor = quick(H, {
 export const huaweiNce = quick(H, {
   id: "huawei-imaster-nce", name: "Huawei iMaster NCE", technology: "Gerência e automação de rede", category: "networking", metric: "PER_DEVICE", unit: ["dispositivo gerenciado", "dispositivos gerenciados"],
   tiers: [["basic", "Gerência básica"], ["adv", "Automação e análise"]], features: [["mgmt", "Inventário, configuração e monitoramento", "*"], ["insight", "Análise com IA (CampusInsight, FabricInsight)", ["adv"]]],
-  rules: [["Por dispositivo", "Licença por dispositivo gerenciado e por módulo."]], sources: [HU.nce], notes: [DRAFT],
+  rules: [["Por dispositivo", "Licença por dispositivo gerenciado e por módulo."]],
+  sources: [HU.nce, { ...hu("huawei-network-analysis", "Huawei iMaster NCE (família de produtos)", "https://e.huawei.com/en/products/network-analysis", "Variantes: iMaster NCE-Campus, NCE-CampusInsight, NCE-Fabric, NCE-FabricInsight, NCE-IP, NCE-FAN e NCE-T, além do iMaster NeoSight."), accessedAt: "2026-12-17" }],
+  notes: [DRAFT, "A página da família (17/12/2026) não lista mais o iMaster NCE-WAN; os níveis deste pacote e a métrica de licença não foram conferidos, porque o portal de suporte da Huawei (avisos de ciclo de vida e guias de licença) não pôde ser lido."],
 });
 
 /* ======================= Juniper ======================= */
@@ -359,6 +451,36 @@ const JN = {
   sse: jn("juniper-secure-edge", "Juniper Secure Edge", "https://www.juniper.net/us/en/products/sase/secure-edge.html"),
   eol: jn("juniper-eol-2", "Juniper End of Life Products", "https://support.juniper.net/support/eol/"),
 };
+
+/* Documentação oficial conferida na rotina de catálogo de 17/12/2026. */
+const jnc = (id: string, title: string, url: string, note?: string) => ({ ...jn(id, title, url, note), accessedAt: "2026-12-17" });
+const JND = {
+  apstraLic: jnc("hpe-apstra-dcd-licenses", "Software Licenses for HPE Networking Apstra Data Center Director", "https://networkingdocs.hpe.com/documentation/us/en/software/license/juniper-licensing-user-guide/topics/concept/licenses-for-juniper-apstra.html", "Assinatura Standard, Advanced ou Premium (S-APSTRA-S/A/P), de 1, 3, 5 ou 7 anos. Add-ons S-APSTRA-VM-S (integração VMware) e S-APSTRA-FLOW (Flow Collector para dispositivos não gerenciados)."),
+  apstraUsage: jnc("juniper-apstra-61-usage", "Apstra 6.1: Product Usage License Report", "https://www.juniper.net/documentation/us/en/software/apstra6.1/apstra-user-guide/topics/topic-map/product-usage.html", "O relatório compara o total de dispositivos gerenciados com as licenças aplicadas, no modelo Flex de três níveis."),
+  mistHw: jnc("hpe-mist-supported-hardware", "HPE Mist Supported Hardware", "https://networkingdocs.hpe.com/documentation/us/en/software/mist/content/mist-supported-hardware.html", "Session Smart Routers suportados: SSR120, SSR130, SSR400, SSR440, SSR1200, SSR1300, SSR1400 e SSR1500, sem marca de fim de vida."),
+  mistSubs: jnc("hpe-mist-subscription-types", "Subscription Types for HPE Mist", "https://www.juniper.net/documentation/us/en/software/mist/mist-management/topics/topic-map/mist-subscription-types.html", "SSR: Standard (L3NID), Advanced (SER) e Premium (SSR com segurança avançada), códigos S, A1, A2, P1 e P2, por banda máxima de cada roteador. SKUs S-SSN, S-WAN, S-WAN-VNA, SUB-PMA e S-AIWAN (P3 inclui Marvis e Premium Analytics)."),
+  sseCsd: jnc("juniper-secure-edge-csd", "Juniper Secure Edge Cloud Services Description", "https://support.juniper.net/sites/support/pdf/guidelines/juniper-secure-edge-cloud-services-description.pdf", "Assinatura por número de usuários, níveis Standard e Advanced, prazos de 1 e 3 anos."),
+};
+const APSTRA_TIER: Record<string, string> = { std: "S", adv: "A", prem: "P" };
+const APSTRA_TERMS = [1, 3, 5, 7] as const;
+const apstraSku = (sku: string, desc: string, years: number, extra: { tierId?: string; kind: "base" | "addon"; entitlements?: string[] }) => ({
+  vendor: "juniper" as const, familyId: "juniper-apstra", sku, category: "SUBSCRIPTION" as const, kind: extra.kind, tierId: extra.tierId, entitlements: extra.entitlements,
+  termMonths: years * 12, description: `${desc}, ${years} ${years === 1 ? "ano" : "anos"}`, status: "draft" as const, sourceIds: [JND.apstraLic.id],
+});
+const APSTRA_SKUS = APSTRA_TERMS.flatMap((y) => [
+  ...Object.entries(APSTRA_TIER).map(([tierId, c]) => apstraSku(`S-APSTRA-${c}-${y}`, `Apstra Data Center Director ${({ S: "Standard", A: "Advanced", P: "Premium" } as Record<string, string>)[c]}`, y, { tierId, kind: "base" })),
+  apstraSku(`S-APSTRA-VM-S-${y}`, "Apstra Data Center Director, integração VMware (Standard)", y, { kind: "addon", entitlements: ["vmware"] }),
+  apstraSku(`S-APSTRA-FLOW-${y}`, "Apstra Data Center Director, Flow Collector para dispositivos não gerenciados (Premium)", y, { kind: "addon", entitlements: ["flow"] }),
+]);
+const SSR_TIER: Record<string, string> = { S: "std", A1: "adv", A2: "adv", P1: "prem", P2: "prem", P3: "prem" };
+const ssrParser = (sku: string) => {
+  const m = /^S-(SSN|WAN|AIWAN)-(S|A1|A2|P1|P2|P3)-(\d+)M-(1|3|5)$/.exec(sku);
+  if (!m || (m[2] === "S" && m[1] !== "SSN") || (m[2] === "P3" && m[1] !== "AIWAN")) return null;
+  return {
+    vendor: "juniper" as const, familyId: "juniper-ssr", sku, category: "SUBSCRIPTION" as const, kind: "base" as const, tierId: SSR_TIER[m[2]], termMonths: Number(m[4]) * 12,
+    description: `Session Smart Router ${m[1]} ${m[2]}, até ${m[3]} Mbps por roteador, ${m[4]} ${m[4] === "1" ? "ano" : "anos"}`, status: "draft" as const, sourceIds: [JND.mistSubs.id],
+  };
+};
 const JOLD = noDates([JN.eol.id], "Modelo com aviso de fim de vida. Conferir datas no portal da Juniper.");
 const flex3: [string, string][] = [["std", "Flex Standard"], ["adv", "Flex Advanced"], ["prem", "Flex Premium"]];
 export const juniperQfx = quick(J, {
@@ -370,8 +492,17 @@ export const juniperQfx = quick(J, {
 });
 export const juniperApstra = quick(J, {
   id: "juniper-apstra", name: "Juniper Apstra", technology: "Automação de data center baseada em intenção", category: "datacenter", metric: "PER_DEVICE", unit: ["dispositivo gerenciado", "dispositivos gerenciados"],
-  tiers: [["std", "Standard"], ["adv", "Advanced"], ["prem", "Premium"]], features: [["intent", "Projeto, implantação e validação contínua da fabric", "*"], ["analytics", "Analytics de intenção e flow data", ["adv", "prem"]], ["multivendor", "Recursos multivendor e escala", ["prem"]]],
-  rules: [["Por dispositivo", "Licença por switch gerenciado, inclusive de outros fabricantes."]], sources: [JN.apstra], notes: [DRAFT],
+  tiers: [["std", "Standard"], ["adv", "Advanced"], ["prem", "Premium"]], addons: [["vmware", "Integração VMware"], ["flow", "Flow Collector (dispositivos não gerenciados)"]],
+  features: [["intent", "Projeto, implantação e validação contínua da fabric", "*"], ["analytics", "Analytics de intenção e flow data", ["adv", "prem"]], ["multivendor", "Recursos multivendor e escala", ["prem"]]],
+  skus: APSTRA_SKUS,
+  renewalSku: ({ tierId, termMonths }) => (APSTRA_TIER[tierId] && [12, 36, 60, 84].includes(termMonths) ? `S-APSTRA-${APSTRA_TIER[tierId]}-${termMonths / 12}` : null),
+  supportedTerms: [12, 36, 60, 84],
+  rules: [
+    ["Por dispositivo", "Licença por switch gerenciado, inclusive de outros fabricantes."],
+    ["Assinatura Flex de três níveis", "Apstra Data Center Director é vendido só por assinatura, Standard, Advanced ou Premium (S-APSTRA-S/A/P), por 1, 3, 5 ou 7 anos. O relatório de uso compara dispositivos gerenciados com licenças aplicadas."],
+  ],
+  sources: [JN.apstra, JND.apstraLic, JND.apstraUsage],
+  notes: [DRAFT, "O produto passou a se chamar Apstra Data Center Director (HPE Networking Apstra Data Center Director na documentação da HPE). O Juniper Data Center Assurance deriva as licenças das assinaturas do Apstra. Nenhum aviso de fim de venda encontrado em 17/12/2026."],
 });
 export const juniperMx = quick(J, {
   id: "juniper-mx", name: "Juniper MX e ACX (roteamento)", technology: "Roteadores de borda, operadora e agregação", category: "networking", metric: "HARDWARE_ATTACHED", unit: ["roteador", "roteadores"], coverageLabel: "Licença Flex por roteador",
@@ -383,13 +514,27 @@ export const juniperMx = quick(J, {
 export const juniperSsr = quick(J, {
   id: "juniper-ssr", name: "Juniper Session Smart Router (SD-WAN)", technology: "SD-WAN por sessão (antiga 128 Technology)", category: "networking", metric: "PER_SITE", unit: ["site", "sites"],
   tiers: [["std", "Standard"], ["adv", "Advanced"], ["prem", "Premium"]], features: [["sdwan", "Roteamento por sessão e WAN Assurance no Mist", "*"], ["security", "IDP e filtro de URL", ["adv", "prem"]]],
-  hardware: hwl([["SSR120", "SSR120", inLine([JN.ssr.id])], ["SSR130", "SSR130", inLine([JN.ssr.id])], ["SSR1200", "SSR1200", inLine([JN.ssr.id])], ["SSR1300", "SSR1300", inLine([JN.ssr.id])]]),
-  rules: [["Por site e banda", "Assinatura por roteador e faixa de banda."]], sources: [JN.ssr], notes: [DRAFT],
+  hardware: hwl([
+    ["SSR120", "SSR120", inLine([JN.ssr.id])], ["SSR130", "SSR130", inLine([JN.ssr.id])],
+    ["SSR400", "SSR400", inLine([JND.mistHw.id], "Na lista de hardware suportado do HPE Mist, sem marca de fim de vida (dez/2026).")],
+    ["SSR440", "SSR440", inLine([JND.mistHw.id], "Na lista de hardware suportado do HPE Mist, sem marca de fim de vida (dez/2026).")],
+    ["SSR1200", "SSR1200", inLine([JN.ssr.id])], ["SSR1300", "SSR1300", inLine([JN.ssr.id])],
+    ["SSR1400", "SSR1400 (data center médio ou campus)", inLine([JND.mistHw.id], "Na lista de hardware suportado do HPE Mist, sem marca de fim de vida (dez/2026).")],
+    ["SSR1500", "SSR1500", inLine([JND.mistHw.id], "Na lista de hardware suportado do HPE Mist, sem marca de fim de vida (dez/2026).")],
+  ]),
+  parseSku: ssrParser,
+  rules: [
+    ["Por site e banda", "Assinatura por roteador e faixa de banda."],
+    ["Níveis por banda", "Standard é a licença L3NID, Advanced a SER (códigos A1 e A2) e Premium a SSR com segurança avançada (P1 e P2; P3 no pacote AI-WAN, com Marvis e Premium Analytics). Cada licença dá direito a uma banda máxima por roteador, por 1, 3 ou 5 anos."],
+    ["Par em alta disponibilidade", "O nó secundário de um par HA precisa de licença própria (SKU com sufixo -H)."],
+  ],
+  sources: [JN.ssr, JND.mistHw, JND.mistSubs], notes: [DRAFT, "Nenhum aviso de fim de venda dos SSR encontrado em 17/12/2026; as páginas de fim de vida da Juniper e da HPE não puderam ser lidas."],
 });
 export const juniperSecureEdge = quick(J, {
   id: "juniper-secure-edge", name: "Juniper Secure Edge", technology: "SSE: SWG, CASB e ZTNA", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
   tiers: [["std", "Standard"], ["adv", "Advanced"]], features: [["swg", "SWG e filtro web em nuvem", "*"], ["casb", "CASB, DLP e ZTNA", ["adv"]]],
-  rules: [["Por usuário", "Licença por usuário."]], sources: [JN.sse], notes: [DRAFT],
+  supportedTerms: [12, 36],
+  rules: [["Por usuário", "Licença por usuário."], ["Prazos", "Standard e Advanced são vendidos por 1 ou 3 anos, por número de usuários."]], sources: [JN.sse, JND.sseCsd], notes: [DRAFT, "Nenhum aviso de fim de venda ou mudança de marca encontrado em 17/12/2026. SKUs não constam da descrição de serviço."],
 });
 
 /* ======================= Extreme ======================= */
