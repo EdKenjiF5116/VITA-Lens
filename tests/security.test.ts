@@ -137,3 +137,43 @@ describe("leitura de planilhas .xlsx", () => {
     expect(rows).toEqual([["SKU", "Quantidade"], ["MR44-HW", 10]]);
   });
 });
+
+/** Compara versões "x.y.z" (sem pré-release). */
+function atLeast(version: string, min: string): boolean {
+  const a = version.split(".").map(Number);
+  const b = min.split(".").map(Number);
+  for (let i = 0; i < 3; i++) {
+    if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
+  }
+  return true;
+}
+
+describe("dependências com correção de segurança", () => {
+  it("PapaParse está na 5.7.1 ou mais nova (CVE-2026-127056, DoS por entrada entre aspas sem delimitador)", async () => {
+    const { createRequire } = await import("node:module");
+    const req = createRequire(import.meta.url);
+    const { version } = req("papaparse/package.json") as { version: string };
+    expect(atLeast(version, "5.7.1")).toBe(true);
+  });
+
+  it("PapaParse continua lendo CSV com detecção automática de separador", async () => {
+    const Papa = (await import("papaparse")).default;
+    const parsed = Papa.parse<string[]>('SKU;Quantidade\nMR44-HW;10\n"MS120-8; rev B";2\n', { skipEmptyLines: true, delimiter: "" });
+    expect(parsed.data).toEqual([["SKU", "Quantidade"], ["MR44-HW", "10"], ["MS120-8; rev B", "2"]]);
+  });
+
+  it("PapaParse termina rápido com campo entre aspas sem separador (entrada do ataque)", async () => {
+    const Papa = (await import("papaparse")).default;
+    const text = '"' + "a".repeat(200_000);
+    const t0 = performance.now();
+    Papa.parse<string[]>(text, { skipEmptyLines: true, delimiter: "" });
+    expect(performance.now() - t0).toBeLessThan(5_000);
+  });
+
+  it("Vite (usado pelo Vitest) está na 8.3.7 ou mais nova (GHSA-p4f5-76q4-ffq7)", async () => {
+    const { createRequire } = await import("node:module");
+    const req = createRequire(import.meta.url);
+    const { version } = req("vite/package.json") as { version: string };
+    expect(atLeast(version, "8.3.7")).toBe(true);
+  });
+});
