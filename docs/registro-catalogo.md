@@ -2,6 +2,41 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-18 (rotina diária)
+
+- Famílias conferidas (lote do dia, 14): Check Point Smart-1, Cisco ISE (appliances SNS), Cisco Collaboration on-premises, HPE Aruba Networking UXI, Juniper Session Smart Router, Cisco Nexus (DCN), Sophos Switch e Wireless, Check Point Quantum Maestro, Cisco appliances do Catalyst Center, Palo Alto Prisma SD-WAN, Cisco APIC e Nexus Dashboard, Cisco Industrial IoT, Fortinet FortiDDoS e FortiMail.
+- Resultado: 1.145 modelos (sem mudança), 403 sem data (eram 412), 138 fontes não conferidas (sem mudança: as páginas de produto antigas não foram relidas; as fontes conferidas hoje são avisos de fim de venda e o calendário de retirada da Sophos).
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+
+### Fins de venda e avisos (fontes oficiais)
+
+- Cisco ISE, SNS-3615, 3655 e 3695 (EOL14998): anúncio em 16/02/2023, fim de venda em 17/08/2023, última renovação em 12/11/2027, fim de suporte em 31/08/2028. O aviso indica a geração 3700 (SNS-3715, 3755, 3795), que também saiu de venda; a recomendação do pacote segue para a geração 3800 e o substituto do aviso ficou como segunda opção, validado.
+- Cisco ISE, SNS-3715, 3755 e 3795 (EOL15685): anúncio em 01/07/2025, fim de venda em 30/12/2025, última renovação em 27/03/2030, fim de suporte em 31/12/2030. Substitutos SNS-3815, 3855 e 3895, validados. Não há aviso para a geração 3800.
+- Cisco Nexus 93180YC-EX e 93108TC-EX (EOL14472): fim de venda em 09/08/2022, última renovação em 07/11/2026 (já passou), fim de suporte em 31/08/2027. Substitutos 93180YC-FX3 e 93108TC-FX3P, validados.
+- Cisco Nexus 3172PQ e 3172PQ-XL (EOL13776): fim de venda em 25/02/2022, última renovação em 26/05/2026, fim de suporte em 28/02/2027. Substituto 93180YC-FX3, validado.
+- Cisco Nexus 7009 (EOL13785): fim de venda em 28/02/2022, última renovação em 29/05/2026, fim de suporte em 28/02/2027. Substituto do chassi: N9K-C9508, validado.
+- Cisco Nexus 9508: o chassi não tem aviso, mas o EOL15935 (31/07/2026) encerra a venda de ventiladores, fabric modules FM-E2 e SUP-A+ em 31/07/2027 (substitutos FAN2, FM-G e SUP-B+). Ficou como nota. O chassi de 16 slots N9K-C9516 saiu de venda pelo EOL15936 (29/01/2027); ele não está no catálogo e não foi incluído.
+- Sophos Switch CS210-24FP: fim de venda em 22/09/2026, última renovação em 22/12/2030, fim de vida em 22/12/2031, sem sucessor no calendário. Os demais switches seguem disponíveis.
+- Sophos APX 120, 320, 530 e 740: fim de venda em 31/03/2024 (ou enquanto durar o estoque), que faltava no pacote; fim de vida em 31/12/2027 mantido. O APX 530 passa a ter o AP6 420E como primeira opção (calendário de retirada) e o AP6 840 como alternativa (Migration Center).
+- Cisco Meeting Server: notas atualizadas com os avisos do CMS 1000 M5 (EOL13770: suporte até 31/08/2026, encerrado), CMS 1000 M5v2 (EOL15023: fim de venda em 14/08/2023, suporte até 31/08/2028) e CMS 2000 M5v2 (EOL15091: fim de venda em 30/10/2023, suporte até 31/10/2028). Os modelos seguem sem data única, porque as datas dependem da geração. Nenhum aviso de 2026 na lista do Meeting Server; MCU 5300 e TelePresence Server 7010 seguem sem aviso encontrado.
+- Cisco Industrial IoT: aviso EOL15914 (12/06/2026) encerra a venda e a renovação das licenças DNA dos IE 2000, 3000, 4000 e 5000 em 11/12/2026, suporte até 31/12/2029, sem substituto. Entrou como nota da família (os SKUs DNA desses IE não estão no catálogo). Nenhum aviso para IE3100, IE3300, IE3400, IE3505, IE9300, IR1101, IR1800, IW9165 ou IW9167.
+- Palo Alto Prisma SD-WAN: página Hardware End-of-Life Dates relida, sem mudança (variantes celulares do ION 1200 com fim de venda em 01/09/2026, já carregadas).
+
+### Sem mudança nesta execução (pendências)
+
+- Nexus 5672UP: a lista de avisos do Nexus 5000 recusou a leitura; o modelo segue sem data.
+- Check Point Smart-1 e Maestro: a política de ciclo de vida da Check Point recusou a leitura hoje; os dados de 15/12/2026 foram mantidos.
+- HPE Aruba UXI e Juniper SSR (conferidos ontem), Catalyst Center e APIC/Nexus Dashboard (conferidos em 14/12/2026), FortiDDoS e FortiMail (guias de pedidos conferidos em 16/12/2026): nenhum aviso novo procurado além da lista de avisos da Cisco; datas de consulta mantidas.
+
+### Fontes
+
+- Cisco ISE: [EOL14998, SNS 3615, 3655 e 3695](https://www.cisco.com/c/en/us/products/collateral/security/identity-services-engine/secure-network-server-3615-3655-3695-eol.html), [EOL15685, SNS 3715, 3755 e 3795](https://www.cisco.com/c/en/us/products/collateral/security/identity-services-engine/secure-network-server-3715-3755-3795-eol.html), [lista de avisos do ISE](https://www.cisco.com/c/en/us/products/security/identity-services-engine/eos-eol-notice-listing.html)
+- Cisco Nexus: [EOL14472, 93180YC-EX e 93108TC-EX](https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/n9k-c93180yc-c93108tc-ex-eol.html), [EOL13776, 3172PQ](https://www.cisco.com/c/en/us/products/collateral/switches/nexus-3000-series-switches/eos-eol-notice-c51-2353526.html), [EOL13785, N7K-C7009](https://www.cisco.com/c/en/us/products/collateral/switches/nexus-7000-series-switches/eos-eol-notice-c51-2356763.pdf), [EOL15935, N9500 fabric modules, fans e SUPs](https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/n9500-cloud-fabric-modules-fans-sups-eol.html), [EOL15936, N9500 16 slots](https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/n9500-cloud-16-slot-chassis-comp-eol.html), [lista de avisos do Nexus 9000](https://www.cisco.com/c/en/us/products/switches/nexus-9000-series-switches/eos-eol-notice-listing.html)
+- Cisco Meeting Server: [EOL13770, CMS 1000 M5](https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/eos-eol-notice-c51-2358118.html), [EOL15023, CMS 1000 M5v2](https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/meet-server-1000-m5v2-eol.html), [EOL15091, CMS 2000 M5v2](https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/meet-server-2000-m5v2-eol.html), [lista de avisos do Meeting Server](https://www.cisco.com/c/en/us/products/conferencing/meeting-server/eos-eol-notice-listing.html)
+- Cisco Industrial IoT: [EOL15914, licenças DNA dos IE](https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-3000-series-switches/catalyst-center-dna-licenses-ie-series-eol.html), [lista de avisos do IE 3000](https://www.cisco.com/c/en/us/products/switches/industrial-ethernet-3000-series-switches/eos-eol-notice-listing.html)
+- Sophos: [Network products retirement calendar](https://docs.sophos.com/nsg/product-retirement-calendar/index.html)
+- Palo Alto: [Hardware End-of-Life Dates](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates)
+
 ## 2026-12-17 (rotina diária)
 
 - Famílias conferidas (lote do dia, 14): HPE Aruba Networking SSE, HPE Aruba Networking UXI, Huawei iMaster NCE, Juniper Apstra, Juniper Secure Edge, Juniper Session Smart Router, Palo Alto Cortex Cloud, Cortex XDR, Cortex XSIAM, Cortex XSOAR, IoT Security (Device Security), Prisma Access, SaaS Security e Enterprise DLP, Software NGFW (VM-Series e CN-Series).

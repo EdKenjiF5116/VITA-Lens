@@ -23,6 +23,9 @@ const E = {
   cms1kM6: eol13("eol-cms1000-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 1000 M6", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/meeting-server-1000-m6-eol.html", "Anúncio em 16/06/2025, último pedido em 15/09/2025, fim de suporte em 30/09/2030. Substituto CMS-S-M7-K9 (Meeting Server M7 Small)."),
   cms2kM6: eol13("eol-cms2000-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 2000 M6", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/meeting-server-2000-m6-eol.html", "Anúncio em 01/10/2025, último pedido em 31/12/2025, fim de suporte em 31/12/2030. Substituto: Meeting Server Medium M8, sem bundle no CCW."),
   cms2kM5: eol13("eol-cms2000-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 2000 M5", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/eos-eol-notice-c51-2358415.html", "Anúncio em 01/03/2021, último pedido em 30/08/2021, fim de suporte em 31/08/2026."),
+  cms1kM5: { ...eol13("eol-cms1000-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 1000 M5 (EOL13770)", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/eos-eol-notice-c51-2358118.html", "Anúncio em 01/03/2021, último pedido em 30/08/2021, última renovação em 25/11/2025, fim de suporte em 31/08/2026. CTI-CMS-1000-M5-K9 vai para CTI-CMS1KM52BUN-K9 (M5v2)."), accessedAt: "2026-12-18" },
+  cms1kM5v2: { ...eol13("eol-cms1000-m5v2", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 1000 M5v2 (EOL15023)", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/meet-server-1000-m5v2-eol.html", "Anúncio em 15/05/2023, último pedido em 14/08/2023, última renovação em 09/11/2027, fim de suporte em 31/08/2028. Migração para CTI-CMS-1K-M6-K9."), accessedAt: "2026-12-18" },
+  cms2kM5v2: { ...eol13("eol-cms2000-m5v2", "End-of-Sale and End-of-Life Announcement for the Cisco Meeting Server 2000 M5v2 (EOL15091)", "https://www.cisco.com/c/en/us/products/collateral/conferencing/meeting-server/meet-server-2000-m5v2-eol.html", "Anúncio em 31/07/2023, último pedido em 30/10/2023, última renovação em 25/01/2028, fim de suporte em 31/10/2028. Migração para CTI-CMS-2K-M6-K9."), accessedAt: "2026-12-18" },
 };
 /* Avisos conferidos em cisco.com na rotina de catálogo de 14/12/2026. */
 const R14 = "2026-12-14";
@@ -39,6 +42,7 @@ const E14 = {
   ie2000: eol14("eol-ie2000", "End-of-Sale and End-of-Life Announcement for the Cisco Industrial Ethernet 2000, 2000U and 2000-IP67-PoE Series Switches (EOL15266, emendado)", "https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-2000-series-switches/ind-ethernet-2000-2000u-ip67-poe-ser-switch-eol.html", "Anúncio em 26/01/2024, último pedido em 26/07/2024, última renovação em 21/10/2028, fim de suporte em 31/07/2029. IE-2000-8TC-G-E vai para IE-3100-8T2C-E e IE-2000-16TC-G-E para IE-3100-18T2C-E."),
   ir829: eol14("eol-ir829", "End-of-Sale and End-of-Life Announcement for the Cisco 829 Industrial Integrated Services Routers (EOL14833)", "https://cisco.com/c/en/us/products/collateral/routers/829-industrial-router/829-industrial-integrated-services-routers.html", "Anúncio em 31/08/2022, último pedido em 01/03/2023, última renovação em 27/05/2027, fim de suporte em 29/02/2028. IR829-2LTE-EA-BK9 migra para IR1831-K9, IR1833-K9 ou IR1835-K9 (com WP-WIFI6-B)."),
   ir829ga: eol14("eol-ir829gw-lte-ga", "End-of-Sale and End-of-Life Announcement for the Cisco IR829GW-LTE-GA-*K9 SKUs Only (EOL13745)", "https://www.cisco.com/c/en/us/products/collateral/routers/829-industrial-router/eos-eol-notice-c51-744742.html", "Anúncio em 11/01/2021, último pedido em 12/07/2021, última renovação em 07/10/2025, fim de suporte em 31/07/2026. Substitutos IR829B-LTE-LA-ZK9 (sem PoE) e IR829M-LTE-LA-ZK9 (com PoE)."),
+  ieDna: { ...eol14("eol-ie-dna-licenses", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst Center DNA Licenses for IE2000, IE3000, IE4000, IE4010, IE5000 (EOL15914, emendado)", "https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-3000-series-switches/catalyst-center-dna-licenses-ie-series-eol.html", "Anúncio em 12/06/2026; último pedido, última entrega e última renovação em 11/12/2026; fim de suporte em 31/12/2029. Licenças DNA Essentials e Advantage dos IE 2000, 3000, 4000 e 5000 (ex.: IE2000-DNA-E-L, IE4000-DNA-A-M). Sem substituto no momento."), accessedAt: "2026-12-18" },
 };
 const C = { vendor: "cisco" as const, vendorName: "Cisco" };
 
@@ -274,8 +278,8 @@ export const ciscoCollabInfra = quick(C, {
     ["BE6000-M6", "Business Edition 6000 M6", life([E.be6kM6.id], { ann: "2025-06-30", eos: "2025-09-29", eost: "2030-09-30" }), to("BE6000-M7", "BE6K-M7-K9", "Migração indicada no aviso, ou hardware virtualizado.", "validated"), ["BE6M-M6-K9", "BE6H-M6-K9"]],
     ["BE7000-M6", "Business Edition 7000 M6", life([E.be7kM6.id], { ann: "2025-06-30", eos: "2025-09-29", eost: "2030-09-30" }), to("BE7000-M7", "BE7M-M7-K9", "Migração indicada no aviso (BE7H-M6 migra para BE7H-M7), ou hardware virtualizado.", "validated"), ["BE7M-M6-K9", "BE7H-M6-K9"]],
     ["EXPWY-CE1200", "Expressway CE1200 (appliance)", life([E.ce1200.id], { ann: "2023-07-31", eos: "2023-10-30", eost: "2028-10-31" }), to("EXPWY-CE1300", "EXPWY-1300-K9", "Substituto indicado no aviso de fim de venda.", "validated"), ["EXPWY-CE1200-K9"]],
-    ["CMS1000", "Meeting Server 1000", noDates([E.cms1kM6.id, ...COLLAB], "Datas dependem da geração. M4: suporte até 29/02/2024. M6: último pedido em 15/09/2025 e suporte até 30/09/2030. Para o M5 não foi encontrado aviso."), to("CMS-M7-SMALL", "CMS-S-M7-K9", "Substituto indicado no aviso do CMS 1000 M6.", "validated"), ["CMS1000-M5-K9", "CMS1000-K9"]],
-    ["CMS2000", "Meeting Server 2000", noDates([E.cms2kM5.id, E.cms2kM6.id, ...COLLAB], "Datas dependem da geração. M5: suporte até 31/08/2026 (encerrado). M6: último pedido em 31/12/2025 e suporte até 31/12/2030. Substituto do M6: Meeting Server Medium M8."), undefined, ["CMS2000-K9"]],
+    ["CMS1000", "Meeting Server 1000", noDates([E.cms1kM5.id, E.cms1kM5v2.id, E.cms1kM6.id, ...COLLAB], "Datas dependem da geração. M4: suporte até 29/02/2024. M5 (EOL13770): último pedido em 30/08/2021 e suporte até 31/08/2026 (encerrado). M5v2 (EOL15023): último pedido em 14/08/2023 e suporte até 31/08/2028. M6: último pedido em 15/09/2025 e suporte até 30/09/2030."), to("CMS-M7-SMALL", "CMS-S-M7-K9", "Substituto indicado no aviso do CMS 1000 M6.", "validated"), ["CMS1000-M5-K9", "CMS1000-K9"]],
+    ["CMS2000", "Meeting Server 2000", noDates([E.cms2kM5.id, E.cms2kM5v2.id, E.cms2kM6.id, ...COLLAB], "Datas dependem da geração. M5: suporte até 31/08/2026 (encerrado). M5v2 (EOL15091): último pedido em 30/10/2023 e suporte até 31/10/2028. M6: último pedido em 31/12/2025 e suporte até 31/12/2030. Substituto do M6: Meeting Server Medium M8."), undefined, ["CMS2000-K9"]],
     ["MCU5300", "TelePresence MCU 5300", noDates(COLLAB, "Listado como obsoleto no site da Cisco. O texto do aviso de fim de venda não foi encontrado; a Cisco indica a versão mais recente do Meeting Server."), "CMS1000", ["CTI-5310-MCU-K9", "CTI-5320-MCU-K9"]],
     ["TPS-7010", "TelePresence Server 7010", noDates(COLLAB, "Listado como obsoleto no site da Cisco. O texto do aviso de fim de venda não foi encontrado; a Cisco indica a versão mais recente do Meeting Server."), "CMS1000", ["CTI-7010-TPSRV-K9"]],
   ]),
@@ -284,7 +288,7 @@ export const ciscoCollabInfra = quick(C, {
     ["MCU e TelePresence Server", "MCU 5300 e TelePresence Server já saíram de linha. O caminho é Meeting Server ou reuniões Webex."],
     ["Appliances M5 e M6 fora de venda", "BE6000 e BE7000 M5 saíram de venda em 02/03/2023 e os M6 em 29/09/2025. Expressway CE1200 saiu em 30/10/2023 (substituto CE1300)."],
   ],
-  sources: [S.collab, E.be6kM5, E.be7kM5, E.be6kM6, E.be7kM6, E.ce1200, E.cms1kM6, E.cms2kM5, E.cms2kM6],
+  sources: [S.collab, E.be6kM5, E.be7kM5, E.be6kM6, E.be7kM6, E.ce1200, E.cms1kM5, E.cms1kM5v2, E.cms1kM6, E.cms2kM5, E.cms2kM5v2, E.cms2kM6],
 });
 
 /* ======================= Data Center ======================= */
@@ -489,7 +493,8 @@ export const ciscoIndustrialIot = quick(C, {
     ["IW9167", "IW9167 (wireless industrial externo)", inLine(IOT), undefined, ["IW9167EH-ROW-K9", "IW9167IH-ROW-K9"]],
   ]),
   rules: [["Assinatura por equipamento", "Como no Catalyst, cada equipamento IE/IR tem Network stack perpétuo e assinatura DNA de 3, 5 ou 7 anos."]],
-  sources: [S.iiot, E14.ie2000, E14.ie4000, E14.ir829, E14.ir829ga],
+  notes: ["Aviso EOL15914: as licenças DNA dos IE 2000, 3000, 4000 e 5000 saíram de venda e de renovação em 11/12/2026 (suporte até 31/12/2029), sem substituto. Assinatura DNA desses switches não renova mais: planejar a troca do equipamento."],
+  sources: [S.iiot, E14.ie2000, E14.ie4000, E14.ir829, E14.ir829ga, E14.ieDna],
 });
 
 export const ciscoSpaces = quick(C, {

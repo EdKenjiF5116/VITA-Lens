@@ -12,6 +12,7 @@ const S = {
   eol: ref("sophos-lifecycle", "Sophos Product Lifecycle", "https://www.sophos.com/en-us/support/product-lifecycle"),
   apMigration: { ...ref("sophos-ap-migration", "Access point migration: Migration center", "https://docs.sophos.com/support/migration/en-us/accesspoints/accesspoints/", "A linha APX chega ao fim de vida em 31/12/2027. APX 120 e 320 migram para AP6 420; APX 530 para AP6 420E ou AP6 840; APX 740 para AP6 840 ou AP6 840E; APX 320X para AP6 420X."), accessedAt: "2026-12-13" },
   wifiSpecs: { ...ref("sophos-wifi-tech-specs", "Sophos Wireless: especificações técnicas", "https://www.sophos.com/en-gb/products/secure-wifi/tech-specs", "Chama a linha APX de \"end-of-sale APX Series\", sem data de fim de venda."), accessedAt: "2026-12-13" },
+  retirement: { ...ref("sophos-nsg-retirement-calendar", "Network products retirement calendar: EOS and EOL dates", "https://docs.sophos.com/nsg/product-retirement-calendar/index.html", "Sophos Switch: só o CS210-24FP tem fim de venda (22/09/2026), última renovação em 22/12/2030 e fim de vida em 22/12/2031; os demais switches estão disponíveis. APX 120, 320, 530 e 740: fim de venda em 31/03/2024 (ou enquanto durar o estoque) e fim de vida em 31/12/2027; migração APX 120 e 320 para AP6 420, APX 530 para AP6 420E, APX 740 para AP6 840/840E."), accessedAt: "2026-12-18" },
 };
 
 const V = { vendor: "sophos" as const, vendorName: "Sophos" };
@@ -64,7 +65,8 @@ export const sophosEmail = defineFamily({
 
 const NOW_SW = inLine([S.switch.id]);
 const NOW_AP = inLine([S.wifi.id]);
-const APX = life([S.apMigration.id, S.wifiSpecs.id], { eost: "2027-12-31", note: "Fim de vida da linha APX em 31/12/2027. Linha já fora de venda, sem data de fim de venda publicada." });
+const APX = life([S.retirement.id, S.apMigration.id, S.wifiSpecs.id], { eos: "2024-03-31", eost: "2027-12-31", note: "Fim de venda em 31/03/2024 (ou enquanto durar o estoque) e fim de vida em 31/12/2027, pelo calendário de retirada da Sophos." });
+const CS210_24 = life([S.retirement.id], { eos: "2026-09-22", lr: "2030-12-22", eost: "2031-12-22", note: "Fim de venda do CS210-24FP anunciado em 22/09/2026; última renovação em 22/12/2030 e fim de vida em 22/12/2031. Sucessor não indicado no calendário." });
 const apx = (model: string, note?: string) => to(model, model, note ?? "Migração indicada pela Sophos no Migration Center.", "validated");
 export const sophosSwitchWifi = defineFamily({
   ...V,
@@ -81,14 +83,14 @@ export const sophosSwitchWifi = defineFamily({
     hw("CS101-8", "Sophos Switch CS101 8 portas", NOW_SW),
     hw("CS110-24", "Sophos Switch CS110 24 portas", NOW_SW),
     hw("CS110-48", "Sophos Switch CS110 48 portas", NOW_SW),
-    hw("CS210-24", "Sophos Switch CS210 24 portas", NOW_SW),
+    hw("CS210-24", "Sophos Switch CS210 24 portas (CS210-24FP)", CS210_24),
     hw("CS210-48", "Sophos Switch CS210 48 portas", NOW_SW),
     hw("AP6-420", "Sophos AP6 420 (Wi-Fi 6)", NOW_AP),
     hw("AP6-840", "Sophos AP6 840 (Wi-Fi 6)", NOW_AP),
     hw("AP6-420E", "Sophos AP6 420E (Wi-Fi 6E)", NOW_AP),
     hw("APX120", "Sophos APX 120", APX, { successors: [apx("AP6-420")] }),
     hw("APX320", "Sophos APX 320", APX, { successors: [apx("AP6-420")] }),
-    hw("APX530", "Sophos APX 530", APX, { successors: [apx("AP6-840", "Migração indicada pela Sophos: AP6 420E ou AP6 840.")] }),
+    hw("APX530", "Sophos APX 530", APX, { successors: [apx("AP6-420E", "Migração indicada no calendário de retirada da Sophos."), apx("AP6-840", "Alternativa indicada no Migration Center.")] }),
     hw("APX740", "Sophos APX 740", APX, { successors: [apx("AP6-840", "Migração indicada pela Sophos: AP6 840 ou AP6 840E.")] }),
   ],
   parseSku: firstOf(
@@ -97,7 +99,7 @@ export const sophosSwitchWifi = defineFamily({
   ),
   rules: [{ id: "SSW-01", name: "Gerência sem licença extra", description: "Switches e APs Sophos são gerenciados pelo Sophos Central; o contrato cobre suporte e troca de hardware.", sourceIds: [S.switch.id, S.wifi.id] }],
   hints: { refresh: "APX migra para AP6. Conferir a cobertura e o PoE disponível nos switches." },
-  sources: [S.switch, S.wifi, S.eol, S.apMigration, S.wifiSpecs],
+  sources: [S.switch, S.wifi, S.eol, S.apMigration, S.wifiSpecs, S.retirement],
   status: "draft",
-  notes: [DRAFT_NOTE, "Fim de venda dos switches CS101, CS110 e CS210 não encontrado em fonte oficial (dez/2026)."],
+  notes: [DRAFT_NOTE, "No calendário de retirada da Sophos (dez/2026), só o CS210-24FP tem fim de venda; CS101, CS110 e os demais CS210 estão disponíveis."],
 });

@@ -563,3 +563,46 @@ describe("rotina de catálogo de 17/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-17");
   });
 });
+
+describe("rotina de catálogo de 18/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === m);
+    if (!h) throw new Error(`${familyId}/${m} não encontrado`);
+    return h;
+  };
+
+  it("ISE: SNS 3600 (EOL14998) e SNS 3700 (EOL15685) com datas oficiais e migração para a geração 3800", () => {
+    expect(model("cisco-ise-appliance", "SNS-3655").lifecycle).toMatchObject({ announcedAt: "2023-02-16", endOfSaleAt: "2023-08-17", lastRenewalAt: "2027-11-12", endOfSupportAt: "2028-08-31", status: "validated" });
+    const s36 = model("cisco-ise-appliance", "SNS-3615").successors!;
+    expect(s36[0]).toMatchObject({ model: "SNS-3815", sku: "SNS-3815-K9" });
+    expect(s36[1]).toMatchObject({ model: "SNS-3715", sku: "SNS-3715-K9", status: "validated" });
+    expect(model("cisco-ise-appliance", "SNS-3795").lifecycle).toMatchObject({ announcedAt: "2025-07-01", endOfSaleAt: "2025-12-30", lastRenewalAt: "2030-03-27", endOfSupportAt: "2030-12-31", status: "validated" });
+    expect(model("cisco-ise-appliance", "SNS-3755").successors![0]).toMatchObject({ model: "SNS-3855", sku: "SNS-3855-K9", status: "validated" });
+    expect(model("cisco-ise-appliance", "SNS-3815").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("Nexus: EX, 3172PQ e 7009 com avisos oficiais; 5672UP segue sem data", () => {
+    expect(model("cisco-nexus-dcn", "N9K-C93180YC-EX").lifecycle).toMatchObject({ endOfSaleAt: "2022-08-09", lastRenewalAt: "2026-11-07", endOfSupportAt: "2027-08-31", status: "validated" });
+    expect(model("cisco-nexus-dcn", "N9K-C93108TC-EX").successors![0]).toMatchObject({ model: "N9K-C93108TC-FX3P", status: "validated" });
+    expect(model("cisco-nexus-dcn", "N3K-C3172PQ").lifecycle).toMatchObject({ endOfSaleAt: "2022-02-25", endOfSupportAt: "2027-02-28" });
+    expect(model("cisco-nexus-dcn", "N7K-C7009").lifecycle).toMatchObject({ endOfSaleAt: "2022-02-28", lastRenewalAt: "2026-05-29", endOfSupportAt: "2027-02-28" });
+    expect(model("cisco-nexus-dcn", "N7K-C7009").successors![0]).toMatchObject({ model: "N9K-C9508", status: "validated" });
+    expect(model("cisco-nexus-dcn", "N9K-C9508").lifecycle).toMatchObject({ status: "draft", endOfSaleAt: undefined });
+    expect(model("cisco-nexus-dcn", "N5K-C5672UP").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("Sophos: fim de venda do CS210-24FP e da linha APX pelo calendário de retirada", () => {
+    expect(model("sophos-switch-wifi", "CS210-24").lifecycle).toMatchObject({ endOfSaleAt: "2026-09-22", lastRenewalAt: "2030-12-22", endOfSupportAt: "2031-12-22" });
+    expect(resolveItems([item("CS210-24FP", 2)])[0].record?.model).toBe("CS210-24");
+    expect(model("sophos-switch-wifi", "CS210-48").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("sophos-switch-wifi", "APX740").lifecycle).toMatchObject({ endOfSaleAt: "2024-03-31", endOfSupportAt: "2027-12-31" });
+    expect(model("sophos-switch-wifi", "APX530").successors![0]).toMatchObject({ model: "AP6-420E", status: "validated" });
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["eol-sns-3600", "eol-sns-3700", "eol-n9k-93180yc-93108tc-ex", "eol-n3k-3172pq", "eol-n7k-c7009", "eol-n9500-fm-fans-sups", "sophos-nsg-retirement-calendar", "eol-cms1000-m5", "eol-cms1000-m5v2", "eol-cms2000-m5v2", "eol-ie-dna-licenses"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-18");
+    expect(getPack("paloalto-prisma-sdwan")!.sources.find((s) => s.id === "pan-eol")?.accessedAt).toBe("2026-12-18");
+  });
+});

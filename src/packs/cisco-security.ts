@@ -1,5 +1,5 @@
 import type { Source } from "@/domain/types";
-import { PORTFOLIO_DATE as D, defineFamily, feat, inLine, noDates, rec, tier, to } from "./kit";
+import { PORTFOLIO_DATE as D, defineFamily, feat, inLine, life, rec, tier, to } from "./kit";
 
 const src = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: D, official: true, note });
 /** Fonte oficial indicada, ainda não conferida item a item. */
@@ -39,6 +39,23 @@ const xdrRegional = (["ess", "adv", "prem"] as const).flatMap((t) =>
     }),
   ),
 );
+
+/* Avisos dos appliances SNS conferidos em cisco.com na rotina de catálogo de 18/12/2026. */
+const R18 = "2026-12-18";
+const SNS = {
+  eol36: { ...src("eol-sns-3600", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Network Server 3615, 3655 and 3695 (EOL14998, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/identity-services-engine/secure-network-server-3615-3655-3695-eol.html", "Anúncio em 16/02/2023, último pedido em 17/08/2023, última renovação em 12/11/2027, fim das correções de vulnerabilidade e fim de suporte em 31/08/2028. SNS-3615-K9 vai para SNS-3715-K9, SNS-3655-K9 para SNS-3755-K9 e SNS-3695-K9 para SNS-3795-K9."), accessedAt: R18 },
+  eol37: { ...src("eol-sns-3700", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Network Server 3715, 3755 and 3795 (EOL15685, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/identity-services-engine/secure-network-server-3715-3755-3795-eol.html", "Anúncio em 01/07/2025, último pedido em 30/12/2025, última entrega em 30/03/2026, última renovação em 27/03/2030, fim das correções de vulnerabilidade e fim de suporte em 31/12/2030. SNS-3715-K9 vai para SNS-3815-K9, SNS-3755-K9 para SNS-3855-K9 e SNS-3795-K9 para SNS-3895-K9."), accessedAt: R18 },
+};
+const SNS36 = [SNS.eol36.id];
+const SNS37 = [SNS.eol37.id];
+const sns36 = life(SNS36, { ann: "2023-02-16", eos: "2023-08-17", lr: "2027-11-12", eost: "2028-08-31", note: "Aviso EOL14998. Fim das correções de vulnerabilidade em 31/08/2028." });
+const sns37 = life(SNS37, { ann: "2025-07-01", eos: "2025-12-30", lr: "2030-03-27", eost: "2030-12-31", note: "Aviso EOL15685. Última entrega em 30/03/2026; fim das correções de vulnerabilidade em 31/12/2030." });
+/** O aviso EOL14998 indica a geração 3700, que também saiu de venda (EOL15685): a recomendação fica na geração 3800. */
+const sns36To = (m38: string, m37: string) => [
+  to(m38, `${m38}-K9`, `O substituto do aviso EOL14998 (${m37}) também saiu de venda; o aviso EOL15685 indica o ${m38}.`),
+  to(m37, `${m37}-K9`, "Substituto indicado no aviso EOL14998, também fora de venda desde 30/12/2025 (EOL15685).", "validated"),
+];
+const sns37To = (m38: string) => [to(m38, `${m38}-K9`, "Migração indicada no aviso EOL15685.", "validated")];
 
 const LINE_ISE = "cisco-ise";
 
@@ -107,19 +124,19 @@ export const ciscoIseAppliance = defineFamily({
   tiers: [tier("hw", "Hardware com suporte", 1)],
   features: [feat("node", "Nó ISE (PAN, MnT ou PSN)", ["hw"], ISE)],
   hardware: [
-    { model: "SNS-3615", skus: ["SNS-3615-K9"], description: "SNS 3615 (pequeno)", lifecycle: noDates(ISE, "Geração 3600 fora de venda. Datas não carregadas: conferir o aviso."), successors: [to("SNS-3815", "SNS-3815-K9")] },
-    { model: "SNS-3655", skus: ["SNS-3655-K9"], description: "SNS 3655 (médio)", lifecycle: noDates(ISE, "Geração 3600 fora de venda. Datas não carregadas: conferir o aviso."), successors: [to("SNS-3855", "SNS-3855-K9")] },
-    { model: "SNS-3695", skus: ["SNS-3695-K9"], description: "SNS 3695 (grande)", lifecycle: noDates(ISE, "Geração 3600 fora de venda. Datas não carregadas: conferir o aviso."), successors: [to("SNS-3895", "SNS-3895-K9")] },
-    { model: "SNS-3715", skus: ["SNS-3715-K9"], description: "SNS 3715 (pequeno)", lifecycle: noDates(ISE), successors: [to("SNS-3815", "SNS-3815-K9")] },
-    { model: "SNS-3755", skus: ["SNS-3755-K9"], description: "SNS 3755 (médio)", lifecycle: noDates(ISE), successors: [to("SNS-3855", "SNS-3855-K9")] },
-    { model: "SNS-3795", skus: ["SNS-3795-K9"], description: "SNS 3795 (grande)", lifecycle: noDates(ISE), successors: [to("SNS-3895", "SNS-3895-K9")] },
+    { model: "SNS-3615", skus: ["SNS-3615-K9"], description: "SNS 3615 (pequeno)", lifecycle: sns36, successors: sns36To("SNS-3815", "SNS-3715") },
+    { model: "SNS-3655", skus: ["SNS-3655-K9"], description: "SNS 3655 (médio)", lifecycle: sns36, successors: sns36To("SNS-3855", "SNS-3755") },
+    { model: "SNS-3695", skus: ["SNS-3695-K9"], description: "SNS 3695 (grande)", lifecycle: sns36, successors: sns36To("SNS-3895", "SNS-3795") },
+    { model: "SNS-3715", skus: ["SNS-3715-K9"], description: "SNS 3715 (pequeno)", lifecycle: sns37, successors: sns37To("SNS-3815") },
+    { model: "SNS-3755", skus: ["SNS-3755-K9"], description: "SNS 3755 (médio)", lifecycle: sns37, successors: sns37To("SNS-3855") },
+    { model: "SNS-3795", skus: ["SNS-3795-K9"], description: "SNS 3795 (grande)", lifecycle: sns37, successors: sns37To("SNS-3895") },
     { model: "SNS-3815", skus: ["SNS-3815-K9"], description: "SNS 3815 (pequeno)", lifecycle: inLine(ISE) },
     { model: "SNS-3855", skus: ["SNS-3855-K9"], description: "SNS 3855 (médio)", lifecycle: inLine(ISE) },
     { model: "SNS-3895", skus: ["SNS-3895-K9"], description: "SNS 3895 (grande)", lifecycle: inLine(ISE) },
   ],
   rules: [{ id: "SNS-01", name: "Appliance não traz licença", description: "O SNS é só o hardware. As licenças de endpoint (Essentials, Advantage, Premier) são contadas à parte.", sourceIds: ISE }],
   hints: { refresh: "Na troca de SNS conferir a versão do ISE suportada pelo hardware novo e a capacidade de sessões por PSN." },
-  sources: [S.iseLic],
+  sources: [S.iseLic, SNS.eol36, SNS.eol37],
   status: "draft",
 });
 
