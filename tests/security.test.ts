@@ -170,6 +170,23 @@ describe("dependências com correção de segurança", () => {
     expect(performance.now() - t0).toBeLessThan(5_000);
   });
 
+  it("PapaParse está na 5.7.2 ou mais nova (tempo quadrático com aspas malformadas seguidas de espaços)", async () => {
+    const { createRequire } = await import("node:module");
+    const req = createRequire(import.meta.url);
+    const { version } = req("papaparse/package.json") as { version: string };
+    expect(atLeast(version, "5.7.2")).toBe(true);
+  });
+
+  it("PapaParse termina rápido com aspas malformadas seguidas de muitos espaços (corrigido na 5.7.2)", async () => {
+    const Papa = (await import("papaparse")).default;
+    // Na 5.7.1, cada aspa interna fazia trim() até o fim dos espaços: ~20 s com esta entrada (~240 KB).
+    // Na 5.7.2 leva cerca de 50 ms. O upload aceita até 8 MB.
+    const text = '"' + 'a"b'.repeat(40_000) + " ".repeat(120_000) + "\n";
+    const t0 = performance.now();
+    Papa.parse<string[]>(text, { skipEmptyLines: true, delimiter: "" });
+    expect(performance.now() - t0).toBeLessThan(1_500);
+  });
+
   it("Vite (usado pelo Vitest) está na 8.3.7 ou mais nova (GHSA-p4f5-76q4-ffq7)", async () => {
     const { createRequire } = await import("node:module");
     const req = createRequire(import.meta.url);

@@ -2,6 +2,19 @@
 
 Entradas mais recentes no topo. O procedimento está em `docs/rotina-seguranca.md`.
 
+## 2026-12-18
+
+- Rotina da manhã (07:17 UTC), main em `16def6a` (next 16.5.2, papaparse 5.7.1):
+  - `npm audit --omit=dev`: 5 moderadas (as do `glob` via `exceljs`, já registradas como sem correção sem versão maior). `npm audit`: 9 moderadas, nenhuma alta ou crítica. Nenhuma vulnerabilidade nova no `npm audit`.
+  - Alta (produção, fora do `npm audit`): o `papaparse` 5.7.2 (publicado em 14/12/2026 pelo mesmo mantenedor da 5.7.1) traz, na seção "Security Fixes" do CHANGELOG, a correção de tempo quadrático com aspas malformadas seguidas de espaços (#1194, #1198) e com cabeçalhos duplicados (#1195). Ainda sem CVE ou GHSA. Reproduzido aqui: um CSV de ~240 KB leva ~20 s na 5.7.1 e ~50 ms na 5.7.2. O `parseFileAction` aceita CSV de até 8 MB, então era um DoS possível. O caso dos cabeçalhos duplicados não afeta o app (não usa `header: true`). Atualizado para `papaparse@5.7.2` (patch). O pacote 5.7.2 inclui por engano três arquivos de anotações do mantenedor (`ISSUES_OPEN.json`, `ISSUE_REVIEW_MASTER.md`, `PR_REVIEW_MASTER.md`); são só texto, sem scripts de instalação, e o código mudou apenas nas linhas da correção.
+  - Testes novos em `tests/security.test.ts`: versão mínima 5.7.2 do PapaParse e entrada do ataque terminando em menos de 1,5 s.
+  - Depois da correção: `npm audit --omit=dev` com 5 moderadas e `npm audit` com 9 moderadas, as mesmas já registradas. Lint, 669 testes (21 de segurança) e build passaram.
+  - `npm run security:check` continua saindo com código 1 por causa das 5 moderadas já registradas; os testes de segurança passam rodados à parte.
+  - Next.js: o post oficial de 15/12/2026 confirma a 16.5.2 como versão corrigida da linha 16.5 (5 altas e 3 médias). A 16.5.3 (17/12/2026) não tem aviso de segurança encontrado; não foi aplicada. O post também diz que bypass de Proxy (middleware) não é mais classificado como vulnerabilidade.
+  - Node.js: a 26.15.1 (17/12/2026) corrige uma falha crítica no `JSON.parse` (CVE-2026-143945), segundo a HeroDevs, só na linha 26.x; as linhas 22 e 24 não são afetadas. Continua valendo a 22.24.0 ou mais nova no servidor (release de 09/12/2026).
+  - React 19.3.1 e Next 16.5.2: nada novo além da CVE-2026-126187, já registrada como fora do alcance. Drizzle ORM 0.45.4 e PGlite 0.5.11: nada novo. ExcelJS 4.4.0: sem correção nova; as CVEs de 2026 seguem registradas como sem correção.
+  - Commits das últimas 24 horas na main (PRs #12 e #13): a rotina de segurança de ontem e dados de catálogo (URLs da Cisco, Palo Alto e Sophos só como referência, não chamadas pelo servidor). Nenhuma server action, chamada externa, segredo ou mudança em `next.config.ts`. Nenhum PR aberto.
+
 ## 2026-12-17
 
 - Rotina da manhã (07:20 UTC), main em `cdce51f` (next 16.5.2):
