@@ -177,7 +177,23 @@ export const ciscoSecureAccess = defineFamily({
 
 /* ======================= Umbrella ======================= */
 
+/* Aviso de fim de venda do Umbrella conferido em cisco.com na rotina de catálogo de 19/12/2026. */
+const UMB_EOL = {
+  ...src("eol-umbrella-sig-dns", "End-of-Sale and End-of-Life Announcement for the Cisco Umbrella SIG and DNS (EOL15975)", "https://www.cisco.com/c/en/us/products/collateral/security/security-cloud/umbrella-sig-dns-eol.html", "Anúncio em 01/09/2026; último pedido e fim das versões de manutenção em 31/01/2027; última renovação ou alteração em 31/01/2028; fim de suporte em 31/01/2029. Migração para o Cisco Secure Access: UMB-DNSESS-K9 vai para SA-DNSESS-K9, UMB-DNSADV-K9 para SA-DNSADV-K9, UMB-SIGESS-K9 para SA-SIAESS, UMB-SIGADV-K9 para SA-SIAADV-K9 e o guarda-chuva UMB-SECSUB para SECUREACCESSSUB. No Security EA 2.0, E2SF-UDNS-ESS, E2SF-UDNS-R-ADV, E2SF-USIG-ESSRK9 e E2SF-USIG-ADVK9 migram para E3S-SADNSESS, E3S-SADNSA, E3S-SASIA-E e E3S-SASIA-ADV."),
+  accessedAt: "2026-12-19",
+};
 const UMB = [S.umbrella.id];
+const UMB_EOL_NOTE = "Aviso EOL15975: último pedido em 31/01/2027, última renovação ou alteração em 31/01/2028, suporte até 31/01/2029. Migração indicada para o Cisco Secure Access.";
+const umbLegacy = (sku: string, tierId: string, description: string, replacedBy: string) =>
+  rec("cisco", "cisco-umbrella", sku, {
+    category: "SUBSCRIPTION",
+    kind: "base",
+    tierId,
+    description: `${description} (fim de venda em 31/01/2027)`,
+    legacy: { replacedBy, note: UMB_EOL_NOTE },
+    status: "validated",
+    sourceIds: [UMB_EOL.id],
+  });
 
 export const ciscoUmbrella = defineFamily({
   vendor: "cisco",
@@ -195,15 +211,39 @@ export const ciscoUmbrella = defineFamily({
     feat("swg", "Secure Web Gateway completo, CASB e firewall em nuvem", ["sig-ess", "sig-adv"], UMB),
     feat("l7-dlp", "Firewall L7, IPS e DLP", ["sig-adv"], UMB),
   ],
+  skus: [
+    umbLegacy("UMB-DNSESS-K9", "dns-ess", "Umbrella DNS Security Essentials", "SA-DNSESS-K9"),
+    umbLegacy("UMB-DNSADV-K9", "dns-adv", "Umbrella DNS Security Advantage", "SA-DNSADV-K9"),
+    umbLegacy("UMB-SIGESS-K9", "sig-ess", "Umbrella Secure Internet Gateway Essentials", "SA-SIAESS"),
+    umbLegacy("UMB-SIGADV-K9", "sig-adv", "Umbrella Secure Internet Gateway Advantage", "SA-SIAADV-K9"),
+    umbLegacy("E2SF-UDNS-ESS", "dns-ess", "Security EA 2.0 Umbrella DNS Essentials", "E3S-SADNSESS"),
+    umbLegacy("E2SF-UDNS-R-ADV", "dns-adv", "Security EA 2.0 Umbrella DNS Advantage", "E3S-SADNSA"),
+    umbLegacy("E2SF-USIG-ESSRK9", "sig-ess", "Security EA 2.0 Umbrella SIG Essentials", "E3S-SASIA-E"),
+    umbLegacy("E2SF-USIG-ADVK9", "sig-adv", "Security EA 2.0 Umbrella SIG Advantage", "E3S-SASIA-ADV"),
+    rec("cisco", "cisco-umbrella", "UMB-SECSUB", {
+      category: "SUBSCRIPTION",
+      kind: "wrapper",
+      description: "Cisco Umbrella Security Subscription (guarda-chuva, fim de venda em 31/01/2027)",
+      legacy: { replacedBy: "SECUREACCESSSUB", note: UMB_EOL_NOTE },
+      status: "validated",
+      sourceIds: [UMB_EOL.id],
+    }),
+  ],
   parseSku: (sku) => {
     const m = /^UMB-(DNS|SIG)-(ESS|ADV)\b/.exec(sku);
     if (!m) return null;
     const tierId = `${m[1].toLowerCase()}-${m[2].toLowerCase()}`;
     return { vendor: "cisco", familyId: "cisco-umbrella", sku, category: "SUBSCRIPTION", kind: "base", tierId, description: `Umbrella ${m[1]} ${m[2] === "ESS" ? "Essentials" : "Advantage"}`, status: "draft", sourceIds: UMB };
   },
-  rules: [{ id: "UMB-01", name: "Caminho para o Secure Access", description: "A Cisco posiciona o Secure Access como evolução do Umbrella SIG. Na renovação vale comparar os dois.", sourceIds: [S.sa.id] }],
-  hints: { upgrade: "Clientes com SIG e necessidade de ZTNA costumam migrar para o Secure Access." },
-  sources: [S.umbrella, S.sa],
+  rules: [
+    { id: "UMB-01", name: "Caminho para o Secure Access", description: "A Cisco posiciona o Secure Access como evolução do Umbrella SIG. Na renovação vale comparar os dois.", sourceIds: [S.sa.id] },
+    { id: "UMB-02", name: "Umbrella SIG e DNS saem de venda", description: "Pelo aviso EOL15975, o Umbrella DNS Security e o Umbrella SIG (Essentials e Advantage, incluindo multi-org e add-ons) saem de venda em 31/01/2027. Renovações e alterações de assinaturas existentes são aceitas até 31/01/2028 e o suporte termina em 31/01/2029. A migração indicada é o Cisco Secure Access, nível por nível (DNS Essentials, DNS Advantage, Internet Access Essentials e Advantage).", sourceIds: [UMB_EOL.id] },
+  ],
+  hints: {
+    upgrade: "Clientes com SIG e necessidade de ZTNA costumam migrar para o Secure Access.",
+    refresh: "O Umbrella sai de venda em 31/01/2027 (aviso EOL15975): planejar a migração para o Secure Access antes do fim das renovações, em 31/01/2028.",
+  },
+  sources: [S.umbrella, S.sa, UMB_EOL],
   status: "draft",
 });
 

@@ -44,6 +44,16 @@ const E14 = {
   ir829ga: eol14("eol-ir829gw-lte-ga", "End-of-Sale and End-of-Life Announcement for the Cisco IR829GW-LTE-GA-*K9 SKUs Only (EOL13745)", "https://www.cisco.com/c/en/us/products/collateral/routers/829-industrial-router/eos-eol-notice-c51-744742.html", "Anúncio em 11/01/2021, último pedido em 12/07/2021, última renovação em 07/10/2025, fim de suporte em 31/07/2026. Substitutos IR829B-LTE-LA-ZK9 (sem PoE) e IR829M-LTE-LA-ZK9 (com PoE)."),
   ieDna: { ...eol14("eol-ie-dna-licenses", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst Center DNA Licenses for IE2000, IE3000, IE4000, IE4010, IE5000 (EOL15914, emendado)", "https://www.cisco.com/c/en/us/products/collateral/switches/industrial-ethernet-3000-series-switches/catalyst-center-dna-licenses-ie-series-eol.html", "Anúncio em 12/06/2026; último pedido, última entrega e última renovação em 11/12/2026; fim de suporte em 31/12/2029. Licenças DNA Essentials e Advantage dos IE 2000, 3000, 4000 e 5000 (ex.: IE2000-DNA-E-L, IE4000-DNA-A-M). Sem substituto no momento."), accessedAt: "2026-12-18" },
 };
+/* Avisos e listas conferidos em cisco.com na rotina de catálogo de 19/12/2026. */
+const R19 = "2026-12-19";
+const eol19 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R19, official: true, note });
+const E19 = {
+  mds9132tBun: eol19("eol-mds-9132t-bundles", "End-of-Sale and End-of-Life Announcement for the Cisco MDS 9132T Bundles With Traditional Software Licenses (EOL15519)", "https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9100-series-multilayer-fabric-switches/mds-9132t-bundles-eol.html", "Anúncio em 04/10/2024, último pedido em 04/10/2025, última entrega em 03/01/2026. Cobre DS-C9132T-24PESK9, DS-C9132T-24PISK9, DS-C9132T-8MESTK9 e as versões promocionais (-P). Sem substituto. Para o suporte das licenças incluídas, o aviso remete ao EOL15497."),
+  mdsTradLic: eol19("eol-mds-traditional-licenses", "End-of-Sale and End-of-Life Announcement for the Cisco MDS Traditional Software Licenses (EOL15497, emendado)", "https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9000-nx-os-san-os-software/mds-traditional-software-licenses-eol.html", "Anúncio em 04/10/2024, último pedido em 04/10/2025, última entrega em 03/01/2026, última renovação em 31/01/2028, fim de suporte das licenças em 31/10/2028."),
+  mdsList: eol19("cisco-mds-9100-eos-list", "Cisco MDS 9100 Series Multilayer Fabric Switches: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/storage-networking/mds-9100-series-multilayer-fabric-switches/eos-eol-notice-listing.html", "Nenhum aviso de 2026 para MDS 9132T (hardware base), 9148T, 9124V, 9148V ou 9220i. O aviso mais recente da lista é a atualização do MDS 9148S (02/04/2026)."),
+  emailPremier: eol19("eol-secure-email-premier", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Email Premier (EOL15761, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/secure-email-premier-eol.html", "Anúncio em 15/09/2025; último pedido, última renovação e última alteração em 04/11/2025; fim de suporte em 30/11/2030. PIDs ESA-PRE-LIC, ESA-PRE-ULT-LIC, H-ESA-PRE-LIC, H-ESA-PRE-ULT-LIC, CES-PRE-LIC, CES-PRE-ULT-LIC, CES-PRE-IMD-LIC, CES-PRE-IMD-UL-LIC e I-EMAIL-TDC-LIC. Sem substituto: a Cisco indica o bundle Advantage (CES/ESA) com Email Threat Defense à parte (ETD-SEC-SUB)."),
+  emailList: eol19("cisco-esa-eos-list", "Cisco Secure Email Gateway: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/security/email-security-appliance/eos-eol-notice-listing.html", "Nenhum aviso de 2026. Os mais recentes são de 14/10/2025 (Secure Email Premier e Secure Awareness)."),
+};
 const C = { vendor: "cisco" as const, vendorName: "Cisco" };
 
 const S = {
@@ -163,8 +173,10 @@ export const ciscoContentSecurity = quick(C, {
   rules: [
     ["Bundle por appliance", "Os bundles de e-mail e web são assinaturas por usuário associadas aos appliances; o hardware tem suporte próprio."],
     ["Hardware físico em fim de vida", "As gerações x90 e x95 saíram de venda. Para e-mail não há hardware novo: a Cisco indica appliance virtual ou nuvem. Para web, a série x96 também saiu de venda em 17/06/2026."],
+    ["Secure Email Premier fora de venda", "O bundle Secure Email Premier (ESA-PRE-LIC, H-ESA-PRE-LIC, CES-PRE-LIC e variantes Ultimate) saiu de venda e de renovação em 04/11/2025 (aviso EOL15761), com suporte até 30/11/2030. Não há substituto: a Cisco indica o bundle Advantage com Email Threat Defense contratado à parte (ETD-SEC-SUB)."],
   ],
-  sources: [S.appliances, E.x90, E.emailX95, E.webX95, E.webX96],
+  hints: { downgrade: "Quem tem Secure Email Premier não consegue renovar o mesmo nível desde 04/11/2025: na renovação, cotar o bundle Advantage e o Email Threat Defense (ETD-SEC-SUB)." },
+  sources: [S.appliances, E.x90, E.emailX95, E.webX95, E.webX96, E19.emailPremier, E19.emailList],
 });
 
 export const ciscoSna = quick(C, {
@@ -410,7 +422,8 @@ export const ciscoMds = quick(C, {
     ["MDS-9148S", "MDS 9148S (16G)", life([E14.mds9148s.id], { ann: "2022-11-15", eos: "2023-08-15", lr: "2027-11-10", eost: "2028-08-31", note: "Aviso EOL14731." }), to("MDS-9148V", "DS-C9148V-48PETK9", "Migração indicada no aviso EOL14731 (DS-C9148S-48PK9 para DS-C9148V-48PETK9; DS-C9148S-12PK9 para DS-C9148V-24EK9).", "validated"), ["DS-C9148S-12PK9", "DS-C9148S-48PK9"]],
     ["MDS-9250I", "MDS 9250i (multiprotocolo)", life([E14.mds9250i.id], { ann: "2023-06-20", eos: "2023-12-19", lr: "2028-03-15", eost: "2028-12-31", note: "Aviso EOL15093." }), to("MDS-9220I", "DS-C9220I-K9", "Migração indicada no aviso EOL15093 (MDS 9220i).", "validated"), ["DS-C9250I-K9"]],
     ["MDS-9396S", "MDS 9396S (16G)", life([E14.mds9396s.id], { ann: "2021-12-10", eos: "2022-06-10", lr: "2026-09-05", eost: "2027-06-30", note: "Aviso EOL14577. A última renovação de contrato já passou." }), to("MDS-9396T", "DS-C9396T-48EK9", "Substituto indicado no aviso EOL14577 (DS-C9396S-48EK9 para DS-C9396T-48EK9). O DS-C9396S-96EK9 não tem substituto no aviso.", "validated"), ["DS-C9396S-48EK9", "DS-C9396S-96EK9"]],
-    ["MDS-9132T", "MDS 9132T (32G)", inLine([S.mds.id]), undefined, ["DS-C9132T-8PMESK9", "DS-C9132T-MEK9"]],
+    ["MDS-9132T", "MDS 9132T (32G)", inLine([S.mds.id, E19.mdsList.id], "Em linha, sem aviso de fim de venda do hardware base (lista de avisos conferida em 19/12/2026). Os bundles com licenças tradicionais saíram de venda (EOL15519)."), undefined, ["DS-C9132T-8PMESK9", "DS-C9132T-MEK9"]],
+    ["MDS-9132T-TRAD", "MDS 9132T (32G), bundle com licenças tradicionais", life([E19.mds9132tBun.id, E19.mdsTradLic.id], { ann: "2024-10-04", eos: "2025-10-04", note: "Aviso EOL15519 (última entrega em 03/01/2026), sem substituto. O aviso não traz o fim de suporte do hardware; as licenças tradicionais incluídas seguem o EOL15497: última renovação em 31/01/2028 e fim de suporte em 31/10/2028." }), undefined, ["DS-C9132T-24PESK9", "DS-C9132T-24PISK9", "DS-C9132T-8MESTK9", "DS-C9132T-24PESK9P", "DS-C9132T-24PISK9P"]],
     ["MDS-9148T", "MDS 9148T (32G)", inLine([S.mds.id]), undefined, ["DS-C9148T-24PETK9", "DS-C9148T-48PETK9"]],
     ["MDS-9396T", "MDS 9396T (32G)", inLine([S.mds.id]), undefined, ["DS-C9396T-48EK9", "DS-C9396T-96EK9"]],
     ["MDS-9124V", "MDS 9124V (64G)", inLine([S.mds.id]), undefined, ["DS-C9124V-8PEK9", "DS-C9124V-24PEK9"]],
@@ -425,7 +438,7 @@ export const ciscoMds = quick(C, {
     return m ? { vendor: "cisco", familyId: "cisco-mds", sku, category: "HARDWARE", kind: "hardware", model: `MDS-${m[1]}`, description: `MDS ${m[1]}`, status: "draft", sourceIds: [S.mds.id] } : null;
   },
   rules: [["Licenças de porta", "Modelos com 'PK9'/'PEK9' trazem portas ativas parciais; portas adicionais são licenças de porta à parte."]],
-  sources: [S.mds, E14.mds9148s, E14.mds9396s, E14.mds9250i],
+  sources: [S.mds, E14.mds9148s, E14.mds9396s, E14.mds9250i, E19.mds9132tBun, E19.mdsTradLic, E19.mdsList],
 });
 
 /* ======================= Networking ======================= */

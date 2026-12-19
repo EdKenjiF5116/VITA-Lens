@@ -30,6 +30,7 @@ const NX = {
   n3172: { ...src("eol-n3k-3172pq", "End-of-Sale and End-of-Life Announcement for the Cisco Nexus N3K-C3172PQ and N3K-C3172PQ-XL Switches (EOL13776, emendado)", "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-3000-series-switches/eos-eol-notice-c51-2353526.html", "Anúncio em 25/02/2021, último pedido em 25/02/2022, fim das correções de vulnerabilidade em 24/02/2025, última renovação em 26/05/2026, fim de suporte em 28/02/2027. Todos os PIDs migram para N9K-C93180YC-FX3."), accessedAt: R18 },
   n7009: { ...src("eol-n7k-c7009", "End-of-Sale and End-of-Life Announcement for the Cisco Nexus N7K-C7009 Switches (EOL13785, emendado)", "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-7000-series-switches/eos-eol-notice-c51-2356763.pdf", "Anúncio em 28/02/2021, último pedido em 28/02/2022, última renovação em 29/05/2026, fim das correções de vulnerabilidade e fim de suporte em 28/02/2027. O chassi N7K-C7009 migra para N9K-C9508."), accessedAt: R18 },
   n9500acc: { ...src("eol-n9500-fm-fans-sups", "End-of-Sale and End-of-Life Announcement for the Cisco N9500 Cloud-scale Fabric Modules, Fans, SUPs (EOL15935, emendado)", "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/n9500-cloud-fabric-modules-fans-sups-eol.html", "Anúncio em 31/07/2026, último pedido em 31/07/2027, fim de suporte em 31/07/2032. Cobre N9K-C9508-FAN (vai para N9K-C9508-FAN2), N9K-C9508-FM-E2 (vai para N9K-C9508-FM-G) e N9K-SUP-A+ (vai para N9K-SUP-B+). O chassi N9K-C9508 não está no aviso."), accessedAt: R18 },
+  n5kSeries: { ...src("cisco-nexus-5000-series-support", "Cisco Nexus 5000 Series Switches (página de suporte da série)", "https://www.cisco.com/c/en/us/support/switches/nexus-5000-series-switches/series.html", "Série com fim de venda em 05/05/2021 e status End of Support. Na lista de modelos: Nexus 5672UP com fim de suporte em 31/08/2026 e 5672UP-16G em 31/05/2026. Nenhum aviso da lista do Nexus 5000 cita o hardware N5K-C5672UP (só bundles e NX-OS)."), accessedAt: "2026-12-19" },
 };
 const NX_EX = life([NX.ex.id], { ann: "2021-08-09", eos: "2022-08-09", lr: "2026-11-07", eost: "2027-08-31", note: "Aviso EOL14472. Fim das correções de vulnerabilidade em 08/08/2025; última renovação em 07/11/2026." });
 
@@ -77,7 +78,7 @@ export const ciscoNexus = defineFamily({
     { model: "N9K-C93180YC-EX", skus: ["N9K-C93180YC-EX"], description: "Nexus 93180YC-EX (geração EX)", lifecycle: NX_EX, successors: [to("N9K-C93180YC-FX3", "N9K-C93180YC-FX3", "Migração indicada no aviso EOL14472.", "validated")] },
     { model: "N9K-C93108TC-EX", skus: ["N9K-C93108TC-EX"], description: "Nexus 93108TC-EX (geração EX)", lifecycle: NX_EX, successors: [to("N9K-C93108TC-FX3P", "N9K-C93108TC-FX3P", "Migração indicada no aviso EOL14472.", "validated")] },
     { model: "N3K-C3172PQ", skus: ["N3K-C3172PQ-10GE"], description: "Nexus 3172PQ", lifecycle: life([NX.n3172.id], { ann: "2021-02-25", eos: "2022-02-25", lr: "2026-05-26", eost: "2027-02-28", note: "Aviso EOL13776 (inclui o 3172PQ-XL). Fim das correções de vulnerabilidade em 24/02/2025." }), successors: [to("N9K-C93180YC-FX3", "N9K-C93180YC-FX3", "Migração indicada no aviso EOL13776.", "validated")] },
-    { model: "N5K-C5672UP", skus: ["N5K-C5672UP"], description: "Nexus 5672UP", lifecycle: noDates([S.nxLic.id], "Linha Nexus 5600 fora de venda. Conferir o aviso de fim de vida."), successors: [to("N9K-C93180YC-FX3")] },
+    { model: "N5K-C5672UP", skus: ["N5K-C5672UP"], description: "Nexus 5672UP", lifecycle: life([NX.n5kSeries.id], { eost: "2026-08-31", note: "Fim de suporte em 31/08/2026 pela página de suporte da série (já passou); o 5672UP-16G terminou em 31/05/2026. Sem aviso de fim de venda próprio do modelo: a série saiu de venda em 05/05/2021." }), successors: [to("N9K-C93180YC-FX3")] },
     { model: "N7K-C7009", skus: ["N7K-C7009"], description: "Nexus 7009", lifecycle: life([NX.n7009.id], { ann: "2021-02-28", eos: "2022-02-28", lr: "2026-05-29", eost: "2027-02-28", note: "Aviso EOL13785 (chassi de 9 slots)." }), successors: [to("N9K-C9508", "N9K-C9508", "Migração do chassi indicada no aviso EOL13785. Bundles e kits seguem a seção de migração do aviso.", "validated")] },
   ],
   parseSku: (sku) => {
@@ -100,7 +101,7 @@ export const ciscoNexus = defineFamily({
     downgrade: "Antes de descer de Premier para Advantage, conferir se o Nexus Dashboard Insights é usado em operação.",
     refresh: "Nexus 5000/7000 e 3000 antigos migram para Nexus 9000. A troca muda o licenciamento para DCN por switch.",
   },
-  sources: [S.dcnOg, S.nxLic, S.aciOg, NX.ex, NX.n3172, NX.n7009, NX.n9500acc],
+  sources: [S.dcnOg, S.nxLic, S.aciOg, NX.ex, NX.n3172, NX.n7009, NX.n9500acc, NX.n5kSeries],
   status: "draft",
   notes: ["SKUs de assinatura DCN reconhecidos por padrão e em rascunho até conferir no guia de pedidos."],
 });
