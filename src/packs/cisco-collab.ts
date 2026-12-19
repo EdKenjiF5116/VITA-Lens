@@ -25,6 +25,16 @@ const R = {
   teOg: chk("cisco-thousandeyes-og", "Cisco ThousandEyes Ordering Guide (atualizado em 27/08/2026)", "https://www.cisco.com/c/en/us/products/collateral/security/cisco-thousandeyes-og.html", "Endpoint Experience e Cloud Insights em dois níveis, Essentials e Advantage. TE-UNITS com mínimo de 2.000 unidades (500 quando combinado com usuários ou Internet Insights). Internet Insights em pacotes à parte (TE-INSIGHTS)."),
 };
 
+/* Avisos de fim de venda do Flex Plan conferidos em cisco.com na rotina de catálogo de 19/12/2026. */
+const R19 = "2026-12-19";
+const chk19 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R19, official: true, note });
+const F = {
+  flex2: chk19("eol-flex-v2-a-flex", "End-of-Sale and End-of-Life Announcement for the Cisco Collaboration Flex Plan v2.0 Offer (Legacy / A-FLEX) (EOL15825, emendado)", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/flex-plan-v2-legacy-a-flex-eol.html", "Anúncio em 31/01/2026, último pedido em 01/08/2026, última renovação ou alteração em 31/07/2027, fim de suporte em 31/07/2028. Afeta o guarda-chuva A-FLEX e centenas de PIDs A-FLEX-*. A seção de migração não pôde ser lida por inteiro nesta conferência."),
+  flex2cc: chk19("eol-flex-v2-a-flex-cc", "End-of-Sale and End-of-Life Announcement for the Cisco Collaboration Flex Plan for Contact Center v2.0 Offer (Legacy / A-FLEX-CC) (EOL15826, emendado)", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/flex-plan-v2-legacy-a-flex-cc-eol.html", "Anúncio em 31/01/2026, último pedido em 01/08/2026, última renovação ou alteração em 31/07/2027, fim de suporte em 31/07/2028. Migração indicada: Collaboration Flex 3.0 Contact Center (A-FLEX-3-CC)."),
+  wfo: chk19("eol-webex-wfo", "End-of-Sale and End-of-Life Announcement for the Cisco Webex WFO (EOL15916)", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/webex-wfo-eol.html", "Anúncio em 01/07/2026, último pedido em 25/07/2026, última renovação ou alteração em 30/07/2027, fim de suporte em 31/07/2031. Afeta os PIDs A-FLEX-WFO-* (gravação, qualidade, WFM e analytics). Sem PID substituto: a Cisco indica SKUs compatíveis no SolutionsPlus ou os recursos nativos do Webex Contact Center (gravação, AI Assistant, AI QM e AI WEM)."),
+  list: chk19("cisco-flex-eos-list", "Cisco Collaboration Flex Plan: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/unified-communications/collaboration-flex-plan/eos-eol-notice-listing.html", "Avisos de 2026: Flex v2.0 (A-FLEX, 06/02/2026), Flex Contact Center v2.0 (A-FLEX-CC, 09/02/2026), HaaS 2.0 (01/05/2026), Webex WFO (30/06/2026) e UCM Cloud for Government (14/10/2026)."),
+};
+
 /* ======================= Webex ======================= */
 
 const FLEX = [S.flex.id];
@@ -64,9 +74,10 @@ export const ciscoWebex = defineFamily({
     { id: "WX-02", name: "Suite em vez de dois produtos", description: "Quem usa Meetings e Calling para os mesmos usuários costuma pagar menos na Webex Suite.", sourceIds: FLEX },
     { id: "WX-03", name: "Dois níveis de Webex Suite", description: "A Webex Suite é vendida em dois níveis no Flex 3.0: Webex Suite (nuvem e on-premises) e Webex Suite Essentials (só nuvem). Conferir qual o cliente tem antes de comparar recursos.", sourceIds: [R.flex3.id] },
     { id: "WX-04", name: "Named User antigo fora de suporte", description: "A oferta A-WX-NAMED-USER saiu de venda em 23/11/2022 e o suporte terminou em 30/11/2025. Quem ainda tem essa assinatura precisa migrar para o Flex 3.0 (A-FLEX-3).", sourceIds: [R.wxNuEol.id] },
+    { id: "WX-05", name: "Flex Plan 2.0 (A-FLEX) fora de venda", description: "A oferta legada Collaboration Flex Plan v2.0 (A-FLEX) saiu de venda em 01/08/2026 (aviso EOL15825). Renovações e alterações são aceitas até 31/07/2027 e o suporte termina em 31/07/2028. Quem ainda tem A-FLEX precisa planejar a troca antes de 31/07/2027.", sourceIds: [F.flex2.id] },
   ],
   hints: { downgrade: "Usuários que só usam mensagens e reuniões pequenas podem não precisar de licença paga de Meetings." },
-  sources: [S.flex, R.flex3, R.wxNuEol],
+  sources: [S.flex, R.flex3, R.wxNuEol, F.flex2, F.list],
   status: "draft",
   registeredHelp: "Usuários licenciados no Control Hub.",
 });
@@ -90,8 +101,21 @@ export const ciscoWebexCc = defineFamily({
     { id: "WXCC-01", name: "Agentes simultâneos ou nomeados", description: "Concurrent Agent conta o máximo de usuários do contact center logados ao mesmo tempo (vale para todas as plataformas). Named Agent conta cada usuário único que entra no mês (só Webex Contact Center). Conferir no pedido.", sourceIds: [S.wxcc.id, R.ccDs.id] },
     { id: "WXCC-02", name: "Supervisor e administrador são Premium", description: "Supervisores e administradores sempre precisam de licença Premium Agent, em qualquer plataforma.", sourceIds: [R.ccDs.id] },
     { id: "WXCC-03", name: "IA vendida em unidades", description: "Webex AI Agent (Scripted ou Autonomous), Cisco AI Assistant e Webex AI QM são vendidos em unidades à parte, fora dos níveis Standard e Premium.", sourceIds: [R.ccDs.id] },
+    { id: "WXCC-04", name: "Flex Contact Center 2.0 (A-FLEX-CC) fora de venda", description: "A oferta legada A-FLEX-CC saiu de venda em 01/08/2026 (aviso EOL15826). Renovações e alterações são aceitas até 31/07/2027 e o suporte termina em 31/07/2028. A Cisco indica o Flex 3.0 Contact Center (A-FLEX-3-CC).", sourceIds: [F.flex2cc.id] },
+    { id: "WXCC-05", name: "Webex WFO fora de venda", description: "Os add-ons Webex WFO (PIDs A-FLEX-WFO-*: gravação, qualidade, WFM e analytics) saíram de venda em 25/07/2026 (aviso EOL15916), com renovação até 30/07/2027 e suporte até 31/07/2031. Não há PID substituto: a Cisco indica SKUs do SolutionsPlus ou os recursos nativos do Webex Contact Center (gravação, AI Assistant, AI QM e AI WEM).", sourceIds: [F.wfo.id] },
   ],
-  sources: [S.wxcc, R.ccDs],
+  skus: [
+    rec("cisco", "cisco-webex-cc", "A-FLEX-CC", {
+      category: "SUBSCRIPTION",
+      kind: "wrapper",
+      description: "Collaboration Flex Plan for Contact Center v2.0 (oferta antiga, fim de venda em 01/08/2026)",
+      legacy: { replacedBy: "A-FLEX-3-CC", note: "Aviso EOL15826: último pedido em 01/08/2026, última renovação ou alteração em 31/07/2027, suporte até 31/07/2028. Migração indicada para o Flex 3.0 Contact Center." },
+      status: "validated",
+      sourceIds: [F.flex2cc.id],
+    }),
+  ],
+  hints: { refresh: "Contratos A-FLEX-CC e add-ons Webex WFO saíram de venda em 2026; renovação só até julho de 2027." },
+  sources: [S.wxcc, R.ccDs, F.flex2cc, F.wfo, F.list],
   status: "draft",
   activeHelp: "Pico de agentes logados ao mesmo tempo no último trimestre.",
 });

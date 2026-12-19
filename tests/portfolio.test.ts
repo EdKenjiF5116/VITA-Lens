@@ -606,3 +606,60 @@ describe("rotina de catálogo de 18/12/2026", () => {
     expect(getPack("paloalto-prisma-sdwan")!.sources.find((s) => s.id === "pan-eol")?.accessedAt).toBe("2026-12-18");
   });
 });
+
+describe("rotina de catálogo de 19/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === m);
+    if (!h) throw new Error(`${familyId}/${m} não encontrado`);
+    return h;
+  };
+  const rule = (familyId: string, id: string) => getPack(familyId)?.rules.find((r) => r.id === id);
+
+  it("Umbrella: aviso EOL15975 marca DNS e SIG como legado, com migração para o Secure Access", () => {
+    const pack = getPack("cisco-umbrella")!;
+    const expected: Record<string, [string, string]> = {
+      "UMB-DNSESS-K9": ["dns-ess", "SA-DNSESS-K9"],
+      "UMB-DNSADV-K9": ["dns-adv", "SA-DNSADV-K9"],
+      "UMB-SIGESS-K9": ["sig-ess", "SA-SIAESS"],
+      "UMB-SIGADV-K9": ["sig-adv", "SA-SIAADV-K9"],
+    };
+    for (const [sku, [tierId, replacedBy]] of Object.entries(expected)) {
+      const r = pack.skus?.find((s) => s.sku === sku);
+      expect(r, sku).toMatchObject({ tierId, status: "validated", legacy: { replacedBy } });
+      expect(r!.legacy!.note).toContain("31/01/2027");
+    }
+    expect(resolveItems([item("UMB-SIGADV-K9", 500)])[0].record?.legacy?.replacedBy).toBe("SA-SIAADV-K9");
+    expect(resolveItems([item("UMB-SECSUB", 1)])[0].record).toMatchObject({ kind: "wrapper", legacy: { replacedBy: "SECUREACCESSSUB" } });
+    expect(rule("cisco-umbrella", "UMB-02")?.description).toContain("31/01/2028");
+  });
+
+  it("Webex: Flex 2.0 (A-FLEX) e A-FLEX-CC fora de venda; WFO sem substituto", () => {
+    expect(rule("cisco-webex", "WX-05")?.description).toContain("01/08/2026");
+    const cc = resolveItems([item("A-FLEX-CC", 1)])[0].record;
+    expect(cc).toMatchObject({ familyId: "cisco-webex-cc", status: "validated", legacy: { replacedBy: "A-FLEX-3-CC" } });
+    expect(rule("cisco-webex-cc", "WXCC-05")?.description).toContain("25/07/2026");
+  });
+
+  it("Secure Email Premier saiu de venda (EOL15761) e a família avisa na renovação", () => {
+    const pack = getPack("cisco-content-security-appliances")!;
+    expect(pack.rules.some((r) => r.description.includes("04/11/2025") && r.description.includes("ETD-SEC-SUB"))).toBe(true);
+    expect(pack.sources.find((s) => s.id === "eol-secure-email-premier")?.accessedAt).toBe("2026-12-19");
+  });
+
+  it("MDS: bundles do 9132T com licença tradicional fora de venda; hardware base segue em linha", () => {
+    expect(model("cisco-mds", "MDS-9132T-TRAD").lifecycle).toMatchObject({ announcedAt: "2024-10-04", endOfSaleAt: "2025-10-04", status: "validated" });
+    expect(model("cisco-mds", "MDS-9132T-TRAD").successors).toBeUndefined();
+    expect(resolveItems([item("DS-C9132T-24PESK9", 2)])[0].record?.model).toBe("MDS-9132T-TRAD");
+    expect(model("cisco-mds", "MDS-9132T").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("Nexus 5672UP: fim de suporte pela página da série, sem data de fim de venda própria", () => {
+    expect(model("cisco-nexus-dcn", "N5K-C5672UP").lifecycle).toMatchObject({ endOfSupportAt: "2026-08-31", endOfSaleAt: undefined, status: "validated" });
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["eol-umbrella-sig-dns", "eol-flex-v2-a-flex", "eol-flex-v2-a-flex-cc", "eol-webex-wfo", "cisco-flex-eos-list", "eol-secure-email-premier", "cisco-esa-eos-list", "eol-mds-9132t-bundles", "eol-mds-traditional-licenses", "cisco-mds-9100-eos-list", "cisco-nexus-5000-series-support"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-19");
+  });
+});

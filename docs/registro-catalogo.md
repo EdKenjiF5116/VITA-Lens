@@ -2,6 +2,41 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-19 (rotina diária)
+
+- Famílias conferidas (lote do dia, 14): Fortinet FortiExtender, Cisco Nexus (DCN), Check Point Harmony Email & Collaboration, Check Point Harmony Endpoint, Check Point Quantum IoT Protect, Cisco Secure Email Gateway e Secure Web Appliance, Cisco MDS 9000, Cisco Smart Net e Solution Support, Cisco ThousandEyes, Cisco Umbrella, Cisco Webex (Flex 3.0), Cisco Webex Contact Center, Cisco XDR, ExtremeControl e ExtremeCloud IQ NAC.
+- Resultado: 1.146 modelos (eram 1.145), 402 sem data (eram 403), 138 fontes não conferidas (sem mudança: as páginas de produto antigas não foram relidas; as fontes conferidas hoje são avisos de fim de venda, listas de avisos e a página de suporte do Nexus 5000).
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+
+### Fins de venda e avisos (fontes oficiais)
+
+- Cisco Umbrella SIG e DNS (EOL15975): anúncio em 01/09/2026, fim de venda em 31/01/2027, última renovação ou alteração em 31/01/2028, fim de suporte em 31/01/2029. Migração para o Cisco Secure Access, nível por nível: UMB-DNSESS-K9 para SA-DNSESS-K9, UMB-DNSADV-K9 para SA-DNSADV-K9, UMB-SIGESS-K9 para SA-SIAESS, UMB-SIGADV-K9 para SA-SIAADV-K9, UMB-SECSUB para SECUREACCESSSUB; no Security EA 2.0, E2SF-UDNS-ESS, E2SF-UDNS-R-ADV, E2SF-USIG-ESSRK9 e E2SF-USIG-ADVK9 para E3S-SADNSESS, E3S-SADNSA, E3S-SASIA-E e E3S-SASIA-ADV. Os nove PIDs entraram como SKUs legados (validados), com regra e dica de renovação. A leitura do aviso foi parcial (a tabela de PIDs veio cortada); os PIDs carregados foram conferidos no texto literal.
+- Cisco Webex, Flex Plan v2.0 legado (A-FLEX, EOL15825): fim de venda em 01/08/2026, renovação até 31/07/2027, suporte até 31/07/2028. Entrou como regra; a seção de migração não pôde ser lida por inteiro, então não há SKU legado com substituto.
+- Cisco Webex Contact Center, Flex Contact Center v2.0 legado (A-FLEX-CC, EOL15826): mesmas datas do A-FLEX; migração indicada para o A-FLEX-3-CC (SKU legado validado).
+- Cisco Webex WFO (EOL15916): fim de venda em 25/07/2026, renovação até 30/07/2027, suporte até 31/07/2031, sem PID substituto (SolutionsPlus ou recursos nativos do Webex Contact Center). Regra na família Webex Contact Center.
+- Cisco Secure Email Premier (EOL15761): fim de venda e de renovação em 04/11/2025, suporte até 30/11/2030, sem substituto; a Cisco indica o bundle Advantage com Email Threat Defense à parte (ETD-SEC-SUB). Regra e dica de renovação na família de appliances de conteúdo. A lista de avisos do Secure Email Gateway não tem avisos de 2026.
+- Cisco MDS 9132T, bundles com licenças tradicionais (EOL15519): anúncio em 04/10/2024, fim de venda em 04/10/2025, sem substituto. Entrou como modelo novo MDS-9132T-TRAD (DS-C9132T-24PESK9, -24PISK9, -8MESTK9 e versões promocionais). As licenças tradicionais incluídas seguem o EOL15497 (última renovação em 31/01/2028, suporte até 31/10/2028). O aviso não traz o fim de suporte do hardware. O MDS 9132T base continua em linha; nenhum aviso de 2026 na lista do MDS 9100.
+- Cisco Nexus 5672UP: nenhum aviso da lista do Nexus 5000 cita o hardware. A página de suporte da série dá fim de suporte em 31/08/2026 para o 5672UP (e 31/05/2026 para o 5672UP-16G), já passado; o modelo ficou com essa data e sem data de fim de venda própria (a série saiu de venda em 05/05/2021). O aviso EOL13519 (CiscoONE legado, atualizado em 09/06/2026) não cobre o N5K-C5672UP.
+
+### Sem mudança nesta execução (pendências)
+
+- Check Point Harmony Email, Harmony Endpoint e IoT Protect: as páginas da Check Point recusaram a leitura hoje; dados de 15/12/2026 mantidos.
+- FortiExtender: só sites de terceiros trazem datas do FEX-201E; o modelo segue sem data.
+- ExtremeControl: a lista de avisos da Extreme foi relida. O boletim de fim de venda das assinaturas ExtremeControl NAC e UZTNA (07/10/2026) continua sem datas efetivas na página, e o PDF não foi encontrado. A lista também traz um aviso novo de 15/12/2026 para os appliances ExtremeCloud SD-WAN 30ax, 30so, 420ax e 2200ax (família `extreme-sdwan`, fora do lote). A data de consulta da lista não foi trocada, porque um teste de 16/12/2026 fixa essa data; fica para o próximo lote da Extreme.
+- Cisco XDR: a página de suporte só lista os avisos de 2024 e 2025, já carregados.
+- Cisco ThousandEyes, Smart Net e Solution Support: nenhum aviso novo procurado além das listas acima; guia de pedidos do ThousandEyes conferido em 16/12/2026 mantido.
+- Cisco Secure Access: a lista do Security Cloud traz o aviso "Secure Access Old License PIDs" (29/07/2026), ainda não lido (família fora do lote).
+
+### Fontes
+
+- Cisco Umbrella: [EOL15975, Umbrella SIG and DNS](https://www.cisco.com/c/en/us/products/collateral/security/security-cloud/umbrella-sig-dns-eol.html) ([PDF](https://www.cisco.com/c/en/us/products/collateral/security/security-cloud/umbrella-sig-dns-eol.pdf)), [lista de avisos do Security Cloud](https://www.cisco.com/c/en/us/products/security/security-cloud/eos-eol-notice-listing.html)
+- Cisco Webex: [EOL15825, Flex Plan v2.0 (A-FLEX)](https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/flex-plan-v2-legacy-a-flex-eol.html), [EOL15826, Flex Contact Center v2.0 (A-FLEX-CC)](https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/flex-plan-v2-legacy-a-flex-cc-eol.html), [EOL15916, Webex WFO](https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/webex-wfo-eol.html), [lista de avisos do Flex Plan](https://www.cisco.com/c/en/us/products/unified-communications/collaboration-flex-plan/eos-eol-notice-listing.html)
+- Cisco Secure Email: [EOL15761, Secure Email Premier](https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/secure-email-premier-eol.html), [lista de avisos do Secure Email Gateway](https://www.cisco.com/c/en/us/products/security/email-security-appliance/eos-eol-notice-listing.html)
+- Cisco MDS: [EOL15519, MDS 9132T bundles](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9100-series-multilayer-fabric-switches/mds-9132t-bundles-eol.html), [EOL15497, licenças tradicionais do MDS](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9000-nx-os-san-os-software/mds-traditional-software-licenses-eol.html), [lista de avisos do MDS 9100](https://www.cisco.com/c/en/us/products/storage-networking/mds-9100-series-multilayer-fabric-switches/eos-eol-notice-listing.html), [suporte da série MDS 9100](https://www.cisco.com/c/en/us/support/storage-networking/mds-9100-series-multilayer-fabric-switches/series.html)
+- Cisco Nexus: [suporte da série Nexus 5000](https://www.cisco.com/c/en/us/support/switches/nexus-5000-series-switches/series.html), [lista de avisos do Nexus 5000](https://www.cisco.com/c/en/us/products/switches/nexus-5000-series-switches/eos-eol-notice-listing.html)
+- Cisco XDR: [suporte da série XDR](https://www.cisco.com/c/en/us/support/security/xdr/series.html)
+- Extreme: [End of Sale and End of Service Life](https://www.extremenetworks.com/support/end-of-sale-and-end-of-support-products)
+
 ## 2026-12-18 (rotina diária)
 
 - Famílias conferidas (lote do dia, 14): Check Point Smart-1, Cisco ISE (appliances SNS), Cisco Collaboration on-premises, HPE Aruba Networking UXI, Juniper Session Smart Router, Cisco Nexus (DCN), Sophos Switch e Wireless, Check Point Quantum Maestro, Cisco appliances do Catalyst Center, Palo Alto Prisma SD-WAN, Cisco APIC e Nexus Dashboard, Cisco Industrial IoT, Fortinet FortiDDoS e FortiMail.
