@@ -23,6 +23,12 @@ const S = {
 /* Guias de pedidos oficiais conferidos na rotina de catálogo de 16/12/2026 (código e data de revisão no rodapé de cada PDF). */
 const OG_CHK = "2026-12-16";
 const og = (id: string, title: string, url: string, note?: string): Source => ({ ...ref(id, title, url, note), accessedAt: OG_CHK });
+/* Aviso de fim de pedido conferido na rotina de catálogo de 20/12/2026 (post da equipe de produto da Fortinet na comunidade oficial). */
+const FAC_CLOUD_EOO: Source = {
+  ...ref("fortinet-fac-cloud-eoo", "FortiAuthenticator Cloud – End of Order Announcements (Fortinet Community, 02/07/2026)", "https://community.fortinet.com/blogs-103/fortiauthenticator-cloud-end-of-order-announcements-228660", "Publicado pela Fortinet Product Management Team. FortiAuthenticator Cloud (antigo FortiTrust): fim de pedidos, último contrato novo e última extensão em 30/09/2026; suporte até 30/09/2027 ou até o fim do contrato vigente, o que vier depois. Sucessor: FortiIdentity Cloud. FC2-10-ACCLD-511-02-DD (100-499 usuários) vai para FC1-10-IDCLD-445-02-DD (25-499); FC3 (500-1.999) para FC2-10-IDCLD-445-02-DD; FC4 (2.000-9.999) para FC3-10-IDCLD-445-02-DD; FC5 (10.000+) para FC4-10-IDCLD-445-02-DD."),
+  accessedAt: "2026-12-20",
+};
+
 const OG = {
   fct: og("fortinet-forticlient-og", "FortiClient Ordering Guide (FC-OG-R27-20260429)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-forticlient.pdf", "Licença por dispositivo em pacotes de 25, 500, 2.000 e 10.000, de 1 a 5 anos. Ofertas VPN/ZTNA, EPP/ATP e Managed (só nuvem). Não lista oferta Unified."),
   edr: og("fortinet-fortiedr-og", "FortiEDR Ordering Guide (FED-OG-R37-20260625)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiedr.pdf", "Discover & Protect (EPP/EDR-Basic), Discover, Protect & Respond (EDR-Complete) e Discover, Protect & Respond with XDR, com opções gerenciadas em todos os níveis. Um bundle por conta; BPS obrigatório com EDR ou XDR."),
@@ -238,8 +244,9 @@ export const fortinetFortiauth = defineFamily({
     { id: "FAC-01", name: "Usuários e tokens contados à parte", description: "O FortiAuthenticator é licenciado por usuários; cada token FortiToken é uma licença separada.", sourceIds: [S.fac.id, OG.fac.id, OG.ftk.id] },
     { id: "FAC-02", name: "Usuários ativos em 30 dias (8.0.4 ou superior)", description: "A partir do FortiAuthenticator 8.0.4, a licença conta usuários únicos que se autenticaram nos últimos 30 dias corridos, com 10% de tolerância e 30 dias de carência. Acima de 110% da licença, as autenticações passam a falhar.", sourceIds: [OG.fac.id] },
     { id: "FAC-03", name: "FortiToken Cloud virou FortiIdentity Cloud", description: "Tokens gerenciados na nuvem são licenciados por usuário no FortiIdentity Cloud (antigo FortiToken Cloud), com mínimo de 25. Tokens gerenciados no FortiGate ou no FortiAuthenticator usam FTM-ELIC (software) ou FTK-210, FTK-310 e FTK-41x (hardware).", sourceIds: [OG.ftk.id] },
+    { id: "FAC-04", name: "FortiAuthenticator Cloud fora de pedido", description: "O FortiAuthenticator Cloud (antigo FortiTrust) saiu de pedido em 30/09/2026, que também foi o último dia para contratar ou estender manutenção. O suporte vai até 30/09/2027 ou até o fim do contrato vigente, o que vier depois. Na renovação, migrar para o FortiIdentity Cloud: FC2-10-ACCLD-511-02-DD vai para FC1-10-IDCLD-445-02-DD, FC3 para FC2, FC4 para FC3 e FC5 para FC4-10-IDCLD-445-02-DD (as faixas de usuários mudam: a menor passa a começar em 25).", sourceIds: [FAC_CLOUD_EOO.id] },
   ],
-  sources: [S.fac, OG.fac, OG.ftk],
+  sources: [S.fac, OG.fac, OG.ftk, FAC_CLOUD_EOO],
   status: "draft",
   notes: [DRAFT_NOTE, "Formas de compra no guia FAC-OG-R26-20261103: appliance FAC-300G, FAC-800G ou FAC-3000F (o FAC-3000G fica disponível no 1º trimestre de 2027), VM por assinatura por usuário ou VM perpétua (FAC-VM-Base com upgrades)."],
 });

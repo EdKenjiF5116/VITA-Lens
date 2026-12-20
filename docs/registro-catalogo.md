@@ -2,6 +2,31 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-20 (rotina diária)
+
+- Famílias conferidas (lote do dia, 14): Fortinet FortiAuthenticator e FortiToken, FortiCamera e FortiRecorder, FortiClient e EMS, FortiEDR, FortiFlex, HPE Aruba Networking SSE, Huawei iMaster NCE, Juniper Apstra, Juniper Secure Edge, Palo Alto Cortex Cloud, Cortex XDR, Cortex XSIAM, Cortex XSOAR e IoT Security (Device Security).
+- Resultado: 1.146 modelos (sem mudança), 402 sem data (sem mudança), 138 fontes não conferidas (sem mudança: as 14 páginas de produto do lote não puderam ser lidas hoje; as fontes conferidas são avisos de fim de venda e guias de pedidos).
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+
+### Fins de venda e avisos (fontes oficiais)
+
+- FortiAuthenticator Cloud (antigo FortiTrust): aviso de fim de pedido publicado pela Fortinet Product Management Team em 02/07/2026. Fim de pedidos, último contrato novo e última extensão de manutenção em 30/09/2026; suporte até 30/09/2027 ou até o fim do contrato vigente, o que vier depois. Sucessor indicado: FortiIdentity Cloud, com troca de SKU FC2/FC3/FC4/FC5-10-ACCLD-511-02-DD para FC1/FC2/FC3/FC4-10-IDCLD-445-02-DD (as faixas de usuários mudam). Entrou como regra FAC-04; sem SKU legado, porque o pacote não tem nível para o FortiAuthenticator Cloud.
+- Palo Alto Cortex XSIAM, Enterprise Plus: SKU PAN-XSIAM-BASE-ENT-PLUS fora de venda em 30/04/2025 (aviso de 23/04/2025), sem fim de vida do produto e sem substituto. Explica o nível Enterprise Plus citado na página de alocação de licenças; entrou como regra e nota, sem virar nível.
+- Palo Alto IoT Security: aviso de 01/08/2025 (não é fim de vida) passa a assinatura para Device Security em 15/08/2025. SKUs à la carte do PA-Series (PAN-PAN-IOT-XXX-ENT, PAN-PA-XX-IOT-DRDL, PAN-PA-XX-IOT, PAN-IOT-XX ENT-PLUS/MED/OT) fora de venda em 01/11/2025, com migração para PAN-PA-XX-DEVICE-SEC; modificadores FedRAMP e China trocados; add-on de integrações de terceiros deixou de ser SKU. VM-Series, CN-Series e Prisma Access Remote Networks seguem nos SKUs atuais (ex.: PAN-PRISMA-ACCESS-IOT), com fim de venda a anunciar. Entrou como regra, dica de renovação e nota. Os SKUs com "XX" são padrões do aviso e não entraram como SKUs legados.
+- FortiAuthenticator e FortiToken: guias FAC-OG-R26-20261103 e FTK-OG-R19-20260929 relidos, mesma revisão, sem aviso de fim de pedido. A data de consulta não foi trocada porque um teste de 16/12/2026 fixa essa data.
+- Cortex XDR e XSOAR: End-of-Life Summary relido, sem novidade em relação ao que já está no pacote (agente XDR 9.1 a 9.4 e versões CE; XSOAR 8.11 a 8.14 e 30/09/2029 para o 8.x on-premises). Data de consulta mantida pelo mesmo motivo (teste de 17/12/2026).
+
+### Sem mudança nesta execução (pendências)
+
+- As 14 páginas de produto do lote (Fortinet, Palo Alto, Aruba SSE, Huawei iMaster NCE, Juniper Apstra e Secure Edge) e os guias de pedidos do FortiClient, FortiEDR, FortiEndpoint, FortiCamera e FortiFlex não puderam ser lidos hoje (leitura bloqueada pela ferramenta, não pelo site). Seguem como "não conferidas" ou com a data de 16/12/2026.
+- HPE Aruba SSE, Juniper Apstra e Secure Edge: a página de avisos de fim de vida da HPE Networking só carrega com JavaScript; nenhum aviso encontrado por busca. QuickSpecs do SSE (V8) não relido.
+- Cortex Cloud: nenhum aviso de fim de venda do Cortex Cloud ou do Prisma Cloud na página de avisos.
+
+### Fontes
+
+- Fortinet: [FortiAuthenticator Cloud – End of Order Announcements](https://community.fortinet.com/blogs-103/fortiauthenticator-cloud-end-of-order-announcements-228660), [FortiAuthenticator Ordering Guide](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiauthenticator.pdf), [FortiToken Ordering Guide](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortitoken.pdf)
+- Palo Alto: [End-of-Sale Announcements](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale), [End-of-Life Summary](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary)
+
 ## 2026-12-19 (rotina diária)
 
 - Famílias conferidas (lote do dia, 14): Fortinet FortiExtender, Cisco Nexus (DCN), Check Point Harmony Email & Collaboration, Check Point Harmony Endpoint, Check Point Quantum IoT Protect, Cisco Secure Email Gateway e Secure Web Appliance, Cisco MDS 9000, Cisco Smart Net e Solution Support, Cisco ThousandEyes, Cisco Umbrella, Cisco Webex (Flex 3.0), Cisco Webex Contact Center, Cisco XDR, ExtremeControl e ExtremeCloud IQ NAC.

@@ -167,6 +167,8 @@ const PAD = {
   devLic: pac("pan-device-security-licenses", "Licenses and Activation for Device Security", "https://docs.paloaltonetworks.com/iot/activation-and-onboarding/licenses-and-activation-for-iot-security", "Assinaturas Enterprise, Medical e OT por firewall que envia logs; Device Security X por dispositivo aprendido."),
   devLaunch: pac("pan-device-security-launch", "Device Security: New Features in August 2025", "https://docs.paloaltonetworks.com/iot/release-notes/new-features-in-2025/new-features-in-august-2025", "Lançamento do Device Security em agosto de 2025, como evolução do IoT/OT Security."),
   saasLic: pac("pan-saas-security-license-types", "SaaS Security License Types", "https://docs.paloaltonetworks.com/saas-security/activation-and-onboarding/license-types", "Data Security All Apps por usuário (1 ou 3 anos), SSPM por usuário, Public Cloud Storage por volume. SaaS Security Inline em CASB-X, CASB-PA, Prisma Access Enterprise, add-on (mínimo de 200 usuários), por NGFW ou em créditos do VM-Series."),
+  /* Página de avisos de fim de venda conferida na rotina de catálogo de 20/12/2026. */
+  eosSw: { ...pa("pan-eos-announcements-software", "Palo Alto Networks End-of-Sale Announcements (software e assinaturas)", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale", "XSIAM Enterprise Plus (anúncio de 23/04/2025): SKU PAN-XSIAM-BASE-ENT-PLUS fora de venda em 30/04/2025, sem fim de vida do produto e sem substituto. IoT Security (anúncio de 01/08/2025): a partir de 15/08/2025 passa para a assinatura Device Security, sem fim de vida; SKUs à la carte do PA-Series (PAN-PAN-IOT-XXX-ENT, PAN-PA-XX-IOT-DRDL, PAN-PA-XX-IOT, PAN-IOT-XX ENT-PLUS/MED/OT) fora de venda em 01/11/2025, com migração para PAN-PA-XX-DEVICE-SEC; modificadores PAN-CDSS-IOT-PUBSEC-CLOUD e PAN-IOT-CHINA-LEVEL2 viram PAN-CDSS-PUBSEC-CLOUD e PAN-DEVICE-SEC-CHINA-LEVEL2; add-on PAN-IOT-3P-ADDON-XX deixou de ser SKU separado. VM-Series, CN-Series e Prisma Access Remote Networks seguem nos SKUs atuais (ex.: PAN-PRISMA-ACCESS-IOT), com fim de venda a anunciar."), accessedAt: "2026-12-20" },
   dlpLic: pac("pan-enterprise-dlp-licenses", "Enterprise DLP Licenses", "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses", "Licença separada por canal (ponto de aplicação): CASB-X, CASB-PA, AI Access Security, Data Security, Enterprise DLP standalone (1, 3 ou 5 anos), Email DLP, Endpoint DLP e ELA."),
 };
 
@@ -178,8 +180,9 @@ export const paloaltoXsiam = quick(P, {
     ["Por endpoint e ingestão", "Licenciado por endpoints e volume de dados (GB/dia)."],
     ["Níveis do XSIAM", "NG-SIEM não inclui agentes. Enterprise inclui agentes XDR, Host Insights e XTH. Premium soma Cloud Posture, Cloud Runtime, XTI, TIM e ASM."],
     ["Mínimos de contratação", "O nível Analytics de ingestão tem mínimo de 100 GB/dia e o add-on Cortex Data Lake, 50 GB/dia. Cloud Runtime (Premium) tem mínimo de 200 workloads. Endpoints são contados 1:1."],
+    ["Enterprise Plus fora de venda", "O SKU PAN-XSIAM-BASE-ENT-PLUS (XSIAM Enterprise Plus) saiu de venda em 30/04/2025, sem fim de vida do produto: clientes atuais seguem com suporte. O aviso não indica substituto; na renovação, cotar um dos níveis atuais."],
   ],
-  sources: [PA.xsiam, PAD.xsiamLic, PAD.xsiamAlloc], notes: [DRAFT, "A página de alocação de licenças cita também um nível Enterprise Plus, sem descrição nas páginas lidas em 17/12/2026."],
+  sources: [PA.xsiam, PAD.xsiamLic, PAD.xsiamAlloc, PAD.eosSw], notes: [DRAFT, "A página de alocação de licenças cita também um nível Enterprise Plus. Pelo aviso de 23/04/2025 (conferido em 20/12/2026), esse SKU saiu de venda em 30/04/2025; por isso ele não é um nível deste pacote."],
 });
 export const paloaltoXsoar = quick(P, {
   id: "paloalto-cortex-xsoar", name: "Palo Alto Cortex XSOAR", technology: "Orquestração e resposta de segurança", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
@@ -211,9 +214,11 @@ export const paloaltoIot = quick(P, {
   rules: [
     ["Por firewall", "Assinatura associada a cada firewall ou ao Prisma Access."],
     ["Device Security X por dispositivo", "Enterprise, Medical e OT são licenciados por firewall que envia logs (NGFW, VM-Series, CN-Series ou Prisma Access). Device Security X é licenciado por dispositivo aprendido, independentemente do número de firewalls."],
+    ["IoT Security virou Device Security", "Desde 15/08/2025 a assinatura IoT Security passou para a Device Security (não é fim de vida). Os SKUs à la carte do PA-Series (PAN-PAN-IOT-XXX-ENT, PAN-PA-XX-IOT-DRDL, PAN-PA-XX-IOT e PAN-IOT-XX ENT-PLUS, MED ou OT) saíram de venda em 01/11/2025: na renovação, cotar PAN-PA-XX-DEVICE-SEC. Enterprise IoT migra sem custo até o fim do prazo atual; Enterprise IoT Plus, Medical e OT renovam nas assinaturas verticais de Device Security. No VM-Series, CN-Series e Prisma Access Remote Networks, os SKUs atuais (ex.: PAN-PRISMA-ACCESS-IOT) seguem à venda, com fim de venda a anunciar."],
   ],
-  sources: [PA.iot, PAD.devLic, PAD.devLaunch],
-  notes: [DRAFT, "IoT Security evoluiu para Device Security em agosto de 2025; o portal antigo aparece como \"(Legacy) IoT Security\". Não há aviso de fim de venda das assinaturas IoT Security nas páginas lidas em 17/12/2026."],
+  sources: [PA.iot, PAD.devLic, PAD.devLaunch, PAD.eosSw],
+  hints: { refresh: "SKUs IoT Security do PA-Series saíram de venda em 01/11/2025: renovar como Device Security (PAN-PA-XX-DEVICE-SEC)." },
+  notes: [DRAFT, "IoT Security evoluiu para Device Security em agosto de 2025; o portal antigo aparece como \"(Legacy) IoT Security\". O aviso de 01/08/2025 (conferido em 20/12/2026) tira de venda os SKUs à la carte do PA-Series em 01/11/2025 e não é fim de vida. Os SKUs com XX são padrões do aviso, não SKUs completos; por isso não entraram como SKUs legados."],
 });
 export const paloaltoStrataCloud = quick(P, {
   id: "paloalto-strata-cloud", name: "Palo Alto Strata Cloud Manager e Logging", technology: "Gerência em nuvem, AIOps e armazenamento de logs", category: "observability", metric: "PER_CAPACITY", unit: ["TB de logs", "TB de logs"],
