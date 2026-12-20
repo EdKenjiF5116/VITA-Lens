@@ -663,3 +663,37 @@ describe("rotina de catálogo de 19/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-19");
   });
 });
+
+describe("rotina de catálogo de 20/12/2026", () => {
+  const rule = (familyId: string, id: string) => getPack(familyId)?.rules.find((r) => r.id === id);
+  const ruleWith = (familyId: string, text: string) => getPack(familyId)?.rules.find((r) => r.description.includes(text));
+
+  it("FortiAuthenticator Cloud saiu de pedido em 30/09/2026 e migra para o FortiIdentity Cloud", () => {
+    const r = rule("fortinet-fortiauthenticator", "FAC-04");
+    expect(r?.description).toContain("30/09/2026");
+    expect(r?.description).toContain("30/09/2027");
+    expect(r?.description).toContain("FC1-10-IDCLD-445-02-DD");
+    expect(r?.sourceIds).toEqual(["fortinet-fac-cloud-eoo"]);
+  });
+
+  it("XSIAM Enterprise Plus fora de venda em 30/04/2025, sem virar nível do pacote", () => {
+    const x = getPack("paloalto-cortex-xsiam")!;
+    expect(ruleWith("paloalto-cortex-xsiam", "PAN-XSIAM-BASE-ENT-PLUS")?.description).toContain("30/04/2025");
+    expect(x.tiers.map((t) => t.id)).toEqual(["ngsiem", "ent", "prem"]);
+  });
+
+  it("IoT Security: SKUs à la carte do PA-Series fora de venda em 01/11/2025, renovação como Device Security", () => {
+    const p = getPack("paloalto-iot-security")!;
+    const r = ruleWith("paloalto-iot-security", "PAN-PA-XX-DEVICE-SEC");
+    expect(r?.description).toContain("01/11/2025");
+    expect(r?.description).toContain("PAN-PRISMA-ACCESS-IOT");
+    expect(p.hints?.refresh).toContain("Device Security");
+    expect(p.skus ?? []).toHaveLength(0);
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["fortinet-fac-cloud-eoo", "pan-eos-announcements-software"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-20");
+  });
+});
