@@ -110,6 +110,13 @@ export const ciscoIse = defineFamily({
   sparesHelp: "Não se aplica a endpoints. Deixe em branco.",
 });
 
+/* Página de suporte da série ISE conferida na rotina de catálogo de 21/12/2026. */
+const ISE_SERIES = {
+  ...src("cisco-ise-series-support", "Cisco Identity Services Engine (página de suporte da série)", "https://www.cisco.com/c/en/us/support/security/identity-services-engine/series.html", "Série disponível para pedido. Lista o SNS 3700 como EOL e o SNS 3800 como série atual (data sheet de 09/04/2026). Avisos de 2025 e 2026: SNS 3715/3755/3795 (18/07/2025), ISE-PIC (06/05/2025) e ISE 3.1 e 3.2 (23/02/2026). Nenhum aviso de fim de venda para o SNS 3815, 3855 ou 3895."),
+  accessedAt: "2026-12-21",
+};
+const SNS38 = inLine([...ISE, ISE_SERIES.id], "Em linha: a página de suporte do ISE não traz aviso de fim de venda para a geração 3800 (dez/2026).");
+
 export const ciscoIseAppliance = defineFamily({
   vendor: "cisco",
   vendorName: "Cisco",
@@ -130,19 +137,36 @@ export const ciscoIseAppliance = defineFamily({
     { model: "SNS-3715", skus: ["SNS-3715-K9"], description: "SNS 3715 (pequeno)", lifecycle: sns37, successors: sns37To("SNS-3815") },
     { model: "SNS-3755", skus: ["SNS-3755-K9"], description: "SNS 3755 (médio)", lifecycle: sns37, successors: sns37To("SNS-3855") },
     { model: "SNS-3795", skus: ["SNS-3795-K9"], description: "SNS 3795 (grande)", lifecycle: sns37, successors: sns37To("SNS-3895") },
-    { model: "SNS-3815", skus: ["SNS-3815-K9"], description: "SNS 3815 (pequeno)", lifecycle: inLine(ISE) },
-    { model: "SNS-3855", skus: ["SNS-3855-K9"], description: "SNS 3855 (médio)", lifecycle: inLine(ISE) },
-    { model: "SNS-3895", skus: ["SNS-3895-K9"], description: "SNS 3895 (grande)", lifecycle: inLine(ISE) },
+    { model: "SNS-3815", skus: ["SNS-3815-K9"], description: "SNS 3815 (pequeno)", lifecycle: SNS38 },
+    { model: "SNS-3855", skus: ["SNS-3855-K9"], description: "SNS 3855 (médio)", lifecycle: SNS38 },
+    { model: "SNS-3895", skus: ["SNS-3895-K9"], description: "SNS 3895 (grande)", lifecycle: SNS38 },
   ],
   rules: [{ id: "SNS-01", name: "Appliance não traz licença", description: "O SNS é só o hardware. As licenças de endpoint (Essentials, Advantage, Premier) são contadas à parte.", sourceIds: ISE }],
   hints: { refresh: "Na troca de SNS conferir a versão do ISE suportada pelo hardware novo e a capacidade de sessões por PSN." },
-  sources: [S.iseLic, SNS.eol36, SNS.eol37],
+  sources: [S.iseLic, SNS.eol36, SNS.eol37, ISE_SERIES],
   status: "draft",
 });
 
 /* ======================= Secure Access (SSE) ======================= */
 
 const SA = [S.sa.id, S.saAag.id];
+
+/* Aviso de fim de venda dos PIDs antigos do Secure Access conferido em cisco.com na rotina de catálogo de 21/12/2026. */
+const SA_EOL = {
+  ...src("eol-secure-access-old-pids", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Access Old License PIDs (EOL15839, emendado em 29/07/2026)", "https://www.cisco.com/c/en/us/products/collateral/security/security-cloud/secure-access-old-license-pids-eol.html", "Anúncio em 18/02/2026; último pedido em 18/04/2026. A emenda de 29/07/2026 estende alteração e renovação das assinaturas existentes até 30/04/2031, que é também o fim de suporte. Migração: SA-SIA-ESS-K9 e SA-SIA-NR-ESS-K9 vão para SA-SIA-ESS; SA-SPA-NR-ESS-K9 vai para SA-SPA-ESS-K9; o guarda-chuva SEC-ACCESS-NR-SUB vai para SECURE-ACCESS-SUB."),
+  accessedAt: "2026-12-21",
+};
+const SA_EOL_NOTE = "Aviso EOL15839: último pedido em 18/04/2026; alteração e renovação da assinatura existente até 30/04/2031, fim de suporte em 30/04/2031. Migrar para o PID indicado no aviso.";
+const saLegacy = (sku: string, description: string, replacedBy: string) =>
+  rec("cisco", "cisco-secure-access", sku, {
+    category: "SUBSCRIPTION",
+    kind: "base",
+    tierId: "ess",
+    description: `${description} (PID antigo, fim de venda em 18/04/2026)`,
+    legacy: { replacedBy, note: SA_EOL_NOTE },
+    status: "validated",
+    sourceIds: [SA_EOL.id],
+  });
 
 export const ciscoSecureAccess = defineFamily({
   vendor: "cisco",
@@ -162,14 +186,28 @@ export const ciscoSecureAccess = defineFamily({
     feat("fw-l7", "Firewall L7 e IPS em nuvem", ["adv"], SA),
     feat("dlp", "DLP em linha e RBI completo", ["adv"], SA),
   ],
-  skus: [rec("cisco", "cisco-secure-access", "SA-DLP", { category: "SUBSCRIPTION", kind: "addon", entitlements: ["dlp"], description: "Secure Access Data Loss Prevention (add-on)", status: "validated", sourceIds: [S.sa.id] })],
+  skus: [
+    rec("cisco", "cisco-secure-access", "SA-DLP", { category: "SUBSCRIPTION", kind: "addon", entitlements: ["dlp"], description: "Secure Access Data Loss Prevention (add-on)", status: "validated", sourceIds: [S.sa.id] }),
+    saLegacy("SA-SIA-ESS-K9", "Cisco Secure Internet Access Essentials", "SA-SIA-ESS"),
+    saLegacy("SA-SIA-NR-ESS-K9", "Cisco Secure Internet Access Essentials (NR)", "SA-SIA-ESS"),
+    saLegacy("SA-SPA-NR-ESS-K9", "Cisco Secure Private Access Essentials (NR)", "SA-SPA-ESS-K9"),
+    rec("cisco", "cisco-secure-access", "SEC-ACCESS-NR-SUB", {
+      category: "SUBSCRIPTION",
+      kind: "wrapper",
+      description: "Cisco Secure Access Subscription NR (guarda-chuva antigo, fim de venda em 18/04/2026)",
+      legacy: { replacedBy: "SECURE-ACCESS-SUB", note: SA_EOL_NOTE },
+      status: "validated",
+      sourceIds: [SA_EOL.id],
+    }),
+  ],
   rules: [
     { id: "SA-01", name: "SIA e SPA contados à parte", description: "Secure Internet Access e Secure Private Access têm contagens de usuários independentes, ambos em Essentials ou Advantage.", sourceIds: SA },
     { id: "SA-02", name: "Mudança de assinatura", description: "Cliente que já tem Secure Access faz pedido de alteração da assinatura, não um pedido novo.", sourceIds: [S.sa.id] },
     { id: "SA-03", name: "Substituição de ISE e VPN", description: "O SPA com postura cobre acesso remoto a aplicações privadas. Não substitui o 802.1X do ISE na rede local.", sourceIds: SA },
+    { id: "SA-04", name: "PIDs antigos fora de venda", description: "Pelo aviso EOL15839, os PIDs antigos SA-SIA-ESS-K9, SA-SIA-NR-ESS-K9, SA-SPA-NR-ESS-K9 e o guarda-chuva SEC-ACCESS-NR-SUB saíram de venda em 18/04/2026. A emenda de 29/07/2026 permite alterar e renovar as assinaturas existentes até 30/04/2031, quando termina o suporte. Na renovação, usar os PIDs de migração: SA-SIA-ESS, SA-SPA-ESS-K9 e SECURE-ACCESS-SUB.", sourceIds: [SA_EOL.id] },
   ],
-  hints: { upgrade: "Firewall L7, IPS e DLP em linha só existem no Advantage." },
-  sources: [S.sa, S.saAag],
+  hints: { upgrade: "Firewall L7, IPS e DLP em linha só existem no Advantage.", lifecycle: "Assinaturas com os PIDs antigos SA-SIA-ESS-K9, SA-SIA-NR-ESS-K9, SA-SPA-NR-ESS-K9 ou SEC-ACCESS-NR-SUB devem ser renovadas pelos PIDs de migração do aviso EOL15839." },
+  sources: [S.sa, S.saAag, SA_EOL],
   status: "draft",
   registeredHelp: "Usuários no dashboard do Secure Access (SIA e SPA podem ter números diferentes).",
   notes: ["Os códigos de SKU por caso de uso variam no Cisco Commerce. O pacote reconhece o add-on SA-DLP; os demais entram como item Cisco para revisão."],

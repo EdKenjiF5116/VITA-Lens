@@ -697,3 +697,89 @@ describe("rotina de catálogo de 20/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-20");
   });
 });
+
+describe("rotina de catálogo de 21/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === m);
+    if (!h) throw new Error(`${familyId}/${m} não encontrado`);
+    return h;
+  };
+  const rule = (familyId: string, id: string) => getPack(familyId)?.rules.find((r) => r.id === id);
+
+  it("Catalyst 9100 Wi-Fi 6 internos: aviso EOL15855 com fim de venda por modelo e substitutos Cisco Wireless 917x", () => {
+    const common = { announcedAt: "2026-03-30", lastRenewalAt: "2031-03-31", endOfSupportAt: "2031-12-31", status: "validated" };
+    expect(model("cisco-catalyst-wireless", "C9105").lifecycle).toMatchObject({ ...common, endOfSaleAt: "2026-12-31" });
+    expect(model("cisco-catalyst-wireless", "C9115").lifecycle).toMatchObject({ ...common, endOfSaleAt: "2026-12-31" });
+    expect(model("cisco-catalyst-wireless", "C9120").lifecycle).toMatchObject({ ...common, endOfSaleAt: "2026-07-31" });
+    expect(model("cisco-catalyst-wireless", "C9130").lifecycle).toMatchObject({ ...common, endOfSaleAt: "2026-11-23" });
+    expect(model("cisco-catalyst-wireless", "C9120").successors!.map((s) => s.model)).toEqual(["CW9176I", "CW9174E"]);
+    expect(model("cisco-catalyst-wireless", "C9130").successors!.map((s) => s.model)).toEqual(["CW9178I", "CW9174E", "CW9179F"]);
+    expect(model("cisco-catalyst-wireless", "C9115").successors![0]).toMatchObject({ model: "CW9174I", status: "validated" });
+    for (const m of ["C9117", "C9124", "C9136"]) expect(model("cisco-catalyst-wireless", m).lifecycle?.endOfSaleAt, m).toBeUndefined();
+    expect(resolveItems([item("C9130AXI-B", 10)])[0].record).toMatchObject({ familyId: "cisco-catalyst-wireless", model: "C9130" });
+    expect(rule("cisco-catalyst-wireless", "CWL-03")?.description).toContain("31/03/2031");
+  });
+
+  it("Secure Access: PIDs antigos do EOL15839 viram legado com os PIDs de migração", () => {
+    const expected: Record<string, string> = { "SA-SIA-ESS-K9": "SA-SIA-ESS", "SA-SIA-NR-ESS-K9": "SA-SIA-ESS", "SA-SPA-NR-ESS-K9": "SA-SPA-ESS-K9", "SEC-ACCESS-NR-SUB": "SECURE-ACCESS-SUB" };
+    for (const [sku, replacedBy] of Object.entries(expected)) {
+      const r = resolveItems([item(sku, 100)])[0].record;
+      expect(r, sku).toMatchObject({ familyId: "cisco-secure-access", status: "validated", legacy: { replacedBy } });
+      expect(r!.legacy!.note).toContain("30/04/2031");
+    }
+    expect(rule("cisco-secure-access", "SA-04")?.description).toContain("18/04/2026");
+    expect(resolveItems([item("SA-DLP", 100)])[0].record?.legacy).toBeUndefined();
+  });
+
+  it("Secure Firewall: Firepower 4100 (EOL15698) e 9300 (EOL15770) fora de venda, sem substituto inventado", () => {
+    for (const m of ["FPR4112", "FPR4115", "FPR4125", "FPR4145"]) {
+      const h = model("cisco-secure-firewall", m);
+      expect(h.lifecycle, m).toMatchObject({ announcedAt: "2025-07-08", endOfSaleAt: "2026-01-06", lastRenewalAt: "2030-04-03", endOfSupportAt: "2031-01-31", status: "validated" });
+      expect(h.successors, m).toBeUndefined();
+    }
+    expect(model("cisco-secure-firewall", "FPR9300").lifecycle).toMatchObject({ announcedAt: "2025-09-30", endOfSaleAt: "2026-03-31", lastRenewalAt: "2030-06-26", endOfSupportAt: "2031-03-31" });
+    expect(resolveItems([item("FPR-C9300-AC", 1)])[0].record).toMatchObject({ familyId: "cisco-secure-firewall", model: "FPR9300" });
+    expect(resolveItems([item("FPR4115-NGFW-K9", 2)])[0].record?.model).toBe("FPR4115");
+    for (const m of ["FPR1120", "FPR3110", "FPR4215", "CSF1210CE"]) expect(model("cisco-secure-firewall", m).lifecycle?.endOfSaleAt, m).toBeUndefined();
+    expect(rule("cisco-secure-firewall", "CSF-04")?.sourceIds).toEqual(["csf-4100-eol", "csf-4100-5y-eol", "csf-9300-eol"]);
+  });
+
+  it("Nexus: geração FX (EOL15110) e chassi 9516 (EOL15936) entram com datas oficiais; 9508 segue em linha", () => {
+    expect(model("cisco-nexus-dcn", "N9K-C93180YC-FX").lifecycle).toMatchObject({ announcedAt: "2023-08-01", endOfSaleAt: "2024-07-31", lastRenewalAt: "2028-10-29", endOfSupportAt: "2029-07-31", status: "validated" });
+    expect(model("cisco-nexus-dcn", "N9K-C93108TC-FX").successors![0]).toMatchObject({ model: "N9K-C93108TC-FX3P", status: "validated" });
+    expect(resolveItems([item("N9K-C93180YC-FX", 4)])[0].record?.model).toBe("N9K-C93180YC-FX");
+    expect(model("cisco-nexus-dcn", "N9K-C9516").lifecycle).toMatchObject({ announcedAt: "2026-07-31", endOfSaleAt: "2027-01-29", lastRenewalAt: "2031-04-26", endOfSupportAt: "2032-01-31" });
+    expect(model("cisco-nexus-dcn", "N9K-C9516").successors).toBeUndefined();
+    expect(model("cisco-nexus-dcn", "N9K-C9508").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("cisco-nexus-dcn", "N9K-C93180YC-FX3").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("Palo Alto: CN-Series fora de venda, Colo Connect 100G, CSSP e datas de anúncio do PA-400 e PA-5450", () => {
+    expect(rule("paloalto-software-ngfw", "VMS-04")?.description).toContain("01/11/2029");
+    expect(rule("paloalto-software-ngfw", "VMS-04")?.description).toContain("AIRS");
+    expect(rule("paloalto-software-ngfw", "VMS-05")?.description).toContain("01/10/2026");
+    expect(rule("paloalto-prisma-access", "PRA-03")?.description).toContain("PAN-PRISMA-ACCESS-COLO-CONNECT-10G");
+    expect(rule("paloalto-prisma-access", "PRA-04")?.description).toContain("31/05/2028");
+    expect(model("paloalto-ngfw", "PA-440").lifecycle).toMatchObject({ announcedAt: "2026-09-22", endOfSaleAt: "2027-03-22", endOfSupportAt: "2032-03-21" });
+    expect(model("paloalto-ngfw", "PA-5450").lifecycle).toMatchObject({ announcedAt: "2026-05-22", endOfSaleAt: "2026-11-22" });
+    expect(model("paloalto-ngfw", "PA-820").lifecycle?.announcedAt).toBeUndefined();
+  });
+
+  it("ISE: SNS 3800 segue em linha pela página da série; AppDynamics sem extensão de licença perpétua", () => {
+    expect(model("cisco-ise-appliance", "SNS-3855").lifecycle).toMatchObject({ status: "draft", endOfSaleAt: undefined });
+    expect(model("cisco-ise-appliance", "SNS-3855").lifecycle?.sourceIds).toContain("cisco-ise-series-support");
+    expect(getPack("cisco-appdynamics")!.rules.some((r) => r.description.includes("31/08/2023"))).toBe(true);
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = [
+      "eol-wifi6-indoor-aps", "eol-secure-access-old-pids", "csf-4100-eol", "csf-4100-5y-eol", "csf-9300-eol",
+      "eol-n9k-93180yc-93108tc-fx", "eol-n9500-16-slot-chassis", "cisco-nexus-9000-eos-list", "cisco-ise-series-support",
+      "pan-eos-announcements-hw", "pan-eos-announcements-2026", "pan-eol-summary-prisma-plugins", "splunk-appdynamics-eol-notices",
+      "meraki-eol-2026", "wg-eol",
+    ];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-21");
+    expect(getPack("paloalto-ngfw")!.sources.find((s) => s.id === "pan-eol")?.accessedAt).toBe("2026-12-21");
+  });
+});

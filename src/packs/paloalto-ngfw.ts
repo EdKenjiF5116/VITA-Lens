@@ -9,8 +9,17 @@ const sources: Source[] = [
     title: "Hardware End-of-Life Dates",
     publisher: "Palo Alto Networks",
     url: "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates",
-    accessedAt: ACCESSED,
+    accessedAt: "2026-12-21",
     official: true,
+  },
+  {
+    id: "pan-eos-announcements-hw",
+    title: "End-of-Sale Announcements (hardware NGFW)",
+    publisher: "Palo Alto Networks",
+    url: "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale",
+    accessedAt: "2026-12-21",
+    official: true,
+    note: "PA-400 (exceto versões robustas e celulares): anúncio em 22/09/2026, fim de venda em 22/03/2027, substituta a série PA-500. PA-5450: anúncio em 22/05/2026, fim de venda em 22/11/2026, substituta a série PA-5500.",
   },
   {
     id: "pan-skus-resellers",
@@ -42,13 +51,13 @@ const features = [
   { id: "sdwan", name: "SD-WAN", tiers: ["SDWAN"], sourceIds: ["pan-skus-resellers"] },
 ];
 
-function eol(endOfSaleAt: string, endOfSupportAt: string) {
-  return { endOfSaleAt, endOfSupportAt, sourceIds: ["pan-eol"], status: "validated" as const };
+function eol(endOfSaleAt: string, endOfSupportAt: string, announcedAt?: string) {
+  return { ...(announcedAt ? { announcedAt } : {}), endOfSaleAt, endOfSupportAt, sourceIds: announcedAt ? ["pan-eol", "pan-eos-announcements-hw"] : ["pan-eol"], status: "validated" as const };
 }
 const ACTIVE = { sourceIds: ["pan-eol"], status: "validated" as const, note: "Modelo sem linha na página de fim de vida consultada." };
 const succ = (model: string, note: string) => ({ model, sku: `PAN-${model}`, note, status: "draft" as const });
 
-const SERIES_400 = eol("2027-03-22", "2032-03-21");
+const SERIES_400 = eol("2027-03-22", "2032-03-21", "2026-09-22");
 const SERIES_800 = eol("2024-08-31", "2029-08-31");
 const SERIES_3200 = eol("2023-08-31", "2028-08-31");
 const SERIES_5200 = eol("2023-08-31", "2028-08-31");
@@ -74,7 +83,7 @@ const hardware: HardwareModel[] = [
   hw("PA-450", "NGFW de entrada (série PA-400)", SERIES_400, [succ("PA-540", "Fabricante indica a série PA-500. Modelo exato a dimensionar.")]),
   hw("PA-455", "NGFW de entrada (série PA-400)", SERIES_400, [succ("PA-550", "Fabricante indica a série PA-500. Modelo exato a dimensionar.")]),
   hw("PA-460", "NGFW de entrada (série PA-400)", SERIES_400, [succ("PA-560", "Fabricante indica a série PA-500. Modelo exato a dimensionar.")]),
-  hw("PA-5450", "NGFW modular de data center (série PA-5400)", eol("2026-11-22", "2031-11-21"), [succ("PA-7500", "Fabricante indica a série PA-5500. Modelo exato a dimensionar.")]),
+  hw("PA-5450", "NGFW modular de data center (série PA-5400)", eol("2026-11-22", "2031-11-21", "2026-05-22"), [succ("PA-7500", "Fabricante indica a série PA-5500. Modelo exato a dimensionar.")]),
   hw("PA-7050", "NGFW modular de data center (série PA-7000)", SERIES_7000, [succ("PA-7500", "Fabricante indica PA-7500 ou série PA-5500.")]),
   hw("PA-7080", "NGFW modular de data center (série PA-7000)", SERIES_7000, [succ("PA-7500", "Fabricante indica PA-7500 ou série PA-5500.")]),
   hw("PA-220R", "NGFW robusto (industrial)", eol("2025-01-31", "2030-01-31"), [succ("PA-450R", "Fabricante indica a série PA-400R.")]),
@@ -179,7 +188,8 @@ export const paloaltoNgfw: FamilyPack = {
   rules: [
     { id: "PAN-01", name: "Assinaturas por equipamento", description: "Cada assinatura é contratada por firewall. A segunda unidade de um par HA pode usar SKU HA2.", sourceIds: ["pan-skus-resellers"] },
     { id: "PAN-02", name: "Fim de venda e fim de vida", description: "Datas e séries substitutas publicadas na página oficial de fim de vida de hardware. O fim de vida vem 5 anos depois do fim de venda.", sourceIds: ["pan-eol"] },
-    { id: "PAN-03", name: "Série PA-400 em fim de venda", description: "PA-410, 415, 440, 445, 450, 455 e 460 saem de venda em 22/03/2027 e perdem suporte em 21/03/2032. Substituta: série PA-500.", sourceIds: ["pan-eol"] },
+    { id: "PAN-03", name: "Série PA-400 em fim de venda", description: "PA-410, 415, 440, 445, 450, 455 e 460 saem de venda em 22/03/2027 (anúncio de 22/09/2026) e perdem suporte em 21/03/2032. Substituta: série PA-500. O aviso não vale para as versões robustas e celulares.", sourceIds: ["pan-eol", "pan-eos-announcements-hw"] },
+    { id: "PAN-04", name: "PA-5450 fora de venda", description: "O PA-5450 saiu de venda em 22/11/2026 (anúncio de 22/05/2026) e tem fim de vida em 21/11/2031. A Palo Alto indica a série PA-5500 como substituta; o sucessor do pacote (PA-7500) é só uma referência de faixa.", sourceIds: ["pan-eol", "pan-eos-announcements-hw"] },
   ],
   hints: {
     ha: "Para a segunda unidade de HA existem SKUs HA2. Confirme o part number na lista de preços.",
