@@ -10,7 +10,7 @@ const sources: Source[] = [
     title: "End of Life Policy",
     publisher: "WatchGuard",
     url: "https://www.watchguard.com/wgrd-trust-center/end-of-life-policy",
-    accessedAt: ACCESSED,
+    accessedAt: "2026-12-21",
     official: true,
   },
   {

@@ -17,7 +17,7 @@ export const MERAKI_SOURCES: Record<string, Source> = {
     title: "Meraki End-of-Life (EOL) Products and Dates",
     publisher: "Cisco Meraki",
     url: "https://documentation.meraki.com/Platform_Management/Product_Information/End-of-Life_Notices/Meraki_End-of-Life_(EOL)_Products_and_Dates",
-    accessedAt: MERAKI_VALIDATED,
+    accessedAt: "2026-12-21",
     official: true,
   },
   coterm: {

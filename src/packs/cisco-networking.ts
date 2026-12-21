@@ -18,6 +18,7 @@ const S = {
   wirelessOg: src("cisco-wireless-og", "Cisco Wireless Ordering Guide", "https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9800-series-wireless-controllers/nb-06-wrles-dna-sub-lic-og-cte-en.html", "Licenças DNA por AP: Essentials (AIR-DNA-E) e Advantage (AIR-DNA-A), exigidas para APs Wi-Fi 6/6E na Catalyst 9800."),
   ap2800: src("eol-ap2800", "Cisco Aironet 2800 Series Access Points (status e EOL)", "https://www.cisco.com/c/en/us/support/wireless/aironet-2800-series-access-points/series.html"),
   ap3800: src("eol-ap3800", "Cisco Aironet 3800 Series Access Points (status e EOL)", "https://cisco-apps.cisco.com/c/en/us/support/wireless/aironet-3800-series-access-points/series.html"),
+  wifi6Eol: { ...src("eol-wifi6-indoor-aps", "End-of-Sale and End-of-Life Announcement for the Cisco and Meraki Wi-Fi 6 Indoor Access Points (EOL15855, emendado)", "https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/meraki-wi-fi-6-indoor-access-points-eol.html", "Anúncio em 30/03/2026 (atualizado em 19/08/2026). C9105AX, C9115AX, C9120AX e C9130AX e os Meraki MR36, MR36H, MR44, MR46 e MR46E: fim de venda em 31/12/2026 (C9120AXE/AXP em 10/07/2026, C9120AXI em 31/07/2026, C9130AXI em 23/11/2026), última entrega em 31/03/2027, última renovação de contrato em 31/03/2031, fim de suporte em 31/12/2031. Fora do aviso: C9124AX, MR28, MR76, MR78 e MR86. Substitutos: Cisco Wireless 9171I, 9172I, 9172H, 9174I, 9174E, 9176I, 9178I e 9179F."), accessedAt: "2026-12-21" },
   ap1800: src("eol-ap1800", "Cisco Aironet 1800 Family of Access Points (status e EOL)", "https://www.cisco.com/c/en/us/support/wireless/aironet-1800-access-points/series.html", "Família 1815, 1830, 1840 e 1850. A Cisco indica a linha Catalyst 9100."),
   wlc3504: src("eol-wlc3504", "End-of-Sale and End-of-Life Announcement for the Cisco 3504 Wireless controller", "https://www.cisco.com/c/en/us/products/collateral/wireless/3504-wireless-controller/eos-eol-notice-c51-744737.html"),
   wlc5520: src("eol-wlc5520", "End-of-Sale and End-of-Life Announcement for the Cisco 5520 Wireless controller", "https://www.cisco.com/c/en/us/products/collateral/wireless/5520-wireless-controller/eos-eol-notice-c51-744430.html"),
@@ -153,6 +154,17 @@ const L_AP2800 = life([S.ap2800.id], { ann: "2022-04-27", eos: "2022-10-31", eos
 const L_AP3800 = life([S.ap3800.id], { ann: "2022-04-26", eos: "2022-10-31", eost: "2027-10-31" });
 const L_AP1800 = life([S.ap1800.id], { eos: "2022-05-01", eost: "2027-04-30" });
 const WIFI_SRC = [S.wirelessOg.id];
+/** Aviso EOL15855 (APs Wi-Fi 6 internos Cisco e Meraki): datas comuns, fim de venda por modelo. */
+const wifi6Life = (eos: string, extra: string) =>
+  life([S.wifi6Eol.id], {
+    ann: "2026-03-30",
+    eos,
+    lr: "2031-03-31",
+    eost: "2031-12-31",
+    status: "validated",
+    note: `Aviso EOL15855. ${extra} Última entrega em 31/03/2027; fim das versões de manutenção de software em 31/12/2027; fim das correções de vulnerabilidade em 31/12/2031.`,
+  });
+const wifi6To = (model: string, note: string) => to(model, model, `Substituto indicado no aviso EOL15855 (Cisco Wireless ${model.slice(2)} Access Point). ${note}`, "validated");
 
 export const ciscoCatalystWireless = defineFamily({
   ...base,
@@ -171,15 +183,15 @@ export const ciscoCatalystWireless = defineFamily({
     feat("spaces", "Integração com Cisco Spaces e localização", ["adv"], WIFI_SRC),
   ],
   hardware: [
+    { model: "C9105", skus: ["C9105AXI-E"], description: "Catalyst 9105 (Wi-Fi 6 2x2, parede/mesa)", lifecycle: wifi6Life("2026-12-31", "Vale para C9105AXI e C9105AXW (wallplate)."), successors: [wifi6To("CW9171I", "Para o C9105AXI."), wifi6To("CW9172I", "Para o C9105AXI (exceto o domínio -A, que indica só o 9171I)."), wifi6To("CW9172H", "Para o C9105AXW (wallplate).")] },
+    { model: "C9115", skus: ["C9115AXI-E"], description: "Catalyst 9115 (Wi-Fi 6 4x4)", lifecycle: wifi6Life("2026-12-31", "Vale para C9115AXI e C9115AXE."), successors: [wifi6To("CW9174I", "Para o C9115AXI."), wifi6To("CW9174E", "Para o C9115AXE (antenas externas).")] },
     ...[
-      ["C9105", "C9105AXI-E", "Wi-Fi 6 2x2, parede/mesa"],
-      ["C9115", "C9115AXI-E", "Wi-Fi 6 4x4"],
-      ["C9117", "C9117AXI-E", "Wi-Fi 6 8x8"],
-      ["C9120", "C9120AXI-E", "Wi-Fi 6 4x4 com rádio de RF ASIC"],
-      ["C9124", "C9124AXI-E", "Wi-Fi 6 outdoor"],
-      ["C9130", "C9130AXI-E", "Wi-Fi 6 8x8 alta densidade"],
-      ["C9136", "C9136I-E", "Wi-Fi 6E"],
-    ].map<HardwareModel>(([m, sku, d]) => ({ model: m, skus: [sku], description: `Catalyst ${m.slice(1)} (${d})`, lifecycle: noDates([S.wirelessOg.id], "Linha Catalyst 9100: alguns modelos já têm aviso de fim de venda. Conferir no CCW.") })),
+      ["C9117", "C9117AXI-E", "Wi-Fi 6 8x8", "Fora do aviso EOL15855 dos APs Wi-Fi 6 internos; sem aviso próprio encontrado (dez/2026). Conferir no CCW."],
+      ["C9124", "C9124AXI-E", "Wi-Fi 6 outdoor", "O aviso EOL15855 exclui expressamente o C9124AX (outdoor). Sem aviso próprio encontrado (dez/2026)."],
+      ["C9136", "C9136I-E", "Wi-Fi 6E", "Fora do aviso EOL15855 dos APs Wi-Fi 6 internos; sem aviso próprio encontrado (dez/2026). Conferir no CCW."],
+    ].map<HardwareModel>(([m, sku, d, note]) => ({ model: m, skus: [sku], description: `Catalyst ${m.slice(1)} (${d})`, lifecycle: noDates([S.wirelessOg.id, S.wifi6Eol.id], note) })),
+    { model: "C9120", skus: ["C9120AXI-E"], description: "Catalyst 9120 (Wi-Fi 6 4x4 com rádio de RF ASIC)", lifecycle: wifi6Life("2026-07-31", "Fim de venda antecipado: C9120AXI em 31/07/2026; C9120AXE e C9120AXP em 10/07/2026."), successors: [wifi6To("CW9176I", "Para o C9120AXI."), wifi6To("CW9174E", "Para o C9120AXE e o C9120AXP.")] },
+    { model: "C9130", skus: ["C9130AXI-E"], description: "Catalyst 9130 (Wi-Fi 6 8x8 alta densidade)", lifecycle: wifi6Life("2026-11-23", "Fim de venda antecipado do C9130AXI para 23/11/2026; o C9130AXE segue com 31/12/2026."), successors: [wifi6To("CW9178I", "Para o C9130AXI."), wifi6To("CW9174E", "Para o C9130AXE."), wifi6To("CW9179F", "Para o C9130AXE-STA.")] },
     { model: "AP1815", skus: ["AIR-AP1815I-E-K9"], description: "Aironet 1815", lifecycle: L_AP1800, successors: [to("CW9162I")] },
     { model: "AP1830", skus: ["AIR-AP1832I-E-K9"], description: "Aironet 1830", lifecycle: L_AP1800, successors: [to("CW9162I")] },
     { model: "AP1840", skus: ["AIR-AP1840I-E-K9"], description: "Aironet 1840", lifecycle: L_AP1800, successors: [to("CW9164I")] },
@@ -206,9 +218,10 @@ export const ciscoCatalystWireless = defineFamily({
   rules: [
     { id: "CWL-01", name: "Licença DNA por AP", description: "APs Wi-Fi 6 e 6E na Catalyst 9800 precisam de licença DNA Essentials ou Advantage, contada por AP.", sourceIds: WIFI_SRC },
     { id: "CWL-02", name: "Aironet em fim de vida", description: "Aironet 1800 sai de suporte em 30/04/2027; Aironet 2800 e 3800 em 31/10/2027.", sourceIds: [S.ap1800.id, S.ap2800.id, S.ap3800.id] },
+    { id: "CWL-03", name: "Catalyst 9100 Wi-Fi 6 internos fora de venda", description: "Pelo aviso EOL15855, C9105AX, C9115AX, C9120AX e C9130AX saem de venda em 31/12/2026 (C9120AXE/AXP já em 10/07/2026, C9120AXI em 31/07/2026, C9130AXI em 23/11/2026). Contratos de serviço podem ser renovados até 31/03/2031 e o suporte termina em 31/12/2031. A Cisco indica os Cisco Wireless 917x (9171I, 9172I/H, 9174I/E, 9176I, 9178I e 9179F). C9124AX, C9117AX e C9136I não estão no aviso.", sourceIds: [S.wifi6Eol.id] },
   ],
-  hints: { refresh: "A Cisco indica a linha Catalyst 9100/CW9100 como sucessora das Aironet. Os CW916x e CW917x também rodam no Meraki." },
-  sources: [S.wirelessOg, S.ap1800, S.ap2800, S.ap3800],
+  hints: { refresh: "A Cisco indica a linha Catalyst 9100/CW9100 como sucessora das Aironet. Os Catalyst 9100 Wi-Fi 6 internos (C9105, C9115, C9120 e C9130) saem de venda até 31/12/2026 (EOL15855) e migram para os Cisco Wireless 917x. Os CW916x e CW917x também rodam no Meraki." },
+  sources: [S.wirelessOg, S.ap1800, S.ap2800, S.ap3800, S.wifi6Eol],
   status: "validated",
   sparesHelp: "APs de estoque não consomem licença enquanto não se associam à controladora.",
 });
