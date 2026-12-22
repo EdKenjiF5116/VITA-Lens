@@ -2,6 +2,33 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-22 (rotina diária)
+
+- Famílias do lote (11): Cisco Meraki MS e Catalyst-M, Cisco Secure Firewall Management Center (FMC), Cisco HyperFlex, Cisco UCS Fabric Interconnects, Cisco Catalyst wireless (APs), Cisco Meraki MG, Cisco Catalyst switching, Cisco Duo, Cisco ISE (licenças), Cisco Meraki MT e Cisco controladoras wireless.
+- Resultado: **nenhuma mudança nos pacotes.** 1.150 modelos, 394 sem data e 138 fontes não conferidas, como ontem.
+- Motivo: nenhuma página pôde ser lida. As 10 leituras de avisos da Cisco (FMC, HyperFlex e Fabric Interconnects) foram recusadas porque o pedido de permissão para buscar páginas não teve resposta na execução automática. A busca na web funcionou, mas só devolve título e endereço, sem o texto dos avisos. Por isso nenhuma data foi aplicada e nenhum `accessedAt` foi trocado: a data de consulta só muda quando a página é lida.
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+
+### Pendências encontradas pela busca (avisos oficiais ainda não lidos)
+
+Os títulos abaixo vieram da busca, restrita a cisco.com. Eles mostram que existe um aviso, mas sem datas, PIDs ou substitutos. Ler cada um na próxima execução que puder buscar páginas:
+
+- Cisco controladoras wireless: existe aviso de fim de venda para o **C9800-40 e o C9800-80** ("End-of-Sale and End-of-Life Announcement for the Cisco Catalyst C9800-40/-80 Wireless LAN Controller", PDF de 2026) e outro para o **C9800-L**. O pacote ainda trata os três como em linha ("sem anúncio de fim de venda conhecido"). É a pendência mais importante do lote.
+- Cisco Catalyst switching: existem avisos de fim de venda do **Catalyst 1000** (série inteira, PDF de 2024, e "Select Models"), além do kit de empilhamento do C9300L. O modelo C1000 está com `noDates`.
+- Cisco Catalyst wireless (APs): existe aviso de fim de venda da **série Catalyst 9117** (eos-eol-notice-c51-744421, PDF de 2022). O pacote diz que não encontrou aviso próprio para o C9117.
+- Cisco HyperFlex: além dos avisos de hardware já citados no pacote, existem avisos do **software HyperFlex Data Platform (HXDP)**, um aviso de fim de vida do software HyperFlex (2025) e outro do VMware Foundation instalado de fábrica. O aviso do M6 aparece também em outro endereço (`hyperflex-converged-compute-m6-platform-eol.html`).
+- FMC, HyperFlex e Fabric Interconnects: seguem faltando as datas de fim de suporte que estão nos avisos já citados (FMC 1000/2500/4500, 1600/2600/4600 e x700; FMCv clássica; HX M5 e M6; FI 6200 e 6332).
+- Cisco Duo: página de edições e guia de pedidos aparecem na busca sem sinal de edição nova no título; não lidos.
+- Meraki MS, MG e MT, Cisco ISE: sem busca nova; a página de fim de vida da Meraki foi conferida em 21/12/2026.
+
+### Fontes (resultados de busca, não lidos)
+
+- [Lista de avisos do Catalyst 9800](https://www.cisco.com/c/en/us/products/wireless/catalyst-9800-series-wireless-controllers/eos-eol-notice-listing.html), [aviso do C9800-40/-80](https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9800-series-wireless-controllers/catalyst-c9800-wireless-lan-controller-eol.html), [aviso do 9800-L (PDF)](https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9800-series-wireless-controllers/catalyst-9800-l-wireless-controller-eol.pdf)
+- [Lista de avisos do Catalyst 1000](https://www.cisco.com/c/en/us/products/switches/catalyst-1000-series-switches/eos-eol-notice-listing.html), [aviso do Catalyst 1000](https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-1000-series-switches/catalyst-1000-series-switches-eol.html), [aviso do Catalyst 1000 (Select Models)](https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-1000-series-switches/catalyst-1000-ser-switches-eol.html), [listas do Catalyst 9200](https://www.cisco.com/c/en/us/products/switches/catalyst-9200-series-switches/eos-eol-notice-listing.html) e [9300](https://cisco-apps.cisco.com/c/en/us/products/switches/catalyst-9300-series-switches/eos-eol-notice-listing.html)
+- [Aviso da série Catalyst 9117](https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/eos-eol-notice-c51-744421.html), [lista de avisos do Catalyst 9100](https://www.cisco.com/c/en/us/products/wireless/catalyst-9100ax-access-points/eos-eol-notice-listing.html)
+- [Lista de avisos do HyperFlex](https://www.cisco.com/c/en/us/products/hyperconverged-infrastructure/hyperflex-hx-series/eos-eol-notice-listing.html), [aviso do HXDP](https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperflex-data-platform-eol.html), [aviso de software HyperFlex 2025](https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/sw/SA/SW_Advisory_2025_HX_eol_notice.html)
+- [Duo Editions and Pricing](https://duo.com/editions-and-pricing), [Duo Ordering Guide](https://www.cisco.com/c/en/us/products/collateral/security/guide-c07-742970.html)
+
 ## 2026-12-21 (rotina diária)
 
 - Famílias conferidas (lote do dia, 14): Palo Alto Prisma Access, SaaS Security e Enterprise DLP, Software NGFW (VM-Series e CN-Series), Palo Alto NGFW, Cisco Nexus (DCN), Check Point SASE, Splunk AppDynamics, Cisco ISE (appliances SNS), Cisco Secure Access, Cisco Secure Firewall, Cisco Meraki MX e Z, Cisco Meraki MV, WatchGuard Firebox e Cisco Catalyst wireless (APs).
