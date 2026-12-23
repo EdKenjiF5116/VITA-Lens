@@ -247,6 +247,7 @@ const AR = {
   io: ar("aruba-instant-on", "HPE Aruba Networking Instant On", "https://www.arubainstanton.com/"),
   sse: ar("aruba-sse", "HPE Aruba Networking SSE", "https://www.arubanetworks.com/products/security/sse/"),
   eol: ar("aruba-eol-2", "HPE Aruba Networking End-of-Life Products", "https://www.arubanetworks.com/support-services/end-of-life/"),
+  eos7005: { ...ar("aruba-eos-7005-7008", "End of Sale (EOS) External Announcement: 7005/7008 Branch Controllers", "https://asp-documents.arubanetworks.com/portals/0/el/EOS_Notice_7005-7008-Branch-Controllers.pdf", "Anúncio em 20/04/2022, fim de venda em 31/10/2022, fim de suporte (EOSL) em 31/10/2027. SKUs do 7005: JW633A a JW640A e JY849A, com substituto 9004 (R1B20A a R1B28A); 7008: JX925A a JX932A, com substituto 9012. O aviso não cobre 7010, 7030 nem 7205."), accessedAt: "2026-12-23" },
 };
 
 /* Documentação oficial conferida na rotina de catálogo de 17/12/2026. */
@@ -272,8 +273,8 @@ export const arubaGateways = quick(A, {
   metric: "HARDWARE_ATTACHED", unit: ["gateway", "gateways"], coverageLabel: "Assinatura Central por gateway",
   tiers: [["found", "Gateway Foundation"], ["adv", "Gateway Advanced"]], addons: [["sec", "Security (IDS/IPS)"]],
   features: [["wlan", "Controladora de APs, firewall por papel e VPN", "*"], ["sdwan", "SD-Branch e orquestração de túneis", ["adv"]]],
-  hardware: hwl([["7005", "Gateway 7005", AOLD, "9004"], ["7010", "Gateway 7010", AOLD, "9004"], ["7030", "Gateway 7030", AOLD, "9012"], ["7205", "Gateway 7205", AOLD, "9240"], ["9004", "Gateway 9004", inLine([AR.gw.id])], ["9012", "Gateway 9012", inLine([AR.gw.id])], ["9114", "Gateway 9114", inLine([AR.gw.id])], ["9240", "Gateway 9240", inLine([AR.gw.id])]].map(([m, d, l, s]) => [`GW-${m}`, d as string, l as ReturnType<typeof inLine>, s ? `GW-${s}` : undefined, [`GW-${m}`, `ARUBA-${m}`]])),
-  rules: [["Assinatura por gateway", "Cada gateway gerenciado pelo Central consome Foundation ou Advanced, conforme o modelo."]], sources: [AR.gw, AR.eol], notes: [DRAFT, "Reconhecidos pelo nome (GW-9004 ou ARUBA-9004); part numbers completos a carregar."],
+  hardware: hwl([["7005", "Gateway 7005", life([AR.eos7005.id], { ann: "2022-04-20", eos: "2022-10-31", eost: "2027-10-31", note: "Aviso de fim de venda dos 7005/7008 Branch Controllers (mesmo hardware do gateway 7005)." }), to("GW-9004", "GW-9004", "Substituto indicado no aviso de fim de venda (9004 Branch Gateway).", "validated")], ["7010", "Gateway 7010", AOLD, "9004"], ["7030", "Gateway 7030", AOLD, "9012"], ["7205", "Gateway 7205", AOLD, "9240"], ["9004", "Gateway 9004", inLine([AR.gw.id])], ["9012", "Gateway 9012", inLine([AR.gw.id])], ["9114", "Gateway 9114", inLine([AR.gw.id])], ["9240", "Gateway 9240", inLine([AR.gw.id])]].map(([m, d, l, s]) => [`GW-${m}`, d as string, l as ReturnType<typeof inLine>, typeof s === "string" ? `GW-${s}` : (s as ReturnType<typeof to> | undefined), [`GW-${m}`, `ARUBA-${m}`, ...(m === "7005" ? ["JW633A", "JW634A", "JW635A", "JW636A", "JW637A", "JW638A", "JW639A", "JW640A", "JY849A"] : [])]])),
+  rules: [["Assinatura por gateway", "Cada gateway gerenciado pelo Central consome Foundation ou Advanced, conforme o modelo."]], sources: [AR.gw, AR.eol, AR.eos7005], notes: [DRAFT, "Reconhecidos pelo nome (GW-9004 ou ARUBA-9004); part numbers completos a carregar."],
 });
 export const arubaCxDatacenter = quick(A, {
   id: "hpe-aruba-cx-dc", name: "HPE Aruba Networking CX data center", technology: "Switches CX 8000, 9300 e 10000", category: "datacenter",

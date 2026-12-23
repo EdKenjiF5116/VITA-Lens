@@ -783,3 +783,54 @@ describe("rotina de catálogo de 21/12/2026", () => {
     expect(getPack("paloalto-ngfw")!.sources.find((s) => s.id === "pan-eol")?.accessedAt).toBe("2026-12-21");
   });
 });
+
+describe("rotina de catálogo de 23/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === m);
+    if (!h) throw new Error(`${familyId}/${m} não encontrado`);
+    return h;
+  };
+
+  it("Sophos: XGS Gen.1 com o fim de venda de cada modelo no calendário de aposentadoria", () => {
+    expect(model("sophos-firewall", "XGS 87").lifecycle).toMatchObject({ endOfSaleAt: "2025-01-31", lastRenewalAt: "2029-09-30", endOfSupportAt: "2030-09-30", status: "validated" });
+    expect(model("sophos-firewall", "XGS 107").lifecycle?.endOfSaleAt).toBe("2025-03-01");
+    for (const m of ["XGS 87w", "XGS 107w", "XGS 116", "XGS 126w", "XGS 136w"]) expect(model("sophos-firewall", m).lifecycle?.endOfSaleAt, m).toBe("2025-04-14");
+    expect(model("sophos-firewall", "XGS 2100").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("sophos-firewall", "XGS 5580").lifecycle?.sourceIds).toContain("sophos-retirement-calendar");
+    expect(model("sophos-firewall", "XG 210").lifecycle).toMatchObject({ lastRenewalAt: "2024-03-31", endOfSupportAt: "2025-03-31" });
+  });
+
+  it("WatchGuard Wi-Fi: APs Wi-Fi 5 com datas e migração da política de fim de vida", () => {
+    expect(model("watchguard-wifi", "AP120").lifecycle).toMatchObject({ endOfSaleAt: "2019-12-01", endOfSupportAt: "2022-12-31", status: "validated" });
+    expect(model("watchguard-wifi", "AP320").lifecycle).toMatchObject({ endOfSaleAt: "2018-10-01", endOfSupportAt: "2021-10-01" });
+    expect(model("watchguard-wifi", "AP322").lifecycle).toMatchObject({ endOfSaleAt: "2019-12-01", endOfSupportAt: "2022-12-01" });
+    expect(model("watchguard-wifi", "AP420").lifecycle).toMatchObject({ endOfSaleAt: "2021-11-01", endOfSupportAt: "2026-12-31" });
+    expect(model("watchguard-wifi", "AP420").successors![0]).toMatchObject({ model: "AP432", status: "validated" });
+    expect(model("watchguard-wifi", "AP130").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("Cisco TelePresence: MX200 G2 com as datas do EOL12129 e migração para Room Bar Pro", () => {
+    expect(model("cisco-telepresence", "MX200-G2").lifecycle).toMatchObject({ announcedAt: "2017-11-01", endOfSaleAt: "2018-05-02", lastRenewalAt: "2022-07-28", endOfSupportAt: "2023-05-31", status: "validated" });
+    expect(model("cisco-telepresence", "MX200-G2").successors![0]).toMatchObject({ model: "ROOM-BAR-PRO", sku: "CS-BARPRO-K9", status: "validated" });
+  });
+
+  it("Aruba: gateway 7005 com o aviso de fim de venda dos 7005/7008 e substituto 9004", () => {
+    expect(model("hpe-aruba-gateways", "GW-7005").lifecycle).toMatchObject({ announcedAt: "2022-04-20", endOfSaleAt: "2022-10-31", endOfSupportAt: "2027-10-31", status: "validated" });
+    expect(model("hpe-aruba-gateways", "GW-7005").successors![0]).toMatchObject({ model: "GW-9004", status: "validated" });
+    expect(resolveItems([item("JW633A", 1)])[0].record?.model).toBe("GW-7005");
+    expect(model("hpe-aruba-gateways", "GW-7010").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("Check Point: meses de notificação dos avisos de 2026", () => {
+    expect(model("checkpoint-quantum", "3600").lifecycle).toMatchObject({ announcedAt: "2026-04-01", endOfSaleAt: "2027-02-01", endOfSupportAt: "2032-02-01" });
+    expect(model("checkpoint-quantum", "6200").lifecycle).toMatchObject({ announcedAt: "2026-01-01", endOfSaleAt: "2026-10-01", endOfSupportAt: "2031-10-01" });
+    expect(model("checkpoint-quantum", "16000").lifecycle?.announcedAt).toBeUndefined();
+    expect(model("checkpoint-quantum", "9100").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["sophos-retirement-calendar", "wg-wifi-eol", "eol-mx200g2", "aruba-eos-7005-7008", "cp-lifecycle", "cisco-ip-phone-8800-series", "extreme-eos-bulletins"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-23");
+  });
+});
