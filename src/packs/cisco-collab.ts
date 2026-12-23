@@ -120,7 +120,8 @@ export const ciscoWebexCc = defineFamily({
   activeHelp: "Pico de agentes logados ao mesmo tempo no último trimestre.",
 });
 
-const PHONE = noDates([S.phones.id], "Sem aviso de fim de venda encontrado em cisco.com (conferido em 13/12/2026). A página da série 8800 lista o modelo como disponível.");
+const PH8800: Source = { id: "cisco-ip-phone-8800-series", title: "Cisco IP Phone 8800 Series: status da série e avisos de fim de venda", publisher: "Cisco", url: "https://www.cisco.com/c/en/us/support/collaboration-endpoints/unified-ip-phone-8800-series/series.html", accessedAt: "2026-12-23", official: true, note: "Série com status Available (lançada em 18/03/2013). Avisos listados: Video Phone 8845 (06/03/2024), Video Phone 8865 (14/05/2025), Wireless IP Phone 8821 e acessórios (14/12/2025), IP Conference Phone 8832 branco (08/05/2026), CP-8821-EX (28/08/2023) e acessórios. Nenhum aviso para 8811, 8841, 8851 ou 8861." };
+const PHONE = noDates([S.phones.id, PH8800.id], "Sem aviso de fim de venda na página da série 8800 em cisco.com (conferida em 23/12/2026); a série segue com status Available.");
 
 /* Avisos de fim de venda conferidos em cisco.com na rotina de catálogo de 13/12/2026. */
 const EOLD = "2026-12-13";
@@ -196,7 +197,7 @@ export const ciscoCollabDevices = defineFamily({
   ],
   rules: [{ id: "DEV-01", name: "Dispositivo x licença de uso", description: "Dispositivos de sala registrados no Webex precisam de licença de dispositivo ou de sala. Telefones usam a licença do usuário (Calling).", sourceIds: [S.devices.id, S.flex.id] }],
   hints: { refresh: "Room Kit, Room Kit Mini e DX80 migram para Room Bar Pro, Room Bar e Desk Pro G2, conforme os avisos da Cisco. Telefones 7800 migram para a série 9800 e o 8865 para o 8875." },
-  sources: [S.devices, S.phones, S.flex, ...Object.values(E)],
+  sources: [S.devices, S.phones, S.flex, ...Object.values(E), PH8800],
   status: "draft",
 });
 

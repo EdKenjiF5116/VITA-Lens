@@ -9,9 +9,9 @@ const sources: Source[] = [
     title: "Support Life Cycle Policy (Latest Announcements)",
     publisher: "Check Point Software",
     url: "https://www.checkpoint.com/support-services/support-life-cycle-policy/",
-    accessedAt: "2026-12-13",
+    accessedAt: "2026-12-23",
     official: true,
-    note: "Datas publicadas só com mês e ano. O pacote usa o primeiro dia do mês.",
+    note: "Datas publicadas só com mês e ano. O pacote usa o primeiro dia do mês. Em 23/12/2026, Latest Announcements: 3600 e 3800 notificados em abr/2026 (fim de venda fev/2027, fim de suporte fev/2032); 6200, 6400, 6600, 6700, 6900, 7000, 16200, 16600, 26000, 28000, 28600, QLS250, QLS450, QLS650, QLS800, MLS200 e MLS400 notificados em jan/2026 (fim de venda out/2026, fim de suporte out/2031). Nenhum Quantum Force com fim de venda. A tabela de software da linha Spark dá suporte ao R81.10.xx até dez/2026 (1500 PRO, 1600, 1800, 1900 e 2000) e ao R82.00.xx até out/2029.",
   },
   {
     id: "cp-sk-appliances",
@@ -48,7 +48,8 @@ const TIER_NAME: Record<string, string> = { ngfw: "NGFW", ngtp: "NGTP", snbt: "S
 const ADDON: Record<string, string> = { IOTP: "Quantum IoT Network Protection", SDWAN: "Quantum SD-WAN", DLP: "Data Loss Prevention" };
 
 const month = (ym: string) => `${ym}-01`;
-const eol = (eos: string, eost: string, note?: string): Lifecycle => ({
+const eol = (eos: string, eost: string, note?: string, ann?: string): Lifecycle => ({
+  announcedAt: ann ? month(ann) : undefined,
   endOfSaleAt: month(eos),
   endOfSupportAt: month(eost),
   sourceIds: ["cp-lifecycle"],
@@ -56,26 +57,27 @@ const eol = (eos: string, eost: string, note?: string): Lifecycle => ({
   note: note ?? "Datas publicadas com mês e ano. Dia ajustado para o primeiro do mês.",
 });
 const ACTIVE: Lifecycle = { sourceIds: ["cp-lifecycle"], status: "validated", note: "Sem fim de venda publicado na política de ciclo de vida (dez/2026)." };
-const UNKNOWN: Lifecycle = { sourceIds: ["cp-lifecycle"], status: "draft", note: "Linha Spark: a seção Appliances Support da política de ciclo de vida não pôde ser lida literalmente em 13/12/2026. Conferir as datas no Support Center." };
+const UNKNOWN: Lifecycle = { sourceIds: ["cp-lifecycle"], status: "draft", note: "Linha Spark: as datas de hardware não apareceram no texto literal da política de ciclo de vida (13/12 e 23/12/2026); a tabela de software dá suporte ao R81.10.xx até dez/2026 e ao R82.00.xx até out/2029. Conferir as datas de hardware no Support Center." };
 const NOTIF_JAN26 = "Aviso publicado em jan/2026. Datas publicadas com mês e ano; dia ajustado para o primeiro do mês.";
+const NOTIF_APR26 = "Aviso publicado em abr/2026. Datas publicadas com mês e ano; dia ajustado para o primeiro do mês.";
 const to = (model: string, note?: string): Successor => ({ model, sku: `CPAP-SG${model}-SNBT`, note: note ?? "Sucessor recomendado pela Check Point. Validar desempenho e portas.", status: "validated" });
 
 const LIST: [string, string, Lifecycle, Successor[]?][] = [
   // Quantum Force (linha atual)
   ...(["3920", "3950", "9100", "9200", "9300", "9400", "9700", "9800", "19100", "19200", "29100", "29200"].map((m) => [m, `Quantum Force ${m}`, ACTIVE] as [string, string, Lifecycle])),
   // Quantum com fim de venda anunciado
-  ["3600", "Quantum 3600", eol("2027-02", "2032-02"), [to("3920")]],
-  ["3800", "Quantum 3800", eol("2027-02", "2032-02"), [to("3950")]],
-  ["6200", "Quantum 6200", eol("2026-10", "2031-10"), [to("9100")]],
-  ["6400", "Quantum 6400", eol("2026-10", "2031-10"), [to("9200")]],
-  ["6600", "Quantum 6600", eol("2026-10", "2031-10"), [to("9300")]],
-  ["16200", "Quantum 16200", eol("2026-10", "2031-10"), [to("19200")]],
-  ["16600", "Quantum 16600 HyperScale", eol("2026-10", "2031-10"), [to("19100")]],
-  ["26000", "Quantum 26000", eol("2026-10", "2031-10"), [to("19200", "Sucessor como publicado pela Check Point (19200). Para data center, avaliar também a linha 29000.")]],
-  ["6700", "Quantum 6700", eol("2026-10", "2031-10", NOTIF_JAN26), [to("9400")]],
-  ["6900", "Quantum 6900", eol("2026-10", "2031-10", NOTIF_JAN26), [to("9700")]],
-  ["7000", "Quantum 7000", eol("2026-10", "2031-10", NOTIF_JAN26), [to("9800")]],
-  ["28000", "Quantum 28000", eol("2026-10", "2031-10", NOTIF_JAN26), [to("29100")]],
+  ["3600", "Quantum 3600", eol("2027-02", "2032-02", NOTIF_APR26, "2026-04"), [to("3920")]],
+  ["3800", "Quantum 3800", eol("2027-02", "2032-02", NOTIF_APR26, "2026-04"), [to("3950")]],
+  ["6200", "Quantum 6200", eol("2026-10", "2031-10", NOTIF_JAN26, "2026-01"), [to("9100")]],
+  ["6400", "Quantum 6400", eol("2026-10", "2031-10", NOTIF_JAN26, "2026-01"), [to("9200")]],
+  ["6600", "Quantum 6600", eol("2026-10", "2031-10", NOTIF_JAN26, "2026-01"), [to("9300")]],
+  ["16200", "Quantum 16200", eol("2026-10", "2031-10", NOTIF_JAN26, "2026-01"), [to("19200")]],
+  ["16600", "Quantum 16600 HyperScale", eol("2026-10", "2031-10", NOTIF_JAN26, "2026-01"), [to("19100")]],
+  ["26000", "Quantum 26000", eol("2026-10", "2031-10", NOTIF_JAN26, "2026-01"), [to("19200", "Sucessor como publicado pela Check Point (19200). Para data center, avaliar também a linha 29000.")]],
+  ["6700", "Quantum 6700", eol("2026-10", "2031-10", NOTIF_JAN26, "2026-01"), [to("9400")]],
+  ["6900", "Quantum 6900", eol("2026-10", "2031-10", NOTIF_JAN26, "2026-01"), [to("9700")]],
+  ["7000", "Quantum 7000", eol("2026-10", "2031-10", NOTIF_JAN26, "2026-01"), [to("9800")]],
+  ["28000", "Quantum 28000", eol("2026-10", "2031-10", NOTIF_JAN26, "2026-01"), [to("29100")]],
   // Fora de suporte ou perto
   ["16000", "16000 Appliance", eol("2022-03", "2027-03"), [to("19100")]],
   ["6800", "6800 Appliance", eol("2020-12", "2025-12"), [to("9800")]],

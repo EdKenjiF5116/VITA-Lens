@@ -2,6 +2,43 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-23 (rotina diária)
+
+- Famílias do lote (14): Fortinet FortiGate, Check Point Quantum, Sophos Firewall, Cisco dispositivos de colaboração, HPE Aruba Networking Central (APs), HPE Aruba Networking Gateways, Huawei switches de campus, Juniper SRX, Extreme Networks com ExtremeCloud IQ, Fortinet FortiManager e FortiAnalyzer, Cisco TelePresence, Fortinet FortiAP, Juniper Mist (APs) e WatchGuard Secure Wi-Fi.
+- Resultado: 1.150 modelos, 388 sem data (eram 394), 138 fontes não conferidas (sem mudança). Seis modelos ganharam datas oficiais; sete fontes foram lidas e têm `accessedAt` de hoje.
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+- Leitura de páginas: funcionou para as páginas que apareceram antes em resultado de busca. As demais leituras foram recusadas porque o pedido de permissão não teve resposta na execução automática, como em 22/12.
+
+### Mudanças (fontes oficiais)
+
+- **Sophos Firewall**: o calendário de aposentadoria da Sophos (atualizado em 04/12/2026) dá o fim de venda de cada XGS Gen.1 desktop: XGS 87 em 31/01/2025, XGS 107 em 01/03/2025 e os demais (87w, 107w, 116, 116w, 126, 126w, 136, 136w) em 14/04/2025. O pacote usava 30/09/2025 para todos (início da fase pós-venda). Última renovação (30/09/2029) e fim de vida (30/09/2030) sem mudança. XGS 88 a 138w, 2100 a 8500 e os 1U novos (2380 a 5580) seguem disponíveis, sem datas declaradas. Na linha XG o calendário traz fim de venda em 30/09/2021, e o FAQ de fim de vida traz 31/03/2022: o pacote manteve a data do FAQ e registrou a divergência na nota (última renovação e fim de vida iguais nas duas fontes).
+- **WatchGuard Secure Wi-Fi**: a tabela de access points da política de fim de vida trouxe as datas da geração Wi-Fi 5 e os caminhos de migração (agora validados): AP120 (fim de venda 01/12/2019, fim de vida 31/12/2022, AP130), AP320 (01/10/2018, 01/10/2021, AP330), AP322 (01/12/2019, 01/12/2022, AP332CR) e AP420 (01/11/2021, 31/12/2026, AP432). AP130, AP330, AP332CR e AP432 aparecem só como migração; o AP430CR não aparece na tabela.
+- **Cisco TelePresence**: o aviso EOL12129 emendado (16/06/2025) do MX200 G2 deu anúncio em 01/11/2017, último pedido em 02/05/2018, última renovação em 28/07/2022 e fim de suporte em 31/05/2023. O sucessor validado passou de Room Kit para Room Bar Pro (CS-BARPRO-K9); o aviso também indica o Board Pro 55 G2 (CS-BRDP55-K9).
+- **HPE Aruba Networking Gateways**: o aviso de fim de venda dos 7005/7008 Branch Controllers (20/04/2022) deu ao gateway 7005 fim de venda em 31/10/2022 e fim de suporte em 31/10/2027, com substituto validado 9004. Entraram os SKUs do 7005 do aviso (JW633A a JW640A e JY849A). O aviso não cobre 7010, 7030 nem 7205, que seguem sem datas.
+- **Check Point Quantum**: a política de ciclo de vida (Latest Announcements) confirma as datas do pacote. Entraram os meses de notificação: abr/2026 para 3600 e 3800 e jan/2026 para 6200, 6400, 6600, 16200, 16600 e 26000 (6700, 6900, 7000 e 28000 já tinham a nota). Nenhum Quantum Force tem fim de venda. A tabela também lista 28600, QLS250/450/650/800 e MLS200/400 (fim de venda out/2026), que não estão no pacote.
+- **Cisco dispositivos de colaboração**: a página da série IP Phone 8800 (status Available) não lista aviso para 8811, 8841, 8851 ou 8861; entrou como fonte desses modelos. Aviso novo na lista, fora do pacote: IP Conference Phone 8832 branco (08/05/2026).
+- **Extreme Networks**: índice de boletins relido. Nada novo para os modelos do pacote; as datas seguem nos PDFs dos boletins, ainda não lidos.
+- Testes novos em `tests/portfolio.test.ts` (bloco "rotina de catálogo de 23/12/2026").
+
+### Sem mudança (pendências)
+
+- Fortinet FortiGate, FortiAP, FortiManager e FortiAnalyzer: o Product Life Cycle exige login e a busca não trouxe aviso oficial novo. Seguem as datas de fonte secundária já marcadas no pacote.
+- Juniper SRX e Mist: a página de datas dos APs Mist (`support.juniper.net/support/eol/product/juniper_ap_series/`) carrega a tabela por JavaScript e veio vazia; a página geral de fim de vida teve a leitura recusada.
+- Huawei: os boletins de EOM do S5700 (ENEWS2000005320 e NEWS2000009594) deram erro, e a ferramenta Info-Finder pede login.
+- HPE Aruba Central (APs): as notificações de fim de vida da HPE (networkingsupport.hpe.com) só carregam com JavaScript.
+- Check Point Quantum Spark: as datas de hardware vieram só no resumo da página, não no texto literal, e não foram aplicadas.
+- Cisco TelePresence: o aviso do SX20 com câmera 12X (EOL12167: último pedido em 30/07/2018, fim de suporte em 31/07/2023) cobre só essa variante (CTS-SX20N-12X-K9) e não foi aplicado ao SX20 genérico.
+
+### Fontes
+
+- [Sophos: Network products retirement calendar](https://docs.sophos.com/nsg/product-retirement-calendar/index.html)
+- [WatchGuard End of Life Policy](https://www.watchguard.com/wgrd-trust-center/end-of-life-policy)
+- [Cisco: aviso do TelePresence MX200 G2 (EOL12129)](https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-mx-series/eos-eol-notice-c51-739931.html), [lista de avisos da série MX](https://www.cisco.com/c/en/us/products/collaboration-endpoints/telepresence-mx-series/eos-eol-notice-listing.html), [lista de avisos da série SX](https://www.cisco.com/c/en/us/products/collaboration-endpoints/telepresence-quick-set-series/eos-eol-notice-listing.html), [aviso do SX20 com câmera 12X](https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-quick-set-series/eos-eol-notice-c51-740247.html)
+- [HPE Aruba: aviso de fim de venda dos 7005/7008 Branch Controllers (PDF)](https://asp-documents.arubanetworks.com/portals/0/el/EOS_Notice_7005-7008-Branch-Controllers.pdf)
+- [Check Point Support Life Cycle Policy](https://www.checkpoint.com/support-services/support-life-cycle-policy/)
+- [Cisco IP Phone 8800 Series](https://www.cisco.com/c/en/us/support/collaboration-endpoints/unified-ip-phone-8800-series/series.html)
+- [Extreme Networks: End of Sale and End of Service Life](https://www.extremenetworks.com/support/end-of-sale-and-end-of-support-products)
+
 ## 2026-12-22 (rotina diária)
 
 - Famílias do lote (11): Cisco Meraki MS e Catalyst-M, Cisco Secure Firewall Management Center (FMC), Cisco HyperFlex, Cisco UCS Fabric Interconnects, Cisco Catalyst wireless (APs), Cisco Meraki MG, Cisco Catalyst switching, Cisco Duo, Cisco ISE (licenças), Cisco Meraki MT e Cisco controladoras wireless.
