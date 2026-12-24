@@ -5,6 +5,8 @@ const ref = (id: string, title: string, url: string, note?: string): Source => (
 
 const S = {
   endpoint: ref("sophos-endpoint", "Sophos Endpoint (Intercept X) e MDR", "https://www.sophos.com/en-us/products/endpoint-antivirus", "Intercept X Essentials, Advanced, Advanced with XDR e MDR, por usuário."),
+  endpointBuy: { ...ref("sophos-endpoint-how-to-buy", "Buy Sophos Endpoint", "https://www.sophos.com/en-us/products/endpoint-security/how-to-buy", "Página de cotação com os níveis Sophos Endpoint, Sophos EDR, Sophos XDR e Sophos MDR (MDR inclui XDR), mais o complemento Sophos Endpoint for Legacy Platforms. O título da página ainda cita Advanced, Advanced with XDR e Advanced with MDR Complete."), accessedAt: "2026-12-24" },
+  portfolio2025: { ...ref("sophos-partner-news-2025-10-portfolio", "The Next Chapter in the evolution of our Portfolio: Advancing Endpoint and Security Operations (Sophos Partner News, out/2025)", "https://partnernews.sophos.com/en-us/2025/10/products/the-next-chapter-in-the-evolution-of-our-portfolio-advancing-endpoint-and-security-operations/", "\"Intercept X\" sai dos nomes de produto, que passam a \"Sophos Endpoint\". Nível novo Sophos EDR (licenças por prazo em 1º de novembro; MSP Flex no fim de janeiro de 2026), opção Sophos Endpoint 100 e Sophos Endpoint for Legacy Platforms. Fim de venda do Intercept X Essentials em 1º de novembro (licenças por prazo) e no fim de janeiro de 2026 (MSP Flex)."), accessedAt: "2026-12-24" },
   mdr: ref("sophos-mdr", "Sophos MDR", "https://www.sophos.com/en-us/products/managed-detection-and-response", "MDR Essentials e MDR Complete."),
   email: ref("sophos-email", "Sophos Email", "https://www.sophos.com/en-us/products/sophos-email", "Proteção de e-mail em nuvem, por usuário."),
   switch: ref("sophos-switch", "Sophos Switch", "https://www.sophos.com/en-us/products/sophos-switch", "Switches gerenciados pelo Sophos Central."),
@@ -36,12 +38,13 @@ export const sophosEndpoint = defineFamily({
   ],
   rules: [
     { id: "SEP-01", name: "Por usuário", description: "Endpoint é licenciado por usuário (até um conjunto de dispositivos por usuário). Servidores têm licença própria.", sourceIds: [S.endpoint.id] },
+    { id: "SEP-02", name: "Nomes atuais dos níveis", description: "A Sophos tirou \"Intercept X\" dos nomes (out/2025). A página de compra vende Sophos Endpoint, Sophos EDR, Sophos XDR e Sophos MDR (que inclui XDR), mais o complemento Sophos Endpoint for Legacy Platforms. O Intercept X Essentials saiu de venda: conferir com a Sophos o nível de renovação.", sourceIds: [S.endpointBuy.id, S.portfolio2025.id] },
   ],
   hints: { downgrade: "Sem uso de XDR e sem MDR, Advanced with XDR pode descer para Intercept X Advanced." },
-  sources: [S.endpoint, S.mdr],
+  sources: [S.endpoint, S.mdr, S.endpointBuy, S.portfolio2025],
   status: "draft",
   registeredHelp: "Usuários no Sophos Central.",
-  notes: [DRAFT_NOTE, "Licenças de servidor (Intercept X for Server) ficam fora desta contagem."],
+  notes: [DRAFT_NOTE, "Licenças de servidor (Intercept X for Server) ficam fora desta contagem.", "Os níveis deste pacote usam os nomes antigos (Intercept X). A Sophos vende hoje Sophos Endpoint, EDR, XDR e MDR, e criou o Sophos Endpoint 100; o Intercept X Essentials saiu de venda em 1º de novembro (licenças por prazo; o artigo de out/2025 não repete o ano) e no fim de janeiro de 2026 (MSP Flex). Remapear os níveis quando os recursos de cada nível novo forem conferidos."],
 });
 
 export const sophosEmail = defineFamily({
