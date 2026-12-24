@@ -834,3 +834,45 @@ describe("rotina de catálogo de 23/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-23");
   });
 });
+
+describe("rotina de catálogo de 24/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === m);
+    if (!h) throw new Error(`${familyId}/${m} não encontrado`);
+    return h;
+  };
+
+  it("Sophos SD-RED: RED 15, RED 15w e RED 50 com as datas do calendário de retirada e migração validada", () => {
+    for (const m of ["RED15", "RED15W", "RED50"]) {
+      expect(model("sophos-sd-red", m).lifecycle, m).toMatchObject({ endOfSaleAt: "2020-08-31", endOfSupportAt: "2023-08-31", status: "validated" });
+      expect(model("sophos-sd-red", m).lifecycle?.sourceIds, m).toContain("sophos-red-retirement-calendar");
+    }
+    expect(model("sophos-sd-red", "RED15").successors![0]).toMatchObject({ model: "SD-RED20", status: "validated" });
+    expect(model("sophos-sd-red", "RED15W").successors![0]).toMatchObject({ model: "SD-RED20", status: "validated" });
+    expect(model("sophos-sd-red", "RED50").successors![0]).toMatchObject({ model: "SD-RED60", status: "validated" });
+    expect(model("sophos-sd-red", "SD-RED20").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("sophos-sd-red", "SD-RED60").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("Sophos Endpoint: regra com os nomes atuais dos níveis e o fim de venda do Intercept X Essentials", () => {
+    const rule = getPack("sophos-endpoint")?.rules.find((r) => r.id === "SEP-02");
+    expect(rule?.description).toContain("Sophos EDR");
+    expect(rule?.description).toContain("Intercept X Essentials saiu de venda");
+    expect(rule?.sourceIds).toEqual(["sophos-endpoint-how-to-buy", "sophos-partner-news-2025-10-portfolio"]);
+    expect(getPack("sophos-endpoint")?.tiers.map((t) => t.id)).toEqual(["ess", "adv", "xdr", "mdr-ess", "mdr-comp"]);
+  });
+
+  it("Cisco UCS: avisos EOL15959 e EOL15930 como fonte, sem mudar as datas dos servidores M7", () => {
+    const ids = getPack("cisco-ucs-intersight")?.sources.map((s) => s.id) ?? [];
+    expect(ids).toContain("eol-ucs-compute-azure-local-bundles");
+    expect(ids).toContain("eol-ucs-ucsx-hci-accessories-15930");
+    expect(model("cisco-ucs-intersight", "C220-M7").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(model("cisco-ucs-intersight", "C240-M7").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["sophos-red", "sophos-red-retirement-calendar", "sophos-endpoint-how-to-buy", "sophos-partner-news-2025-10-portfolio", "eol-ucs-compute-azure-local-bundles", "eol-ucs-ucsx-hci-accessories-15930"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-24");
+  });
+});

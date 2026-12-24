@@ -2,6 +2,41 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-24 (rotina diária)
+
+- Famílias do lote (14): Huawei HiSecEngine USG, Juniper MX e ACX, Juniper QFX, Fortinet FortiADC, Extreme Fabric Engine, Fortinet FortiWeb, Huawei CloudEngine (data center), Fortinet FortiSwitch, HPE Aruba Networking switches, Sophos SD-RED, Cisco UCS e Intersight, Juniper EX, Sophos Endpoint (Intercept X) e MDR e Check Point CloudGuard Network.
+- Resultado: 1.151 modelos (eram 1.150), 386 sem data (eram 388), 137 fontes não conferidas (eram 138). Seis fontes lidas hoje têm `accessedAt` de 24/12/2026.
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+- Leitura de páginas: funcionou só para algumas páginas que apareceram em resultado de busca. As demais leituras foram recusadas porque o pedido de permissão não teve resposta na execução automática, ou o site recusou o acesso (Huawei, Juniper, GTAC da Extreme, PDFs da Aruba).
+
+### Mudanças (fontes oficiais)
+
+- **Sophos SD-RED**: o calendário de retirada da Sophos (atualizado em 04/12/2026) dá a RED 15, RED 15w e RED 50 fim de venda em 31/08/2020 (fora de estoque) e fim de vida em 31/08/2023, sem última renovação. Migrações validadas: RED 15 para SD-RED 20, RED 15w para SD-RED 20 com módulo Wi-Fi (ou um APX) e RED 50 para SD-RED 60. O RED 15w entrou como modelo novo. SD-RED 20 e 60 seguem disponíveis, sem datas declaradas. O módulo 3G/4G do SD-RED 20/60 saiu de venda em 22/12/2026 (fim de vida em 22/12/2029, sem substituto), registrado em nota. A fonte do produto passou para a página atual do SD-RED, que lista só os dois modelos.
+- **Sophos Endpoint e MDR**: a Sophos tirou "Intercept X" dos nomes (Partner News, out/2025). A página de compra vende Sophos Endpoint, Sophos EDR, Sophos XDR e Sophos MDR (que inclui XDR), mais o complemento Sophos Endpoint for Legacy Platforms; o artigo também cita o Sophos Endpoint 100. O Intercept X Essentials saiu de venda em 1º de novembro para licenças por prazo (o artigo não repete o ano) e no fim de janeiro de 2026 para MSP Flex. Entrou a regra SEP-02 e uma nota; os níveis do pacote ficaram com os nomes antigos até os recursos de cada nível novo serem conferidos.
+- **Cisco UCS e Intersight**: dois avisos novos de 2026 entraram como fonte, sem mudar os servidores. EOL15959 (anúncio em 24/07/2026): os bundles Azure Local UCS-MAN-S71A2T0V0 (nó C240 M7SN), UCS-MAN-S72A2T0V0 (nó C220 M7SN) e UCS-MAH-B00R00-M6 saíram de venda em 24/10/2026, com última entrega em 24/01/2027 e sem substituto direto. EOL15930 (anúncio em 23/06/2026, emendado em 12/07/2026): só acessórios (memórias, fontes, ventiladores, kits), com fim de venda em 22/09/2026. Nenhum aviso de fim de venda para C220 M7, C240 M7, X210c M7 ou a geração M8 apareceu na busca.
+- Testes novos em `tests/portfolio.test.ts` (bloco "rotina de catálogo de 24/12/2026").
+
+### Sem mudança (pendências)
+
+- Huawei USG e CloudEngine: a busca achou o aviso de EOM dos Secospace USG6530/6550/6570/6320/6330/6350 (ENEWS2000011665) e boletins de CloudEngine (ENEWS1000011440 e ENEWS1000009114), mas o site da Huawei recusou todas as leituras. USG6330, USG6550 e CE6850-48S4Q-EI seguem com `noDates`.
+- Juniper MX, QFX e EX: a página de fim de vida, as páginas de produto e o boletim TSB17796 não puderam ser lidos (permissão sem resposta ou robots.txt inacessível). MX104, ACX5448, QFX5110, QFX10002, EX2300, EX3400 e EX4300 seguem sem datas.
+- Extreme Fabric Engine: o índice de boletins lista "End-of-Sale Notification for VSP 4450 products" com data de 27/01/2022 (lido no resumo da página, não no texto literal). O PDF do boletim não pôde ser lido; o VSP4450 segue com `noDates`.
+- HPE Aruba switches: a busca achou um documento de mudança de garantia dos 2930F, 2930M e 5400R (hpe.com/psnow, a00140129enw), mas o PDF não pôde ser baixado; a lista de fim de venda de hardware da Aruba teve a leitura recusada.
+- Fortinet FortiWeb, FortiSwitch e FortiADC: a página Product Life Cycle da documentação só remete à aba Hardware, que exige login; as páginas de produto tiveram a leitura recusada.
+- Check Point CloudGuard: a página do produto e o guia do Central License Tool não puderam ser lidos.
+
+### Fontes
+
+- [Sophos: Network products retirement calendar](https://docs.sophos.com/nsg/product-retirement-calendar/index.html)
+- [Sophos SD-RED Remote Ethernet Devices](https://www.sophos.com/en-us/products/next-gen-firewall/sd-red-sd-wan-edge-device)
+- [Buy Sophos Endpoint](https://www.sophos.com/en-us/products/endpoint-security/how-to-buy)
+- [Sophos Partner News: The Next Chapter in the evolution of our Portfolio (out/2025)](https://partnernews.sophos.com/en-us/2025/10/products/the-next-chapter-in-the-evolution-of-our-portfolio-advancing-endpoint-and-security-operations/)
+- [Cisco: aviso dos Compute and Azure Local Bundles (EOL15959)](https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/compute-azure-local-bundles-eol.html)
+- [Cisco: aviso dos acessórios UCS, UCSX e HCI (EOL15930)](https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/select-ucs-ucsx-hci-accessories-eol15930.html)
+- [Extreme Networks: End of Sale and End of Service Life](https://www.extremenetworks.com/support/end-of-sale-and-end-of-support-products) (lido em parte)
+- [Fortinet: Product Life Cycle (FortiCare)](https://docs.fortinet.com/document/forticloud/26.3.0/forticare/419858/product-life-cycle)
+- Encontradas na busca, não lidas: [Huawei ENEWS2000011665](https://support.huawei.com/enterprise/en/bulletins-product/ENEWS2000011665), [Huawei ENEWS1000011440](https://support.huawei.com/enterprise/en/bulletins-product/ENEWS1000011440), [HPE: garantia dos 2930F, 2930M e 5400R](https://www.hpe.com/psnow/doc/a00140129enw), [Extreme: fim de venda do VSP 4450](https://extr-p-001.sitecorecontenthub.cloud/api/public/content/6d2a2b21cb774fda9dcc5db700f137b7?v=72436b01)
+
 ## 2026-12-23 (rotina diária)
 
 - Famílias do lote (14): Fortinet FortiGate, Check Point Quantum, Sophos Firewall, Cisco dispositivos de colaboração, HPE Aruba Networking Central (APs), HPE Aruba Networking Gateways, Huawei switches de campus, Juniper SRX, Extreme Networks com ExtremeCloud IQ, Fortinet FortiManager e FortiAnalyzer, Cisco TelePresence, Fortinet FortiAP, Juniper Mist (APs) e WatchGuard Secure Wi-Fi.

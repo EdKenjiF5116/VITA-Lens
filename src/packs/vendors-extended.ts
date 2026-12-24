@@ -371,7 +371,8 @@ const SO = {
   ndr: so("sophos-ndr", "Sophos NDR", "https://www.sophos.com/en-us/products/network-detection-and-response"),
   phish: so("sophos-phish-threat", "Sophos Phish Threat", "https://www.sophos.com/en-us/products/phish-threat"),
   cloud: so("sophos-cloud-security", "Sophos Cloud Native Security", "https://www.sophos.com/en-us/products/cloud-native-security"),
-  red: so("sophos-red", "Sophos RED e SD-RED", "https://www.sophos.com/en-us/products/next-gen-firewall/sd-red"),
+  red: { ...so("sophos-red", "Sophos SD-RED Remote Ethernet Devices", "https://www.sophos.com/en-us/products/next-gen-firewall/sd-red-sd-wan-edge-device", "Lista dois modelos: SD-RED 20 (250 Mbps de túnel) e SD-RED 60 (850 Mbps, 2 portas PoE), com módulos opcionais de Wi-Fi, 3G/4G e SFP."), accessedAt: "2026-12-24" },
+  redRetirement: { ...so("sophos-red-retirement-calendar", "Network products retirement calendar: EOS and EOL dates", "https://docs.sophos.com/nsg/product-retirement-calendar/index.html", "Atualizado em 04/12/2026. RED 15, RED 15w e RED 50: fim de venda em 31/08/2020 (fora de estoque) e fim de vida em 31/08/2023; migração RED 15 para SD-RED 20, RED 15w para SD-RED 20 com módulo Wi-Fi ou APX, RED 50 para SD-RED 60. SD-RED 20 e 60 disponíveis, sem datas declaradas. Módulo 3G/4G (SD-RED 20/60 e SG/XG 125/135 Rev.3): fim de venda em 22/12/2026 e fim de vida em 22/12/2029, sem substituto."), accessedAt: "2026-12-24" },
 };
 const soUser = (id: string, name: string, technology: string, src: typeof SO.ztna, tiers: [string, string][], features: QuickFeatures, rule: string, unit: [string, string] = ["usuário", "usuários"]) =>
   quick(SOP, { id, name, technology, category: "security", metric: unit[0] === "usuário" ? "PER_USER" : "PER_ENDPOINT", unit, tiers, features, rules: [["Licenciamento", rule]], sources: [src], notes: [DRAFT] });
@@ -384,11 +385,19 @@ export const sophosCloud = quick(SOP, {
   tiers: [["cspm", "Postura de nuvem (CSPM)"], ["cwp", "Postura + proteção de workloads"]], features: [["cspm", "Postura e conformidade de AWS, Azure e GCP", "*"], ["cwp", "Proteção de servidores e contêineres em nuvem", ["cwp"]]],
   rules: [["Por workload", "Licenciado por workloads ou recursos de nuvem monitorados."]], sources: [SO.cloud], notes: [DRAFT],
 });
+const RED_EOL = life([SO.redRetirement.id], { eos: "2020-08-31", eost: "2023-08-31", note: "Fim de venda em 31/08/2020 (fora de estoque) e fim de vida em 31/08/2023, pelo calendário de retirada da Sophos. Sem última renovação aplicável." });
 export const sophosRed = quick(SOP, {
   id: "sophos-sd-red", name: "Sophos SD-RED", technology: "Extensão de rede para filiais gerenciada pelo firewall", category: "networking", metric: "HARDWARE_ATTACHED", unit: ["equipamento", "equipamentos"], coverageLabel: "Suporte por equipamento",
   tiers: [["hw", "Equipamento com suporte"]], features: [["tunnel", "Túnel para o firewall central, sem configuração local", "*"]],
-  hardware: hwl([["SD-RED20", "SD-RED 20", inLine([SO.red.id])], ["SD-RED60", "SD-RED 60", inLine([SO.red.id])], ["RED15", "RED 15 (geração anterior)", noDates([SO.red.id]), "SD-RED20"], ["RED50", "RED 50 (geração anterior)", noDates([SO.red.id]), "SD-RED60"]]),
-  rules: [["Gerência pelo firewall", "SD-RED é gerenciado pelo Sophos Firewall; o contrato cobre suporte e troca."]], sources: [SO.red], notes: [DRAFT],
+  hardware: hwl([
+    ["SD-RED20", "SD-RED 20", inLine([SO.red.id, SO.redRetirement.id], "Em linha: disponível no calendário de retirada da Sophos (dez/2026), sem fim de venda declarado.")],
+    ["SD-RED60", "SD-RED 60", inLine([SO.red.id, SO.redRetirement.id], "Em linha: disponível no calendário de retirada da Sophos (dez/2026), sem fim de venda declarado.")],
+    ["RED15", "RED 15 (geração anterior)", RED_EOL, to("SD-RED20", "SD-RED20", "Migração indicada no calendário de retirada da Sophos.", "validated")],
+    ["RED15W", "RED 15w (geração anterior, com Wi-Fi)", RED_EOL, to("SD-RED20", "SD-RED20", "Migração indicada pela Sophos: SD-RED 20 com módulo Wi-Fi, ou um APX.", "validated")],
+    ["RED50", "RED 50 (geração anterior)", RED_EOL, to("SD-RED60", "SD-RED60", "Migração indicada no calendário de retirada da Sophos.", "validated")],
+  ]),
+  rules: [["Gerência pelo firewall", "SD-RED é gerenciado pelo Sophos Firewall; o contrato cobre suporte e troca."]], sources: [SO.red, SO.redRetirement],
+  notes: [DRAFT, "RED 15, RED 15w e RED 50 chegaram ao fim de vida em 31/08/2023 (calendário de retirada da Sophos, consulta em 24/12/2026).", "Módulo 3G/4G do SD-RED 20/60: fim de venda em 22/12/2026 e fim de vida em 22/12/2029, sem substituto indicado. Conferir antes de propor módulo 3G/4G novo."],
 });
 
 /* ======================= WatchGuard ======================= */

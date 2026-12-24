@@ -32,6 +32,11 @@ const NX = {
   n9500acc: { ...src("eol-n9500-fm-fans-sups", "End-of-Sale and End-of-Life Announcement for the Cisco N9500 Cloud-scale Fabric Modules, Fans, SUPs (EOL15935, emendado)", "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/n9500-cloud-fabric-modules-fans-sups-eol.html", "Anúncio em 31/07/2026, último pedido em 31/07/2027, fim de suporte em 31/07/2032. Cobre N9K-C9508-FAN (vai para N9K-C9508-FAN2), N9K-C9508-FM-E2 (vai para N9K-C9508-FM-G) e N9K-SUP-A+ (vai para N9K-SUP-B+). O chassi N9K-C9508 não está no aviso."), accessedAt: R18 },
   n5kSeries: { ...src("cisco-nexus-5000-series-support", "Cisco Nexus 5000 Series Switches (página de suporte da série)", "https://www.cisco.com/c/en/us/support/switches/nexus-5000-series-switches/series.html", "Série com fim de venda em 05/05/2021 e status End of Support. Na lista de modelos: Nexus 5672UP com fim de suporte em 31/08/2026 e 5672UP-16G em 31/05/2026. Nenhum aviso da lista do Nexus 5000 cita o hardware N5K-C5672UP (só bundles e NX-OS)."), accessedAt: "2026-12-19" },
 };
+/* Avisos de UCS conferidos em cisco.com na rotina de catálogo de 24/12/2026. */
+const UCS24 = {
+  azureLocal: { ...src("eol-ucs-compute-azure-local-bundles", "End-of-Sale and End-of-Life Announcement for the Cisco Compute and Azure Local Bundles (EOL15959)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/compute-azure-local-bundles-eol.html", "Anúncio em 24/07/2026, fim de venda do hardware em 24/10/2026, última entrega em 24/01/2027. Cobre só os bundles UCS-MAH-B00R00-M6 (Azure Stack MX HCI), UCS-MAN-S71A2T0V0 (nó C240 M7SN) e UCS-MAN-S72A2T0V0 (nó C220 M7SN), não os servidores avulsos. Sem substituto direto."), accessedAt: "2026-12-24" },
+  accessories: { ...src("eol-ucs-ucsx-hci-accessories-15930", "End-of-Sale and End-of-Life Announcement for the Cisco Select UCS, UCSX and HCI accessories (EOL15930, emendado)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/select-ucs-ucsx-hci-accessories-eol15930.html", "Anúncio em 23/06/2026, fim de venda dos acessórios em 22/09/2026, última entrega em 22/12/2026. Só acessórios (memórias, fontes, ventiladores, kits); nenhum servidor inteiro."), accessedAt: "2026-12-24" },
+};
 /* Avisos conferidos em cisco.com na rotina de catálogo de 21/12/2026. */
 const R21 = "2026-12-21";
 const NX21 = {
@@ -188,8 +193,11 @@ export const ciscoUcs = defineFamily({
     downgrade: "Advantage só se justifica com orquestração, servidores de terceiros ou gestão de virtualização em uso.",
     refresh: "Servidores M4/M5 e a linha B-Series migram para M7/M8 e UCS X-Series. Avaliar o impacto em licenças de VMware e sistemas operacionais.",
   },
-  sources: [S.intersight, S.intersightTiers, S.m4, S.m5, S.b200m5, S.b200m6, S.c125, S.c2x5m6, S.c2x0m6, S.b480m5],
+  sources: [S.intersight, S.intersightTiers, S.m4, S.m5, S.b200m5, S.b200m6, S.c125, S.c2x5m6, S.c2x0m6, S.b480m5, UCS24.azureLocal, UCS24.accessories],
   status: "draft",
   activeHelp: "Servidores em produção gerenciados pelo Intersight.",
-  notes: ["HyperFlex está fora de venda. Clusters HyperFlex entram aqui como servidores UCS, com refresh a avaliar caso a caso."],
+  notes: [
+    "HyperFlex está fora de venda. Clusters HyperFlex entram aqui como servidores UCS, com refresh a avaliar caso a caso.",
+    "Bundles Azure Local (UCS-MAN-S71A2T0V0 e UCS-MAN-S72A2T0V0, nós C240 M7SN e C220 M7SN, e UCS-MAH-B00R00-M6) saíram de venda em 24/10/2026 (EOL15959), sem substituto direto. Os servidores C220 M7 e C240 M7 avulsos seguem em linha.",
+  ],
 });
