@@ -876,3 +876,90 @@ describe("rotina de catálogo de 24/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-24");
   });
 });
+
+describe("rotina de catálogo de 25/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === m);
+    if (!h) throw new Error(`${familyId}/${m} não encontrado`);
+    return h;
+  };
+  const sku = (familyId: string, s: string) => getPack(familyId)?.skus.find((r) => r.sku === s);
+
+  it("Meraki Systems Manager: fim de venda em 03/06/2026 e fim de suporte em 03/06/2029", () => {
+    const pack = getPack("cisco-meraki-sm")!;
+    const rule = pack.rules.find((r) => r.name === "Systems Manager fora de venda");
+    expect(rule?.description).toContain("03/06/2026");
+    expect(rule?.description).toContain("03/06/2029");
+    expect(rule?.description).toContain("Ivanti Neurons for MDM");
+    expect(pack.hints?.lifecycle).toContain("fora de venda");
+    expect(sku("cisco-meraki-sm", "LIC-SME-1YR")).toMatchObject({ tierId: "sm", termMonths: 12 });
+    expect(pack.parseSku?.("LIC-SME-3YR")).toMatchObject({ familyId: "cisco-meraki-sm", termMonths: 36 });
+  });
+
+  it("Secure Network Analytics: appliances M6 fora de venda em 18/12/2026 e M5 com datas do EOL15022", () => {
+    for (const m of ["FS1300", "FS3300", "FS4300", "FC4300", "SMC2300", "DN6300", "TB2300"]) {
+      expect(model("cisco-secure-network-analytics", m).lifecycle, m).toMatchObject({ announcedAt: "2026-07-30", endOfSaleAt: "2026-12-18", lastRenewalAt: "2031-03-15", endOfSupportAt: "2031-12-31", status: "validated" });
+      expect(model("cisco-secure-network-analytics", m).successors![0].status, m).toBe("validated");
+    }
+    expect(model("cisco-secure-network-analytics", "FC4300").successors![0]).toMatchObject({ model: "FC4400", sku: "ST-FC4400-K9" });
+    expect(model("cisco-secure-network-analytics", "FS1210").lifecycle).toMatchObject({ endOfSaleAt: "2023-10-09", endOfSupportAt: "2028-10-31" });
+    expect(model("cisco-secure-network-analytics", "UDP2210").successors![0].model).toBe("TB2300");
+    expect(model("cisco-secure-network-analytics", "FC5210").successors).toBeUndefined();
+    expect(model("cisco-secure-network-analytics", "FS1400").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(sku("cisco-secure-network-analytics", "ST-EP-LIC")?.legacy?.replacedBy).toBe("ST-FR-LIC");
+    expect(sku("cisco-secure-network-analytics", "SEC-LOG-OP-3Y")?.legacy?.replacedBy).toBe("ST-FR-LIC");
+  });
+
+  it("Secure Workload: clusters M6 fora de venda em 01/06/2026, migração para o Software Appliance", () => {
+    for (const m of ["TA-CL-39U-M6", "TA-CL-8U-M6"]) {
+      expect(model("cisco-secure-workload", m).lifecycle, m).toMatchObject({ announcedAt: "2025-12-01", endOfSaleAt: "2026-06-01", lastRenewalAt: "2030-08-27", endOfSupportAt: "2031-05-31" });
+      expect(model("cisco-secure-workload", m).successors![0], m).toMatchObject({ sku: "CSW-ONPREM-K9", status: "validated" });
+    }
+    expect(model("cisco-secure-workload", "TA-CL-39U-M5").lifecycle).toMatchObject({ endOfSaleAt: "2024-02-13", endOfSupportAt: "2029-02-28" });
+  });
+
+  it("Secure Malware Analytics: appliance M6 fora de venda em 31/03/2026, substituto TG-M7", () => {
+    expect(model("cisco-malware-analytics", "TG-M6").lifecycle).toMatchObject({ announcedAt: "2025-07-01", endOfSaleAt: "2026-03-31", lastRenewalAt: "2030-03-31", endOfSupportAt: "2031-03-31" });
+    expect(model("cisco-malware-analytics", "TG-M6").successors![0]).toMatchObject({ sku: "TG-M7-K9", status: "validated" });
+    expect(model("cisco-malware-analytics", "TG-M5").lifecycle).toMatchObject({ endOfSaleAt: "2023-10-30", endOfSupportAt: "2028-10-31" });
+    expect(model("cisco-malware-analytics", "TG-M7").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("Secure Endpoint: AMP4E-CL-SUB e Private Cloud 4000 fora de venda", () => {
+    expect(sku("cisco-secure-endpoint", "AMP4E-CL-SUB")?.legacy?.replacedBy).toBe("AMP4E-SEC-SUB");
+    expect(model("cisco-secure-endpoint", "SEPC4000").lifecycle).toMatchObject({ endOfSaleAt: "2025-12-18", lastRenewalAt: "2030-03-18", endOfSupportAt: "2030-12-31" });
+    expect(model("cisco-secure-endpoint", "SEPC4000").successors![0]).toMatchObject({ model: "FP-AMP-CLOUD-SW", status: "validated" });
+  });
+
+  it("Secure Email (caixas de correio) e Spaces: regras de PIDs fora de venda", () => {
+    expect(getPack("cisco-secure-email")?.rules.find((r) => r.id === "SEM-02")?.description).toContain("04/11/2025");
+    const spaces = getPack("cisco-spaces")!.rules.find((r) => r.name === "PIDs DNA Spaces trocados");
+    expect(spaces?.description).toContain("13/03/2025");
+    expect(spaces?.description).toContain("SPACES-ACT");
+  });
+
+  it("FortiNAC, FortiNDR e FortiPAM: modelos do guia de pedidos atual", () => {
+    expect(model("fortinet-fortinac", "FNC-CA-700C").successors![0]).toMatchObject({ model: "FNC-CA-700F", status: "validated" });
+    expect(model("fortinet-fortinac", "FNC-C-2000C").successors![0].model).toBe("FNC-CA-700F");
+    expect(model("fortinet-fortinac", "FNC-CA-500C").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(sku("fortinet-fortinac", "LIC-FNAC-PRO-10K")?.tierId).toBe("pro");
+    for (const m of ["FNR-1000F", "FNR-2500G", "FNR-3600G", "FNR-3500F"]) model("fortinet-fortindr", m);
+    expect(model("fortinet-fortindr", "FNR-3500F").lifecycle?.note).toContain("Não consta do guia");
+    for (const m of ["FPA-400G", "FPA-1000G", "FPA-1100G", "FPA-3000G"]) model("fortinet-fortipam", m);
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = [
+      "eol-sna-ucs-m6-appliances", "eol-sna-ucs-m5-appliances", "eol-sna-sal-op-license", "eol-sna-endpoint-license",
+      "eol-secure-workload-m6", "eol-secure-workload-m5", "cisco-secure-workload-eos-list",
+      "eol-malware-analytics-m6", "eol-malware-analytics-m5", "cisco-malware-analytics-eos-list",
+      "meraki-sm-end-of-sale-faq", "meraki-sm-licensing", "eol-spaces-select-pids", "eol-spaces-promo-pids",
+      "eol-secure-endpoint-cloud-sub", "eol-secure-endpoint-private-cloud-m6", "cisco-secure-endpoint-eos-list", "cisco-secure-client-eos-list",
+      "eol-secure-email-premier-mailbox", "cisco-secure-email-eos-list-mailbox", "splunk-pricing", "splunk-pricing-models",
+      "fortinet-fortinac-og", "fortinet-fortindr-og", "fortinet-fortipam-og",
+      "cp-harmony-mobile-brief", "cp-harmony-mobile-licensing", "cp-xdr-xpr-page",
+    ];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-25");
+  });
+});

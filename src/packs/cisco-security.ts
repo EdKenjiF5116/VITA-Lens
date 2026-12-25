@@ -287,6 +287,18 @@ export const ciscoUmbrella = defineFamily({
 
 /* ======================= Secure Endpoint, Email, Client, XDR ======================= */
 
+/* Avisos e listas conferidos em cisco.com na rotina de catálogo de 25/12/2026. */
+const R25 = "2026-12-25";
+const s25 = (id: string, title: string, url: string, note?: string): Source => ({ ...src(id, title, url, note), accessedAt: R25 });
+const SE25 = {
+  cloudSub: s25("eol-secure-endpoint-cloud-sub", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Endpoint Cloud subscription PID (EOL15691, emendado em 06/08/2026)", "https://www.cisco.com/c/en/us/products/collateral/security/amp-for-endpoints/secure-endpoint-cloud-subscription-pid-eol.html", "Anúncio em 25/06/2025; último pedido e última alteração ou renovação em 25/09/2025; última renovação de contrato de serviço em 24/12/2025; fim de suporte em 30/09/2030. AMP4E-CL-SUB migra para AMP4E-SEC-SUB (nuvem pública, com os PIDs de nível) ou SEPVTCL-SEC-SUB com SE-PVTCL (nuvem privada)."),
+  pvtM6: s25("eol-secure-endpoint-private-cloud-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Endpoint Private Cloud M6 (EOL15678)", "https://www.cisco.com/c/en/us/products/collateral/security/fireamp-private-cloud-virtual-appliance/secure-endpoint-private-cloud-m6-eol.html", "Anúncio em 18/08/2025; último pedido em 18/12/2025; última entrega em 18/03/2026; fim das versões de manutenção em 18/12/2026; última renovação de contrato em 18/03/2030; fim de suporte em 31/12/2030. SEPC4000-K9 (Private Cloud Appliance 4000) migra para FP-AMP-CLOUD-SW (appliance virtual, com pequenas diferenças de recursos)."),
+  list: s25("cisco-secure-endpoint-eos-list", "Cisco Secure Endpoint: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/security/amp-for-endpoints/eos-eol-notice-listing.html", "Aviso mais recente: Secure Endpoint Cloud subscription PID (atualizado em 06/08/2026). Nenhum aviso para os níveis Essentials, Advantage ou Premier."),
+  emailPremier: s25("eol-secure-email-premier-mailbox", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Email Premier (EOL15761, emendado em 14/10/2025)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/secure-email-premier-eol.html", "Anúncio em 15/09/2025; último pedido, última alteração e última renovação em 04/11/2025; fim de suporte em 30/11/2030. PIDs CES-PRE-LIC, CES-PRE-ULT-LIC, CES-PRE-IMD-LIC, CES-PRE-IMD-UL-LIC, ESA-PRE-LIC, ESA-PRE-ULT-LIC, H-ESA-PRE-LIC, H-ESA-PRE-ULT-LIC e I-EMAIL-TDC-LIC. Premier é Advantage com Secure Awareness (SA-SLT); Premier Ultimate é Advantage com SA-ULT. Sem substituto: bundle Advantage com ETD-SEC-SUB à parte."),
+  emailList: s25("cisco-secure-email-eos-list-mailbox", "Cisco Secure Email Gateway: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/security/email-security-appliance/eos-eol-notice-listing.html", "Nenhum aviso de 2026. Os de 2025 são Secure Email Premier e Secure Awareness (14/10/2025), Intelligent MultiScan (04/09/2025) e Phishing Defense (13/03/2025)."),
+  clientList: s25("cisco-secure-client-eos-list", "Cisco Secure Client (including AnyConnect): End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/security/anyconnect-secure-mobility-client/eos-eol-notice-listing.html", "Nenhum aviso de 2025 ou 2026. O mais recente é o do Umbrella Roaming Client (01/04/2024); o AnyConnect 4.x tem aviso de 30/05/2023. Nenhum aviso para as licenças Advantage, Premier ou VPN Only."),
+};
+
 const tiers3 = (p: string) => [tier("ess", `${p} Essentials`, 1), tier("adv", `${p} Advantage`, 2), tier("prem", `${p} Premier`, 3)];
 
 export const ciscoSecureEndpoint = defineFamily({
@@ -304,8 +316,32 @@ export const ciscoSecureEndpoint = defineFamily({
     feat("edr", "EDR, Orbital (consultas ao endpoint) e XDR integrado", ["adv", "prem"], [S.endpoint.id]),
     feat("hunting", "Threat hunting gerenciado pela Talos", ["prem"], [S.endpoint.id]),
   ],
-  rules: [{ id: "SEP-01", name: "Por endpoint protegido", description: "Licença por endpoint com o conector instalado (estações e servidores).", sourceIds: [S.endpoint.id] }],
-  sources: [S.endpoint],
+  hardware: [
+    {
+      model: "SEPC4000",
+      skus: ["SEPC4000-K9"],
+      description: "Secure Endpoint Private Cloud Appliance 4000 (UCS M6)",
+      lifecycle: life([SE25.pvtM6.id], { ann: "2025-08-18", eos: "2025-12-18", lr: "2030-03-18", eost: "2030-12-31", note: "Aviso EOL15678. Última entrega em 18/03/2026; fim das versões de manutenção e de novos contratos de serviço em 18/12/2026." }),
+      successors: [to("FP-AMP-CLOUD-SW", "FP-AMP-CLOUD-SW", "Appliance virtual do Private Cloud, migração indicada no aviso EOL15678 (com pequenas diferenças de recursos).", "validated")],
+    },
+  ],
+  skus: [
+    rec("cisco", "cisco-secure-endpoint", "AMP4E-CL-SUB", {
+      category: "SUBSCRIPTION",
+      kind: "wrapper",
+      description: "Secure Endpoint Cloud subscription (guarda-chuva antigo, fim de venda em 25/09/2025)",
+      legacy: { replacedBy: "AMP4E-SEC-SUB", note: "Aviso EOL15691: último pedido e última alteração em 25/09/2025, fim de suporte em 30/09/2030. Nuvem pública migra para AMP4E-SEC-SUB; nuvem privada para SEPVTCL-SEC-SUB com SE-PVTCL." },
+      status: "validated",
+      sourceIds: [SE25.cloudSub.id],
+    }),
+  ],
+  rules: [
+    { id: "SEP-01", name: "Por endpoint protegido", description: "Licença por endpoint com o conector instalado (estações e servidores).", sourceIds: [S.endpoint.id] },
+    { id: "SEP-02", name: "Guarda-chuva AMP4E-CL-SUB fora de venda", description: "Pelo aviso EOL15691, o guarda-chuva AMP4E-CL-SUB saiu de venda e de alteração em 25/09/2025 (suporte até 30/09/2030). Renovar pela assinatura AMP4E-SEC-SUB (nuvem pública) ou SEPVTCL-SEC-SUB com SE-PVTCL (nuvem privada).", sourceIds: [SE25.cloudSub.id] },
+    { id: "SEP-03", name: "Private Cloud físico fora de venda", description: "O Private Cloud Appliance 4000 (SEPC4000-K9) saiu de venda em 18/12/2025 (aviso EOL15678), com última renovação de contrato em 18/03/2030 e fim de suporte em 31/12/2030. A migração indicada é o appliance virtual FP-AMP-CLOUD-SW.", sourceIds: [SE25.pvtM6.id] },
+  ],
+  hints: { lifecycle: "Contrato no guarda-chuva AMP4E-CL-SUB não renova: migrar para AMP4E-SEC-SUB (ou SEPVTCL-SEC-SUB no Private Cloud)." },
+  sources: [S.endpoint, SE25.cloudSub, SE25.pvtM6, SE25.list],
   status: "draft",
   sparesHelp: "Endpoints desativados liberam a licença ao sair do console.",
 });
@@ -325,11 +361,15 @@ export const ciscoSecureEmail = defineFamily({
     feat("amp", "Análise de anexos e URLs (sandbox)", ["adv", "prem"], [S.email.id]),
     feat("dlp-enc", "DLP e criptografia de e-mail", ["prem"], [S.email.id]),
   ],
-  rules: [{ id: "SEM-01", name: "Por caixa de correio", description: "Licenciado por usuário com caixa de correio protegida.", sourceIds: [S.email.id] }],
-  sources: [S.email],
+  rules: [
+    { id: "SEM-01", name: "Por caixa de correio", description: "Licenciado por usuário com caixa de correio protegida.", sourceIds: [S.email.id] },
+    { id: "SEM-02", name: "Secure Email Premier fora de venda", description: "O nível Premier (ESA-PRE-LIC, CES-PRE-LIC, H-ESA-PRE-LIC, as variantes Ultimate e o I-EMAIL-TDC-LIC) saiu de venda, de alteração e de renovação em 04/11/2025 (aviso EOL15761), com suporte até 30/11/2030. Não há substituto: a Cisco indica o bundle Advantage com Email Threat Defense contratado à parte (ETD-SEC-SUB).", sourceIds: [SE25.emailPremier.id] },
+  ],
+  hints: { downgrade: "Premier não renova desde 04/11/2025: cotar Advantage e, se o cliente usa o Threat Defense, Email Threat Defense à parte (ETD-SEC-SUB)." },
+  sources: [S.email, SE25.emailPremier, SE25.emailList],
   status: "draft",
   registeredHelp: "Caixas de correio no tenant (Microsoft 365 ou Google).",
-  notes: ["Appliances físicos do Secure Email Gateway ficam fora deste pacote por enquanto."],
+  notes: ["Appliances físicos do Secure Email Gateway ficam fora deste pacote por enquanto.", "O aviso EOL15761 descreve o Premier como Advantage com Secure Awareness (SA-SLT) e o Premier Ultimate como Advantage com SA-ULT; os recursos por nível deste pacote ainda não foram conferidos no guia de pedidos."],
 });
 
 const AC_TIER: Record<string, string> = { VPNO: "vpn", PLS: "adv", APX: "prem" };
@@ -356,7 +396,7 @@ export const ciscoSecureClient = defineFamily({
   },
   rules: [{ id: "SCL-01", name: "Por usuário único", description: "Licenças de prazo contam usuários únicos autorizados, não sessões simultâneas.", sourceIds: [S.client.id] }],
   hints: { downgrade: "Sem postura e sem clientless, Premier (Apex) pode descer para Advantage (Plus)." },
-  sources: [S.client],
+  sources: [S.client, SE25.clientList],
   status: "draft",
 });
 
