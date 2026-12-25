@@ -1,5 +1,5 @@
 import type { HardwareModel, Source } from "@/domain/types";
-import { defineFamily, feat, firstOf, hw, hwParser, inLine, noDates, tier, to } from "./kit";
+import { defineFamily, feat, firstOf, hw, hwParser, inLine, noDates, rec, tier, to } from "./kit";
 
 /** Fontes oficiais indicadas (páginas de produto e guias da Fortinet). Conferir datas e SKUs no FortiCare antes de cotar. */
 const ref = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Fortinet", url, official: true, note });
@@ -207,6 +207,13 @@ export const fortinetFortisase = defineFamily({
   notes: [DRAFT_NOTE, "Nomes dos níveis a confirmar no guia de pedidos vigente."],
 });
 
+/* Guia de pedidos do FortiNAC conferido na rotina de catálogo de 25/12/2026. */
+const FNAC_OG = { ...ref("fortinet-fortinac-og", "FortiNAC Ordering Guide (FNAC-OG-R19-20260720)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortinac.pdf", "Hardware FortiNAC-F: FNC-CA-500F (até 15.000 endpoints), FNC-CA-600F (30.000), FNC-CA-700F (50.000) e FNC-M-550F (Manager, até 100 CAs); VMs FNC-CAX-VM e FNC-MX-VM. Licenças por endpoint concorrente em PLUS e PRO, perpétuas (LIC-FNAC-PLUS/PRO-100, 1K, 10K e 50K, com FortiCare na mesma quantidade) ou por assinatura (mínimo de 100 endpoints, com FortiCare Premium). Tabela de migração da série C e das VMs CentOS para o FortiNAC-F."), accessedAt: "2026-12-25" };
+const FNAC_NOW = inLine([FNAC_OG.id], "No guia de pedidos FNAC-OG-R19-20260720, sem anúncio de fim de venda.");
+const FNAC_OLD = noDates([FNAC_OG.id], "Modelo da geração CentOS, substituído na tabela de migração do guia FNAC-OG-R19-20260720. Datas de fim de venda e de suporte não carregadas: conferir o Product Life Cycle.");
+const fnacTo = (model: string) => to(model, model, "Migração indicada na tabela do guia de pedidos FNAC-OG-R19-20260720.", "validated");
+const fnacLic = (tierId: "plus" | "pro", qty: string) =>
+  rec("fortinet", "fortinet-fortinac", `LIC-FNAC-${tierId.toUpperCase()}-${qty}`, { category: "LICENSE", kind: "base", tierId, description: `FortiNAC ${tierId === "plus" ? "Plus" : "Pro"}, licença perpétua de ${qty} endpoints concorrentes (exige FortiCare na mesma quantidade)`, status: "validated", sourceIds: [FNAC_OG.id] });
 export const fortinetFortinac = defineFamily({
   ...V,
   id: "fortinet-fortinac",
@@ -221,10 +228,32 @@ export const fortinetFortinac = defineFamily({
     feat("control", "Controle de acesso e onboarding (802.1X, MAB, guest)", ["plus", "pro"], [S.fnac.id]),
     feat("response", "Resposta automatizada a eventos e integração com SIEM", ["pro"], [S.fnac.id]),
   ],
-  rules: [{ id: "FNAC-01", name: "Por endpoint simultâneo", description: "Licenças por endpoint, no nível escolhido para a organização.", sourceIds: [S.fnac.id] }],
-  sources: [S.fnac],
+  hardware: [
+    ...(["CA-500F", "CA-600F", "CA-700F", "M-550F"] as const).map((m) => hw(`FNC-${m}`, `FortiNAC-${m}${m.startsWith("M") ? " (Manager)" : ""}`, FNAC_NOW)),
+    hw("FNC-CAX-VM", "FortiNAC-F CAX VM (Control and Application)", FNAC_NOW),
+    hw("FNC-MX-VM", "FortiNAC-F MX VM (Manager)", FNAC_NOW),
+    hw("FNC-CA-500C", "FortiNAC-CA-500C (geração anterior)", FNAC_OLD, { successors: [fnacTo("FNC-CA-500F")] }),
+    hw("FNC-CA-600C", "FortiNAC-CA-600C (geração anterior)", FNAC_OLD, { successors: [fnacTo("FNC-CA-600F")] }),
+    hw("FNC-CA-700C", "FortiNAC-CA-700C (geração anterior)", FNAC_OLD, { successors: [fnacTo("FNC-CA-700F")] }),
+    hw("FNC-M-550C", "FortiNAC-M-550C (geração anterior)", FNAC_OLD, { successors: [{ ...fnacTo("FNC-M-550F"), note: "Migração indicada na tabela do guia FNAC-OG-R19-20260720. Outra tabela do mesmo guia escreve FortiNAC-M-500F." }] }),
+    hw("FNC-C-1000C", "FortiNAC Control Server 1000C (geração anterior)", FNAC_OLD, { successors: [fnacTo("FNC-CA-500F")] }),
+    hw("FNC-A-1000C", "FortiNAC Application Server 1000C (geração anterior)", FNAC_OLD, { successors: [fnacTo("FNC-CA-500F")] }),
+    hw("FNC-C-2000C", "FortiNAC Control Server 2000C (geração anterior)", FNAC_OLD, { successors: [fnacTo("FNC-CA-700F")] }),
+    hw("FNC-A-2000C", "FortiNAC Application Server 2000C (geração anterior)", FNAC_OLD, { successors: [fnacTo("FNC-CA-700F")] }),
+    hw("FNC-CA-VM", "FortiNAC CA VM (CentOS)", FNAC_OLD, { successors: [fnacTo("FNC-CAX-VM")] }),
+    hw("FNC-M-VM", "FortiNAC Manager VM (CentOS)", FNAC_OLD, { successors: [fnacTo("FNC-MX-VM")] }),
+    hw("FNC-C-VM", "FortiNAC Control Server VM (CentOS)", FNAC_OLD, { successors: [fnacTo("FNC-CAX-VM")] }),
+    hw("FNC-A-VM", "FortiNAC Application Server VM (CentOS)", FNAC_OLD, { successors: [fnacTo("FNC-CAX-VM")] }),
+  ],
+  skus: (["100", "1K", "10K", "50K"] as const).flatMap((q) => [fnacLic("plus", q), fnacLic("pro", q)]),
+  rules: [
+    { id: "FNAC-01", name: "Por endpoint simultâneo", description: "Licenças por endpoint, no nível escolhido para a organização.", sourceIds: [S.fnac.id] },
+    { id: "FNAC-02", name: "Licenças do guia atual", description: "O guia de pedidos de 20/07/2026 vende licenças por endpoint concorrente em PLUS e PRO, em blocos de 100, 1.000, 10.000 e 50.000. Perpétuas (LIC-FNAC-PLUS-* e LIC-FNAC-PRO-*) exigem FortiCare na mesma quantidade de endpoints; por assinatura, o pedido mínimo é de 100 endpoints, com FortiCare Premium incluído.", sourceIds: [FNAC_OG.id] },
+    { id: "FNAC-03", name: "Migração para o FortiNAC-F", description: "Os appliances da série C (500C, 600C, 700C, M-550C, 1000C e 2000C) e as VMs CentOS (CA, M, C e A) migram para a série F e as VMs CAX e MX, conforme a tabela do guia. A ferramenta de migração não cobre licenças por assinatura.", sourceIds: [FNAC_OG.id] },
+  ],
+  sources: [S.fnac, FNAC_OG],
   status: "draft",
-  notes: [DRAFT_NOTE],
+  notes: [DRAFT_NOTE, "O nível Base deste pacote só aparece no guia atual como upgrade de licença perpétua (FNC-LIC-BASE-UPG-100); a venda nova é em PLUS e PRO.", "SKUs de assinatura (FC5 a FC8-10-FNAC1-209/213-01-DD) não cadastrados: o guia não rotula as colunas PLUS e PRO de forma literal."],
 });
 
 export const fortinetFortiauth = defineFamily({

@@ -10,7 +10,8 @@ const S = {
   devices: ref("cisco-webex-devices", "Cisco Collaboration Devices", "https://www.cisco.com/go/collaboration-devices"),
   phones: ref("cisco-ip-phones", "Cisco IP Phones", "https://www.cisco.com/go/ipphones"),
   te: ref("cisco-thousandeyes", "Cisco ThousandEyes", "https://www.thousandeyes.com/pricing", "Contratos por unidades de teste (cloud e enterprise agents) e pacotes por nível."),
-  splunk: ref("splunk-pricing", "Splunk pricing", "https://www.splunk.com/en_us/products/pricing.html", "Ingestão (GB/dia) ou carga de trabalho (SVC)."),
+  splunk: { ...ref("splunk-pricing", "Splunk pricing", "https://www.splunk.com/en_us/products/pricing.html", "Splunk Cloud Platform por atividade, ingestão ou carga de trabalho; Splunk Enterprise por ingestão ou carga de trabalho; usuários ilimitados nos dois. Enterprise Security em Essentials Edition e Premier Edition. Lida pelo endereço do FAQ (products/pricing/faqs/enterprise-and-cloud.html), que serve esta página."), accessedAt: "2026-12-25" },
+  splunkModels: { ...ref("splunk-pricing-models", "Splunk Pricing Models", "https://www.splunk.com/en_us/products/pricing/pricing-models.html", "Workload Pricing (SVC no Splunk Cloud Platform, vCPU no Splunk Enterprise), Ingest Pricing (GB/dia) e Activity-based pricing (só Splunk Cloud Platform). Entity Pricing vale para Observability Cloud e AppDynamics. Cloud em assinatura anual; on-premises em licença de prazo (term license)."), accessedAt: "2026-12-25" },
   sntc: src("cisco-sntc", "Cisco Smart Net Total Care", "https://www.cisco.com/c/en/us/services/portfolio/product-technical-support/smart-net-total-care.html", "Contratos CON-<nível>-<produto>: TAC, troca de hardware e atualizações de software."),
   solution: ref("cisco-solution-support", "Cisco Solution Support", "https://www.cisco.com/go/solutionsupport", "Suporte por solução, com ponto único de contato no TAC."),
 };
@@ -249,8 +250,12 @@ export const splunkPlatform = defineFamily({
   features: [
     feat("search", "Coleta, indexação, busca e dashboards", ["platform"], [S.splunk.id]),
   ],
-  rules: [{ id: "SPL-01", name: "Ingestão ou carga de trabalho", description: "O contrato é por volume de ingestão (GB/dia) ou por capacidade de carga (SVC). Conferir qual modelo o cliente tem antes de comparar consumo.", sourceIds: [S.splunk.id] }],
-  sources: [S.splunk],
+  rules: [
+    { id: "SPL-01", name: "Ingestão ou carga de trabalho", description: "O contrato é por volume de ingestão (GB/dia) ou por capacidade de carga (SVC no Splunk Cloud Platform, vCPU no Splunk Enterprise). Conferir qual modelo o cliente tem antes de comparar consumo.", sourceIds: [S.splunk.id, S.splunkModels.id] },
+    { id: "SPL-02", name: "Preço por atividade só na nuvem", description: "O Splunk Cloud Platform também é vendido por atividade (ingestão e buscas). O Splunk Enterprise on-premises fica em ingestão ou carga de trabalho, com licença de prazo. Enterprise Security e ITSI seguem o mesmo modelo de ingestão ou carga de trabalho da plataforma.", sourceIds: [S.splunkModels.id, S.splunk.id] },
+  ],
+  sources: [S.splunk, S.splunkModels],
+  notes: ["A página de preços traz Enterprise Security em Essentials Edition e Premier Edition; o add-on deste pacote ainda não separa as edições."],
   status: "draft",
   activeHelp: "Média de ingestão diária dos últimos 30 dias (Monitoring Console).",
 });

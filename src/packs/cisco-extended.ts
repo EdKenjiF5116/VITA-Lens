@@ -1,5 +1,5 @@
 import type { Source } from "@/domain/types";
-import { hwl, inLine, life, noDates, official, quick, to } from "./kit";
+import { hwl, inLine, life, noDates, official, quick, rec, to } from "./kit";
 
 /* Cisco: gerência de firewall, TelePresence e infraestrutura de colaboração, UCS completo,
    HyperFlex, controladores, IoT industrial, segurança adicional e roteamento de operadora. */
@@ -53,6 +53,25 @@ const E19 = {
   mdsList: eol19("cisco-mds-9100-eos-list", "Cisco MDS 9100 Series Multilayer Fabric Switches: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/storage-networking/mds-9100-series-multilayer-fabric-switches/eos-eol-notice-listing.html", "Nenhum aviso de 2026 para MDS 9132T (hardware base), 9148T, 9124V, 9148V ou 9220i. O aviso mais recente da lista é a atualização do MDS 9148S (02/04/2026)."),
   emailPremier: eol19("eol-secure-email-premier", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Email Premier (EOL15761, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/secure-email-premier-eol.html", "Anúncio em 15/09/2025; último pedido, última renovação e última alteração em 04/11/2025; fim de suporte em 30/11/2030. PIDs ESA-PRE-LIC, ESA-PRE-ULT-LIC, H-ESA-PRE-LIC, H-ESA-PRE-ULT-LIC, CES-PRE-LIC, CES-PRE-ULT-LIC, CES-PRE-IMD-LIC, CES-PRE-IMD-UL-LIC e I-EMAIL-TDC-LIC. Sem substituto: a Cisco indica o bundle Advantage (CES/ESA) com Email Threat Defense à parte (ETD-SEC-SUB)."),
   emailList: eol19("cisco-esa-eos-list", "Cisco Secure Email Gateway: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/security/email-security-appliance/eos-eol-notice-listing.html", "Nenhum aviso de 2026. Os mais recentes são de 14/10/2025 (Secure Email Premier e Secure Awareness)."),
+};
+/* Avisos, listas e documentação conferidos na rotina de catálogo de 25/12/2026. */
+const R25 = "2026-12-25";
+const eol25 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R25, official: true, note });
+const E25 = {
+  snaM6: eol25("eol-sna-ucs-m6-appliances", "End-of-Sale and End-of-Life Announcement for the Cisco UCS M6 based Hardware Appliances for Secure Network Analytics (EOL15946)", "https://www.cisco.com/c/en/us/products/collateral/security/stealthwatch/ucs-m6-secure-network-analytics-hw-eol.html", "Anúncio em 30/07/2026; último pedido em 18/12/2026; última entrega em 18/03/2027; fim de novos contratos de serviço em 18/12/2027; última renovação de contrato em 15/03/2031; fim de suporte em 31/12/2031. ST-FS1300-K9, ST-FS3300-K9, ST-FS4300-K9, ST-FC4300-K9, ST-SMC2300-K9, ST-DN6300-K9 e ST-TB2300-K9 migram para ST-FS1400-K9, ST-FS3400-K9, ST-FS4400-K9, ST-FC4400-K9, ST-SMC2400-K9, ST-DN6400-K9 e ST-TB2400-K9."),
+  snaM5: eol25("eol-sna-ucs-m5-appliances", "End-of-Sale and End-of-Life Announcement for the Cisco UCS M5 based hardware appliances for Secure Network Analytics (EOL15022, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/stealthwatch/secure-network-analytics-eol.html", "Anúncio em 10/04/2023; último pedido em 09/10/2023; última entrega em 07/01/2024; última renovação de contrato em 04/01/2028; fim de suporte em 31/10/2028. FS1210, FS3210, FS4240, FC4210, SMC2210, UDP2210 e DS6200 migram para FS1300, FS3300, FS4300, FC4300, SMC2300, TB2300 e DN6300; o FC5210 fica sem substituto."),
+  snaSalOp: eol25("eol-sna-sal-op-license", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Network Analytics SAL-OP License (EOL15687)", "https://www.cisco.com/c/en/us/products/collateral/security/stealthwatch/secure-network-analytics-sal-op-license-eol.html", "Anúncio em 25/06/2025; último pedido em 25/09/2025; última alteração ou renovação em 25/12/2025; fim de suporte em 30/09/2028. SAL-OP-LT-1GB e SEC-LOG-OP (1Y, 3Y, 5Y, OPS, SMS) migram para ST-FR-LIC. Desde a versão 7.5.3 a integração com o Secure Analytics On-Prem Logging conta na Flow Rate License."),
+  snaEp: eol25("eol-sna-endpoint-license", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Network Analytics Endpoint License (EOL15443)", "https://www.cisco.com/c/en/us/products/collateral/security/stealthwatch/secure-net-analytic-endpoint-lic-eol.html", "Anúncio em 23/08/2024; último pedido em 23/09/2024; última alteração ou renovação em 23/12/2024; fim de suporte em 30/09/2027. ST-EP-LIC migra para ST-FR-LIC: desde a versão 7.5.1 a integração com o Network Visibility Module conta na Flow Rate License."),
+  workloadM6: eol25("eol-secure-workload-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Workload M6 Appliance (EOL15756, emendado em 21/04/2026)", "https://www.cisco.com/c/en/us/products/collateral/security/secure-workload/secure-workload-m6-appliance-eol.html", "Anúncio em 01/12/2025; último pedido em 01/06/2026; última entrega em 30/08/2026; fim das versões de manutenção em 01/06/2027; última renovação de contrato em 27/08/2030; fim de suporte em 31/05/2031. Os 45 PIDs do cluster M6 (TA-CL-39U-M6-K9, TA-CL-8U-M6-K9, nós, switches e acessórios) migram para CSW-ONPREM-K9 (Cisco Secure Workload Software Appliance)."),
+  workloadM5: eol25("eol-secure-workload-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Workload M5 Hardware Clusters (EOL15120)", "https://www.cisco.com/c/en/us/products/collateral/security/secure-workload/nexus-9300-switch-c93180yc-c93108tc-fx-eol.html", "Anúncio em 15/08/2023; último pedido em 13/02/2024; última entrega em 13/05/2024; fim das versões de manutenção em 12/02/2025; última renovação de contrato em 10/05/2028; fim de suporte em 28/02/2029. TA-CL-39U-M5-K9 e TA-CL-8U-M5-K9 migram para TA-CL-39U-M6-K9 e TA-CL-8U-M6-K9."),
+  workloadList: eol25("cisco-secure-workload-eos-list", "Cisco Secure Workload: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/security/tetration/eos-eol-notice-listing.html", "Avisos do appliance M6 (atualizado em 21/04/2026), dos clusters M5 (16/08/2023) e dos clusters M4 e PIDs de software separados (2019). Nenhum aviso para o Secure Workload SaaS."),
+  malwareM6: eol25("eol-malware-analytics-m6", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Malware Analytics M6 Appliance (EOL15663, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/amp-threat-grid-appliances/secure-malware-analytics-m6-appliance-eol.html", "Anúncio em 01/07/2025; último pedido em 31/03/2026; última entrega em 30/06/2026; fim das versões de manutenção em 31/03/2027; última renovação de contrato em 31/03/2030; fim de suporte em 31/03/2031. TG-M6-K9 migra para TG-M7-K9 e TG-M6-SW-K9 para TG-M7-SW-K9."),
+  malwareM5: eol25("eol-malware-analytics-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Malware Analytics M5 Hardware Model (EOL15076)", "https://www.cisco.com/c/en/us/products/collateral/security/amp-threat-grid-appliances/sec-malware-m5-hardware-mod-eol.html", "Anúncio em 15/05/2023; último pedido em 30/10/2023; última entrega em 28/01/2024; última renovação de contrato em 25/01/2028; fim de suporte em 31/10/2028. TG-M5-K9 migra para TG-M6-K9."),
+  malwareList: eol25("cisco-malware-analytics-eos-list", "Cisco Secure Malware Analytics (Threat Grid): End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/security/amp-threat-grid-appliances/eos-eol-notice-listing.html", "Aviso mais recente: appliance M6 (atualizado em 09/09/2025). Nenhum aviso para o Malware Analytics Cloud."),
+  smEos: eol25("meraki-sm-end-of-sale-faq", "FAQ: Meraki Systems Manager (SM) End-of-Sale", "https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Product_Information/FAQ:_Meraki_Systems_Manager_(SM)_End-of-Sale", "Anúncio em 03/12/2025; último dia para comprar licenças novas de 1 e 3 anos em 03/06/2026 (licença de 5 anos descontinuada); fim de suporte em 03/06/2029. Alternativa indicada: Ivanti Neurons for MDM, vendida pelo programa SolutionsPlus (a página cita Q3 FY26 e Q4 FY26 em trechos diferentes)."),
+  smLic: eol25("meraki-sm-licensing", "Systems Manager Licensing (Co-Termination)", "https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Co-Termination_Licensing/Systems_Manager_Licensing", "SKU LIC-SME-(anos)YR, ex.: LIC-SME-1YR. A partir de 03/06/2026 acabam a venda, o Change Subscription para somar licenças SM e a renovação de Enterprise Agreement do SM; o EA não consome mais licenças SM novas."),
+  spacesPids: eol25("eol-spaces-select-pids", "End-of-Sale and End-of-Life Announcement for the Cisco Spaces select PIDs (EOL15543)", "https://www.cisco.com/c/en/us/products/collateral/wireless/dna-spaces/spaces-select-pids-eol.html", "Só troca de part number, sem mudança de funcionalidade. Anúncio em 12/12/2024; último pedido em 13/03/2025; última entrega em 11/06/2025. D-CISCODNAS-ACT-* e DNAS-ACT-* migram para SPACES-ACT*; D-DNAS-EXT-* para SPACES-EXT-*; DNAS-EXT para SPACES-OPS ou SPACES-VEN; E3N-DNAS-SEE-M para E3N-DNAS-EXT-M. O suporte segue até o fim de vida dos PIDs novos."),
+  spacesPromo: eol25("eol-spaces-promo-pids", "End-of-Sale and End-of-Life Announcement for the Cisco Spaces select promo PIDs (EOL15552)", "https://www.cisco.com/c/en/us/products/collateral/wireless/dna-spaces/spaces-select-promo-pids-eol.html", "Anúncio e último pedido em 04/12/2024. SPACES-VEN-UP-P-* e SPACES-OPS-UP-P-* (promoções de upgrade para DNA Advantage e DNA Wireless), sem substituto."),
 };
 const C = { vendor: "cisco" as const, vendorName: "Cisco" };
 
@@ -180,6 +199,19 @@ export const ciscoContentSecurity = quick(C, {
   sources: [S.appliances, E.x90, E.emailX95, E.webX95, E.webX96, E19.emailPremier, E19.emailList],
 });
 
+const L_SNA_M5 = life([E25.snaM5.id], { ann: "2023-04-10", eos: "2023-10-09", lr: "2028-01-04", eost: "2028-10-31", note: "Aviso EOL15022. Última entrega em 07/01/2024." });
+const L_SNA_M6 = life([E25.snaM6.id], { ann: "2026-07-30", eos: "2026-12-18", lr: "2031-03-15", eost: "2031-12-31", note: "Aviso EOL15946. Última entrega em 18/03/2027; novos contratos de serviço até 18/12/2027." });
+const SNA_M5: [string, string, string | undefined][] = [
+  ["FS1210", "Flow Sensor 1210", "FS1300"], ["FS3210", "Flow Sensor 3210", "FS3300"], ["FS4240", "Flow Sensor 4240", "FS4300"],
+  ["FC4210", "Flow Collector 4210", "FC4300"], ["FC5210", "Flow Collector 5210", undefined], ["SMC2210", "Manager 2210", "SMC2300"],
+  ["UDP2210", "UDP Director 2210", "TB2300"], ["DS6200", "Data Store 6200", "DN6300"],
+];
+const SNA_M6: [string, string, string][] = [
+  ["FS1300", "Flow Sensor 1300", "FS1400"], ["FS3300", "Flow Sensor 3300", "FS3400"], ["FS4300", "Flow Sensor 4300", "FS4400"],
+  ["FC4300", "Flow Collector 4300", "FC4400"], ["SMC2300", "Manager 2300", "SMC2400"], ["DN6300", "Data Node 6300", "DN6400"], ["TB2300", "Telemetry Broker 2300", "TB2400"],
+];
+const snaLegacy = (sku: string, description: string, srcId: string, note: string) =>
+  rec("cisco", "cisco-secure-network-analytics", sku, { category: "LICENSE", kind: "addon", description, legacy: { replacedBy: "ST-FR-LIC", note }, status: "validated", sourceIds: [srcId] });
 export const ciscoSna = quick(C, {
   id: "cisco-secure-network-analytics",
   name: "Cisco Secure Network Analytics (Stealthwatch)",
@@ -189,11 +221,32 @@ export const ciscoSna = quick(C, {
   unit: ["fluxo por segundo (FPS)", "fluxos por segundo (FPS)"],
   tiers: [["ess", "Essentials"], ["adv", "Advantage"], ["prem", "Premier"]],
   features: [["visibility", "Coleta de NetFlow/IPFIX, visibilidade e segmentação", "*"], ["detection", "Detecção de ameaças por comportamento e ETA", ["adv", "prem"]], ["ndr", "Análise em nuvem e integração XDR", ["prem"]]],
-  rules: [["Capacidade em FPS", "Licença dimensionada pela taxa de fluxos por segundo coletada. Comparar com o pico real do Manager."]],
-  sources: [S.sna],
+  hardware: hwl([
+    ...SNA_M5.map(([m, d, next]): Row => [m, `Secure Network Analytics ${d} (UCS M5)`, L_SNA_M5, next ? to(next, `ST-${next}-K9`, "Migração indicada no aviso EOL15022.", "validated") : undefined, [`ST-${m}-K9`]]),
+    ...SNA_M6.map(([m, d, next]): Row => [m, `Secure Network Analytics ${d} (UCS M6)`, L_SNA_M6, to(next, `ST-${next}-K9`, "Migração indicada no aviso EOL15946.", "validated"), [`ST-${m}-K9`]]),
+    ...SNA_M6.map(([, d, next]): Row => [next, `Secure Network Analytics ${d.replace(/\d{4}$/, next.replace(/^\D+/, ""))}`, inLine([E25.snaM6.id], "Modelo de migração indicado no aviso EOL15946 (jul/2026). Sem anúncio de fim de venda conhecido (dez/2026)."), undefined, [`ST-${next}-K9`]]),
+  ]),
+  skus: [
+    rec("cisco", "cisco-secure-network-analytics", "ST-FR-LIC", { category: "LICENSE", kind: "base", description: "Secure Network Analytics Flow Rate License (substituto indicado nos avisos EOL15443 e EOL15687)", status: "validated", sourceIds: [E25.snaEp.id, E25.snaSalOp.id] }),
+    snaLegacy("ST-EP-LIC", "Secure Network Analytics Endpoint License (fim de venda em 23/09/2024)", E25.snaEp.id, "Aviso EOL15443: último pedido em 23/09/2024, última renovação em 23/12/2024, fim de suporte em 30/09/2027. Desde a versão 7.5.1 o consumo conta na Flow Rate License."),
+    ...["SAL-OP-LT-1GB", "SEC-LOG-OP-1Y", "SEC-LOG-OP-3Y", "SEC-LOG-OP-5Y"].map((sku) =>
+      snaLegacy(sku, "Secure Analytics Logging On-Prem (SAL-OP), fim de venda em 25/09/2025", E25.snaSalOp.id, "Aviso EOL15687: último pedido em 25/09/2025, última renovação em 25/12/2025, fim de suporte em 30/09/2028. Desde a versão 7.5.3 o consumo conta na Flow Rate License."),
+    ),
+  ],
+  rules: [
+    ["Capacidade em FPS", "Licença dimensionada pela taxa de fluxos por segundo coletada. Comparar com o pico real do Manager."],
+    ["Appliances M6 fora de venda", "Pelo aviso EOL15946, os appliances UCS M6 (FS1300, FS3300, FS4300, FC4300, SMC2300, DN6300 e TB2300) saíram de venda em 18/12/2026, com última renovação de contrato em 15/03/2031 e fim de suporte em 31/12/2031. Migração para a geração x400 (FS1400, FS3400, FS4400, FC4400, SMC2400, DN6400 e TB2400)."],
+    ["Licenças Endpoint e SAL-OP absorvidas pela Flow Rate", "A Endpoint License (ST-EP-LIC, aviso EOL15443) e a licença SAL-OP (aviso EOL15687) saíram de venda e não renovam mais. O consumo passou para a Flow Rate License (ST-FR-LIC) a partir das versões 7.5.1 e 7.5.3."],
+  ],
+  hints: { lifecycle: "Appliances M5 têm suporte até 31/10/2028 e os M6 até 31/12/2031: na renovação, planejar a troca pela geração indicada no aviso." },
+  sources: [S.sna, E25.snaM6, E25.snaM5, E25.snaSalOp, E25.snaEp],
+  notes: ["Os PIDs -CHAS-K9 (RMA) e os componentes dos appliances não foram cadastrados.", "Licenças de prazo L-ST-EP-* e L-ST-FR-* do aviso EOL14582 (fim de suporte em 30/06/2027) não foram cadastradas: a tabela de PIDs não pôde ser lida inteira."],
   activeHelp: "Pico de fluxos por segundo nos últimos 90 dias.",
 });
 
+const L_CSW_M5 = life([E25.workloadM5.id], { ann: "2023-08-15", eos: "2024-02-13", lr: "2028-05-10", eost: "2029-02-28", note: "Aviso EOL15120. Última entrega em 13/05/2024." });
+const L_CSW_M6 = life([E25.workloadM6.id], { ann: "2025-12-01", eos: "2026-06-01", lr: "2030-08-27", eost: "2031-05-31", note: "Aviso EOL15756 (emendado em 21/04/2026). Última entrega em 30/08/2026; fim das versões de manutenção em 01/06/2027." });
+const CSW_SW = to("CSW-ONPREM", "CSW-ONPREM-K9", "Cisco Secure Workload Software Appliance, migração indicada no aviso EOL15756.", "validated");
 export const ciscoSecureWorkload = quick(C, {
   id: "cisco-secure-workload",
   name: "Cisco Secure Workload (Tetration)",
@@ -203,8 +256,18 @@ export const ciscoSecureWorkload = quick(C, {
   unit: ["workload", "workloads"],
   tiers: [["saas", "Secure Workload SaaS"], ["onprem", "Secure Workload on-premises"]],
   features: [["microseg", "Visibilidade de dependências e microssegmentação por política", "*"]],
-  rules: [["Por workload", "Licença por workload (servidor, VM ou contêiner) com agente."]],
-  sources: [S.workload],
+  hardware: hwl([
+    ["TA-CL-39U-M5", "Secure Workload cluster 39RU (UCS M5)", L_CSW_M5, to("TA-CL-39U-M6", "TA-CL-39U-M6-K9", "Migração indicada no aviso EOL15120.", "validated"), ["TA-CL-39U-M5-K9"]],
+    ["TA-CL-8U-M5", "Secure Workload cluster 8RU (UCS M5)", L_CSW_M5, to("TA-CL-8U-M6", "TA-CL-8U-M6-K9", "Migração indicada no aviso EOL15120.", "validated"), ["TA-CL-8U-M5-K9"]],
+    ["TA-CL-39U-M6", "Secure Workload cluster 39RU (UCS M6)", L_CSW_M6, CSW_SW, ["TA-CL-39U-M6-K9"]],
+    ["TA-CL-8U-M6", "Secure Workload cluster 8RU (UCS M6)", L_CSW_M6, CSW_SW, ["TA-CL-8U-M6-K9"]],
+  ]),
+  rules: [
+    ["Por workload", "Licença por workload (servidor, VM ou contêiner) com agente."],
+    ["Clusters físicos fora de venda", "Os clusters M6 de 39RU e 8RU saíram de venda em 01/06/2026 (aviso EOL15756), com última renovação de contrato em 27/08/2030 e fim de suporte em 31/05/2031. A Cisco indica o Secure Workload Software Appliance (CSW-ONPREM-K9) como migração do on-premises; não há cluster físico novo."],
+  ],
+  hints: { lifecycle: "Cliente com cluster físico M5 (suporte até 28/02/2029) ou M6 (até 31/05/2031) deve planejar a migração para o Software Appliance (CSW-ONPREM-K9) ou para o SaaS." },
+  sources: [S.workload, E25.workloadM6, E25.workloadM5, E25.workloadList],
 });
 
 export const ciscoMalwareAnalytics = quick(C, {
@@ -216,8 +279,16 @@ export const ciscoMalwareAnalytics = quick(C, {
   unit: ["amostra por dia", "amostras por dia"],
   tiers: [["cloud", "Malware Analytics Cloud"], ["appliance", "Malware Analytics Appliance"]],
   features: [["sandbox", "Análise dinâmica de arquivos e relatórios de comportamento", "*"]],
-  rules: [["Amostras por dia", "Contratado por volume diário de amostras. Comparar com o uso no portal."]],
-  sources: [S.malware],
+  hardware: hwl([
+    ["TG-M5", "Secure Malware Analytics Appliance M5", life([E25.malwareM5.id], { ann: "2023-05-15", eos: "2023-10-30", lr: "2028-01-25", eost: "2028-10-31", note: "Aviso EOL15076. Última entrega em 28/01/2024." }), to("TG-M6", "TG-M6-K9", "Migração indicada no aviso EOL15076.", "validated"), ["TG-M5-K9"]],
+    ["TG-M6", "Secure Malware Analytics Appliance M6", life([E25.malwareM6.id], { ann: "2025-07-01", eos: "2026-03-31", lr: "2030-03-31", eost: "2031-03-31", note: "Aviso EOL15663 (emendado). Última entrega em 30/06/2026; fim das versões de manutenção em 31/03/2027." }), to("TG-M7", "TG-M7-K9", "Migração indicada no aviso EOL15663.", "validated"), ["TG-M6-K9"]],
+    ["TG-M7", "Secure Malware Analytics Appliance M7", inLine([E25.malwareM6.id, E25.malwareList.id], "Modelo de migração indicado no aviso EOL15663 (2025). Sem anúncio de fim de venda na lista oficial (dez/2026)."), undefined, ["TG-M7-K9"]],
+  ]),
+  rules: [
+    ["Amostras por dia", "Contratado por volume diário de amostras. Comparar com o uso no portal."],
+    ["Appliance M6 fora de venda", "O appliance M6 (TG-M6-K9) saiu de venda em 31/03/2026 (aviso EOL15663), com última renovação de contrato em 31/03/2030 e fim de suporte em 31/03/2031. Substituto indicado: TG-M7-K9, com licença de software TG-M7-SW-K9."],
+  ],
+  sources: [S.malware, E25.malwareM6, E25.malwareM5, E25.malwareList],
 });
 
 export const ciscoMerakiSm = quick(C, {
@@ -230,8 +301,19 @@ export const ciscoMerakiSm = quick(C, {
   unit: ["dispositivo gerenciado", "dispositivos gerenciados"],
   tiers: [["sm", "Systems Manager"]],
   features: [["mdm", "Inventário, políticas, apps e postura integrada ao MR e MX", "*"]],
-  rules: [["Por dispositivo", "Uma licença por dispositivo gerenciado (celular, tablet ou computador)."]],
-  sources: [S.sm],
+  skus: [rec("cisco", "cisco-meraki-sm", "LIC-SME-1YR", { category: "LICENSE", kind: "base", tierId: "sm", termMonths: 12, description: "Meraki Systems Manager, licença de 1 ano por dispositivo (produto fora de venda desde 03/06/2026)", status: "validated", sourceIds: [E25.smLic.id] })],
+  parseSku: (sku) => {
+    const m = /^LIC-SME-(\d{1,2})YR$/.exec(sku);
+    if (!m) return null;
+    return { vendor: "cisco", familyId: "cisco-meraki-sm", sku, category: "LICENSE", kind: "base", tierId: "sm", termMonths: Number(m[1]) * 12, description: `Meraki Systems Manager, licença de ${m[1]} ano(s) por dispositivo (produto fora de venda desde 03/06/2026)`, status: "draft", sourceIds: [E25.smLic.id] };
+  },
+  rules: [
+    ["Por dispositivo", "Uma licença por dispositivo gerenciado (celular, tablet ou computador)."],
+    ["Systems Manager fora de venda", "A Cisco anunciou o fim de venda do Meraki Systems Manager em 03/12/2025. Desde 03/06/2026 não há licenças novas de 1 ou 3 anos (a de 5 anos foi descontinuada), nem Change Subscription para somar licenças, nem renovação de Enterprise Agreement do SM. O suporte vai até 03/06/2029. A alternativa indicada pela Cisco é o Ivanti Neurons for MDM, vendido pelo programa SolutionsPlus."],
+  ],
+  hints: { lifecycle: "Systems Manager está fora de venda desde 03/06/2026 e sem suporte a partir de 03/06/2029: não cotar renovação nem expansão; planejar a migração do MDM (a Cisco indica o Ivanti Neurons for MDM)." },
+  sources: [S.sm, E25.smEos, E25.smLic],
+  notes: ["O FAQ de fim de venda cita a disponibilidade do Ivanti Neurons for MDM em Q3 FY26 e em Q4 FY26 em trechos diferentes; o pacote não registra SKU do Ivanti."],
 });
 
 /* ======================= Colaboração ======================= */
@@ -520,8 +602,12 @@ export const ciscoSpaces = quick(C, {
   unit: ["access point", "access points"],
   tiers: [["see", "Spaces SEE"], ["act", "Spaces ACT"], ["extend", "Spaces EXTEND"]],
   features: [["location", "Localização e análise de ocupação", "*"], ["engage", "Captive portal, engajamento e integrações", ["act", "extend"]], ["apps", "Apps de parceiros e IoT services", ["extend"]]],
-  rules: [["Por AP", "Licença por AP conectado ao Cisco Spaces, inclusive APs Meraki e Catalyst."]],
-  sources: [S.spaces],
+  rules: [
+    ["Por AP", "Licença por AP conectado ao Cisco Spaces, inclusive APs Meraki e Catalyst."],
+    ["PIDs DNA Spaces trocados", "Pelo aviso EOL15543 (só troca de part number, sem mudança de recurso), os PIDs antigos D-CISCODNAS-ACT-*, DNAS-ACT-* e D-DNAS-EXT-* saíram de venda em 13/03/2025. Na renovação, usar SPACES-ACT* (ACT), SPACES-EXT-* (EXTEND), SPACES-OPS ou SPACES-VEN (no lugar de DNAS-EXT) e E3N-DNAS-EXT-M (no lugar de E3N-DNAS-SEE-M). As promoções de upgrade SPACES-VEN-UP-P-* e SPACES-OPS-UP-P-* saíram de venda em 04/12/2024 sem substituto (aviso EOL15552)."],
+  ],
+  hints: { lifecycle: "Contrato com PIDs D-CISCODNAS-* ou D-DNAS-* deve ser renovado pelos PIDs SPACES-* do aviso EOL15543." },
+  sources: [S.spaces, E25.spacesPids, E25.spacesPromo],
 });
 
 /* Avisos conferidos em cisco.com na rotina de catálogo de 15/12/2026. */

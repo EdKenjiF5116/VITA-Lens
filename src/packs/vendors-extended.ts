@@ -79,7 +79,31 @@ export const fortinetFortiadc = quick(F, {
   notes: [DRAFT, "Os níveis Standard e Advanced deste pacote não existem no guia atual, que vende Network Security, Application Security e AI Security. O guia não deixa claro se os bundles são cumulativos; remapear os níveis quando isso for confirmado.", "FAD-120F e FAD-1200F ficaram fora do guia de pedidos atual, sem data de fim de venda carregada."],
 });
 export const fortinetFortiproxy = fortiAppliance("fortinet-fortiproxy", "Fortinet FortiProxy", "Secure web gateway em appliance", "security", FT.proxy, "FPX", ["400G", "2000G", "4000G"], applianceTiers("Unified Threat Protection", "Enterprise Protection"), [["swg", "Proxy web com filtro, antivírus e inspeção SSL", "*"], ["dlp", "DLP, CASB e isolamento", ["adv"]]], "Licenciado por appliance e usuários.");
-export const fortinetFortindr = fortiAppliance("fortinet-fortindr", "Fortinet FortiNDR", "Detecção e resposta de rede", "security", FT.ndr, "FNR", ["1000F", "3500F"], applianceTiers("NDR", "NDR com resposta automatizada"), [["ndr", "Detecção de ameaças por IA no tráfego de rede", "*"]], "Assinatura por appliance ou capacidade virtual.");
+/* Guias de pedidos conferidos na rotina de catálogo de 25/12/2026. */
+const FT25 = {
+  ndr: { ...ft("fortinet-fortindr-og", "FortiNDR Ordering Guide", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortindr.pdf", "Sem código de revisão no texto lido (cópia de 22/12/2026). On-premises: FNR-1000F (standalone ou sensor), FNR-2500G (standalone, sensor ou center) e FNR-3600G (só center), com bundles FNR-xxxx-BDL-331; VMs VM08 (só sensor), VM16 e VM32, e VM Center para até 10 sensores ou ilimitado. FortiNDR Cloud em SaaS por dispositivo/IP único (mínimo de 150), com o add-on Security Automation obrigatório."), accessedAt: "2026-12-25" },
+  pam: { ...ft("fortinet-fortipam-og", "FortiPAM Ordering Guide (FPA-OG-R14-20260825)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortipam.pdf", "Hardware FPA-400G (até 25 usuários), FPA-1000G e FPA-1100G (até 50) e FPA-3000G (até 100), com upgrades perpétuos de usuários (FPM-HW-25UG a 200UG). VM com SRA por usuário nomeado (FC1 a FC6-10-PAVUL-591, mínimo de 5) ou por sessão concorrente (FC1 a FC6-10-PAVUL-1303, mínimo de 1), em 1, 3 ou 5 anos."), accessedAt: "2026-12-25" },
+};
+const NDR_OG = inLine([FT25.ndr.id], "No guia de pedidos do FortiNDR lido em 25/12/2026, sem anúncio de fim de venda.");
+export const fortinetFortindr = quick(F, {
+  id: "fortinet-fortindr", name: "Fortinet FortiNDR", technology: "Detecção e resposta de rede", category: "security", metric: "HARDWARE_ATTACHED", unit: ["appliance", "appliances"], coverageLabel: "Bundle ou FortiCare por appliance",
+  tiers: applianceTiers("NDR", "NDR com resposta automatizada"), features: [["ndr", "Detecção de ameaças por IA no tráfego de rede", "*"]],
+  hardware: hwl([
+    ["FNR-1000F", "FortiNDR 1000F (standalone ou sensor)", NDR_OG],
+    ["FNR-2500G", "FortiNDR 2500G (standalone, sensor ou center)", NDR_OG],
+    ["FNR-3600G", "FortiNDR 3600G (só center)", NDR_OG],
+    ["FNR-3500F", "FortiNDR 3500F", noDates([FT.ndr.id, FT25.ndr.id], "Não consta do guia de pedidos atual, que vende 1000F, 2500G e 3600G. Fim de venda não confirmado: conferir o Product Life Cycle.")],
+    ["FNR-VM", "FortiNDR VM", inLine([FT.ndr.id, FT25.ndr.id], "VM08 (só sensor), VM16 e VM32 por assinatura, e VM Center (FC1/FC5-10-AIVMC-757).")],
+  ]),
+  parseSku: hwParser("fortinet", "fortinet-fortindr", /^FNR-(\d{3,4}[A-Z])\b/, (m) => `FNR-${m[1]}`, "FortiNDR", [FT.ndr.id]),
+  rules: [
+    ["Por appliance", "Assinatura por appliance ou capacidade virtual."],
+    ["Bundles e modos do guia atual", "O guia vende bundles por appliance (FNR-1000F-BDL-331, FNR-2500G-BDL-331 e FNR-3600G-BDL-331), com NetFlow (588) e OT Security (723) à parte. O 3600G só funciona como center e a VM08 só como sensor, que exige um center."],
+    ["FortiNDR Cloud por dispositivo", "O FortiNDR Cloud é SaaS licenciado por dispositivo ou IP único somado em todos os sensores, com mínimo de 150 e faixas de FC1 a FC6-10-NDRCD-1418. O add-on Security Automation (FC1-10-NDRCD-1300) é obrigatório. O guia diz que essa regra vale a partir do 4º trimestre de 2026."],
+  ],
+  sources: [FT.ndr, FT25.ndr],
+  notes: [DRAFT, "Os níveis NDR e NDR com resposta automatizada deste pacote não aparecem no guia atual, que vende bundles por appliance e assinaturas por VM.", "O guia descreve o licenciamento on-premises de duas formas (por vazão monitorada e por appliance ou VM comprado); o pacote mantém por appliance."],
+});
 const DDOS_NOW = inLine([FT.ddos.id]);
 export const fortinetFortiddos = quick(F, {
   id: "fortinet-fortiddos", name: "Fortinet FortiDDoS", technology: "Proteção contra DDoS", category: "security", metric: "HARDWARE_ATTACHED", unit: ["appliance", "appliances"], coverageLabel: "Bundle ou FortiCare por appliance",
@@ -107,10 +131,22 @@ export const fortinetFortisoar = quick(F, {
   tiers: [["ent", "Enterprise"], ["mt", "Multi-tenant"]], features: [["playbooks", "Playbooks, casos e integrações", "*"], ["mssp", "Multi-tenant para MSSP", ["mt"]]],
   rules: [["Por analista", "Licenciado por usuários analistas e edição."]], sources: [FT.soar], notes: [DRAFT],
 });
+const PAM_OG = inLine([FT25.pam.id], "No guia de pedidos FPA-OG-R14-20260825, sem anúncio de fim de venda.");
 export const fortinetFortipam = quick(F, {
   id: "fortinet-fortipam", name: "Fortinet FortiPAM", technology: "Gestão de acesso privilegiado", category: "security", metric: "PER_USER", unit: ["usuário privilegiado", "usuários privilegiados"],
   tiers: [["pam", "FortiPAM"]], features: [["vault", "Cofre de senhas, gravação de sessões e acesso just-in-time", "*"]],
-  rules: [["Por usuário", "Licença por usuário privilegiado, em appliance ou VM."]], sources: [FT.pam], notes: [DRAFT],
+  hardware: hwl([
+    ["FPA-400G", "FortiPAM 400G (até 25 usuários)", PAM_OG],
+    ["FPA-1000G", "FortiPAM 1000G (até 50 usuários)", PAM_OG],
+    ["FPA-1100G", "FortiPAM 1100G (até 50 usuários)", PAM_OG],
+    ["FPA-3000G", "FortiPAM 3000G (até 100 usuários)", PAM_OG],
+  ]),
+  parseSku: hwParser("fortinet", "fortinet-fortipam", /^FPA-(\d{3,4}G)\b/, (m) => `FPA-${m[1]}`, "FortiPAM", [FT25.pam.id]),
+  rules: [
+    ["Por usuário", "Licença por usuário privilegiado, em appliance ou VM."],
+    ["Dois modelos de licença na VM", "A FortiPAM-VM com SRA é vendida por usuário nomeado (mínimo de 5, FC1 a FC6-10-PAVUL-591) ou por sessão concorrente (mínimo de 1, FC1 a FC6-10-PAVUL-1303). Os dois tipos não se misturam, e em HA cada nó precisa do mesmo tipo de licença. No hardware, os usuários são perpétuos e crescem com os upgrades FPM-HW-25UG a FPM-HW-200UG."],
+  ],
+  sources: [FT.pam, FT25.pam], notes: [DRAFT, "O guia cita disponibilidade em nuvem pública, sem SKU próprio de nuvem nas tabelas."],
 });
 export const fortinetFortivoice = quick(F, {
   id: "fortinet-fortivoice", name: "Fortinet FortiVoice e FortiFone", technology: "PBX IP e telefones", category: "collaboration", metric: "PER_USER", unit: ["ramal", "ramais"],
@@ -346,11 +382,17 @@ export const checkpointMaestro = quick(K, {
   ]),
   rules: [["Gateways contam à parte", "Os gateways do grupo de segurança têm licença própria no pacote Quantum."]], sources: [CP.maestro, CP.lifecycle, CP.maestroDs], notes: [DRAFT, "MHO-200 incluído em 15/12/2026 (disponível desde out/2026). SKU de pedido do MHO-200 e do MHO-170 não conferido: o pacote usa o nome do modelo."],
 });
-const cpUser = (id: string, name: string, technology: string, src: typeof CP.mobile, tiers: [string, string][], features: QuickFeatures, rule: string, metric: "PER_USER" | "PER_ENDPOINT" = "PER_USER") =>
-  quick(K, { id, name, technology, category: "security", metric, unit: metric === "PER_USER" ? ["usuário", "usuários"] : ["endpoint", "endpoints"], tiers, features, rules: [["Licenciamento", rule]], sources: [src], notes: [DRAFT] });
-export const checkpointHarmonyMobile = cpUser("checkpoint-harmony-mobile", "Check Point Harmony Mobile", "Segurança de dispositivos móveis (MTD)", CP.mobile, [["mtd", "Harmony Mobile"]], [["mtd", "Proteção contra apps maliciosos, phishing e redes inseguras", "*"]], "Por dispositivo móvel.", "PER_ENDPOINT");
+const cpUser = (id: string, name: string, technology: string, src: typeof CP.mobile, tiers: [string, string][], features: QuickFeatures, rule: string, metric: "PER_USER" | "PER_ENDPOINT" = "PER_USER", extra: { sources?: typeof CP.mobile[]; notes?: string[] } = {}) =>
+  quick(K, { id, name, technology, category: "security", metric, unit: metric === "PER_USER" ? ["usuário", "usuários"] : ["endpoint", "endpoints"], tiers, features, rules: [["Licenciamento", rule]], sources: [src, ...(extra.sources ?? [])], notes: [DRAFT, ...(extra.notes ?? [])] });
+/* Documentos da Check Point lidos na rotina de catálogo de 25/12/2026. */
+const CP25 = {
+  mobileBrief: { ...cp("cp-harmony-mobile-brief", "Check Point Harmony Mobile Solution Brief (© 2023)", "https://www.checkpoint.com/downloads/products/harmony-mobile-solution-brief.pdf", "Harmony Mobile como parte da suíte Check Point Harmony. Não cita níveis, métrica de licença nem fim de venda."), accessedAt: "2026-12-25" },
+  mobileLic: { ...cp("cp-harmony-mobile-licensing", "Harmony Mobile Administration Guide: Licensing the Product", "https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Mobile-Admin-Guide/Topics-Admin-Guide/Licensing.htm", "Teste de 30 dias no Infinity Portal; depois, licença de produção comprada pelo User Center. A contagem do painel considera só dispositivos cobertos por licença de produção. Não cita níveis nem SKUs."), accessedAt: "2026-12-25" },
+  xdr: { ...cp("cp-xdr-xpr-page", "Check Point XDR: Extended Prevention & Response (XDR/XPR)", "https://www.checkpoint.com/infinity/xdr/", "Página modificada em 28/07/2026. Produto chamado XDR/XPR (Infinity XDR/XPR na descrição), disponível também no AWS Marketplace. Lista o MDR/MPR (MDR com foco em prevenção, SOC como serviço) entre os itens da plataforma. Não cita níveis, métrica de licença nem fim de venda."), accessedAt: "2026-12-25" },
+};
+export const checkpointHarmonyMobile = cpUser("checkpoint-harmony-mobile", "Check Point Harmony Mobile", "Segurança de dispositivos móveis (MTD)", CP.mobile, [["mtd", "Harmony Mobile"]], [["mtd", "Proteção contra apps maliciosos, phishing e redes inseguras", "*"]], "Por dispositivo móvel.", "PER_ENDPOINT", { sources: [CP25.mobileBrief, CP25.mobileLic], notes: ["Nenhum aviso de fim de venda encontrado em 25/12/2026. As fontes lidas não trazem níveis nem SKUs; a licença de produção conta dispositivos."] });
 export const checkpointHarmonyBrowse = cpUser("checkpoint-harmony-browse", "Check Point Harmony Browse", "Segurança no navegador", CP.browse, [["browse", "Harmony Browse"]], [["browser", "Anti-phishing, filtro web e proteção de senhas no navegador", "*"]], "Por usuário.");
-export const checkpointInfinityXdr = cpUser("checkpoint-infinity-xdr", "Check Point Infinity XDR e MDR", "XDR, prevenção estendida e serviço gerenciado", CP.horizon, [["xdr", "Infinity XDR/XPR"], ["mdr", "MDR (serviço gerenciado)"]], [["xdr", "Correlação de eventos de rede, endpoint, e-mail e nuvem", "*"], ["mdr", "Monitoramento 24x7 pelo time da Check Point", ["mdr"]]], "Por usuário ou endpoint protegido.");
+export const checkpointInfinityXdr = cpUser("checkpoint-infinity-xdr", "Check Point Infinity XDR e MDR", "XDR, prevenção estendida e serviço gerenciado", CP.horizon, [["xdr", "Infinity XDR/XPR"], ["mdr", "MDR (serviço gerenciado)"]], [["xdr", "Correlação de eventos de rede, endpoint, e-mail e nuvem", "*"], ["mdr", "Monitoramento 24x7 pelo time da Check Point", ["mdr"]]], "Por usuário ou endpoint protegido.", "PER_USER", { sources: [CP25.xdr], notes: ["A página atual do produto (checkpoint.com/infinity/xdr/) usa o nome XDR/XPR e trata o MDR/MPR como serviço da plataforma. Nenhum aviso de fim de venda; níveis e métrica não aparecem na página."] });
 export const checkpointCloudguardWaf = quick(K, {
   id: "checkpoint-cloudguard-waf", name: "Check Point CloudGuard WAF", technology: "WAF e proteção de API", category: "security", metric: "CONSUMPTION_BASED", unit: ["requisição (milhões)", "requisições (milhões)"],
   tiers: [["waf", "CloudGuard WAF"]], features: [["waf", "WAF com aprendizado de máquina e proteção de API", "*"]],
