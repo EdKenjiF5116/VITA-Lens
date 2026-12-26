@@ -963,3 +963,60 @@ describe("rotina de catálogo de 25/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-25");
   });
 });
+
+describe("rotina de catálogo de 26/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === m);
+    if (!h) throw new Error(`${familyId}/${m} não encontrado`);
+    return h;
+  };
+  const rule = (familyId: string, name: string) => getPack(familyId)?.rules.find((r) => r.name === name);
+
+  it("ISR 1111 e ISR1100: fim de venda em 28/07/2026, substitutos dos EOL15719 e EOL15648", () => {
+    for (const m of ["C1111-4P", "C1111-8P", "ISR1100-4G", "ISR1100-6G", "ISR1100X-4G", "ISR1100X-6G"]) {
+      expect(model("cisco-routing-sdwan", m).lifecycle, m).toMatchObject({ announcedAt: "2025-07-28", endOfSaleAt: "2026-07-28", lastRenewalAt: "2030-10-26", endOfSupportAt: "2031-07-31", status: "validated" });
+    }
+    expect(model("cisco-routing-sdwan", "C1111-4P").successors![0]).toMatchObject({ model: "C1121-4P", status: "validated" });
+    expect(model("cisco-routing-sdwan", "C1111-8P").successors![0]).toMatchObject({ model: "C1121-8P", status: "validated" });
+    expect(model("cisco-routing-sdwan", "ISR1100-6G").successors![0].model).toBe("C8200-1N-4T");
+    expect(model("cisco-routing-sdwan", "C1121-8P").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("C1161-8P: fim de venda em 31/01/2027 sem produto de migração (EOL15945)", () => {
+    const h = model("cisco-routing-sdwan", "C1161-8P");
+    expect(h.lifecycle).toMatchObject({ announcedAt: "2026-07-29", endOfSaleAt: "2027-01-31", lastRenewalAt: "2031-04-30", endOfSupportAt: "2032-01-31" });
+    expect(h.successors).toBeUndefined();
+    expect(getPack("cisco-routing-sdwan")?.hints?.lifecycle).toContain("31/01/2027");
+  });
+
+  it("ASR 1000: X e HX fora de venda, com substitutos Catalyst 8500 quando o aviso indica", () => {
+    expect(model("cisco-routing-sdwan", "ASR1001-X").lifecycle).toMatchObject({ endOfSaleAt: "2022-08-01", lastRenewalAt: "2026-10-27", endOfSupportAt: "2027-07-31" });
+    expect(model("cisco-routing-sdwan", "ASR1001-X").successors!.map((s) => s.model)).toEqual(["C8500L-8S4X"]);
+    expect(model("cisco-routing-sdwan", "ASR1002-X").successors!.map((s) => s.model)).toEqual(["C8500-12X", "C8500L-8S4X"]);
+    expect(model("cisco-routing-sdwan", "ASR1002-HX").lifecycle).toMatchObject({ endOfSaleAt: "2025-03-31", endOfSupportAt: "2030-03-31" });
+    expect(model("cisco-routing-sdwan", "ASR1002-HX").successors!.map((s) => s.model)).toEqual(["C8500-12X", "C8500-12X4QC"]);
+    expect(model("cisco-routing-sdwan", "ASR1001-HX").lifecycle).toMatchObject({ endOfSaleAt: "2025-07-31", endOfSupportAt: "2030-07-31" });
+    expect(model("cisco-routing-sdwan", "ASR1001-HX").successors).toBeUndefined();
+  });
+
+  it("Sophos ZTNA avulso fora de venda em 01/05/2026, trocado pelo Workspace Protection", () => {
+    const r = rule("sophos-ztna", "ZTNA avulso fora de venda");
+    expect(r?.description).toContain("01/05/2026");
+    expect(r?.description).toContain("Sophos Workspace Protection");
+    expect(getPack("sophos-ztna")?.hints?.lifecycle).toContain("Workspace Protection");
+  });
+
+  it("Sophos Email inclui Phish Threat desde 10/12/2025", () => {
+    expect(rule("sophos-email", "Phish Threat incluso")?.description).toContain("10/12/2025");
+    expect(rule("sophos-phish-threat", "Incluso no Sophos Email")?.description).toContain("avulso continua à venda");
+    expect(rule("sophos-ndr", "NDR avulso")?.description).toContain("sem exigir MDR ou XDR");
+  });
+
+  it("WatchGuard: mudanças no AuthPoint TIS, FireCloud Total Access e sistemas legados no Endpoint", () => {
+    expect(rule("watchguard-authpoint", "Total Identity Security mudou")?.description).toContain("25/09/2024");
+    expect(getPack("watchguard-firecloud")?.tiers.find((t) => t.id === "total")?.name).toBe("FireCloud Total Access");
+    expect(rule("watchguard-firecloud", "Connection Manager em fim de vida")?.description).toContain("01/03/2027");
+    expect(rule("watchguard-endpoint", "Sistemas legados sem suporte")?.description).toContain("30/06/2026");
+    expect(rule("watchguard-endpoint", "Nomes atuais dos níveis")?.description).toContain("Basic, Prime, 360 e Elite");
+  });
+});

@@ -9,6 +9,7 @@ const S = {
   portfolio2025: { ...ref("sophos-partner-news-2025-10-portfolio", "The Next Chapter in the evolution of our Portfolio: Advancing Endpoint and Security Operations (Sophos Partner News, out/2025)", "https://partnernews.sophos.com/en-us/2025/10/products/the-next-chapter-in-the-evolution-of-our-portfolio-advancing-endpoint-and-security-operations/", "\"Intercept X\" sai dos nomes de produto, que passam a \"Sophos Endpoint\". Nível novo Sophos EDR (licenças por prazo em 1º de novembro; MSP Flex no fim de janeiro de 2026), opção Sophos Endpoint 100 e Sophos Endpoint for Legacy Platforms. Fim de venda do Intercept X Essentials em 1º de novembro (licenças por prazo) e no fim de janeiro de 2026 (MSP Flex)."), accessedAt: "2026-12-24" },
   mdr: ref("sophos-mdr", "Sophos MDR", "https://www.sophos.com/en-us/products/managed-detection-and-response", "MDR Essentials e MDR Complete."),
   email: ref("sophos-email", "Sophos Email", "https://www.sophos.com/en-us/products/sophos-email", "Proteção de e-mail em nuvem, por usuário."),
+  emailPhish: { ...ref("sophos-email-includes-phish-threat-email", "Sophos Email now includes Sophos Phish Threat (Sophos Partner News)", "https://www.sophos.com/en-us/partner-news/sophos-email-now-includes-sophos-phish-threat", "Desde 10/12/2025, Sophos Phish Threat (CPHISH/CPHISH-MSP) vem incluso nas licenças Sophos Email (CEMA/CEMA-MSP), em licença por prazo e MSP Flex, sem aumento de preço. Na renovação por prazo basta renovar o Sophos Email (CEMA)."), accessedAt: "2026-12-26" },
   switch: ref("sophos-switch", "Sophos Switch", "https://www.sophos.com/en-us/products/sophos-switch", "Switches gerenciados pelo Sophos Central."),
   wifi: ref("sophos-wireless", "Sophos Wireless", "https://www.sophos.com/en-us/products/sophos-wireless", "APs AP6 gerenciados pelo Sophos Central. Linha APX em fim de vida."),
   eol: ref("sophos-lifecycle", "Sophos Product Lifecycle", "https://www.sophos.com/en-us/support/product-lifecycle"),
@@ -60,10 +61,13 @@ export const sophosEmail = defineFamily({
     feat("filter", "Antispam, antivírus e políticas", ["std", "adv"], [S.email.id]),
     feat("sandbox-dlp", "Sandbox, proteção de links, DLP e criptografia", ["adv"], [S.email.id]),
   ],
-  rules: [{ id: "SEM-01", name: "Por caixa de correio", description: "Licença por caixa de correio protegida.", sourceIds: [S.email.id] }],
-  sources: [S.email],
+  rules: [
+    { id: "SEM-01", name: "Por caixa de correio", description: "Licença por caixa de correio protegida.", sourceIds: [S.email.id] },
+    { id: "SEM-02", name: "Phish Threat incluso", description: "Desde 10/12/2025, as licenças Sophos Email (CEMA) incluem o Sophos Phish Threat, em licença por prazo e MSP Flex. Na renovação, basta renovar o Sophos Email; um Phish Threat avulso do mesmo cliente pode sair da cotação.", sourceIds: [S.emailPhish.id] },
+  ],
+  sources: [S.email, S.emailPhish],
   status: "draft",
-  notes: [DRAFT_NOTE],
+  notes: [DRAFT_NOTE, "O aviso de 10/12/2025 fala em licenças Sophos Email (CEMA) sem separar Standard e Advanced. A guia de licenciamento do Sophos Email no Sophos Central não pôde ser lida em 26/12/2026; os níveis do pacote seguem sem conferência."],
 });
 
 const NOW_SW = inLine([S.switch.id]);
