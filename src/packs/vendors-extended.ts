@@ -1,3 +1,4 @@
+import type { FamilyPack, Source } from "@/domain/types";
 import { hwl, hwParser, inLine, life, noDates, official, quick, to } from "./kit";
 
 /* Portfólio complementar dos demais fabricantes. Tudo em rascunho: níveis e modelos das
@@ -412,16 +413,51 @@ const SO = {
   mobile: so("sophos-mobile", "Sophos Mobile", "https://www.sophos.com/en-us/products/mobile-control"),
   ndr: so("sophos-ndr", "Sophos NDR", "https://www.sophos.com/en-us/products/network-detection-and-response"),
   phish: so("sophos-phish-threat", "Sophos Phish Threat", "https://www.sophos.com/en-us/products/phish-threat"),
+  ztnaWsp: { ...so("sophos-ztna-workspace-protection", "Sophos ZTNA Transition to Sophos Workspace Protection (Sophos Partner News)", "https://www.sophos.com/en-us/partner-news/sophos-ztna-transition-to-sophos-workspace-protection", "O Sophos ZTNA passa a fazer parte do Sophos Workspace Protection (GA previsto para 26/02/2026), pacote por usuário com Sophos Protected Browser, Sophos ZTNA, Sophos DNS Protection for Endpoints e Sophos Email Monitoring System. Clientes atuais recebem o pacote em 28/02/2026, sem custo até o fim do prazo. MSP Flex: ZTNA avulso deixa de ser implantado em 27/04/2026. Licença por prazo: SKUs avulsos do Sophos ZTNA deixam de ser vendidos em 01/05/2026. Na renovação, a cotação é de Workspace Protection (o preço pode subir ou descer). A oferta gratuita de 1 ano de ZTNA para clientes do Sophos Firewall foi encerrada."), accessedAt: "2026-12-26" },
+  ztnaWspCommunity: { ...so("sophos-ztna-workspace-protection-community", "Sophos ZTNA Transition to Sophos Workspace Protection (Sophos Community, 04/02/2026)", "https://community.sophos.com/zero-trust-network-access/b/announcements/posts/sophos-ztna-transition-to-sophos-workspace-protection", "Mesmo cronograma da Partner News; pede que parceiros MSP revisem o mapeamento de produtos no PSA."), accessedAt: "2026-12-26" },
+  ztnaAws: { ...so("sophos-ztna-aws-gateway-eol", "End of Life/End of Support: ZTNA Gateway on Amazon AWS Platform (Sophos Community, 06/03/2024)", "https://community.sophos.com/zero-trust-network-access/b/announcements/posts/end-of-life-end-of-support-ztna-gateway-on-amazon-aws-platform", "Gateways ZTNA avulsos na AWS sem suporte depois de 31/03/2024; migrar para o gateway ZTNA do Sophos Firewall na AWS (AWS Marketplace)."), accessedAt: "2026-12-26" },
+  emailPhish: { ...so("sophos-email-includes-phish-threat", "Sophos Email now includes Sophos Phish Threat (Sophos Partner News)", "https://www.sophos.com/en-us/partner-news/sophos-email-now-includes-sophos-phish-threat", "Desde 10/12/2025, Sophos Phish Threat (CPHISH/CPHISH-MSP) vem incluso nas licenças Sophos Email (CEMA/CEMA-MSP), em licença por prazo e MSP Flex, sem aumento de preço. Na renovação por prazo basta renovar o Sophos Email (CEMA). Phish Threat avulso continua à venda e com renovação."), accessedAt: "2026-12-26" },
+  ndrNew: { ...so("sophos-ndr-standalone", "Introducing the new Sophos NDR (Sophos Partner News)", "https://www.sophos.com/en-us/partner-news/introducing-the-new-sophos-ndr", "Sophos NDR passa a ser vendido avulso, sem exigir Sophos MDR ou XDR (antes era complemento de MDR/XDR, desde 2024). Implantação em appliance virtual, hardware Sophos NDR (NDR 5500, compra ou Right of Use, com par de módulos de bypass e suporte escolhido à parte) ou hardware compatível de terceiros. Modos SPAN/TAP, inline passivo e inline ativo; bloqueio ativo só no appliance dedicado com o complemento IDS/IPS. O artigo não traz unidade de licença, níveis nem SKUs."), accessedAt: "2026-12-26" },
+  lifecycle: { ...so("sophos-product-lifecycle-content", "Sophos End of Sale, End of Life", "https://www.sophos.com/en-us/content/product-lifecycle", "Sophos Mobile gerenciado on-premises aparece em \"Sophos Products Now End of Life\" (pode ter erro de atualização depois de 20/07/2023). Não há itens de Phish Threat, ZTNA ou NDR; em e-mail, só PureMessage, Sophos Email Appliance e itens Reflexion."), accessedAt: "2026-12-26" },
   cloud: so("sophos-cloud-security", "Sophos Cloud Native Security", "https://www.sophos.com/en-us/products/cloud-native-security"),
   red: { ...so("sophos-red", "Sophos SD-RED Remote Ethernet Devices", "https://www.sophos.com/en-us/products/next-gen-firewall/sd-red-sd-wan-edge-device", "Lista dois modelos: SD-RED 20 (250 Mbps de túnel) e SD-RED 60 (850 Mbps, 2 portas PoE), com módulos opcionais de Wi-Fi, 3G/4G e SFP."), accessedAt: "2026-12-24" },
   redRetirement: { ...so("sophos-red-retirement-calendar", "Network products retirement calendar: EOS and EOL dates", "https://docs.sophos.com/nsg/product-retirement-calendar/index.html", "Atualizado em 04/12/2026. RED 15, RED 15w e RED 50: fim de venda em 31/08/2020 (fora de estoque) e fim de vida em 31/08/2023; migração RED 15 para SD-RED 20, RED 15w para SD-RED 20 com módulo Wi-Fi ou APX, RED 50 para SD-RED 60. SD-RED 20 e 60 disponíveis, sem datas declaradas. Módulo 3G/4G (SD-RED 20/60 e SG/XG 125/135 Rev.3): fim de venda em 22/12/2026 e fim de vida em 22/12/2029, sem substituto."), accessedAt: "2026-12-24" },
 };
 const soUser = (id: string, name: string, technology: string, src: typeof SO.ztna, tiers: [string, string][], features: QuickFeatures, rule: string, unit: [string, string] = ["usuário", "usuários"]) =>
   quick(SOP, { id, name, technology, category: "security", metric: unit[0] === "usuário" ? "PER_USER" : "PER_ENDPOINT", unit, tiers, features, rules: [["Licenciamento", rule]], sources: [src], notes: [DRAFT] });
-export const sophosZtna = soUser("sophos-ztna", "Sophos ZTNA", "Acesso a aplicações privadas sem VPN", SO.ztna, [["ztna", "Sophos ZTNA"]], [["ztna", "Acesso por identidade e postura do dispositivo", "*"]], "Por usuário.");
-export const sophosMobile = soUser("sophos-mobile", "Sophos Mobile", "Gerência de dispositivos móveis (UEM)", SO.mobile, [["std", "Mobile Standard"], ["adv", "Mobile Advanced (com Intercept X for Mobile)"]], [["uem", "Gerência de dispositivos e apps", "*"], ["mtd", "Proteção contra ameaças móveis", ["adv"]]], "Por usuário.");
-export const sophosNdr = soUser("sophos-ndr", "Sophos NDR", "Detecção e resposta de rede", SO.ndr, [["ndr", "Sophos NDR"]], [["ndr", "Detecção de ameaças no tráfego integrada ao XDR/MDR", "*"]], "Por usuário, junto ao XDR ou MDR.");
-export const sophosPhishThreat = soUser("sophos-phish-threat", "Sophos Phish Threat", "Simulação de phishing e treinamento", SO.phish, [["phish", "Phish Threat"]], [["sim", "Campanhas de phishing simuladas e treinamentos", "*"]], "Por usuário.");
+const soUserX = (base: FamilyPack, extra: { rules?: { name: string; description: string; sourceIds: string[] }[]; sources?: Source[]; notes?: string[]; hints?: FamilyPack["hints"] }): FamilyPack => {
+  const prefix = base.rules[0].id.split("-")[0];
+  return {
+    ...base,
+    rules: [...base.rules, ...(extra.rules ?? []).map((r, i) => ({ id: `${prefix}-${String(base.rules.length + i + 1).padStart(2, "0")}`, ...r }))],
+    sources: [...base.sources, ...(extra.sources ?? [])],
+    notes: [...(base.notes ?? []), ...(extra.notes ?? [])],
+    hints: extra.hints ? { ...base.hints, ...extra.hints } : base.hints,
+  };
+};
+export const sophosZtna = soUserX(soUser("sophos-ztna", "Sophos ZTNA", "Acesso a aplicações privadas sem VPN", SO.ztna, [["ztna", "Sophos ZTNA"]], [["ztna", "Acesso por identidade e postura do dispositivo", "*"]], "Por usuário."), {
+  rules: [
+    { name: "ZTNA avulso fora de venda", description: "SKUs avulsos do Sophos ZTNA por prazo deixaram de ser vendidos em 01/05/2026 (MSP Flex: 27/04/2026). O ZTNA agora faz parte do Sophos Workspace Protection, por usuário, com Protected Browser, DNS Protection for Endpoints e Email Monitoring System. A renovação é cotada como Workspace Protection e o preço pode mudar.", sourceIds: [SO.ztnaWsp.id, SO.ztnaWspCommunity.id] },
+    { name: "Gateway na AWS", description: "Gateways ZTNA avulsos na AWS ficaram sem suporte depois de 31/03/2024; usar o gateway ZTNA do Sophos Firewall na AWS.", sourceIds: [SO.ztnaAws.id] },
+  ],
+  sources: [SO.ztnaWsp, SO.ztnaWspCommunity, SO.ztnaAws],
+  hints: { lifecycle: "Sophos ZTNA avulso saiu de venda em 01/05/2026: renovar como Sophos Workspace Protection." },
+  notes: ["O Sophos Workspace Protection é um pacote único (sem níveis descritos) e ainda não tem família própria no catálogo. SKUs e preço da renovação a conferir com a Sophos."],
+});
+export const sophosMobile = soUserX(soUser("sophos-mobile", "Sophos Mobile", "Gerência de dispositivos móveis (UEM)", SO.mobile, [["std", "Mobile Standard"], ["adv", "Mobile Advanced (com Intercept X for Mobile)"]], [["uem", "Gerência de dispositivos e apps", "*"], ["mtd", "Proteção contra ameaças móveis", ["adv"]]], "Por usuário."), {
+  sources: [SO.lifecycle],
+  notes: ["Sophos Mobile gerenciado on-premises está na lista \"Now End of Life\" da Sophos (erros de atualização depois de 20/07/2023). O calendário de retirada do Sophos Mobile e dos apps (KBA-000003377) não pôde ser lido em 26/12/2026; datas do Sophos Mobile no Central não carregadas."],
+});
+export const sophosNdr = soUserX(soUser("sophos-ndr", "Sophos NDR", "Detecção e resposta de rede", SO.ndr, [["ndr", "Sophos NDR"]], [["ndr", "Detecção de ameaças no tráfego integrada ao XDR/MDR", "*"]], "Por usuário, junto ao XDR ou MDR."), {
+  rules: [{ name: "NDR avulso", description: "O Sophos NDR passou a ser vendido avulso, sem exigir MDR ou XDR. Implantação em appliance virtual, hardware Sophos NDR 5500 (compra ou Right of Use) ou hardware de terceiros; bloqueio inline ativo só no appliance dedicado com o complemento IDS/IPS.", sourceIds: [SO.ndrNew.id] }],
+  sources: [SO.ndrNew],
+  notes: ["A regra de licenciamento antiga (por usuário, junto ao XDR ou MDR) vale para o NDR como complemento; a unidade de licença do NDR avulso, os níveis e os SKUs não estão no artigo da Sophos (só no Partner Portal)."],
+});
+export const sophosPhishThreat = soUserX(soUser("sophos-phish-threat", "Sophos Phish Threat", "Simulação de phishing e treinamento", SO.phish, [["phish", "Phish Threat"]], [["sim", "Campanhas de phishing simuladas e treinamentos", "*"]], "Por usuário."), {
+  rules: [{ name: "Incluso no Sophos Email", description: "Desde 10/12/2025, Phish Threat vem incluso nas licenças Sophos Email (CEMA), por prazo e MSP Flex. Quem tem Sophos Email não precisa renovar o Phish Threat à parte. Phish Threat avulso continua à venda.", sourceIds: [SO.emailPhish.id] }],
+  sources: [SO.emailPhish],
+  hints: { downgrade: "Cliente com Sophos Email (CEMA) já tem Phish Threat incluso desde 10/12/2025: a renovação avulsa do Phish Threat pode sair." },
+});
 export const sophosCloud = quick(SOP, {
   id: "sophos-cloud-native", name: "Sophos Cloud Native Security", technology: "Postura de nuvem e proteção de workloads", category: "security", metric: "PER_DEVICE", unit: ["workload", "workloads"],
   tiers: [["cspm", "Postura de nuvem (CSPM)"], ["cwp", "Postura + proteção de workloads"]], features: [["cspm", "Postura e conformidade de AWS, Azure e GCP", "*"], ["cwp", "Proteção de servidores e contêineres em nuvem", ["cwp"]]],
@@ -449,21 +485,36 @@ const WG = {
   firecloud: wg("wg-firecloud", "WatchGuard FireCloud Internet Access", "https://www.watchguard.com/wgrd-products/firecloud"),
   threatsync: wg("wg-threatsync", "WatchGuard ThreatSync (XDR e NDR)", "https://www.watchguard.com/wgrd-products/threatsync"),
   fbv: wg("wg-firebox-virtual", "WatchGuard Firebox V e Firebox Cloud", "https://www.watchguard.com/wgrd-products/firebox-cloud-virtual"),
+  fcLic: { ...wg("wg-firecloud-licensing", "About FireCloud Licenses (Help Center)", "https://www.watchguard.com/help/docs/help-center/en-US/Content/en-US/FireCloud/licensing/firecloud_about-licensing.html", "FireCloud Internet Access e FireCloud Total Access, licenciados por usuário. Tipos: prazo (usuários e duração fixos), assinatura (cobrança mensal pelos usuários alocados), teste de 30 dias e NFR. Conta de cliente final só tem uma licença FireCloud. Descer de Total Access para Internet Access apaga as configurações de Gateway e de recursos privados."), accessedAt: "2026-12-26" },
+  fcSub: { ...wg("wg-firecloud-subscription", "About FireCloud Subscription Licenses (Help Center)", "https://www.watchguard.com/help/docs/help-center/en-US/Content/en-US/FireCloud/licensing/firecloud_subscription-license.html", "Assinatura sem limite de alocação, cobrada pelo número de usuários no último dia do mês."), accessedAt: "2026-12-26" },
+  fcTotal: { ...wg("wg-firecloud-total-access-pr", "FireCloud Total Access: The First Hybrid SASE that Scales from Main Street to Enterprise (press release, 25/09/2025)", "https://www.watchguard.com/wgrd-news/press-releases/firecloud-total-access-first-hybrid-sase-scales-main-street-enterprise", "FireCloud Total Access disponível desde 25/09/2025: ZTNA, FWaaS e SWG, integrado a AuthPoint, ThreatSync e Endpoint Security, com licença por usuário."), accessedAt: "2026-12-26" },
+  fcEol: { ...wg("wg-eol-policy-firecloud", "WatchGuard End of Life Policy (FireCloud Connection Manager)", "https://www.watchguard.com/wgrd-trust-center/end-of-life-policy", "FireCloud Connection Manager: fim de venda e fim de vida em 01/03/2027; migração para o WatchGuard Access App. A tabela não tem linhas para FireboxV, Firebox Cloud ou ThreatSync."), accessedAt: "2026-12-26" },
+  totalNdr: { ...wg("wg-total-ndr-licensing", "About Total NDR Licenses (Help Center)", "https://www.watchguard.com/help/docs/help-center/en-us/Content/en-US/WG-Cloud/Total%20NDR/Licensing/total-ndr_about-licensing.html", "A licença Total NDR inclui WatchGuard NDR, WatchGuard SaaS DR, WatchGuard Compliance Reporting e ThreatSync Open, por usuário (prazo, assinatura ou NFR). Depois do vencimento, NDR e SaaS DR têm 7 dias de carência; depois o NDR para e os dados são apagados. A página não diz se substitui ThreatSync+ NDR ou SaaS."), accessedAt: "2026-12-26" },
+  fbvIntro: { ...wg("wg-fireboxv-intro", "Introduction to FireboxV (Help Center)", "https://www.watchguard.com/help/docs/help-center/en-US/Content/en-us/Fireware/firebox_v/fbv_intro.html", "Modelos FireboxV Micro, Small, Medium, Large e Extra Large, com feature key ligada ao número de série. Hipervisores: VMware ESXi, Hyper-V, KVM (Fireware 12.6.2 ou superior) e Proxmox VE."), accessedAt: "2026-12-26" },
 };
 export const watchguardFirecloud = quick(W, {
   id: "watchguard-firecloud", name: "WatchGuard FireCloud Internet Access", technology: "Firewall como serviço e SWG (SASE)", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
-  tiers: [["fia", "FireCloud Internet Access"], ["total", "FireCloud Total"]], features: [["swg", "Firewall em nuvem e SWG com as políticas do Firebox", "*"], ["ztna", "ZTNA para aplicações privadas", ["total"]]],
-  rules: [["Por usuário", "Licença por usuário."]], sources: [WG.firecloud], notes: [DRAFT],
+  tiers: [["fia", "FireCloud Internet Access"], ["total", "FireCloud Total Access"]], features: [["swg", "Firewall em nuvem e SWG com as políticas do Firebox", "*"], ["ztna", "ZTNA para aplicações privadas", ["total"]]],
+  rules: [
+    ["Por usuário", "Licença por usuário."],
+    ["Prazo ou assinatura", "FireCloud é vendido por prazo (usuários e duração fixos) ou por assinatura mensal pelos usuários alocados. Conta de cliente final tem uma licença FireCloud só."],
+    ["Downgrade apaga configuração", "Descer de Total Access para Internet Access apaga as configurações de Gateway e de recursos privados (ZTNA). Confirmar que o cliente não usa acesso privado antes de propor."],
+    ["Connection Manager em fim de vida", "O FireCloud Connection Manager tem fim de venda e fim de vida em 01/03/2027; migrar os usuários para o WatchGuard Access App."],
+  ],
+  hints: { downgrade: "Sem acesso a aplicações privadas, Total Access pode descer para Internet Access, mas a troca apaga Gateways e recursos privados." },
+  sources: [WG.firecloud, WG.fcLic, WG.fcSub, WG.fcTotal, WG.fcEol], notes: [DRAFT, "Nome do nível superior corrigido para FireCloud Total Access, como na documentação e no lançamento de 25/09/2025."],
 });
 export const watchguardThreatsync = quick(W, {
   id: "watchguard-threatsync", name: "WatchGuard ThreatSync+", technology: "XDR, NDR e proteção de SaaS", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
   tiers: [["xdr", "ThreatSync (XDR, incluso)"], ["ndr", "ThreatSync+ NDR"], ["saas", "ThreatSync+ SaaS"]], features: [["xdr", "Correlação entre Firebox, endpoint e AuthPoint", "*"], ["ndr", "Detecção de anomalias de rede", ["ndr"]], ["saas", "Monitoramento de Microsoft 365", ["saas"]]],
-  rules: [["Por usuário ou dispositivo", "ThreatSync+ NDR e SaaS são licenças adicionais."]], sources: [WG.threatsync], notes: [DRAFT],
+  rules: [["Por usuário ou dispositivo", "ThreatSync+ NDR e SaaS são licenças adicionais."], ["Total NDR", "A licença Total NDR, por usuário, reúne WatchGuard NDR, SaaS DR, Compliance Reporting e ThreatSync Open. Depois do vencimento há 7 dias de carência; em seguida o NDR para e os dados são apagados: renovar antes."]],
+  sources: [WG.threatsync, WG.totalNdr], notes: [DRAFT, "A documentação da WatchGuard usa hoje o nome Total NDR (NDR + SaaS DR). As páginas de licença do ThreatSync+ NDR, do ThreatSync+ SaaS e do Total XDR não puderam ser lidas em 26/12/2026; a relação entre os nomes antigos e o Total NDR não foi confirmada."],
 });
 export const watchguardFireboxVirtual = quick(W, {
   id: "watchguard-firebox-virtual", name: "WatchGuard Firebox V e Firebox Cloud", technology: "Firewall virtual e em nuvem pública", category: "security", metric: "PER_DEVICE", unit: ["instância", "instâncias"],
   tiers: [["basic", "Basic Security"], ["total", "Total Security"]], features: [["fw", "Firewall, VPN e IPS", "*"], ["adv", "APT Blocker, DNSWatch e inteligência", ["total"]]],
-  rules: [["Por instância", "Licença por instância, no porte (small, medium, large, xlarge)."]], sources: [WG.fbv], notes: [DRAFT],
+  rules: [["Por instância", "Licença por instância, no porte (small, medium, large, xlarge)."], ["Portes do FireboxV", "FireboxV tem os modelos Micro, Small, Medium, Large e Extra Large; a feature key fica ligada ao número de série da instância. Roda em VMware ESXi, Hyper-V, KVM e Proxmox VE."]],
+  sources: [WG.fbv, WG.fbvIntro], notes: [DRAFT, "A política de fim de vida da WatchGuard (dez/2026) não tem linhas para FireboxV ou Firebox Cloud. A página de licenças do Firebox Cloud não pôde ser lida em 26/12/2026."],
 });
 
 /* ======================= Huawei ======================= */

@@ -26,6 +26,14 @@ const S = {
   aireos: src("aireos-ldos", "Recommended AireOS Wireless LAN Controller Releases", "https://www.cisco.com/c/en/us/support/docs/wireless/wireless-lan-controller-software/200046-tac-recommended-aireos.html", "TAC atende AireOS em 8540, 5520, 3504 e vWLC até 31/01/2027."),
   routingOg: src("cisco-dna-routing-og", "Cisco DNA Software for SD-WAN and Routing Ordering Guide", "https://www.cisco.com/c/en/us/products/collateral/software/dna-subscription-routing/guide-c07-740642.html", "ISR 1000/4000 incluem Network Essentials ou Advantage conforme o nível DNA; ASR 1000 só Network Advantage."),
   isr4k: src("eol-isr4k", "End-of-Sale and End-of-Life Announcement for the Cisco ISR4200, ISR4300 and select ISR4400 Series Platform (EOL14896)", "https://www.cisco.com/c/en/us/products/collateral/routers/4000-series-integrated-services-routers-isr/select-isr4k-series-platform-eol.pdf"),
+  eolIsr1111: { ...src("eol-isr1111", "End-of-Sale and End-of-Life Announcement for the Cisco ISR 1111 Series Ethernet Routers (EOL15719, emendado)", "https://www.cisco.com/c/en/us/products/collateral/routers/1000-series-integrated-services-routers-isr/isr-1111-series-ethernet-routers-eol.html", "Anúncio em 28/07/2025 (atualizado em 03/03/2026). Fim de venda em 28/07/2026, última entrega em 27/10/2026, última renovação de contrato em 26/10/2030, fim de suporte em 31/07/2031. C1111-4P migra para C1121-4P, C1111-8P para C1121-8P; C1111-4P-DNA, C1111-8P-DNA e C1111X-8P para C1121X-8P."), accessedAt: "2026-12-26" },
+  eolIsr1100: { ...src("eol-isr1100", "End-of-Sale and End-of-Life Announcement for the Cisco ISR1100 and ISR1100X Series Routers (EOL15648, emendado)", "https://www.cisco.com/c/en/us/products/collateral/routers/1000-series-integrated-services-routers-isr/isr1100-isr1100x-series-routers-eol.html", "Anúncio em 28/07/2025 (atualizado em 02/03/2026). Fim de venda em 28/07/2026, última renovação em 26/10/2030, fim de suporte em 31/07/2031. ISR1100-4G e ISR1100X-4G migram para C1121X-8P; ISR1100-6G e ISR1100X-6G para C8200-1N-4T; versões LTE para C1121X-8PLTEP."), accessedAt: "2026-12-26" },
+  eolC1161: { ...src("eol-c1112-c1161", "End-of-Sale and End-of-Life Announcement for the Cisco C1112, C1113, C1116, C1117, C1131 and C1161 Series Integrated Service Routers (EOL15945)", "https://www.cisco.com/c/en/us/products/collateral/routers/1000-series-integrated-services-routers-isr/c1112-1113-1116-1117-1131-1161-series-isr-eol.html", "Anúncio em 29/07/2026. Fim de venda em 31/01/2027, última entrega em 30/04/2027, última renovação em 30/04/2031, fim de suporte em 31/01/2032. C1161-8P e C1161X-8P sem produto de migração; C1117-4P para C1127-8PLTEP, C1116-4P para C1126-8PLTEP."), accessedAt: "2026-12-26" },
+  isr1kList: { ...src("isr1k-eol-listing", "Cisco 1000 Series Integrated Services Routers: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/routers/1000-series-integrated-services-routers-isr/eos-eol-notice-listing.html", "Avisos de hardware de 2025 e 2026: ISR 1111 (EOL15719), ISR1100/ISR1100X (EOL15648), ISR 1101 e 1109 selecionados, e C1112/C1113/C1116/C1117/C1131/C1161 (EOL15945, 30/07/2026). Nenhum aviso cobre C1121-8P, C1121-4P ou C1121X-8P."), accessedAt: "2026-12-26" },
+  eolAsr1kX: { ...src("eol-asr1001x-1002x", "End-of-Sale and End-of-Life Announcement for the Cisco ASR1001-X, ASR1002-X, ASR1000-6TGE, ASR1000-2T+20X1GE and associated miscellaneous ASR1000 SKUs (EOL14624, emendado)", "https://www.cisco.com/c/en/us/products/collateral/routers/asr-1000-series-aggregation-services-routers/asr1001-x-1002-x-eol.html", "Anúncio em 31/01/2022 (atualizado em 11/09/2025). Fim de venda em 01/08/2022, última renovação em 27/10/2026, fim de suporte em 31/07/2027. ASR1001-X migra para C8500L-8S4X; ASR1002-X para C8500-12X ou C8500L-8S4X."), accessedAt: "2026-12-26" },
+  eolAsr1001hx: { ...src("eol-asr1001hx", "End-of-Sale and End-of-Life Announcement for the Cisco ASR1001-HX and Miscellaneous parts (EOL15582)", "https://www.cisco.com/c/en/us/products/collateral/routers/asr-1000-series-aggregation-services-routers/asr1001-hx-and-miscellaneous-parts-eol.html", "Anúncio em 30/01/2025. Fim de venda em 31/07/2025, última renovação em 26/10/2029, fim de suporte em 31/07/2030. Sem substituto; a Cisco recomenda a linha Catalyst 8500, sem indicar modelo."), accessedAt: "2026-12-26" },
+  eolAsr1002hx: { ...src("eol-asr1002hx", "End-of-Sale and End-of-Life Announcement for the Cisco ASR1002-HX and associated parts (EOL15470, emendado)", "https://www.cisco.com/c/en/us/products/collateral/routers/asr-1000-series-aggregation-services-routers/asr1002-hx-asso-part-eol.html", "Anúncio em 30/09/2024 (atualizado em 05/02/2025). Fim de venda em 31/03/2025, última renovação em 26/06/2029, fim de suporte em 31/03/2030. ASR1002-HX migra para C8500-12X ou C8500-12X4QC."), accessedAt: "2026-12-26" },
+  asr1kList: { ...src("asr1k-eol-listing", "Cisco ASR 1000 Series Aggregation Services Routers: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/routers/asr-1000-series-aggregation-services-routers/eos-eol-notice-listing.html", "Avisos de 2024 a 2026: ASR1006 (26/03/2024), ASR1002-HX (05/02/2025), ASR1001-HX (30/01/2025), ASR1001-X/1002-X (11/09/2025), ASR1006-X (29/01/2026), ASR1009-X (01/05/2026), licenças de software ASR1000 (03/05/2026) e peças do RP2 (28/09/2026)."), accessedAt: "2026-12-26" },
   isr4kSeries: src("isr4k-series", "Cisco 4000 Series Integrated Services Routers (status da série)", "https://www.cisco.com/c/en/us/support/routers/4000-series-integrated-services-routers-isr/series.html", "Série com fim de venda em 20/01/2025 e fim de suporte em 31/01/2030 (últimos modelos)."),
 };
 
@@ -261,6 +269,16 @@ export const ciscoWlc = defineFamily({
 const L_ISR4K = life([S.isr4k.id], { ann: "2022-11-07", eos: "2023-11-07", eost: "2028-11-30" });
 const L_ISR4K_LATE = life([S.isr4kSeries.id], { eos: "2025-01-20", eost: "2030-01-31", note: "Datas da página da série (modelos mais recentes da linha 4000). Conferir o aviso do modelo.", status: "draft" });
 const RT = [S.routingOg.id];
+const L_ISR1111 = life([S.eolIsr1111.id], { ann: "2025-07-28", eos: "2026-07-28", lr: "2030-10-26", eost: "2031-07-31", note: "EOL15719: fim de venda em 28/07/2026, última renovação em 26/10/2030 e fim de suporte em 31/07/2031." });
+const L_ISR1100 = life([S.eolIsr1100.id], { ann: "2025-07-28", eos: "2026-07-28", lr: "2030-10-26", eost: "2031-07-31", note: "EOL15648: fim de venda em 28/07/2026, última renovação em 26/10/2030 e fim de suporte em 31/07/2031." });
+const L_C1161 = life([S.eolC1161.id], { ann: "2026-07-29", eos: "2027-01-31", lr: "2031-04-30", eost: "2032-01-31", note: "EOL15945: fim de venda em 31/01/2027, última renovação em 30/04/2031 e fim de suporte em 31/01/2032. Sem produto de migração indicado." });
+const L_ASR1KX = life([S.eolAsr1kX.id], { ann: "2022-01-31", eos: "2022-08-01", lr: "2026-10-27", eost: "2027-07-31", note: "EOL14624: fim de venda em 01/08/2022, última renovação em 27/10/2026 (já passou) e fim de suporte em 31/07/2027." });
+const L_ASR1001HX = life([S.eolAsr1001hx.id], { ann: "2025-01-30", eos: "2025-07-31", lr: "2029-10-26", eost: "2030-07-31", note: "EOL15582: fim de venda em 31/07/2025, última renovação em 26/10/2029 e fim de suporte em 31/07/2030. Sem substituto; a Cisco recomenda a linha Catalyst 8500, sem indicar modelo." });
+const L_ASR1002HX = life([S.eolAsr1002hx.id], { ann: "2024-09-30", eos: "2025-03-31", lr: "2029-06-26", eost: "2030-03-31", note: "EOL15470: fim de venda em 31/03/2025, última renovação em 26/06/2029 e fim de suporte em 31/03/2030." });
+const C1121_NOW = inLine([S.isr1kList.id], "Em linha: nenhum aviso da lista da série 1000 (jul/2026) cobre o modelo; indicado como substituto no EOL15719 ou no EOL15648.");
+const eolTo = (model: string, eol: string) => to(model, model, `Migração indicada pela Cisco no ${eol}.`, "validated");
+const isr1k = (model: string, lifecycle: HardwareModel["lifecycle"], successors?: HardwareModel["successors"]): HardwareModel => ({ model, skus: [model], description: `ISR 1100 (${model})`, lifecycle, successors });
+const asr1k = (model: string, lifecycle: HardwareModel["lifecycle"], successors?: HardwareModel["successors"]): HardwareModel => ({ model, skus: [model], description: `ASR 1000 (${model})`, lifecycle, successors });
 
 export const ciscoRouting = defineFamily({
   ...base,
@@ -285,8 +303,21 @@ export const ciscoRouting = defineFamily({
     { model: "ISR4451", skus: ["ISR4451-X/K9"], description: "ISR 4451-X", lifecycle: L_ISR4K_LATE, successors: [to("C8300-2N2S-4T2X")] },
     { model: "ISR4461", skus: ["ISR4461/K9"], description: "ISR 4461", lifecycle: L_ISR4K_LATE, successors: [to("C8300-2N2S-4T2X")] },
     ...["C8200L-1N-4T", "C8200-1N-4T", "C8300-1N1S-6T", "C8300-2N2S-6T", "C8300-2N2S-4T2X", "C8500L-8S4X", "C8500-12X"].map<HardwareModel>((m) => ({ model: m, skus: [m], description: `Catalyst ${m.split("-")[0].slice(1)} Edge`, lifecycle: inLine(RT) })),
-    ...["C1111-4P", "C1111-8P", "C1121-8P", "C1161-8P"].map<HardwareModel>((m) => ({ model: m, skus: [m], description: `ISR 1100 (${m})`, lifecycle: noDates(RT) })),
-    ...["ASR1001-X", "ASR1002-X", "ASR1001-HX", "ASR1002-HX"].map<HardwareModel>((m) => ({ model: m, skus: [m], description: `ASR 1000 (${m})`, lifecycle: noDates(RT) })),
+    { model: "C8500-12X4QC", skus: ["C8500-12X4QC"], description: "Catalyst 8500-12X4QC Edge", lifecycle: inLine([S.eolAsr1002hx.id, S.asr1kList.id], "Em linha: indicado como substituto do ASR1002-HX no EOL15470, sem aviso de fim de venda na lista do ASR 1000 (set/2026).") },
+    isr1k("C1111-4P", L_ISR1111, [eolTo("C1121-4P", "EOL15719")]),
+    isr1k("C1111-8P", L_ISR1111, [eolTo("C1121-8P", "EOL15719")]),
+    isr1k("C1121-8P", C1121_NOW),
+    isr1k("C1121-4P", C1121_NOW),
+    isr1k("C1121X-8P", C1121_NOW),
+    isr1k("C1161-8P", L_C1161),
+    isr1k("ISR1100-4G", L_ISR1100, [eolTo("C1121X-8P", "EOL15648")]),
+    isr1k("ISR1100-6G", L_ISR1100, [eolTo("C8200-1N-4T", "EOL15648")]),
+    isr1k("ISR1100X-4G", L_ISR1100, [eolTo("C1121X-8P", "EOL15648")]),
+    isr1k("ISR1100X-6G", L_ISR1100, [eolTo("C8200-1N-4T", "EOL15648")]),
+    asr1k("ASR1001-X", L_ASR1KX, [eolTo("C8500L-8S4X", "EOL14624")]),
+    asr1k("ASR1002-X", L_ASR1KX, [eolTo("C8500-12X", "EOL14624"), eolTo("C8500L-8S4X", "EOL14624")]),
+    asr1k("ASR1001-HX", L_ASR1001HX),
+    asr1k("ASR1002-HX", L_ASR1002HX, [eolTo("C8500-12X", "EOL15470"), eolTo("C8500-12X4QC", "EOL15470")]),
   ],
   parseSku: (sku) => {
     const m = /^DNA-([CP])-(T[0-3]|\d+[MG])-(E|A|P)-(\d)Y$/.exec(sku);
@@ -297,9 +328,14 @@ export const ciscoRouting = defineFamily({
   rules: [
     { id: "RT-01", name: "Assinatura por faixa de throughput", description: "A assinatura DNA de roteamento é por equipamento e faixa de banda agregada (T0 a T3). Network Essentials ou Advantage vem como parte perpétua.", sourceIds: RT },
     { id: "RT-02", name: "ISR 4000 fora de venda", description: "ISR 4200, 4300 e parte da 4400 saíram de venda em 07/11/2023 e perdem suporte em 30/11/2028.", sourceIds: [S.isr4k.id] },
+    { id: "RT-03", name: "ISR 1100 fora de venda", description: "ISR 1111 (C1111-4P e C1111-8P) e ISR1100/ISR1100X saíram de venda em 28/07/2026; última renovação em 26/10/2030 e fim de suporte em 31/07/2031. C1161-8P sai de venda em 31/01/2027 (fim de suporte em 31/01/2032), sem produto de migração indicado pela Cisco.", sourceIds: [S.eolIsr1111.id, S.eolIsr1100.id, S.eolC1161.id] },
+    { id: "RT-04", name: "ASR 1000 fora de venda", description: "ASR1001-X e ASR1002-X: fim de venda em 01/08/2022, última renovação em 27/10/2026 e fim de suporte em 31/07/2027. ASR1002-HX: fim de suporte em 31/03/2030, substituto C8500-12X ou C8500-12X4QC. ASR1001-HX: fim de suporte em 31/07/2030, sem substituto indicado.", sourceIds: [S.eolAsr1kX.id, S.eolAsr1002hx.id, S.eolAsr1001hx.id] },
   ],
-  hints: { refresh: "Catalyst 8200/8300 substituem ISR 4000. A faixa de throughput da assinatura precisa ser revista na troca." },
-  sources: [S.routingOg, S.isr4k, S.isr4kSeries],
+  hints: {
+    refresh: "Catalyst 8200/8300 substituem ISR 4000; C1121 substitui ISR 1111; Catalyst 8500 substitui ASR 1000. A faixa de throughput da assinatura precisa ser revista na troca.",
+    lifecycle: "C1161-8P sai de venda em 31/01/2027 sem substituto indicado; ASR1001-X e ASR1002-X já passaram da última renovação (27/10/2026) e perdem suporte em 31/07/2027.",
+  },
+  sources: [S.routingOg, S.isr4k, S.isr4kSeries, S.eolIsr1111, S.eolIsr1100, S.eolC1161, S.isr1kList, S.eolAsr1kX, S.eolAsr1001hx, S.eolAsr1002hx, S.asr1kList],
   status: "draft",
   notes: ["SKUs DNA de roteamento reconhecidos pelo padrão DNA-<C|P>-<faixa>-<E|A|P>-<prazo>Y, em rascunho até conferir no guia de pedidos."],
 });
