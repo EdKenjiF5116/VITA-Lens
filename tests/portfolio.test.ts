@@ -1020,3 +1020,71 @@ describe("rotina de catálogo de 26/12/2026", () => {
     expect(rule("watchguard-endpoint", "Nomes atuais dos níveis")?.description).toContain("Basic, Prime, 360 e Elite");
   });
 });
+
+describe("rotina de catálogo de 27/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === m);
+    if (!h) throw new Error(`${familyId}/${m} não encontrado`);
+    return h;
+  };
+  const rule = (familyId: string, name: string) => getPack(familyId)?.rules.find((r) => r.name === name);
+
+  it("Panorama M-200 e M-600: fim de venda em 15/02/2024, fim de vida em 15/02/2029, substitutos M-300 e M-700", () => {
+    for (const m of ["PAN-M-200", "PAN-M-600"]) {
+      expect(model("paloalto-panorama", m).lifecycle, m).toMatchObject({ endOfSaleAt: "2024-02-15", endOfSupportAt: "2029-02-15", status: "validated" });
+    }
+    expect(model("paloalto-panorama", "PAN-M-200").successors![0]).toMatchObject({ model: "PAN-M-300", status: "validated" });
+    expect(model("paloalto-panorama", "PAN-M-600").successors![0]).toMatchObject({ model: "PAN-M-700", status: "validated" });
+    expect(model("paloalto-panorama", "PAN-M-500").lifecycle).toMatchObject({ endOfSaleAt: "2020-02-29", endOfSupportAt: "2025-02-28" });
+    expect(model("paloalto-panorama", "PAN-M-100").lifecycle).toMatchObject({ endOfSaleAt: "2018-10-31", endOfSupportAt: "2023-10-31" });
+    expect(model("paloalto-panorama", "PAN-M-300").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(rule("paloalto-panorama", "M-200 e M-600 fora de venda")?.description).toContain("PAN-OS suportado é o 11.2");
+    expect(resolveItems([item("PAN-M-500", 1)])[0].record?.model).toBe("PAN-M-500");
+  });
+
+  it("satélites NCS 5001 e ASR9K-v2: fim de venda em 31/08/2027 (EOL15588)", () => {
+    for (const m of ["A9KV-V2", "NCS-5001-SAT"]) {
+      expect(model("cisco-sp-routing", m).lifecycle, m).toMatchObject({ announcedAt: "2026-09-18", endOfSaleAt: "2027-08-31", lastRenewalAt: "2031-11-30", endOfSupportAt: "2032-08-31", status: "validated" });
+    }
+    expect(model("cisco-sp-routing", "A9KV-V2").successors![0]).toMatchObject({ model: "8011-4G24Y4H-I-SAT", status: "validated" });
+    expect(model("cisco-sp-routing", "NCS-5001-SAT").successors![0]).toMatchObject({ model: "801132Y8L2H2FH-SAT", status: "validated" });
+    expect(resolveItems([item("A9KV-V2-DC-E", 1)])[0].record?.model).toBe("A9KV-V2");
+    expect(resolveItems([item("NCS-5001-SAT1G-BUN", 2)])[0].record?.model).toBe("NCS-5001-SAT");
+    expect(model("cisco-sp-routing", "ASR-9902").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("Cisco: Secure Awareness, AsyncOS 13.8 do SMA e licenças MDS antigas", () => {
+    expect(rule("cisco-content-security-appliances", "Secure Awareness fora de venda")?.description).toContain("30/11/2030");
+    expect(rule("cisco-content-security-appliances", "AsyncOS 13.8 do Email and Web Manager sem suporte")?.description).toContain("SF-SMA-16.0-K9");
+    expect(rule("cisco-mds", "Assinatura MDS SA + DCNM encerrada")?.description).toContain("31/08/2025");
+    expect(rule("cisco-mds", "NX-OS 8.x em fim de vida")?.description).toContain("30/04/2027");
+  });
+
+  it("Sophos Endpoint: Intercept X Essentials sem renovação desde 07/01/2026 e nomes novos", () => {
+    expect(rule("sophos-endpoint", "Intercept X Essentials sem renovação")?.description).toContain("07/01/2026");
+    expect(rule("sophos-endpoint", "Nomes novos das licenças")?.description).toContain("Sophos Endpoint – User");
+    expect(getPack("sophos-endpoint")?.hints?.lifecycle).toContain("CIXA");
+  });
+
+  it("Check Point: pacote Protect do Harmony Email aposentado e versões mínimas do IoT Protect", () => {
+    const r = rule("checkpoint-harmony-email", "Pacote Protect aposentado");
+    expect(r?.description).toContain("15/10/2025");
+    expect(r?.description).toContain("01/12/2025");
+    expect(rule("checkpoint-iot-protect", "Versão mínima do gateway")?.description).toContain("R81.20");
+  });
+
+  it("FortiMail 900G no catálogo sem apagar o 900F", () => {
+    expect(model("fortinet-fortimail", "FML-900G").lifecycle?.endOfSaleAt).toBeUndefined();
+    model("fortinet-fortimail", "FML-900F");
+    expect(resolveItems([item("FML-900G", 1)])[0].record?.model).toBe("FML-900G");
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = [
+      "pan-hw-eol-panorama", "eol-ncs5001-asr9kv2-satellite", "eol-secure-awareness", "eol-sma-asyncos-13-8", "eol-mds-subscription", "eol-mds-nx-os-8x",
+      "sophos-partner-news-endpoint-refresh", "cp-harmony-email-protect-retirement", "cp-iot-protect-admin-intro", "fortinet-fortimail", "fortinet-fortimail-hardware-docs",
+    ];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-27");
+  });
+});

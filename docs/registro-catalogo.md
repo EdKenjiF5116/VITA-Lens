@@ -2,6 +2,42 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-27 (rotina diária)
+
+- Famílias do lote (14): Fortinet FortiDDoS, Fortinet FortiMail, Palo Alto Panorama, Sophos Endpoint e MDR, Cisco Secure Malware Analytics, Cisco roteamento de operadora (ASR 9000, NCS, 8000), Fortinet FortiExtender, Check Point Harmony Email & Collaboration, Harmony Endpoint, Harmony Mobile, Infinity XDR e MDR, Quantum IoT Protect, Cisco Secure Email Gateway e Secure Web Appliance, e Cisco MDS 9000.
+- Resultado: 1.217 modelos (eram 1.212), 412 sem data (eram 413), 135 fontes não conferidas (eram 136). 11 fontes têm `accessedAt` de 27/12/2026.
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+- Leitura de páginas: funcionou para a tabela de fim de vida de hardware da Palo Alto, avisos da Cisco que apareceram em resultado de busca (várias cópias armazenadas de out/2026), artigos da Sophos, a página de planos e o aviso do pacote Protect da Check Point, o guia do IoT Protect e as páginas de produto e de documentação da Fortinet (lidas em parte em resumo). Recusadas porque o pedido de permissão não teve resposta na execução automática: listas de avisos da Cisco (ASR 9000, NCS 5500, MDS 9100, Secure Email), guias de pedidos da Fortinet (FortiMail, FortiDDoS) e a documentação de hardware do FortiExtender. A página de preços do Harmony Email veio vazia.
+
+### Mudanças (fontes oficiais)
+
+- **Palo Alto Panorama**: M-200 e M-600 saíram de venda em 15/02/2024 e chegam ao fim de vida em 15/02/2029; último PAN-OS suportado 11.2 (suporte padrão até 02/05/2027, estendido até o fim de vida do hardware); substitutos M-300 e M-700 validados (Recommended Replacement da tabela). Entraram os modelos antigos M-500 (fim de venda em 29/02/2020, fim de vida em 28/02/2025) e M-100 (fim de venda em 31/10/2018, fim de vida em 31/10/2023), com substitutos validados. Regra PANO-02 e dica de refresh novas. A fonte nova fica ao lado da `pan-eol` (data fixada em testes anteriores).
+- **Cisco roteamento de operadora**: **satélites NCS 5001 e ASR 9000v2 saem de venda em 31/08/2027** (EOL15588, anúncio em 18/09/2026), última renovação em 30/11/2031, fim de suporte em 31/08/2032. Entraram os modelos A9KV-V2 (A9KV-V2-AC, -DC-A, -DC-E; substituto validado 8011-4G24Y4H-I-SAT) e NCS-5001-SAT (NCS-5001-SAT-BUN e SAT1G-BUN; substituto validado 801132Y8L2H2FH-SAT). Regra e dica de ciclo de vida novas.
+- **Cisco Secure Email e Web (appliances)**: regra com o fim de venda e de renovação das licenças Secure Awareness em 04/11/2025 (EOL15760; I-SA-SLT-LIC, I-SA-ULT-LIC, SA-SEC-SUB, SA-SLT-LIC, SA-SS-LIC, SA-ULT-LIC; suporte até 30/11/2030, sem substituto) e regra do AsyncOS 13.8 do Email and Web Manager (EOL15793: suporte até 30/11/2025, migração para SF-SMA-16.0-K9). O aviso EOL15813 dos x96 foi relido e confere com o pacote (S198, S398 e S698 seguem "upcoming"); a data de consulta não foi trocada porque um teste de 13/12/2026 a fixa.
+- **Cisco MDS**: regras com a assinatura MDS SA + DCNM encerrada (EOL14631: fim de venda em 12/08/2022, sem suporte desde 31/08/2025) e o fim de vida do NX-OS 8.1(1) a 8.5(1) (EOL15184: sem correções de segurança desde 09/04/2025, última renovação e fim de suporte em 30/04/2027).
+- **Sophos Endpoint**: o Intercept X Essentials por prazo teve o último pedido de renovação em 07/01/2026 (novas licenças CIXE/SVRCIXE até 01/11/2025); a renovação passa a Sophos Endpoint (CIXA/SVRCIXA). No MSP Flex, CIXE-MSP e SVRCIXE-MSP viraram CIXA-MSP e SVRCLOUDADV-MSP no fim de janeiro de 2026. Central Intercept X Advanced passou a Sophos Endpoint – User (e Server). Regras SEP-03 e SEP-04 e dica de ciclo de vida novas.
+- **Check Point Harmony Email**: pacote Protect aposentado (fim de vendas novas em 15/10/2025, migração automática para Advanced Protect em 01/12/2025). Regra HEM-02 e dica de upgrade novas. A página de planos foi relida (mesmos níveis); a data de consulta não foi trocada porque um teste de 15/12/2026 a fixa.
+- **Check Point Quantum IoT Protect**: regra com as versões mínimas (R81.20 em gateways e gerência, R81.10.00 em Quantum Spark; sem VSNext, VSX em Scalable Platforms e IPv6). O guia não fala de licença.
+- **Fortinet FortiMail**: entrou o FML-900G (em linha, sem SKUs de bundle), que aparece na página do produto e na documentação de hardware; o FML-900F continua no catálogo porque o guia de pedidos R21 ainda o vende. A página do produto passou a conferida.
+- **Fortinet FortiExtender**: só nota. A página de produto (lida em resumo) mostra WAN 50G, 101G, 211G, 511G, 511G-WiFi, os veiculares 211F, 212F e 511G e o Rugged 511G, e não mostra FEX-201F, 211F e 311F na tabela. Nenhum modelo foi cadastrado nem retirado sem o guia de pedidos.
+- Testes novos em `tests/portfolio.test.ts` (bloco "rotina de catálogo de 27/12/2026").
+
+### Sem mudança (pendências)
+
+- Cisco: as listas de avisos do ASR 9000, NCS 5500, MDS 9100 e Secure Email não puderam ser lidas hoje; os chassis seguem como em linha pela consulta de 15/12 e 19/12. O aviso EOL14800 (placas da 3ª geração do ASR 9000) só foi lido em cópia de pseudoco.cisco.com e não foi cadastrado.
+- Cisco Secure Malware Analytics: conferida em 25/12/2026, não relida.
+- Fortinet FortiDDoS: guia de pedidos recusado; sem mudança. FortiMail: guia de pedidos recusado; FEX-201E segue com `noDates`.
+- Check Point Harmony Endpoint, Harmony Mobile e Infinity XDR: nenhuma fonte nova encontrada; sem aviso de fim de venda.
+- Sophos: o mapeamento dos níveis antigos (Intercept X) para Sophos Endpoint, EDR, XDR e MDR segue pendente (a tabela de níveis do artigo é imagem).
+
+### Fontes
+
+- Palo Alto Networks: [Hardware End-of-Life Dates](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates)
+- Cisco: [EOL15588 (NCS 5001 e ASR9K-v2 satellite)](https://www.cisco.com/c/en/us/products/collateral/routers/asr-9000-series-aggregation-services-routers/ncs-5001-satellite-asr9k-v2-eol.html), [EOL15760 (Secure Awareness)](https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/secure-awareness-eol.html), [EOL15793 (SMA AsyncOS 13.8)](https://www.cisco.com/c/en/us/products/collateral/security/content-security-management-appliance/secure-email-and-web-manager-v13-8-eol-eos.html), [EOL15813 (Secure Web x96)](https://www.cisco.com/c/en/us/products/collateral/security/web-security-appliance/secure-web-x96-hardware-app-eol.html), [EOL14631 (MDS Subscription)](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9000-series-multilayer-switches/mds-subscription-eol.html), [EOL15184 (MDS NX-OS 8.x)](https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9000-nx-os-san-os-software/mds-nx-os-eol.html)
+- Sophos: [Powerful refresh of the Sophos endpoint security portfolio](https://www.sophos.com/en-us/partner-news/powerful-refresh-of-the-sophos-endpoint-security-portfolio), [The Next Chapter in the evolution of our Portfolio](https://www.sophos.com/en-us/partner-news/the-next-chapter-in-the-evolution-of-our-portfolio-advancing-endpoint-and-security-operations)
+- Check Point: [Email Security Plans](https://www.checkpoint.com/harmony/email-security/plans-and-packages/), [mudanças no pacote Avanan Protect](https://emailsecurity.checkpoint.com/product-updates/important-update-for-msps-changes-to-your-avanan-protect-package), [Introduction to Quantum IoT Protect](https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Quantum-IoT-Admin-Guide/Topics-Admin-Guide/Introduction-to-Quantum-IoT-Protect.htm)
+- Fortinet: [FortiMail](https://www.fortinet.com/products/email-security/fortimail), [FortiMail Appliance and VM Hardware](https://docs.fortinet.com/product/fortimail/hardware), [FortiExtender](https://www.fortinet.com/products/extender)
+
 ## 2026-12-26 (rotina diária)
 
 - Famílias do lote (14): Sophos Email, Sophos Mobile, Sophos NDR, Sophos Phish Threat, Sophos ZTNA, WatchGuard AuthPoint, WatchGuard Endpoint Security, WatchGuard Firebox V e Firebox Cloud, WatchGuard FireCloud Internet Access, WatchGuard ThreatSync+, Cisco roteamento e Catalyst SD-WAN, Huawei WLAN (CloudCampus), Check Point Smart-1 e Fortinet FortiNDR.
