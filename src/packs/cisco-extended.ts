@@ -73,6 +73,16 @@ const E25 = {
   spacesPids: eol25("eol-spaces-select-pids", "End-of-Sale and End-of-Life Announcement for the Cisco Spaces select PIDs (EOL15543)", "https://www.cisco.com/c/en/us/products/collateral/wireless/dna-spaces/spaces-select-pids-eol.html", "Só troca de part number, sem mudança de funcionalidade. Anúncio em 12/12/2024; último pedido em 13/03/2025; última entrega em 11/06/2025. D-CISCODNAS-ACT-* e DNAS-ACT-* migram para SPACES-ACT*; D-DNAS-EXT-* para SPACES-EXT-*; DNAS-EXT para SPACES-OPS ou SPACES-VEN; E3N-DNAS-SEE-M para E3N-DNAS-EXT-M. O suporte segue até o fim de vida dos PIDs novos."),
   spacesPromo: eol25("eol-spaces-promo-pids", "End-of-Sale and End-of-Life Announcement for the Cisco Spaces select promo PIDs (EOL15552)", "https://www.cisco.com/c/en/us/products/collateral/wireless/dna-spaces/spaces-select-promo-pids-eol.html", "Anúncio e último pedido em 04/12/2024. SPACES-VEN-UP-P-* e SPACES-OPS-UP-P-* (promoções de upgrade para DNA Advantage e DNA Wireless), sem substituto."),
 };
+/* Avisos conferidos em cisco.com na rotina de catálogo de 27/12/2026. */
+const R27 = "2026-12-27";
+const eol27 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R27, official: true, note });
+const E27 = {
+  satellite: eol27("eol-ncs5001-asr9kv2-satellite", "End-of-Sale and End-of-Life Announcement for the Cisco NCS 5001 satellite and ASR9K-v2 satellite (EOL15588)", "https://www.cisco.com/c/en/us/products/collateral/routers/asr-9000-series-aggregation-services-routers/ncs-5001-satellite-asr9k-v2-eol.html", "Anúncio em 18/09/2026, fim de venda em 31/08/2027, última entrega em 30/11/2027, fim da manutenção de software em 31/08/2029, fim das correções de segurança em 31/08/2030, última renovação em 30/11/2031, fim de suporte em 31/08/2032. NCS-5001-SAT-BUN e NCS-5001-SAT1G-BUN migram para 801132Y8L2H2FH-SAT; A9KV-V2-AC=, A9KV-V2-DC-A= e A9KV-V2-DC-E= migram para 8011-4G24Y4H-I-SAT. Último IOS XR do satélite: 7.11.x (NCS 5001) e 7.8.x (ASR9K-v2); o host precisa de IOS XR 27.4.1 para interoperar."),
+  secureAwareness: eol27("eol-secure-awareness", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Awareness (EOL15760, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/secure-awareness-eol.html", "Anúncio em 15/09/2025; fim de venda, de alteração e de renovação em 04/11/2025; fim de suporte em 30/11/2030. Part numbers: I-SA-SLT-LIC, I-SA-ULT-LIC, SA-SEC-SUB, SA-SLT-LIC, SA-SS-LIC e SA-ULT-LIC. Sem substituto."),
+  sma138: eol27("eol-sma-asyncos-13-8", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Email and Web Manager v13.8 (EOL15793)", "https://www.cisco.com/c/en/us/products/collateral/security/content-security-management-appliance/secure-email-and-web-manager-v13-8-eol-eos.html", "Anúncio e fim de venda em 03/11/2025, fim de suporte em 30/11/2025. SF-SMA-13.8.1-K9 migra para SF-SMA-16.0-K9 (AsyncOS 16.0)."),
+  mdsSub: eol27("eol-mds-subscription", "End-of-Sale and End-of-Life Announcement for the Cisco MDS Subscription (EOL14631)", "https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9000-series-multilayer-switches/mds-subscription-eol.html", "Anúncio em 11/02/2022, fim de venda e de renovação em 12/08/2022, fim de suporte em 31/08/2025. Assinaturas MDS SA + DCNM M91XK9-SD-*, M93XK9-SD-* e M97XK9-SD-* (1, 3, 5 e 7 anos), sem substituto."),
+  mdsNxos: eol27("eol-mds-nx-os-8x", "End-of-Sale and End-of-Life Announcement for the Cisco MDS NX-OS 8.1(1) a 8.5(1) (EOL15184, emendado)", "https://www.cisco.com/c/en/us/products/collateral/storage-networking/mds-9000-nx-os-san-os-software/mds-nx-os-eol.html", "Anúncio em 10/10/2023, fim de venda em 09/04/2024, fim da manutenção e das correções de segurança em 09/04/2025, última renovação e fim de suporte em 30/04/2027. Cobre as imagens NX-OS 8.1(1) a 8.5(1) de MDS 9100, 9200, 9250i, 9220i, 9300, 9396S, 9396T e 9700; migração para 8.4(2e) ou 9.x conforme a imagem."),
+};
 const C = { vendor: "cisco" as const, vendorName: "Cisco" };
 
 const S = {
@@ -193,10 +203,12 @@ export const ciscoContentSecurity = quick(C, {
   rules: [
     ["Bundle por appliance", "Os bundles de e-mail e web são assinaturas por usuário associadas aos appliances; o hardware tem suporte próprio."],
     ["Hardware físico em fim de vida", "As gerações x90 e x95 saíram de venda. Para e-mail não há hardware novo: a Cisco indica appliance virtual ou nuvem. Para web, a série x96 também saiu de venda em 17/06/2026."],
+    ["Secure Awareness fora de venda", "As licenças Cisco Secure Awareness (I-SA-SLT-LIC, I-SA-ULT-LIC, SA-SEC-SUB, SA-SLT-LIC, SA-SS-LIC e SA-ULT-LIC) saíram de venda, de alteração e de renovação em 04/11/2025 (aviso EOL15760), com suporte até 30/11/2030 e sem substituto."],
+    ["AsyncOS 13.8 do Email and Web Manager sem suporte", "O AsyncOS 13.8 do Secure Email and Web Manager (SF-SMA-13.8.1-K9) saiu de venda em 03/11/2025 e de suporte em 30/11/2025 (aviso EOL15793). A migração indicada é o AsyncOS 16.0 (SF-SMA-16.0-K9)."],
     ["Secure Email Premier fora de venda", "O bundle Secure Email Premier (ESA-PRE-LIC, H-ESA-PRE-LIC, CES-PRE-LIC e variantes Ultimate) saiu de venda e de renovação em 04/11/2025 (aviso EOL15761), com suporte até 30/11/2030. Não há substituto: a Cisco indica o bundle Advantage com Email Threat Defense contratado à parte (ETD-SEC-SUB)."],
   ],
   hints: { downgrade: "Quem tem Secure Email Premier não consegue renovar o mesmo nível desde 04/11/2025: na renovação, cotar o bundle Advantage e o Email Threat Defense (ETD-SEC-SUB)." },
-  sources: [S.appliances, E.x90, E.emailX95, E.webX95, E.webX96, E19.emailPremier, E19.emailList],
+  sources: [S.appliances, E.x90, E.emailX95, E.webX95, E.webX96, E19.emailPremier, E19.emailList, E27.secureAwareness, E27.sma138],
 });
 
 const L_SNA_M5 = life([E25.snaM5.id], { ann: "2023-04-10", eos: "2023-10-09", lr: "2028-01-04", eost: "2028-10-31", note: "Aviso EOL15022. Última entrega em 07/01/2024." });
@@ -520,8 +532,12 @@ export const ciscoMds = quick(C, {
     const m = /^DS-C(9\d{3}[A-Z]?)-/.exec(sku);
     return m ? { vendor: "cisco", familyId: "cisco-mds", sku, category: "HARDWARE", kind: "hardware", model: `MDS-${m[1]}`, description: `MDS ${m[1]}`, status: "draft", sourceIds: [S.mds.id] } : null;
   },
-  rules: [["Licenças de porta", "Modelos com 'PK9'/'PEK9' trazem portas ativas parciais; portas adicionais são licenças de porta à parte."]],
-  sources: [S.mds, E14.mds9148s, E14.mds9396s, E14.mds9250i, E19.mds9132tBun, E19.mdsTradLic, E19.mdsList],
+  rules: [
+    ["Licenças de porta", "Modelos com 'PK9'/'PEK9' trazem portas ativas parciais; portas adicionais são licenças de porta à parte."],
+    ["Assinatura MDS SA + DCNM encerrada", "As assinaturas MDS SA + DCNM (M91XK9-SD-*, M93XK9-SD-* e M97XK9-SD-*, de 1 a 7 anos) saíram de venda e de renovação em 12/08/2022 e ficaram sem suporte em 31/08/2025 (aviso EOL14631), sem substituto."],
+    ["NX-OS 8.x em fim de vida", "As imagens MDS NX-OS 8.1(1) a 8.5(1) saíram de venda em 09/04/2024, perderam correções de segurança em 09/04/2025 e têm última renovação e fim de suporte em 30/04/2027 (aviso EOL15184). Switches nessas versões devem migrar para 8.4(2e) ou 9.x antes da renovação."],
+  ],
+  sources: [S.mds, E14.mds9148s, E14.mds9396s, E14.mds9250i, E19.mds9132tBun, E19.mdsTradLic, E19.mdsList, E27.mdsSub, E27.mdsNxos],
 });
 
 /* ======================= Networking ======================= */
@@ -620,6 +636,7 @@ const E15 = {
   asr9kList: eol15("eol-asr9k-listing", "Cisco ASR 9000 Series: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/routers/asr-9000-series-aggregation-services-routers/eos-eol-notice-listing.html", "Nenhum aviso para os chassis ASR 9006, ASR 9010, ASR 9902 e ASR 9903 (consulta em 15/12/2026)."),
   ncs5500List: eol15("eol-ncs5500-listing", "Cisco NCS 5500 Series: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/routers/network-convergence-system-5500-series/eos-eol-notice-listing.html", "Nenhum aviso para NCS-5501, NCS-5501-SE ou o chassi NCS-5508. O aviso EOL14930 (1st generation NCS-5500 Commons) cobre só ventiladores, fabric cards, fontes e RP do 5504/5508 (consulta em 15/12/2026)."),
 };
+const SAT_15588 = life([E27.satellite.id], { ann: "2026-09-18", eos: "2027-08-31", lr: "2031-11-30", eost: "2032-08-31", note: "Aviso EOL15588. Última entrega em 30/11/2027; fim da manutenção de software em 31/08/2029." });
 const SP_LIST = (srcId: string) => inLine([S.sp.id, srcId], "Em linha: nenhum aviso de fim de venda para o chassi na lista oficial da Cisco (consulta em 15/12/2026).");
 export const ciscoSpRouting = quick(C, {
   id: "cisco-sp-routing",
@@ -642,10 +659,16 @@ export const ciscoSpRouting = quick(C, {
     ["NCS-5501", "NCS 5501", SP_LIST(E15.ncs5500List.id), undefined, ["NCS-5501", "NCS-5501-SE"]],
     ["NCS-5508", "NCS 5508 (chassi)", SP_LIST(E15.ncs5500List.id)],
     ["8201", "Cisco 8201 (1ª geração)", life([E15.c8k1.id], { ann: "2024-01-31", eos: "2025-01-30", lr: "2029-04-30", eost: "2030-01-31", note: "Aviso EOL15236 (8201 e 8201-SYS). Última versão do IOS XR: 25.4.x." }), to("8201-32FH", "8201-32FH", "Migração indicada no aviso EOL15236 para o 8201-SYS. O 8201 sem sufixo não tem migração indicada.", "validated"), ["8201-SYS", "8201"]],
+    ["A9KV-V2", "ASR 9000v2 satellite (44x GE + 4x 10GE)", SAT_15588, to("8011-4G24Y4H-I-SAT", "8011-4G24Y4H-I-SAT", "Migração indicada no aviso EOL15588.", "validated"), ["A9KV-V2-AC", "A9KV-V2-DC-A", "A9KV-V2-DC-E"]],
+    ["NCS-5001-SAT", "NCS 5001 satellite (bundle)", SAT_15588, to("801132Y8L2H2FH-SAT", "801132Y8L2H2FH-SAT", "Migração indicada no aviso EOL15588.", "validated"), ["NCS-5001-SAT-BUN", "NCS-5001-SAT1G-BUN"]],
     ["8201-32FH", "Cisco 8201-32FH (32x400G)", inLine([E15.c8k1.id], "Modelo de migração indicado no aviso EOL15236 (jan/2024). Sem anúncio de fim de venda conhecido (dez/2026)."), undefined, ["8201-32FH"]],
   ]),
-  rules: [["Licença por porta ou banda", "IOS XR usa licenças Essentials/Advantage por porta ou capacidade, no modelo de consumo flexível."]],
-  sources: [S.sp, E15.asr9001, E15.asr9901, E15.c8k1, E15.asr9kList, E15.ncs5500List],
+  rules: [
+    ["Licença por porta ou banda", "IOS XR usa licenças Essentials/Advantage por porta ou capacidade, no modelo de consumo flexível."],
+    ["Satélites NCS 5001 e ASR9K-v2 saem de venda", "Os satélites NCS 5001 (NCS-5001-SAT-BUN e NCS-5001-SAT1G-BUN) e ASR 9000v2 (A9KV-V2-AC, A9KV-V2-DC-A e A9KV-V2-DC-E) saem de venda em 31/08/2027 (aviso EOL15588, anúncio em 18/09/2026), com última renovação em 30/11/2031 e fim de suporte em 31/08/2032. Migração para 801132Y8L2H2FH-SAT e 8011-4G24Y4H-I-SAT. Acessórios (fontes, ventiladores, cabos) não têm migração. O host precisa de IOS XR 27.4.1 para interoperar com os satélites novos."],
+  ],
+  hints: { lifecycle: "Satélites NCS 5001 e ASR 9000v2 saem de venda em 31/08/2027 (fim de suporte em 31/08/2032). Contratos que passam dessa data devem prever a troca pelos satélites 8011 indicados no aviso EOL15588." },
+  sources: [S.sp, E15.asr9001, E15.asr9901, E15.c8k1, E15.asr9kList, E15.ncs5500List, E27.satellite],
 });
 
 /* ======================= Observabilidade ======================= */

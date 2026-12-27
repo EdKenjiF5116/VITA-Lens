@@ -6,6 +6,7 @@ const ref = (id: string, title: string, url: string, note?: string): Source => (
 const S = {
   endpoint: ref("cp-harmony-endpoint", "Check Point Harmony Endpoint", "https://www.checkpoint.com/harmony/endpoint/", "Basic, Advanced e Complete, por usuário ou endpoint."),
   email: ref("cp-harmony-email", "Check Point Harmony Email & Collaboration", "https://www.checkpoint.com/harmony/email-security/", "Proteção de e-mail e apps de colaboração em nuvem, por usuário."),
+  emailProtectEol: { ...ref("cp-harmony-email-protect-retirement", "Important update for MSPs: changes to your Avanan Protect package (Check Point Email Security, product updates)", "https://emailsecurity.checkpoint.com/product-updates/important-update-for-msps-changes-to-your-avanan-protect-package", "Pacote Protect aposentado: fim de vendas novas em 15/10/2025 e desativação dos SKUs com migração automática para o Advanced Protect equivalente (Email Only ou Email & Collaboration) em 01/12/2025. SKUs descontinuados: Harmony Email and Collaboration Protect (Infinity), Harmony Email Only Protect (Infinity), Email and Collaboration Protect (Avanan) e Email Protect (Avanan). Escolher Email Only desativa a proteção de colaboração (Teams, Slack, Dropbox)."), accessedAt: "2026-12-27" },
   sase: { ...ref("cp-harmony-sase", "Check Point SASE Platform (antigo Harmony SASE)", "https://www.checkpoint.com/harmony/sase/", "A página foi renomeada para Check Point SASE (formerly Harmony SASE). Componentes: Private Access, Internet Access, SaaS Security e SD-WAN; a página não mostra nomes de planos (dez/2026)."), accessedAt: "2026-12-15" },
   smart1: ref("cp-smart1", "Check Point Smart-1 Management", "https://www.checkpoint.com/quantum/smart-1-security-management/", "Appliances de gerência e Smart-1 Cloud, por gateway gerenciado."),
   cloudguard: ref("cp-cloudguard-network", "Check Point CloudGuard Network Security", "https://www.checkpoint.com/cloudguard/network-security/", "Gateways virtuais em nuvem pública e privada, por vCore."),
@@ -52,10 +53,14 @@ export const checkpointHarmonyEmail = defineFamily({
     feat("anti-phishing", "Anti-phishing, antimalware, proteção de URL, sandbox, CDR e proteção contra sequestro de contas", ["adv", "comp"], [S.emailPlans.id]),
     feat("dlp", "Data Loss Prevention (DLP)", ["comp"], [S.emailPlans.id]),
   ],
-  rules: [{ id: "HEM-01", name: "Por usuário protegido", description: "Licença por usuário, no pacote Email Only (Microsoft 365 e Gmail) ou Email & Collaboration (também OneDrive, SharePoint, Teams, Slack, Box, Dropbox e ShareFile). Cada pacote tem os níveis Advanced Protect e Complete Protect.", sourceIds: [S.email.id, S.emailPlans.id] }],
-  sources: [S.email, S.emailPlans],
+  rules: [
+    { id: "HEM-01", name: "Por usuário protegido", description: "Licença por usuário, no pacote Email Only (Microsoft 365 e Gmail) ou Email & Collaboration (também OneDrive, SharePoint, Teams, Slack, Box, Dropbox e ShareFile). Cada pacote tem os níveis Advanced Protect e Complete Protect.", sourceIds: [S.email.id, S.emailPlans.id] },
+    { id: "HEM-02", name: "Pacote Protect aposentado", description: "O pacote Protect (sem proteção contra dia zero, sandbox e extração de ameaças) saiu de venda em 15/10/2025, e as licenças restantes migraram automaticamente para o Advanced Protect equivalente em 01/12/2025. Contrato antigo com SKU Protect (Harmony Email and Collaboration Protect, Harmony Email Only Protect, Email and Collaboration Protect ou Email Protect) renova como Advanced Protect.", sourceIds: [S.emailProtectEol.id] },
+  ],
+  hints: { upgrade: "Quem ainda tem o pacote Protect no contrato renova como Advanced Protect (Email Only ou Email & Collaboration). Ao escolher Email Only, a proteção de Teams, Slack e Dropbox é desativada." },
+  sources: [S.email, S.emailPlans, S.emailProtectEol],
   status: "draft",
-  notes: [DRAFT_NOTE, "Níveis corrigidos em 15/12/2026 pela página oficial de planos: Advanced Protect e Complete Protect (antes Email Protect Basic e Email & Collaboration Advanced, nomes que não constam da página)."],
+  notes: [DRAFT_NOTE, "Níveis corrigidos em 15/12/2026 pela página oficial de planos: Advanced Protect e Complete Protect (antes Email Protect Basic e Email & Collaboration Advanced, nomes que não constam da página).", "Página de planos relida em 27/12/2026 (cópia de 23/12/2026): mesmos níveis e complementos; a página não diz a unidade de licença."],
 });
 
 export const checkpointHarmonySase = defineFamily({

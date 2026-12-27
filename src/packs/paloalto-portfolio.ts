@@ -22,6 +22,7 @@ const S = {
   cnLic: { ...ref("pan-cn-series-license", "License the CN-Series Firewall", "https://docs.paloaltonetworks.com/cn-series/getting-started/cn-series-deployment-prereq/license-the-cn-series-firewall", "CN-Series licenciado pelo total de vCPUs usados pelos pods CN-NGFW, debitado do pool de créditos."), accessedAt: "2026-12-17" },
   eos2026: { ...ref("pan-eos-announcements-2026", "Palo Alto Networks End-of-Sale Announcements (CN-Series, CSSP e Prisma Access)", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale", "CN-Series: anúncio em 30/04/2026, fim de venda em 01/11/2026, fim de suporte em 01/11/2029, substituto AI Runtime Firewall (AIRS); os Software NGFW Credits seguem valendo na migração. SKUs do programa CSSP (PAN-VM-****SP******-BND-YU/MU/HU, ex.: PAN-VM-100-SP-PREM-BND2-YU): fim de venda em 01/04/2026 e fim de vida em 01/10/2026, migração para o SKU MSSP pay-as-you-go ou Software NGFW Credits. Prisma Access Colo Connect 100G: anúncio em 15/12/2026, fim de venda em 13/01/2027, SKU PAN-PRISMA-ACCESS-COLO-CONNECT-100G troca por PAN-PRISMA-ACCESS-COLO-CONNECT-10G em quantidade; não é fim de vida da tecnologia."), accessedAt: "2026-12-21" },
   eolPlugin: { ...ref("pan-eol-summary-prisma-plugins", "Palo Alto Networks End-of-Life Summary (plugins Cloud Services do Panorama para o Prisma Access)", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-life-summary", "Plugin Cloud Services com fim de vida 18 meses após o lançamento: 7.0.0 (nov/2026) até 31/05/2028; 6.2.0 (jun/2026) até 31/12/2027; 6.1.0 (nov/2025) até 31/05/2027; 6.0.0 e 5.2.0 até 28/02/2027, com hotfixes até 30/09/2026; 5.1.0 terminou em 30/04/2026."), accessedAt: "2026-12-21" },
+  eolPano: { ...ref("pan-hw-eol-panorama", "Palo Alto Networks Hardware End-of-Life Dates (linhas do Panorama)", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates", "M-200 e M-600: fim de venda em 15/02/2024, fim de vida em 15/02/2029, último PAN-OS suportado 11.2 (suporte padrão até 02/05/2027; estendido até o fim de vida do hardware), substitutos recomendados M-300 e M-700. M-500: fim de venda em 29/02/2020, fim de vida em 28/02/2025, PAN-OS 10.1, substitutos M-300 e M-700. M-100: fim de venda em 31/10/2018, fim de vida em 31/10/2023, PAN-OS 8.1 (16 GB) ou 9.1 (32 GB), substituto M-300."), accessedAt: "2026-12-27" },
   sdwanCompat: { ...ref("pan-prisma-sdwan-compat", "Prisma SD-WAN Compatibility Matrix", "https://docs.paloaltonetworks.com/compatibility-matrix/reference/prisma-sd-wan-compatibility-matrix", "Modelos atuais: ION 1200, 1200-S, 3200, 3200H, 5200 e 9200 (e variantes celulares). Último release para o ION 7000: 6.3.x."), accessedAt: "2026-12-13" },
 };
 
@@ -117,6 +118,7 @@ export const paloaltoCortexXdr = defineFamily({
 });
 
 const PANO_NOW = inLine([S.pano.id]);
+const PANO_M200_M600 = life([S.eolPano.id], { eos: "2024-02-15", eost: "2029-02-15", note: "Último PAN-OS suportado: 11.2 (suporte padrão até 02/05/2027; estendido até o fim de vida do hardware)." });
 export const paloaltoPanorama = defineFamily({
   ...V,
   id: "paloalto-panorama",
@@ -129,13 +131,19 @@ export const paloaltoPanorama = defineFamily({
   tiers: [tier("mgmt", "Panorama", 1)],
   features: [feat("central", "Políticas, templates, logs e atualizações centralizados", ["mgmt"], [S.pano.id])],
   hardware: [
-    hw("PAN-M-200", "Panorama M-200", noDates([S.eol.id]), { successors: [to("PAN-M-300")] }),
+    hw("PAN-M-200", "Panorama M-200", PANO_M200_M600, { successors: [to("PAN-M-300", "PAN-M-300", "Substituto recomendado na tabela de fim de vida da Palo Alto Networks.", "validated")] }),
     hw("PAN-M-300", "Panorama M-300", PANO_NOW),
-    hw("PAN-M-600", "Panorama M-600", noDates([S.eol.id]), { successors: [to("PAN-M-700")] }),
+    hw("PAN-M-600", "Panorama M-600", PANO_M200_M600, { successors: [to("PAN-M-700", "PAN-M-700", "Substituto recomendado na tabela de fim de vida da Palo Alto Networks.", "validated")] }),
     hw("PAN-M-700", "Panorama M-700", PANO_NOW),
+    hw("PAN-M-500", "Panorama M-500 (geração anterior)", life([S.eolPano.id], { eos: "2020-02-29", eost: "2025-02-28", note: "Fora de vida desde 28/02/2025. Último PAN-OS suportado: 10.1." }), { successors: [to("PAN-M-300", "PAN-M-300", "Substituto recomendado (M-300 ou M-700) na tabela de fim de vida da Palo Alto Networks.", "validated")] }),
+    hw("PAN-M-100", "Panorama M-100 (geração anterior)", life([S.eolPano.id], { eos: "2018-10-31", eost: "2023-10-31", note: "Fora de vida desde 31/10/2023. Último PAN-OS suportado: 8.1 (16 GB) ou 9.1 (com memória ampliada para 32 GB)." }), { successors: [to("PAN-M-300", "PAN-M-300", "Substituto recomendado na tabela de fim de vida da Palo Alto Networks.", "validated")] }),
   ],
-  rules: [{ id: "PANO-01", name: "Licença por firewalls gerenciados", description: "A licença do Panorama define quantos firewalls ele gerencia (ex.: 25, 100, 1.000).", sourceIds: [S.pano.id] }],
-  sources: [S.pano, S.eol],
+  rules: [
+    { id: "PANO-01", name: "Licença por firewalls gerenciados", description: "A licença do Panorama define quantos firewalls ele gerencia (ex.: 25, 100, 1.000).", sourceIds: [S.pano.id] },
+    { id: "PANO-02", name: "M-200 e M-600 fora de venda", description: "M-200 e M-600 saíram de venda em 15/02/2024 e chegam ao fim de vida em 15/02/2029. O último PAN-OS suportado é o 11.2, com suporte padrão até 02/05/2027 e estendido até o fim de vida do hardware. Substitutos recomendados: M-300 e M-700.", sourceIds: [S.eolPano.id] },
+  ],
+  hints: { refresh: "Panorama M-200 e M-600 estão fora de venda desde 15/02/2024 e não passam do PAN-OS 11.2 (suporte padrão até 02/05/2027). Para gerenciar firewalls com versões mais novas, planejar a troca por M-300 ou M-700. M-100 e M-500 já estão fora de vida." },
+  sources: [S.pano, S.eol, S.eolPano],
   status: "draft",
   notes: [DRAFT_NOTE],
 });

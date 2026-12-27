@@ -12,7 +12,8 @@ const S = {
   fct: ref("fortinet-forticlient", "FortiClient e EMS", "https://www.fortinet.com/products/endpoint-security/forticlient", "Licenças por endpoint: ZTNA/VPN, EPP/ATP e Unified."),
   edr: ref("fortinet-fortiedr", "FortiEDR", "https://www.fortinet.com/products/endpoint-security/fortiedr", "Por endpoint: Discover & Protect, Discover, Protect & Respond e MDR."),
   sase: ref("fortinet-fortisase", "FortiSASE", "https://www.fortinet.com/products/sase", "Por usuário, com SIA, SPA e SD-WAN."),
-  fml: ref("fortinet-fortimail", "FortiMail", "https://www.fortinet.com/products/email-security/fortimail", "Appliance ou VM, com bundles Base, ATP e Enterprise ATP."),
+  fml: { ...ref("fortinet-fortimail", "FortiMail", "https://www.fortinet.com/products/email-security/fortimail", "Página de produto (cópia de 23/12/2026, lida em parte em resumo): appliances FortiMail 200F, 400F, 900G, 2000F e 3000F; VMs VM01 a VM32; FortiMail Cloud Hosted (por caixa de correio) e Cloud SaaS (por usuário). Appliances e VMs perpétuos com assinatura anual; a página não nomeia os bundles."), accessedAt: "2026-12-27" },
+  fmlHw: { ...ref("fortinet-fortimail-hardware-docs", "FortiMail Appliance and VM Hardware (Fortinet Document Library)", "https://docs.fortinet.com/product/fortimail/hardware", "Lista de documentos de hardware com o FortiMail 900G (único modelo G) ao lado das séries F, E e anteriores. Sem datas de fim de venda."), accessedAt: "2026-12-27" },
   fwb: ref("fortinet-fortiweb", "FortiWeb", "https://www.fortinet.com/products/web-application-firewall/fortiweb", "WAF em appliance ou VM, bundle Standard ou Advanced."),
   fnac: ref("fortinet-fortinac", "FortiNAC", "https://www.fortinet.com/products/network-access-control", "Licenças por endpoint: Base, Plus e Pro."),
   fac: ref("fortinet-fortiauthenticator", "FortiAuthenticator e FortiToken", "https://www.fortinet.com/products/identity-access-management/fortiauthenticator", "Usuários do FortiAuthenticator e tokens FortiToken Mobile."),
@@ -302,6 +303,7 @@ export const fortinetFortimail = defineFamily({
     hw("FML-200F", "FortiMail 200F", FML_NOW),
     hw("FML-400F", "FortiMail 400F", FML_NOW),
     hw("FML-900F", "FortiMail 900F", FML_NOW),
+    hw("FML-900G", "FortiMail 900G", inLine([S.fml.id, S.fmlHw.id], "Na página do produto e na documentação de hardware da Fortinet (consulta em 27/12/2026). O guia de pedidos FML-OG-R21-20260202 ainda vende o FML-900F; SKUs de bundle do 900G não carregados.")),
     hw("FML-2000F", "FortiMail 2000F", FML_NOW),
     hw("FML-3000F", "FortiMail 3000F", inLine([OG.fml.id], "No guia de pedidos FML-OG-R21-20260202, sem anúncio de fim de venda.")),
     hw("FML-3000FH", "FortiMail 3000FH", inLine([OG.fml.id], "No guia de pedidos FML-OG-R21-20260202, sem anúncio de fim de venda.")),
@@ -312,9 +314,9 @@ export const fortinetFortimail = defineFamily({
     { id: "FML-01", name: "Bundle por appliance", description: "O bundle é contratado por appliance ou VM, com capacidade conforme o modelo.", sourceIds: [S.fml.id, OG.fml.id] },
     { id: "FML-02", name: "Dois bundles de hardware no guia atual", description: "O guia de pedidos FML-OG-R21-20260202 lista só o Basic Hardware Bundle (SKU 640, renovação 640) e o Advanced Hardware Bundle (SKU 1290, renovação 641). Não há ATP Bundle intermediário: quem renova ATP precisa escolher entre Basic e Advanced.", sourceIds: [OG.fml.id] },
   ],
-  sources: [S.fml, OG.fml],
+  sources: [S.fml, OG.fml, S.fmlHw],
   status: "draft",
-  notes: [DRAFT_NOTE, "FortiMail Cloud (por caixa de correio) não está neste pacote.", "O data sheet de 14/01/2026 lista FML-900G, mas o guia de pedidos de 02/02/2026 ainda vende o FML-900F. Conferir o modelo de 900 no pedido.", "A equivalência entre o Advanced Hardware Bundle do guia e o Enterprise ATP Bundle do data sheet é provável, mas não está escrita no guia."],
+  notes: [DRAFT_NOTE, "FortiMail Cloud (por caixa de correio) não está neste pacote.", "O data sheet de 14/01/2026 e a página do produto (dez/2026) listam o FML-900G, mas o guia de pedidos de 02/02/2026 ainda vende o FML-900F, que segue no catálogo sem aviso de fim de venda. Conferir o modelo de 900 no pedido.", "A equivalência entre o Advanced Hardware Bundle do guia e o Enterprise ATP Bundle do data sheet é provável, mas não está escrita no guia."],
 });
 
 const FWB_NOW = inLine([S.fwb.id]);
