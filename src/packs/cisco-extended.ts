@@ -609,6 +609,14 @@ export const ciscoIndustrialIot = quick(C, {
   sources: [S.iiot, E14.ie2000, E14.ie4000, E14.ir829, E14.ir829ga, E14.ieDna],
 });
 
+/* Avisos e páginas de suporte conferidos em cisco.com na rotina de catálogo de 28/12/2026. */
+const R28 = "2026-12-28";
+const eol28 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R28, official: true, note });
+const E28 = {
+  spacesConnector: eol28("eol-spaces-connector-2x", "End-of-Sale and End-of-Life Announcement for the Cisco Spaces Connector 2.x", "https://www.cisco.com/c/en/us/products/collateral/wireless/dna-spaces/space-connector-2-x-eol.html", "Atualizado em 10/10/2024. Anúncio, fim de venda, fim das versões de manutenção e fim das correções de segurança em 11/10/2024; fim de suporte em 31/10/2024. Migração indicada: Cisco Spaces Connector 3."),
+  spacesSeries: eol28("cisco-spaces-series-support", "Cisco Spaces (formerly DNA Spaces): página de suporte da série", "https://www.cisco.com/c/en/us/support/wireless/dna-spaces/series.html", "Status Available (lançada em 04/02/2019). Avisos listados: select PIDs (11/12/2024), select promo PIDs (03/12/2024) e Connector 2.x (10/10/2024). Nenhum aviso de 2025 ou 2026 (cópia de 09/10/2026)."),
+};
+
 export const ciscoSpaces = quick(C, {
   id: "cisco-spaces",
   name: "Cisco Spaces",
@@ -621,9 +629,10 @@ export const ciscoSpaces = quick(C, {
   rules: [
     ["Por AP", "Licença por AP conectado ao Cisco Spaces, inclusive APs Meraki e Catalyst."],
     ["PIDs DNA Spaces trocados", "Pelo aviso EOL15543 (só troca de part number, sem mudança de recurso), os PIDs antigos D-CISCODNAS-ACT-*, DNAS-ACT-* e D-DNAS-EXT-* saíram de venda em 13/03/2025. Na renovação, usar SPACES-ACT* (ACT), SPACES-EXT-* (EXTEND), SPACES-OPS ou SPACES-VEN (no lugar de DNAS-EXT) e E3N-DNAS-EXT-M (no lugar de E3N-DNAS-SEE-M). As promoções de upgrade SPACES-VEN-UP-P-* e SPACES-OPS-UP-P-* saíram de venda em 04/12/2024 sem substituto (aviso EOL15552)."],
+    ["Connector 2.x sem suporte", "O Cisco Spaces Connector 2.x saiu de venda em 11/10/2024 e ficou sem suporte em 31/10/2024. Instalação que ainda usa o Connector 2.x precisa migrar para o Connector 3 antes de qualquer ampliação de licença."],
   ],
-  hints: { lifecycle: "Contrato com PIDs D-CISCODNAS-* ou D-DNAS-* deve ser renovado pelos PIDs SPACES-* do aviso EOL15543." },
-  sources: [S.spaces, E25.spacesPids, E25.spacesPromo],
+  hints: { lifecycle: "Contrato com PIDs D-CISCODNAS-* ou D-DNAS-* deve ser renovado pelos PIDs SPACES-* do aviso EOL15543. Conferir também se o cliente já migrou do Connector 2.x (sem suporte desde 31/10/2024) para o Connector 3." },
+  sources: [S.spaces, E25.spacesPids, E25.spacesPromo, E28.spacesConnector, E28.spacesSeries],
 });
 
 /* Avisos conferidos em cisco.com na rotina de catálogo de 15/12/2026. */

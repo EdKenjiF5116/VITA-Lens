@@ -213,6 +213,20 @@ export const ciscoSecureAccess = defineFamily({
   notes: ["Os códigos de SKU por caso de uso variam no Cisco Commerce. O pacote reconhece o add-on SA-DLP; os demais entram como item Cisco para revisão."],
 });
 
+/* Avisos e guias conferidos em cisco.com na rotina de catálogo de 28/12/2026. */
+const R28 = "2026-12-28";
+const s28 = (id: string, title: string, url: string, note?: string): Source => ({ ...src(id, title, url, note), accessedAt: R28 });
+const C28 = {
+  umbLegacy: s28("eol-umbrella-legacy-offers", "End-of-Sale and End-of-Life Announcement for Some Legacy Offers of Cisco Umbrella (EOL15688)", "https://www.cisco.com/c/en/us/products/collateral/security/security-cloud/legacy-umbrella-offers-eol.html", "Anúncio em 18/06/2025; último pedido e última alteração ou renovação em 30/09/2025; fim das versões de manutenção em 30/09/2026; fim de suporte em 30/09/2030. UMBRELLA-SUB, UMBRELLA-ENT-SUB, UMBRELLA-MR-SUB e UMBRELLA-1Y/3Y-FX-SUB migram para UMB-SEC-SUB; UMB-PROFESSIONAL, UMB-ROAM e UMB-BRAN-* para UMB-DNS-ESS-K9; UMB-INSIGHTS-K9 e UMB-PLATFORM-K9 para UMB-DNS-ADV-K9; UMB-SIG-ADDON para UMB-SIG-ESS-K9; UMB-INV-API-T1/T2/T3 para UMB-INV-API-S/M/L. UMB-APP-DISC e UMB-L3L4-CDFW sem substituto."),
+  umbReservedIp: s28("eol-umbrella-reserved-ip", "End-of-Sale and End-of-Life Announcement for the Cisco Umbrella Reserved IP (EOL15507)", "https://www.cisco.com/c/en/us/products/collateral/security/security-cloud/umbrella-reserved-ip-eol.html", "Anúncio em 03/10/2024; último pedido e última alteração ou renovação em 03/01/2025; fim de suporte em 31/01/2028. UMB-RESERVED-IP migra para UMB-RESERVED-IP-R (Umbrella Reserved IP, Regional)."),
+  secCloudList: s28("cisco-security-cloud-eos-list", "Cisco Security Cloud: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/security/security-cloud/eos-eol-notice-listing.html", "Avisos: Umbrella SIG and DNS (02/09/2026), Secure Access Old License PIDs (29/07/2026), Some Legacy Offers of Cisco Umbrella (18/06/2025) e Umbrella Reserved IP (03/10/2024). Nenhum aviso de novembro ou dezembro de 2026 (cópia de 27/10/2026)."),
+  pc3000: s28("eol-secure-endpoint-private-cloud-3000", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Endpoint Private Cloud Appliance - 3000 Model (EOL15077)", "https://www.cisco.com/c/en/us/products/collateral/security/amp-for-endpoints/sec-endpoint-cloud-appliance-3000-mod-eol.html", "Anúncio em 15/05/2023; último pedido em 30/10/2023; última entrega em 28/01/2024; última renovação de contrato de serviço em 25/01/2028; fim de suporte em 31/10/2028. AMPPC3000-K9 migra para SEPC4000-K9 e o software AMPPC-SW-K9 para SEPC-SW-K9."),
+  mailboxDef: s28("eol-secure-cloud-mailbox-defense", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Cloud Mailbox Defense SKUs (EOL15301, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/sec-cloud-mailbox-def-eol.html", "Anúncio em 03/04/2024; último pedido e última alteração ou renovação em 02/10/2024; fim de suporte em 31/10/2027. PIDs CES-IMD-LIC, CMD-ESS-LIC, CMD-SEC-SUB e I-CES-IMD-LIC. O produto segue à venda com o nome Email Threat Defense: na renovação, CMD-SEC-SUB vira o bundle ETD-SEC-SUB (Email Threat Defense Essentials)."),
+  emailBundles: s28("eol-email-bundles-email-sec-sub", "End-of-Sale and End-of-Life Announcement for the Cisco Email Product Bundles Under EMAIL-SEC-SUB and L-CES-SUB (EOL14510, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/secure-email-subscriptions-eol.html", "Anúncio em 28/09/2021; último pedido e última renovação em 28/03/2022; fim das versões de manutenção em 28/03/2023; fim de suporte em 31/03/2027. Afeta os guarda-chuvas EMAIL-SEC-SUB e L-CES-SUB e bundles como CES-ESSENTL-BNDL, CES-PREMIUM-BNDL, ESA-ESI-LIC e ESA-ESP-LIC. Migração para CSEMAIL-SEC-SUB (bundles Secure Email Essentials, Advantage ou Premier)."),
+  phishing: s28("eol-secure-email-phishing-defense", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Email Phishing Defense (TnC & SaaS Subscription) (EOL14864, emendado em 13/03/2025)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/agari-phishing-domain-protection-eol.html", "Anúncio em 14/09/2022; último pedido e última alteração ou renovação em 14/12/2022; fim de suporte em 31/12/2027. PIDs das famílias CES-APPC, ESA-APP, ESA-APPC, CSEMAIL-APPC e L-CES/L-ESA-APP*. Substituto indicado: ETD-ESS-LIC (Email Threat Defense Essential License)."),
+  clientOg: s28("cisco-secure-client-og", "Cisco Secure Client Ordering Guide (atualizado em 08/09/2026)", "https://www.cisco.com/c/en/us/products/collateral/security/anyconnect-secure-mobility-client/secure-client-og.html", "Advantage (antigo Plus) e Premier (antigo Apex) por usuários únicos, mínimo de 25, assinatura de 12 a 60 meses (padrão 36): L-AC-PLS-LIC= e L-AC-APX-LIC=, com faixas L-AC-PLS/APX-1Y/3Y/5Y-S1 a -S9, -10 e -11. Advantage também perpétua (L-AC-PLS-P-G, com SWSS à parte). VPN Only só perpétua, por conexões simultâneas por headend (L-AC-VPNO-25=, -50=, -100=), sem transferência nem convivência com Advantage ou Premier. Lido em cópia de 26/10/2026; seções 6 e 7 só em resumo."),
+};
+
 /* ======================= Umbrella ======================= */
 
 /* Aviso de fim de venda do Umbrella conferido em cisco.com na rotina de catálogo de 19/12/2026. */
@@ -232,6 +246,23 @@ const umbLegacy = (sku: string, tierId: string, description: string, replacedBy:
     status: "validated",
     sourceIds: [UMB_EOL.id],
   });
+
+/** PIDs antigos do aviso EOL15688 (e EOL15507). O substituto indicado também sai de venda em 31/01/2027 (EOL15975). */
+const UMB_15688_NOTE = "Aviso EOL15688: último pedido e última renovação em 30/09/2025, suporte até 30/09/2030. O PID indicado como substituto também sai de venda em 31/01/2027 (EOL15975): renovar já pensando no Cisco Secure Access.";
+const umbOld = [
+  ...(["UMBRELLA-SUB", "UMBRELLA-ENT-SUB", "UMBRELLA-MR-SUB"] as const).map((sku) =>
+    rec("cisco", "cisco-umbrella", sku, { category: "SUBSCRIPTION", kind: "wrapper", description: "Umbrella Cloud Security Subscription antiga (fim de venda em 30/09/2025)", legacy: { replacedBy: "UMB-SEC-SUB", note: UMB_15688_NOTE }, status: "validated", sourceIds: [C28.umbLegacy.id] }),
+  ),
+  ...([
+    ["UMB-PROFESSIONAL", "dns-ess", "Umbrella Professional", "UMB-DNS-ESS-K9"],
+    ["UMB-INSIGHTS-K9", "dns-adv", "Umbrella Insights", "UMB-DNS-ADV-K9"],
+    ["UMB-PLATFORM-K9", "dns-adv", "Umbrella Platform", "UMB-DNS-ADV-K9"],
+  ] as const).map(([sku, tierId, d, replacedBy]) =>
+    rec("cisco", "cisco-umbrella", sku, { category: "SUBSCRIPTION", kind: "base", tierId, description: `${d} (pacote antigo, fim de venda em 30/09/2025)`, legacy: { replacedBy, note: UMB_15688_NOTE }, status: "validated", sourceIds: [C28.umbLegacy.id] }),
+  ),
+  rec("cisco", "cisco-umbrella", "UMB-SIG-ADDON", { category: "SUBSCRIPTION", kind: "addon", description: "Umbrella Secure Internet Gateway Add-on (fim de venda em 30/09/2025)", legacy: { replacedBy: "UMB-SIG-ESS-K9", note: UMB_15688_NOTE }, status: "validated", sourceIds: [C28.umbLegacy.id] }),
+  rec("cisco", "cisco-umbrella", "UMB-RESERVED-IP", { category: "SUBSCRIPTION", kind: "addon", description: "Umbrella Reserved IP (fim de venda em 03/01/2025)", legacy: { replacedBy: "UMB-RESERVED-IP-R", note: "Aviso EOL15507: último pedido e última renovação em 03/01/2025, suporte até 31/01/2028. Substituto: Umbrella Reserved IP, Regional." }, status: "validated", sourceIds: [C28.umbReservedIp.id] }),
+];
 
 export const ciscoUmbrella = defineFamily({
   vendor: "cisco",
@@ -266,6 +297,7 @@ export const ciscoUmbrella = defineFamily({
       status: "validated",
       sourceIds: [UMB_EOL.id],
     }),
+    ...umbOld,
   ],
   parseSku: (sku) => {
     const m = /^UMB-(DNS|SIG)-(ESS|ADV)\b/.exec(sku);
@@ -276,12 +308,14 @@ export const ciscoUmbrella = defineFamily({
   rules: [
     { id: "UMB-01", name: "Caminho para o Secure Access", description: "A Cisco posiciona o Secure Access como evolução do Umbrella SIG. Na renovação vale comparar os dois.", sourceIds: [S.sa.id] },
     { id: "UMB-02", name: "Umbrella SIG e DNS saem de venda", description: "Pelo aviso EOL15975, o Umbrella DNS Security e o Umbrella SIG (Essentials e Advantage, incluindo multi-org e add-ons) saem de venda em 31/01/2027. Renovações e alterações de assinaturas existentes são aceitas até 31/01/2028 e o suporte termina em 31/01/2029. A migração indicada é o Cisco Secure Access, nível por nível (DNS Essentials, DNS Advantage, Internet Access Essentials e Advantage).", sourceIds: [UMB_EOL.id] },
+    { id: "UMB-03", name: "Pacotes antigos do Umbrella fora de venda", description: "Pelo aviso EOL15688, pacotes antigos do Umbrella (UMBRELLA-SUB, UMBRELLA-ENT-SUB, UMBRELLA-MR-SUB, Professional, Insights, Platform, Roaming, Branch, SIG Add-on e Investigate Tier 1 a 3, mais as versões para provedores) saíram de venda e de renovação em 30/09/2025, com suporte até 30/09/2030. Professional, Roaming e Branch migram para DNS Security Essentials; Insights e Platform para DNS Security Advantage; o SIG Add-on para SIG Essentials. App Discovery (UMB-APP-DISC) e L3/L4 Cloud Firewall (UMB-L3L4-CDFW) não têm substituto. Como os substitutos saem de venda em 31/01/2027 (EOL15975), a renovação deve ir direto para o Secure Access.", sourceIds: [C28.umbLegacy.id, UMB_EOL.id] },
+    { id: "UMB-04", name: "Reserved IP trocado pelo Regional", description: "O Umbrella Reserved IP (UMB-RESERVED-IP) saiu de venda e de renovação em 03/01/2025 (aviso EOL15507), com suporte até 31/01/2028. O substituto é o UMB-RESERVED-IP-R (Reserved IP, Regional).", sourceIds: [C28.umbReservedIp.id] },
   ],
   hints: {
     upgrade: "Clientes com SIG e necessidade de ZTNA costumam migrar para o Secure Access.",
     refresh: "O Umbrella sai de venda em 31/01/2027 (aviso EOL15975): planejar a migração para o Secure Access antes do fim das renovações, em 31/01/2028.",
   },
-  sources: [S.umbrella, S.sa, UMB_EOL],
+  sources: [S.umbrella, S.sa, UMB_EOL, C28.umbLegacy, C28.umbReservedIp, C28.secCloudList],
   status: "draft",
 });
 
@@ -324,6 +358,13 @@ export const ciscoSecureEndpoint = defineFamily({
       lifecycle: life([SE25.pvtM6.id], { ann: "2025-08-18", eos: "2025-12-18", lr: "2030-03-18", eost: "2030-12-31", note: "Aviso EOL15678. Última entrega em 18/03/2026; fim das versões de manutenção e de novos contratos de serviço em 18/12/2026." }),
       successors: [to("FP-AMP-CLOUD-SW", "FP-AMP-CLOUD-SW", "Appliance virtual do Private Cloud, migração indicada no aviso EOL15678 (com pequenas diferenças de recursos).", "validated")],
     },
+    {
+      model: "AMPPC3000",
+      skus: ["AMPPC3000-K9"],
+      description: "Secure Endpoint (AMP) Private Cloud Appliance 3000 (geração anterior)",
+      lifecycle: life([C28.pc3000.id], { ann: "2023-05-15", eos: "2023-10-30", lr: "2028-01-25", eost: "2028-10-31", note: "Aviso EOL15077. Última entrega em 28/01/2024." }),
+      successors: [to("SEPC4000", "SEPC4000-K9", "Migração indicada no aviso EOL15077. O SEPC4000 também saiu de venda (EOL15678); o caminho atual é o appliance virtual FP-AMP-CLOUD-SW.", "validated")],
+    },
   ],
   skus: [
     rec("cisco", "cisco-secure-endpoint", "AMP4E-CL-SUB", {
@@ -339,9 +380,10 @@ export const ciscoSecureEndpoint = defineFamily({
     { id: "SEP-01", name: "Por endpoint protegido", description: "Licença por endpoint com o conector instalado (estações e servidores).", sourceIds: [S.endpoint.id] },
     { id: "SEP-02", name: "Guarda-chuva AMP4E-CL-SUB fora de venda", description: "Pelo aviso EOL15691, o guarda-chuva AMP4E-CL-SUB saiu de venda e de alteração em 25/09/2025 (suporte até 30/09/2030). Renovar pela assinatura AMP4E-SEC-SUB (nuvem pública) ou SEPVTCL-SEC-SUB com SE-PVTCL (nuvem privada).", sourceIds: [SE25.cloudSub.id] },
     { id: "SEP-03", name: "Private Cloud físico fora de venda", description: "O Private Cloud Appliance 4000 (SEPC4000-K9) saiu de venda em 18/12/2025 (aviso EOL15678), com última renovação de contrato em 18/03/2030 e fim de suporte em 31/12/2030. A migração indicada é o appliance virtual FP-AMP-CLOUD-SW.", sourceIds: [SE25.pvtM6.id] },
+    { id: "SEP-04", name: "Private Cloud 3000 em fim de vida", description: "O Private Cloud Appliance 3000 (AMPPC3000-K9) saiu de venda em 30/10/2023 (aviso EOL15077), com última renovação de contrato em 25/01/2028 e fim de suporte em 31/10/2028. O aviso indica o SEPC4000-K9, que também já saiu de venda: na troca, cotar o appliance virtual FP-AMP-CLOUD-SW.", sourceIds: [C28.pc3000.id, SE25.pvtM6.id] },
   ],
   hints: { lifecycle: "Contrato no guarda-chuva AMP4E-CL-SUB não renova: migrar para AMP4E-SEC-SUB (ou SEPVTCL-SEC-SUB no Private Cloud)." },
-  sources: [S.endpoint, SE25.cloudSub, SE25.pvtM6, SE25.list],
+  sources: [S.endpoint, SE25.cloudSub, SE25.pvtM6, SE25.list, C28.pc3000],
   status: "draft",
   sparesHelp: "Endpoints desativados liberam a licença ao sair do console.",
 });
@@ -364,9 +406,18 @@ export const ciscoSecureEmail = defineFamily({
   rules: [
     { id: "SEM-01", name: "Por caixa de correio", description: "Licenciado por usuário com caixa de correio protegida.", sourceIds: [S.email.id] },
     { id: "SEM-02", name: "Secure Email Premier fora de venda", description: "O nível Premier (ESA-PRE-LIC, CES-PRE-LIC, H-ESA-PRE-LIC, as variantes Ultimate e o I-EMAIL-TDC-LIC) saiu de venda, de alteração e de renovação em 04/11/2025 (aviso EOL15761), com suporte até 30/11/2030. Não há substituto: a Cisco indica o bundle Advantage com Email Threat Defense contratado à parte (ETD-SEC-SUB).", sourceIds: [SE25.emailPremier.id] },
+    { id: "SEM-03", name: "Cloud Mailbox Defense virou Email Threat Defense", description: "Os PIDs do Cloud Mailbox Defense (CMD-SEC-SUB, CMD-ESS-LIC, CES-IMD-LIC e I-CES-IMD-LIC) saíram de venda e de renovação em 02/10/2024 (aviso EOL15301), com suporte até 31/10/2027. O produto continua à venda como Email Threat Defense: na renovação, pedir o bundle ETD-SEC-SUB (Email Threat Defense Essentials).", sourceIds: [C28.mailboxDef.id] },
+    { id: "SEM-04", name: "Bundles antigos EMAIL-SEC-SUB e L-CES-SUB", description: "Os bundles sob os guarda-chuvas EMAIL-SEC-SUB e L-CES-SUB (CES-ESSENTL-BNDL, CES-PREMIUM-BNDL, ESA-ESI-LIC, ESA-ESP-LIC e outros) saíram de venda e de renovação em 28/03/2022 (aviso EOL14510) e o suporte termina em 31/03/2027. A migração é o guarda-chuva CSEMAIL-SEC-SUB, com os bundles Essentials, Advantage ou Premier (o Premier também já saiu de venda, regra SEM-02).", sourceIds: [C28.emailBundles.id] },
+    { id: "SEM-05", name: "Phishing Defense sem renovação", description: "O Secure Email Phishing Defense (PIDs CES-APPC, ESA-APP, ESA-APPC, CSEMAIL-APPC e variantes L-*) saiu de venda e de renovação em 14/12/2022 (aviso EOL14864), com suporte até 31/12/2027. O substituto indicado para todos os PIDs é o ETD-ESS-LIC (Email Threat Defense Essential License).", sourceIds: [C28.phishing.id] },
   ],
-  hints: { downgrade: "Premier não renova desde 04/11/2025: cotar Advantage e, se o cliente usa o Threat Defense, Email Threat Defense à parte (ETD-SEC-SUB)." },
-  sources: [S.email, SE25.emailPremier, SE25.emailList],
+  skus: [
+    rec("cisco", "cisco-secure-email", "CMD-SEC-SUB", { category: "SUBSCRIPTION", kind: "wrapper", description: "Cloud Mailbox Defense (guarda-chuva antigo, fim de venda em 02/10/2024)", legacy: { replacedBy: "ETD-SEC-SUB", note: "Aviso EOL15301: último pedido e última renovação em 02/10/2024, suporte até 31/10/2027. Renovar pelo bundle ETD-SEC-SUB (Email Threat Defense Essentials)." }, status: "validated", sourceIds: [C28.mailboxDef.id] }),
+    ...(["EMAIL-SEC-SUB", "L-CES-SUB"] as const).map((sku) =>
+      rec("cisco", "cisco-secure-email", sku, { category: "SUBSCRIPTION", kind: "wrapper", description: "Guarda-chuva antigo dos bundles de e-mail (fim de venda em 28/03/2022)", legacy: { replacedBy: "CSEMAIL-SEC-SUB", note: "Aviso EOL14510: último pedido e última renovação em 28/03/2022, suporte até 31/03/2027. Migração para CSEMAIL-SEC-SUB (Secure Email Essentials, Advantage ou Premier)." }, status: "validated", sourceIds: [C28.emailBundles.id] }),
+    ),
+  ],
+  hints: { downgrade: "Premier não renova desde 04/11/2025: cotar Advantage e, se o cliente usa o Threat Defense, Email Threat Defense à parte (ETD-SEC-SUB).", lifecycle: "Contratos com CMD-SEC-SUB, EMAIL-SEC-SUB ou L-CES-SUB não renovam mais: migrar para ETD-SEC-SUB (Mailbox Defense) ou CSEMAIL-SEC-SUB (bundles)." },
+  sources: [S.email, SE25.emailPremier, SE25.emailList, C28.mailboxDef, C28.emailBundles, C28.phishing],
   status: "draft",
   registeredHelp: "Caixas de correio no tenant (Microsoft 365 ou Google).",
   notes: ["Appliances físicos do Secure Email Gateway ficam fora deste pacote por enquanto.", "O aviso EOL15761 descreve o Premier como Advantage com Secure Awareness (SA-SLT) e o Premier Ultimate como Advantage com SA-ULT; os recursos por nível deste pacote ainda não foram conferidos no guia de pedidos."],
@@ -389,14 +440,20 @@ export const ciscoSecureClient = defineFamily({
     feat("posture", "Postura (HostScan), clientless e suite B", ["prem"], [S.client.id]),
   ],
   parseSku: (sku) => {
-    const m = /^L-AC-(PLS|APX|VPNO)-(?:(\d)Y-S\d{1,2}|LIC=?)$/.exec(sku);
+    const vpno = /^L-AC-VPNO-(\d+)=?$/.exec(sku);
+    if (vpno) return { vendor: "cisco", familyId: "cisco-secure-client", sku, category: "LICENSE", kind: "base", tierId: "vpn", description: `Secure Client VPN Only, perpétua, ${vpno[1]} conexões simultâneas por headend`, status: "draft", sourceIds: [C28.clientOg.id] };
+    const m = /^L-AC-(PLS|APX|VPNO)-(?:(\d)Y-(?:S\d{1,2}|1[01])|LIC=?)$/.exec(sku);
     if (!m) return null;
     const tierId = AC_TIER[m[1]];
     return { vendor: "cisco", familyId: "cisco-secure-client", sku, category: "LICENSE", kind: "base", tierId, termMonths: m[2] ? Number(m[2]) * 12 : undefined, description: `Secure Client ${{ vpn: "VPN Only", adv: "Advantage (Plus)", prem: "Premier (Apex)" }[tierId]}${m[2] ? `, ${m[2]} ano(s)` : ", perpétua"}`, status: "draft", sourceIds: [S.client.id] };
   },
-  rules: [{ id: "SCL-01", name: "Por usuário único", description: "Licenças de prazo contam usuários únicos autorizados, não sessões simultâneas.", sourceIds: [S.client.id] }],
-  hints: { downgrade: "Sem postura e sem clientless, Premier (Apex) pode descer para Advantage (Plus)." },
-  sources: [S.client, SE25.clientList],
+  rules: [
+    { id: "SCL-01", name: "Por usuário único", description: "Licenças de prazo contam usuários únicos autorizados, não sessões simultâneas.", sourceIds: [S.client.id, C28.clientOg.id] },
+    { id: "SCL-02", name: "Mínimo de 25 usuários e prazo de 12 a 60 meses", description: "Advantage e Premier são vendidos por usuários únicos, com mínimo de 25 e sem máximo, em assinatura de 12 a 60 meses (padrão de 36). Os dois níveis podem ser combinados no mesmo pool de licenças. Só o Advantage tem versão perpétua (L-AC-PLS-P-G), que exige Software Support (SWSS) à parte.", sourceIds: [C28.clientOg.id] },
+    { id: "SCL-03", name: "VPN Only por conexão e por headend", description: "O VPN Only é só perpétuo e conta conexões simultâneas por headend ASA (L-AC-VPNO-25=, -50=, -100= e maiores), com SWSS à parte. Não pode ser transferido, compartilhado nem combinado com Advantage ou Premier: quem precisa de Umbrella Roaming, postura do ISE, Network Visibility ou NAM tem de migrar para Advantage ou Premier por usuário.", sourceIds: [C28.clientOg.id] },
+  ],
+  hints: { downgrade: "Sem postura e sem clientless, Premier (Apex) pode descer para Advantage (Plus).", upgrade: "VPN Only não convive com Advantage ou Premier: a troca é da base inteira, contada por usuários únicos (mínimo de 25)." },
+  sources: [S.client, SE25.clientList, C28.clientOg],
   status: "draft",
 });
 

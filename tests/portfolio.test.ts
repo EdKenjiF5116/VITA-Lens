@@ -1088,3 +1088,74 @@ describe("rotina de catálogo de 27/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-27");
   });
 });
+describe("rotina de catálogo de 28/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === m);
+    if (!h) throw new Error(`${familyId}/${m} não encontrado`);
+    return h;
+  };
+  const rule = (familyId: string, name: string) => getPack(familyId)?.rules.find((r) => r.name === name);
+  const rec = (sku: string) => resolveItems([item(sku, 1)])[0].record;
+
+  it("Umbrella: pacotes antigos do EOL15688 e Reserved IP do EOL15507 com substitutos", () => {
+    expect(rec("UMBRELLA-SUB")).toMatchObject({ familyId: "cisco-umbrella", legacy: { replacedBy: "UMB-SEC-SUB" }, status: "validated" });
+    expect(rec("UMB-PROFESSIONAL")).toMatchObject({ tierId: "dns-ess", legacy: { replacedBy: "UMB-DNS-ESS-K9" } });
+    expect(rec("UMB-INSIGHTS-K9")).toMatchObject({ tierId: "dns-adv", legacy: { replacedBy: "UMB-DNS-ADV-K9" } });
+    expect(rec("UMB-RESERVED-IP")?.legacy?.replacedBy).toBe("UMB-RESERVED-IP-R");
+    expect(rule("cisco-umbrella", "Pacotes antigos do Umbrella fora de venda")?.description).toContain("30/09/2030");
+  });
+
+  it("Secure Endpoint: Private Cloud 3000 fora de venda desde 30/10/2023, substituto SEPC4000", () => {
+    expect(model("cisco-secure-endpoint", "AMPPC3000").lifecycle).toMatchObject({ announcedAt: "2023-05-15", endOfSaleAt: "2023-10-30", lastRenewalAt: "2028-01-25", endOfSupportAt: "2028-10-31", status: "validated" });
+    expect(model("cisco-secure-endpoint", "AMPPC3000").successors![0]).toMatchObject({ model: "SEPC4000", status: "validated" });
+    expect(rec("AMPPC3000-K9")?.model).toBe("AMPPC3000");
+    model("cisco-secure-endpoint", "SEPC4000");
+  });
+
+  it("Secure Email: Mailbox Defense, bundles antigos e Phishing Defense", () => {
+    expect(rec("CMD-SEC-SUB")).toMatchObject({ familyId: "cisco-secure-email", legacy: { replacedBy: "ETD-SEC-SUB" } });
+    expect(rec("EMAIL-SEC-SUB")?.legacy?.replacedBy).toBe("CSEMAIL-SEC-SUB");
+    expect(rec("L-CES-SUB")?.legacy?.replacedBy).toBe("CSEMAIL-SEC-SUB");
+    expect(rule("cisco-secure-email", "Phishing Defense sem renovação")?.description).toContain("ETD-ESS-LIC");
+  });
+
+  it("Secure Client: faixas -10/-11, VPN Only perpétuo e regras do guia de pedidos", () => {
+    expect(rec("L-AC-APX-5Y-11")).toMatchObject({ familyId: "cisco-secure-client", tierId: "prem", termMonths: 60 });
+    expect(rec("L-AC-VPNO-50=")).toMatchObject({ familyId: "cisco-secure-client", tierId: "vpn" });
+    expect(rec("L-AC-PLS-3Y-S3")).toMatchObject({ tierId: "adv", termMonths: 36 });
+    expect(rule("cisco-secure-client", "Mínimo de 25 usuários e prazo de 12 a 60 meses")).toBeDefined();
+  });
+
+  it("Webex: Training/Support Center, Calling SP e Flex 3.0 Education; WCCE e Spaces Connector", () => {
+    expect(rec("A-FLEX-3-EDU")?.legacy?.replacedBy).toBe("A-FLEX-3");
+    expect(rec("A-WORK-SPCALL-U")).toMatchObject({ familyId: "cisco-webex", legacy: { replacedBy: "A-WORK-CALL-U" } });
+    expect(rule("cisco-webex", "Training Center e Support Center encerrados")?.description).toContain("31/03/2026");
+    expect(rule("cisco-webex-cc", "Add-ons do Webex Contact Center Enterprise encerrados")?.description).toContain("31/01/2026");
+    expect(rule("cisco-spaces", "Connector 2.x sem suporte")?.description).toContain("Connector 3");
+  });
+
+  it("Serviços e ThousandEyes: Solution Support fora de venda e ciclo dos Enterprise Agents", () => {
+    const r = rule("cisco-services", "Solution Support e serviços legados fora de venda");
+    expect(r?.description).toContain("25/07/2026");
+    expect(r?.description).toContain("Cisco Support - Standard");
+    expect(rule("cisco-thousandeyes", "Sistema operacional dos Enterprise Agents")?.description).toContain("30/04/2027");
+    expect(rule("cisco-thousandeyes", "Serviço AS-F ThousandEyes IICV fora de venda")?.description).toContain("20/04/2026");
+  });
+
+  it("FortiAuthenticator Cloud sem MFA incluso desde 01/12/2025", () => {
+    expect(getPack("fortinet-fortiauthenticator")?.rules.find((r) => r.id === "FAC-05")?.description).toContain("01/12/2025");
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = [
+      "eol-umbrella-legacy-offers", "eol-umbrella-reserved-ip", "cisco-security-cloud-eos-list", "eol-secure-endpoint-private-cloud-3000",
+      "eol-secure-cloud-mailbox-defense", "eol-email-bundles-email-sec-sub", "eol-secure-email-phishing-defense", "cisco-secure-client-og",
+      "eol-spaces-connector-2x", "cisco-spaces-series-support", "eol-webex-calling-sp-offer", "cisco-webex-calling-eos-list",
+      "eol-webex-training-center", "eol-webex-support-center", "eol-flex3-education-offer", "eol-wcce-addons-select-skus", "cisco-flex-eos-list-2812",
+      "thousandeyes-enterprise-agent-lifecycle", "eol-as-f-thousandeyes-iicv", "eol-cisco-legacy-service-offers", "cisco-services-eos-list",
+      "fortinet-fac-cloud-licensing-update",
+    ];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-28");
+  });
+});
