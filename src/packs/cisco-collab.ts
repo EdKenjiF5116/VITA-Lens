@@ -36,6 +36,23 @@ const F = {
   list: chk19("cisco-flex-eos-list", "Cisco Collaboration Flex Plan: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/unified-communications/collaboration-flex-plan/eos-eol-notice-listing.html", "Avisos de 2026: Flex v2.0 (A-FLEX, 06/02/2026), Flex Contact Center v2.0 (A-FLEX-CC, 09/02/2026), HaaS 2.0 (01/05/2026), Webex WFO (30/06/2026) e UCM Cloud for Government (14/10/2026)."),
 };
 
+/* Avisos e documentos oficiais conferidos na rotina de catálogo de 28/12/2026. */
+const R28 = "2026-12-28";
+const chk28 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R28, official: true, note });
+const C28 = {
+  sp: chk28("eol-webex-calling-sp-offer", "End-of-Sale and End-of-Life Announcement for the Cisco Webex Calling SP Offer (EOL14860, emendado em 22/10/2026)", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/webex-calling/webex-calling-sp-offer-eol.html", "Anúncio em 14/10/2022; último pedido e última alteração ou renovação em 14/04/2023; fim de suporte em 30/04/2025. Webex Calling SP e SP for Partners foram consolidados na oferta Webex Calling: A-FLEX-C-PRO-SP para A-FLEX-C-PRO, A-FLEX-CA-DEV-SP para A-FLEX-CA-DEV, A-FLEX-CL-CA-SP para A-FLEX-CL-CA, A-WORK-SP-COM-ENT para A-WORK-COM-ENT, A-WORK-SPCAL-U-ENT para A-WORK-CALL-U-ENT, A-WORK-SPCALL-ENT para A-WORK-CALL-ENT, A-WORK-SPCALL-O para A-WORK-CALL-O e A-WORK-SPCALL-U para A-WORK-CALL-U."),
+  callingList: chk28("cisco-webex-calling-eos-list", "Cisco Webex Calling: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/unified-communications/webex-calling/eos-eol-notice-listing.html", "Um único aviso: Webex Calling SP Offer (atualizado em 22/10/2026)."),
+  training: chk28("eol-webex-training-center", "End-of-Sale and End-of-Life Announcement for Webex Training Center (EOL15602)", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/webex-training-center-eol.html", "Atualizado em 11/12/2025. Anúncio e fim de venda em 15/09/2025; alteração ou renovação e suporte até 31/03/2026, quando o produto ficou inacessível. PIDs A-FLEX-NUCM-TC, A-FLEX-NUM-TC, A-FLEX-TC-ENT, A-FLEX-F-NUM-TC e A-FLEX-F-TC-ENT. Migração: Webex Meetings ou Webinars."),
+  support: chk28("eol-webex-support-center", "End-of-Sale and End-of-Life Announcement for Webex Support Center (EOL15653)", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/webex-support-center-eol.html", "Atualizado em 11/12/2025. Anúncio e fim de venda em 15/09/2025; alteração ou renovação e suporte até 31/03/2026. PIDs A-FLEX-NUM-SC, A-FLEX-NUCM-SC, A-FLEX-F-NUM-SC, A-FLEX-SC-ENT e A-FLEX-F-SC-ENT. Migração: Webex Meetings (controle remoto); filas e chat pelo SolutionsPlus (Imagicle UCX Engage) ou Webex Contact Center."),
+  edu: chk28("eol-flex3-education-offer", "End-of-Sale and End-of-Life Announcement for the Cisco Flex 3.0 for Education Offer (EOL14869)", "https://www.cisco.com/c/en/us/products/collateral/unified-communications/cisco-collaboration-flex-plan/flex-education-offer-eol.html", "Anúncio em 15/12/2022; último pedido em 15/06/2023; última alteração ou renovação em 14/06/2025; fim de suporte em 30/06/2026. Afeta A-FLEX-3-EDU e 18 PIDs A-FLEX-*-EDU, -STU e -FAC. Migração: opção Education Customer nos add-ons do A-FLEX-3."),
+  wcce: chk28("eol-wcce-addons-select-skus", "End-of-Sale and End-of-Life Announcement for the Cisco Webex Contact Center Enterprise Add-ons - Select Skus (EOL15081)", "https://www.cisco.com/c/en/us/products/collateral/contact-center/webex-contact-center-enterprise/webex-contact-center-enterprise-skus-eol.html", "Anúncio em 01/08/2023; último pedido em 31/01/2024; alteração ou renovação e suporte até 31/01/2026. 14 PIDs A-FLEX-WCCE-* (NR3, NV, OBL, CER, DID, TF e variantes -O e -ENT). Sem SKU substituto: considerar a oferta equivalente do SolutionsPlus."),
+  flexList: chk28("cisco-flex-eos-list-2812", "Cisco Collaboration Flex Plan: End-of-Life and End-of-Sale Notices (releitura)", "https://www.cisco.com/c/en/us/products/unified-communications/collaboration-flex-plan/eos-eol-notice-listing.html", "Releitura em 28/12/2026 (cópia de 24/10/2026): o aviso mais recente é o UCM Cloud for Government (14/10/2026); nenhum aviso novo para Webex Suite, Meetings, Calling ou Contact Center."),
+  teAgents: { id: "thousandeyes-enterprise-agent-lifecycle", title: "ThousandEyes: Enterprise Agent Support Lifecycle", publisher: "Cisco ThousandEyes", url: "https://docs.thousandeyes.com/product-documentation/global-vantage-points/enterprise-agents/enterprise-agent-support-lifecycle", accessedAt: R28, official: true, note: "Aviso de 90 dias para mudanças. Fases: Full Support, End of Installation Support (90 dias antes do EoS), End of Support e End of Life (60 dias depois do EoS, quando o agente para de se comunicar). Ubuntu 22.04: EoS em 30/04/2027 e EoL em 30/06/2027; Ubuntu 24.04: EoS em 30/04/2029. RHEL/Oracle Linux 9.6: EoS em 30/05/2027; 8.10: EoS em 31/05/2029. Alpine 3.21: EoS em 01/11/2026 e EoL em 04/01/2027." } as Source,
+  teIicv: chk28("eol-as-f-thousandeyes-iicv", "End-of-Sale and End-of-Life for AS-F ThousandEyes Insights for Internet and Cloud Visibility (IICV)", "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/external_as-f-thousandeyes-iicv-eos-annoucement-cisco-july2025.pdf", "Anúncio público em 23/10/2025 (a lista de serviços diz 25/10/2025); último dia para cotar em 20/02/2026; fim de venda em 20/04/2026; suporte até o fim do contrato ativo. SKUs ASF-EN1-G-CIIS-AAS, ASF-EN1-G-CIIS-EMP e ASF-EN1-G-CIIS-WAN. Sem substituto indicado."),
+  legacySvc: chk28("eol-cisco-legacy-service-offers", "End-of-Sale and End-of-Life Announcement for Solution Support, Expert Care, Extended End of Vulnerability Support, Spares Onsite, Business 4HR RMA, Smart Assist, UCS Onsite Troubleshooting, and Services Full Coverage", "https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/eos-eol-announcement-legacy-offers.pdf", "Anúncio público em 10/09/2025, atualizado em 26/01/2026 (o Extended End of Vulnerability Support saiu do aviso e continua à venda). Último dia de pedido e de renovação: 25/07/2026. Fim de suporte dos contratos ativos: 25/07/2031. Alternativas: Solution Support para Cisco Support - Standard; Expert Care para Cisco Support - Signature; Smart Assist para Cisco Support; UCS Onsite Troubleshooting para 24x7x4 Onsite RMA; Services Full Coverage para Services EA; Spares Onsite para sparing próprio ou RMA. Business 4HR RMA sem alternativa na tabela. Smart Net Total Care, SWSS e Partner Support Service não são citados."),
+  svcList: chk28("cisco-services-eos-list", "Cisco: End of Sales Services Announcements", "https://www.cisco.com/c/en/us/about/legal/service-descriptions/end-of-sale-service-eos.html", "Anúncios de 2026: Virtual Visitation Service (11/05/2026) e Advanced Services-Fixed (21/04/2026). Nenhum anúncio próprio de Smart Net Total Care; o de Solution Support e serviços legados é de 10/09/2025, atualizado em 2026."),
+};
+
 /* ======================= Webex ======================= */
 
 const FLEX = [S.flex.id];
@@ -69,6 +86,34 @@ export const ciscoWebex = defineFamily({
       status: "validated",
       sourceIds: [R.wxNuEol.id],
     }),
+    rec("cisco", "cisco-webex", "A-FLEX-3-EDU", {
+      category: "SUBSCRIPTION",
+      kind: "wrapper",
+      description: "Flex 3.0 for Education (oferta antiga, fim de suporte em 30/06/2026)",
+      legacy: { replacedBy: "A-FLEX-3", note: "Aviso EOL14869: último pedido em 15/06/2023, última renovação em 14/06/2025, suporte até 30/06/2026. Migração para o A-FLEX-3 com a opção Education Customer nos add-ons." },
+      status: "validated",
+      sourceIds: [C28.edu.id],
+    }),
+    ...([
+      ["A-FLEX-C-PRO-SP", "A-FLEX-C-PRO"],
+      ["A-FLEX-CA-DEV-SP", "A-FLEX-CA-DEV"],
+      ["A-FLEX-CL-CA-SP", "A-FLEX-CL-CA"],
+      ["A-WORK-SP-COM-ENT", "A-WORK-COM-ENT"],
+      ["A-WORK-SPCAL-U-ENT", "A-WORK-CALL-U-ENT"],
+      ["A-WORK-SPCALL-ENT", "A-WORK-CALL-ENT"],
+      ["A-WORK-SPCALL-O", "A-WORK-CALL-O"],
+      ["A-WORK-SPCALL-U", "A-WORK-CALL-U"],
+    ] as const).map(([sku, replacedBy]) =>
+      rec("cisco", "cisco-webex", sku, {
+        category: "SUBSCRIPTION",
+        kind: "base",
+        tierId: "call",
+        description: "Webex Calling SP (PID antigo, suporte encerrado em 30/04/2025)",
+        legacy: { replacedBy, note: "Aviso EOL14860: último pedido e última renovação em 14/04/2023, suporte até 30/04/2025. Webex Calling SP foi consolidado na oferta Webex Calling." },
+        status: "validated",
+        sourceIds: [C28.sp.id],
+      }),
+    ),
   ],
   rules: [
     { id: "WX-01", name: "Enterprise, Named User ou Active User", description: "No Flex 3.0 o cliente compra por Enterprise Agreement (todos os knowledge workers, mínimo de 250, com 15% de margem de crescimento), por Named User (sem mínimo, exceto 5 usuários para a Webex Suite) ou por Active User (só Webex Meetings, mínimo de 40 usuários ativos).", sourceIds: FLEX3 },
@@ -76,9 +121,11 @@ export const ciscoWebex = defineFamily({
     { id: "WX-03", name: "Dois níveis de Webex Suite", description: "A Webex Suite é vendida em dois níveis no Flex 3.0: Webex Suite (nuvem e on-premises) e Webex Suite Essentials (só nuvem). Conferir qual o cliente tem antes de comparar recursos.", sourceIds: [R.flex3.id] },
     { id: "WX-04", name: "Named User antigo fora de suporte", description: "A oferta A-WX-NAMED-USER saiu de venda em 23/11/2022 e o suporte terminou em 30/11/2025. Quem ainda tem essa assinatura precisa migrar para o Flex 3.0 (A-FLEX-3).", sourceIds: [R.wxNuEol.id] },
     { id: "WX-05", name: "Flex Plan 2.0 (A-FLEX) fora de venda", description: "A oferta legada Collaboration Flex Plan v2.0 (A-FLEX) saiu de venda em 01/08/2026 (aviso EOL15825). Renovações e alterações são aceitas até 31/07/2027 e o suporte termina em 31/07/2028. Quem ainda tem A-FLEX precisa planejar a troca antes de 31/07/2027.", sourceIds: [F.flex2.id] },
+    { id: "WX-06", name: "Training Center e Support Center encerrados", description: "O Webex Training Center (aviso EOL15602) e o Webex Support Center (aviso EOL15653) saíram de venda em 15/09/2025 e ficaram sem suporte em 31/03/2026. PIDs A-FLEX-*-TC e A-FLEX-*-SC não renovam: Training Center migra para Webex Meetings ou Webinars; Support Center para Webex Meetings, com filas e chat pelo SolutionsPlus ou pelo Webex Contact Center.", sourceIds: [C28.training.id, C28.support.id] },
+    { id: "WX-07", name: "Webex Calling SP e Flex 3.0 Education encerrados", description: "Os PIDs Webex Calling SP (A-FLEX-*-SP e A-WORK-SP*) estão sem suporte desde 30/04/2025 (aviso EOL14860) e migram para os PIDs equivalentes da oferta Webex Calling. A oferta Flex 3.0 for Education (A-FLEX-3-EDU) ficou sem suporte em 30/06/2026 (aviso EOL14869) e migra para o A-FLEX-3 com a opção Education Customer.", sourceIds: [C28.sp.id, C28.edu.id] },
   ],
-  hints: { downgrade: "Usuários que só usam mensagens e reuniões pequenas podem não precisar de licença paga de Meetings." },
-  sources: [S.flex, R.flex3, R.wxNuEol, F.flex2, F.list],
+  hints: { downgrade: "Usuários que só usam mensagens e reuniões pequenas podem não precisar de licença paga de Meetings.", lifecycle: "Contrato com A-FLEX-3-EDU, PIDs Webex Calling SP ou add-ons Training Center e Support Center já está sem suporte: renovar pelos PIDs atuais do A-FLEX-3." },
+  sources: [S.flex, R.flex3, R.wxNuEol, F.flex2, F.list, C28.sp, C28.callingList, C28.training, C28.support, C28.edu, C28.flexList],
   status: "draft",
   registeredHelp: "Usuários licenciados no Control Hub.",
 });
@@ -104,6 +151,7 @@ export const ciscoWebexCc = defineFamily({
     { id: "WXCC-03", name: "IA vendida em unidades", description: "Webex AI Agent (Scripted ou Autonomous), Cisco AI Assistant e Webex AI QM são vendidos em unidades à parte, fora dos níveis Standard e Premium.", sourceIds: [R.ccDs.id] },
     { id: "WXCC-04", name: "Flex Contact Center 2.0 (A-FLEX-CC) fora de venda", description: "A oferta legada A-FLEX-CC saiu de venda em 01/08/2026 (aviso EOL15826). Renovações e alterações são aceitas até 31/07/2027 e o suporte termina em 31/07/2028. A Cisco indica o Flex 3.0 Contact Center (A-FLEX-3-CC).", sourceIds: [F.flex2cc.id] },
     { id: "WXCC-05", name: "Webex WFO fora de venda", description: "Os add-ons Webex WFO (PIDs A-FLEX-WFO-*: gravação, qualidade, WFM e analytics) saíram de venda em 25/07/2026 (aviso EOL15916), com renovação até 30/07/2027 e suporte até 31/07/2031. Não há PID substituto: a Cisco indica SKUs do SolutionsPlus ou os recursos nativos do Webex Contact Center (gravação, AI Assistant, AI QM e AI WEM).", sourceIds: [F.wfo.id] },
+    { id: "WXCC-06", name: "Add-ons do Webex Contact Center Enterprise encerrados", description: "Os add-ons A-FLEX-WCCE-* (NR3, NV, OBL, CER, DID e TF, com as variantes -O e -ENT) saíram de venda em 31/01/2024 (aviso EOL15081) e ficaram sem suporte em 31/01/2026. Não há SKU substituto: a Cisco indica a oferta equivalente do SolutionsPlus.", sourceIds: [C28.wcce.id] },
   ],
   skus: [
     rec("cisco", "cisco-webex-cc", "A-FLEX-CC", {
@@ -116,7 +164,7 @@ export const ciscoWebexCc = defineFamily({
     }),
   ],
   hints: { refresh: "Contratos A-FLEX-CC e add-ons Webex WFO saíram de venda em 2026; renovação só até julho de 2027." },
-  sources: [S.wxcc, R.ccDs, F.flex2cc, F.wfo, F.list],
+  sources: [S.wxcc, R.ccDs, F.flex2cc, F.wfo, F.list, C28.wcce],
   status: "draft",
   activeHelp: "Pico de agentes logados ao mesmo tempo no último trimestre.",
 });
@@ -230,8 +278,10 @@ export const ciscoThousandEyes = defineFamily({
     { id: "TE-01", name: "Consumo de unidades", description: "Testes consomem unidades conforme frequência e tipo. Sobra ou falta aparece no consumo mensal do portal.", sourceIds: [S.te.id, R.teOg.id] },
     { id: "TE-02", name: "Mínimo de unidades", description: "TE-UNITS exige no mínimo 2.000 unidades, ou 500 quando o pedido também tem licenças de usuário ou Internet Insights.", sourceIds: [R.teOg.id] },
     { id: "TE-03", name: "Sem nível Premier", description: "O guia de pedidos de 27/08/2026 tem só Essentials e Advantage (Endpoint Experience e Cloud Insights, TE-CLOUD-ES ou TE-CLOUD-ADV). Internet Insights é um pacote à parte (TE-INSIGHTS). Contratos antigos com o nome Premier devem ser conferidos no pedido.", sourceIds: [R.teOg.id] },
+    { id: "TE-04", name: "Sistema operacional dos Enterprise Agents", description: "Enterprise Agents só têm suporte em sistemas operacionais dentro do ciclo publicado pela ThousandEyes: 90 dias antes do fim de suporte acaba a instalação e, 60 dias depois do fim de suporte, o agente para de se comunicar. Exemplos: Ubuntu 22.04 com fim de suporte em 30/04/2027 e fim de vida em 30/06/2027; RHEL/Oracle Linux 9.6 com fim de suporte em 30/05/2027. Agente parado não consome unidades, mas também não testa: conferir o SO antes de dimensionar a renovação.", sourceIds: [C28.teAgents.id] },
+    { id: "TE-05", name: "Serviço AS-F ThousandEyes IICV fora de venda", description: "O serviço Advanced Services-Fixed ThousandEyes Insights for Internet and Cloud Visibility (SKUs ASF-EN1-G-CIIS-AAS, -EMP e -WAN) saiu de venda em 20/04/2026, sem substituto indicado; contratos ativos seguem até o vencimento.", sourceIds: [C28.teIicv.id] },
   ],
-  sources: [S.te, R.teOg],
+  sources: [S.te, R.teOg, C28.teAgents, C28.teIicv],
   status: "draft",
   activeHelp: "Média de unidades consumidas por mês (relatório de uso do ThousandEyes).",
 });
@@ -298,10 +348,11 @@ export const ciscoServices = defineFamily({
     { id: "SVC-01", name: "Um contrato por equipamento", description: "Cada linha CON- cobre o equipamento (ou software) indicado no código do produto. Equipamento sem contrato perde troca de hardware e TAC.", sourceIds: SVC },
     { id: "SVC-02", name: "Nível conforme criticidade", description: "24x7x4 ou onsite só se justifica em equipamentos críticos. Acesso e borda costumam ficar em 8x5xNBD.", sourceIds: SVC },
     { id: "SVC-03", name: "Sem contrato após o fim de suporte", description: "Depois do último dia de suporte (LDoS) a Cisco não renova o contrato do equipamento.", sourceIds: SVC },
+    { id: "SVC-04", name: "Solution Support e serviços legados fora de venda", description: "Solution Support, Expert Care, Spares Onsite, Business 4HR RMA, Smart Assist, UCS Onsite Troubleshooting e Services Full Coverage saíram de venda e de renovação em 25/07/2026 (anúncio de 10/09/2025, atualizado em 26/01/2026). Contratos ativos têm suporte até o fim do contrato ou até 25/07/2031. Alternativas indicadas: Solution Support para Cisco Support - Standard, Expert Care para Cisco Support - Signature, Smart Assist para Cisco Support, UCS Onsite Troubleshooting para 24x7x4 Onsite RMA, Services Full Coverage para Services EA e Spares Onsite para sparing próprio ou RMA. O Extended End of Vulnerability Support saiu do aviso e continua à venda. O aviso não cita Smart Net Total Care, SWSS nem Partner Support Service.", sourceIds: [C28.legacySvc.id] },
   ],
-  hints: { downgrade: "Equipamentos de acesso com 24x7x4 podem descer para 8x5xNBD se houver estoque de contingência." },
-  sources: [S.sntc, S.solution],
+  hints: { downgrade: "Equipamentos de acesso com 24x7x4 podem descer para 8x5xNBD se houver estoque de contingência.", lifecycle: "Contratos de Solution Support (níveis SSSNT, SSSNP, SSC2P e SSCS reconhecidos pelo pacote) não renovam desde 25/07/2026: na renovação, cotar o Cisco Support - Standard indicado pela Cisco ou Smart Net por equipamento." },
+  sources: [S.sntc, S.solution, C28.legacySvc, C28.svcList],
   status: "draft",
   activeHelp: "Equipamentos em produção que devem continuar cobertos.",
-  notes: [`Níveis reconhecidos: ${Object.keys(CISCO_SERVICE_LEVELS).join(", ")}.`],
+  notes: [`Níveis reconhecidos: ${Object.keys(CISCO_SERVICE_LEVELS).join(", ")}.`, "O nível Solution Support continua no pacote para ler contratos ativos, que têm suporte até 25/07/2031. O Cisco Support (Standard e Signature), indicado como alternativa, ainda não tem nível próprio: os códigos de serviço não estão no aviso."],
 });
