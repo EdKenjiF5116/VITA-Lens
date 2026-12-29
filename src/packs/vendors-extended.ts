@@ -21,7 +21,7 @@ const FT = {
   pam: ft("fortinet-fortipam", "FortiPAM", "https://www.fortinet.com/products/privileged-access-management"),
   voice: ft("fortinet-fortivoice", "FortiVoice e FortiFone", "https://www.fortinet.com/products/unified-communications"),
   cam: ft("fortinet-forticamera", "FortiCamera e FortiRecorder", "https://www.fortinet.com/products/network-based-video-security"),
-  flex: ft("fortinet-fortiflex", "FortiFlex", "https://www.fortinet.com/products/fortiflex", "Programa de pontos para VMs e serviços em nuvem."),
+  flex: { ...ft("fortinet-fortiflex", "FortiFlex", "https://www.fortinet.com/products/fortiflex", "Programa de pontos para VMs e serviços em nuvem. Página lida em 29/12/2026 (em parte em resumo): um único programa FortiFlex, com calculadora e saldo de pontos; a página não nomeia níveis nem SKUs."), accessedAt: "2026-12-29" },
   services: { ...ft("fortinet-lifecycle-services", "Fortinet Product Lifecycle (Services), feed RSS", "https://support.fortinet.com/rss/Services.xml", "Ciclo de vida de serviços. Datas de hardware ficam na aba Hardware da página Product Life Cycle (support.fortinet.com/welcome/#/lifecycle), que só carrega com JavaScript."), accessedAt: "2026-12-15" },
 };
 
@@ -162,8 +162,10 @@ export const fortinetForticamera = quick(F, {
     ["Capacidade do gravador", "FRC-400F grava até 64 câmeras e FRC-100G até 16. O FRC-VM-BASE inclui 10 câmeras e cresce com FRC-VM-10, FRC-VM-50 e FRC-VM-100."],
     ["Câmeras de terceiros", "Câmeras ONVIF de outros fabricantes precisam de licença FRC-EXC (1, 5, 10 ou 20 câmeras, empilháveis)."],
     ["Nuvem por câmera", "Cada câmera no FortiCamera Cloud precisa de assinatura anual ativa, de 1, 3 ou 5 anos."],
+    ["Câmeras de nuvem com SKU próprio", "No guia FCM-OG-R14-20260720, as câmeras para o FortiCamera Cloud têm SKU próprio (FCM-FB85-CA, FCM-FD55-CA, FCM-FE120B-CA, FCM-CD51-C, FCM-CD55-C e FCM-MC51-C), separado das câmeras para gravador local (FCM-CD51, FCM-CD55, FCM-FD50, FCM-FD51, FCM-FB50H, FCM-MC51 e FCM-FE120B). A assinatura de nuvem por câmera é a FC1-10-FCCLD-518-01-DD."],
+    ["Suporte dos gravadores", "O FortiCare 24x7 dos gravadores é cotado por modelo: FC-10-FK4HF-247-02-DD (FRC-400F), FC-10-FK10G-247-02-DD (FRC-100G) e FC1-10-K00VM-248-02-DD (FRC-VM)."],
   ],
-  sources: [FT.cam, FTO.cam], notes: [DRAFT, "O FortiCentral é o software gratuito de gerência de vídeo. O guia de 20/07/2026 não traz aviso de fim de venda."],
+  sources: [FT.cam, FTO.cam], notes: [DRAFT, "O FortiCentral é o software gratuito de gerência de vídeo. O guia de 20/07/2026 não traz aviso de fim de venda (relido em 29/12/2026, mesma revisão).", "O guia diverge sobre o limite da FRC-VM: a tabela de gravadores diz até 1.024 câmeras e as perguntas frequentes dizem até 1.000, com clusters de menos de 250 recomendados. Conferir com a Fortinet antes de dimensionar."],
 });
 export const fortinetFortiflex = quick(F, {
   id: "fortinet-fortiflex", name: "Fortinet FortiFlex", technology: "Pontos para FortiGate VM e serviços virtuais", category: "security", metric: "CONSUMPTION_BASED", unit: ["ponto", "pontos"],
@@ -173,8 +175,9 @@ export const fortinetFortiflex = quick(F, {
     ["Pré-pago ou pós-pago", "FortiFlex Enterprise é pré-pago por pontos; FortiFlex MSSP é pós-pago, com fatura mensal e mínimo anual de 50.000 pontos."],
     ["Carência de 90 dias", "No pré-pago, se o consumo passar do saldo há 90 dias de carência; depois disso os serviços são suspensos."],
     ["SKU do programa e registro", "Toda ativação ou renovação exige o SKU do programa FortiFlex, e os SKUs comprados precisam ser registrados em até 365 dias. Pacotes de pontos (LIC-FLXPTS) valem 3 anos (1K e 50K) ou 5 anos (1M) a partir do registro."],
+    ["SKUs dos programas", "No guia FVM-OG-R11-20260922, o programa Enterprise pré-pago é o FC-10-ELAVR-221-02-DD (12, 36 ou 60 meses; governo: FC-10-FLXGR-221-02-DD) e o MSSP pós-pago é o FC-10-ELAVS-221-02-12 (governo: FC-10-FLXGS-221-02-12), faturado mês a mês pelos SKUs FCB-ELAVM-01, -02 e -03. Se o consumo anual do MSSP ficar abaixo do mínimo, há ajuste (true-up)."],
   ],
-  sources: [FT.flex, FTO.flex], notes: [DRAFT, "Transferência de FortiPoints para FortiFlex: abaixo de 50.000 pontos, 1 ponto FortiFlex custa 1,2 FortiPoints; a transferência é definitiva."], activeHelp: "Pontos consumidos por mês (portal FortiFlex).",
+  sources: [FT.flex, FTO.flex], notes: [DRAFT, "Transferência de FortiPoints para FortiFlex: abaixo de 50.000 pontos, 1 ponto FortiFlex custa 1,2 FortiPoints; a transferência é definitiva.", "O guia diverge sobre o pacote de 1M pontos: a tabela diz 5 anos a partir do registro e a seção de transferência diz 5 anos a partir da transferência. Conferir antes de cotar."], activeHelp: "Pontos consumidos por mês (portal FortiFlex).",
 });
 
 /* ======================= Palo Alto Networks ======================= */
@@ -206,6 +209,9 @@ const PAD = {
   saasLic: pac("pan-saas-security-license-types", "SaaS Security License Types", "https://docs.paloaltonetworks.com/saas-security/activation-and-onboarding/license-types", "Data Security All Apps por usuário (1 ou 3 anos), SSPM por usuário, Public Cloud Storage por volume. SaaS Security Inline em CASB-X, CASB-PA, Prisma Access Enterprise, add-on (mínimo de 200 usuários), por NGFW ou em créditos do VM-Series."),
   /* Página de avisos de fim de venda conferida na rotina de catálogo de 20/12/2026. */
   eosSw: { ...pa("pan-eos-announcements-software", "Palo Alto Networks End-of-Sale Announcements (software e assinaturas)", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale", "XSIAM Enterprise Plus (anúncio de 23/04/2025): SKU PAN-XSIAM-BASE-ENT-PLUS fora de venda em 30/04/2025, sem fim de vida do produto e sem substituto. IoT Security (anúncio de 01/08/2025): a partir de 15/08/2025 passa para a assinatura Device Security, sem fim de vida; SKUs à la carte do PA-Series (PAN-PAN-IOT-XXX-ENT, PAN-PA-XX-IOT-DRDL, PAN-PA-XX-IOT, PAN-IOT-XX ENT-PLUS/MED/OT) fora de venda em 01/11/2025, com migração para PAN-PA-XX-DEVICE-SEC; modificadores PAN-CDSS-IOT-PUBSEC-CLOUD e PAN-IOT-CHINA-LEVEL2 viram PAN-CDSS-PUBSEC-CLOUD e PAN-DEVICE-SEC-CHINA-LEVEL2; add-on PAN-IOT-3P-ADDON-XX deixou de ser SKU separado. VM-Series, CN-Series e Prisma Access Remote Networks seguem nos SKUs atuais (ex.: PAN-PRISMA-ACCESS-IOT), com fim de venda a anunciar."), accessedAt: "2026-12-20" },
+  /* Fontes lidas na rotina de catálogo de 29/12/2026. */
+  qradar: { ...pa("pan-eos-qradar-saas", "End of Sale for Threat Management (including QRadar) SaaS Products acquired from IBM (página de avisos de fim de venda)", "https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale", "Fim de venda e de vida dos produtos QRadar SaaS comprados da IBM (31/08/2024), com efeito desde 14/04/2025. Fim de vida em 14/04/2026: QRadar on Cloud, QRadar Suite Cloud-Native SIEM, QRadar Suite SOAR, a parte SOAR do Cloud Pak for Security as a Service, Security SOAR on Cloud, Randori Recon e QRadar Suite Log Insights. Fim de vida em 31/08/2026: QRadar Suite EDR, QRadar Suite XDR, X-Force Threat Intelligence, Randori Attack e QRadar Advisor with Watson. Renovação só com término até a data de fim de vida. Migração sem custo para Cortex XSIAM ou outras soluções Cortex. Não afeta o QRadar on-premises."), accessedAt: "2026-12-29" },
+  cloudLic29: { ...pa("pan-cortex-cloud-license-plans-2912", "Cortex Cloud: Understand license plans (leitura de 29/12/2026)", "https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/get-started/understand-license-plans", "Cloud Posture Management (CSPM, CIEM, ASPM, DSPM, AI-SPM, Cloud ASM, KSPM, CI/CD Posture e varredura de workloads sem agente) e Cloud Runtime Security (Posture + CWP + WAAS). Assinatura anual por workload protegido, pela média de 90 dias: 1 VM, 1 endpoint, 10 contêineres gerenciados com agente, 10 buckets, 2 bancos PaaS, 1 TB em DBaaS, 4 usuários SaaS, 1 conexão de dados on-premises ou 4 ativos não gerenciados do Cloud ASM. Transbordo só de Posture para Runtime."), accessedAt: "2026-12-29" },
   dlpLic: pac("pan-enterprise-dlp-licenses", "Enterprise DLP Licenses", "https://docs.paloaltonetworks.com/enterprise-dlp/activation-and-onboarding/enterprise-dlp-licenses", "Licença separada por canal (ponto de aplicação): CASB-X, CASB-PA, AI Access Security, Data Security, Enterprise DLP standalone (1, 3 ou 5 anos), Email DLP, Endpoint DLP e ELA."),
 };
 
@@ -218,8 +224,9 @@ export const paloaltoXsiam = quick(P, {
     ["Níveis do XSIAM", "NG-SIEM não inclui agentes. Enterprise inclui agentes XDR, Host Insights e XTH. Premium soma Cloud Posture, Cloud Runtime, XTI, TIM e ASM."],
     ["Mínimos de contratação", "O nível Analytics de ingestão tem mínimo de 100 GB/dia e o add-on Cortex Data Lake, 50 GB/dia. Cloud Runtime (Premium) tem mínimo de 200 workloads. Endpoints são contados 1:1."],
     ["Enterprise Plus fora de venda", "O SKU PAN-XSIAM-BASE-ENT-PLUS (XSIAM Enterprise Plus) saiu de venda em 30/04/2025, sem fim de vida do produto: clientes atuais seguem com suporte. O aviso não indica substituto; na renovação, cotar um dos níveis atuais."],
+    ["QRadar SaaS fora de vida", "Os produtos QRadar SaaS comprados da IBM saíram de venda em 14/04/2025. QRadar on Cloud, Cloud-Native SIEM, QRadar Suite SOAR, SOAR on Cloud, Randori Recon e Log Insights chegaram ao fim de vida em 14/04/2026; QRadar Suite EDR e XDR, X-Force Threat Intelligence, Randori Attack e QRadar Advisor with Watson, em 31/08/2026. A Palo Alto Networks oferece migração sem custo para o Cortex XSIAM ou outras soluções Cortex. O QRadar on-premises não foi afetado."],
   ],
-  sources: [PA.xsiam, PAD.xsiamLic, PAD.xsiamAlloc, PAD.eosSw], notes: [DRAFT, "A página de alocação de licenças cita também um nível Enterprise Plus. Pelo aviso de 23/04/2025 (conferido em 20/12/2026), esse SKU saiu de venda em 30/04/2025; por isso ele não é um nível deste pacote."],
+  sources: [PA.xsiam, PAD.xsiamLic, PAD.xsiamAlloc, PAD.eosSw, PAD.qradar], notes: [DRAFT, "A página de alocação de licenças cita também um nível Enterprise Plus. Pelo aviso de 23/04/2025 (conferido em 20/12/2026), esse SKU saiu de venda em 30/04/2025; por isso ele não é um nível deste pacote."],
 });
 export const paloaltoXsoar = quick(P, {
   id: "paloalto-cortex-xsoar", name: "Palo Alto Cortex XSOAR", technology: "Orquestração e resposta de segurança", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
@@ -239,10 +246,11 @@ export const paloaltoCortexCloud = quick(P, {
   features: [["cspm", "Postura de nuvem: CSPM, CIEM, DSPM e AI-SPM, sem agente", "*"], ["cwp", "Proteção de workloads (CWP) e WAAS", ["runtime", "full"]], ["code", "Segurança de código e pipelines", ["full"]]],
   rules: [
     ["Créditos", "Cada recurso de nuvem consome créditos. Comparar o consumo com o contratado no console."],
-    ["Workload protegido", "A métrica oficial é o workload protegido: 1 VM, 10 contêineres gerenciados, 10 buckets ou 10 usuários SaaS contam como um workload, pela média de 90 dias."],
+    ["Workload protegido", "A métrica oficial é o workload protegido, em assinatura anual e pela média de 90 dias. Pela página lida em 29/12/2026, contam como um workload: 1 VM, 1 endpoint, 10 contêineres gerenciados com agente, 10 buckets, 2 bancos PaaS, 1 TB em DBaaS, 4 usuários SaaS, 1 conexão de dados on-premises ou 4 ativos não gerenciados do Cloud ASM."],
+    ["Add-ons e transbordo", "Add-ons de segurança: Data Ingestion, Application Security (IaC, SCA e segredos), Enterprise Runtime Security (XDR), ITDR, Forensics, Host Insights, Extended Threat Hunting, Advanced Email Security, DLP (beta) e XTI (só com Runtime). Add-ons de capacidade: retenção de dados e Compute Units de consulta. O consumo excedente transborda só de Posture para Runtime, nunca ao contrário."],
   ],
-  sources: [PA.cloud, PAD.cloudLic, PAD.cloudPress],
-  notes: [DRAFT, "Os planos oficiais são Cloud Posture Management e Cloud Runtime Security (que inclui o Posture). O nível \"Plataforma completa\" não aparece na documentação lida em 17/12/2026; segurança de código é o add-on Application Security. Remapear quando houver guia de pedidos.", "O Prisma Cloud virou Cortex Cloud (comunicado de 13/02/2025); o tenant Prisma Cloud segue ativo durante o período de upgrade combinado. Sem data de fim de venda publicada."],
+  sources: [PA.cloud, PAD.cloudLic, PAD.cloudPress, PAD.cloudLic29],
+  notes: [DRAFT, "Os planos oficiais são Cloud Posture Management e Cloud Runtime Security (que inclui o Posture). O nível \"Plataforma completa\" não aparece na documentação lida em 17/12/2026; segurança de código é o add-on Application Security. Remapear quando houver guia de pedidos.", "O Prisma Cloud virou Cortex Cloud (comunicado de 13/02/2025); o tenant Prisma Cloud segue ativo durante o período de upgrade combinado. Sem data de fim de venda publicada.", "Em 29/12/2026 a página de planos lista 4 usuários SaaS por workload protegido; a leitura de 17/12/2026 tinha registrado 10. A regra segue a leitura mais recente."],
 });
 export const paloaltoIot = quick(P, {
   id: "paloalto-iot-security", name: "Palo Alto IoT Security", technology: "Visibilidade e segurança de dispositivos IoT/OT (Device Security)", category: "iot", metric: "HARDWARE_ATTACHED", unit: ["firewall", "firewalls"], coverageLabel: "Assinatura por firewall",
@@ -353,9 +361,10 @@ export const arubaSse = quick(A, {
     ["Por usuário", "Licença por usuário."],
     ["Níveis da QuickSpecs", "Foundation vem em ZTNA ou SWG. Foundation Plus soma ZTNA, SWG, CASB, DLP e DEM. Advanced acrescenta DLP avançado, ZTNA local, sandbox e recursos avançados de segurança. Faixas de 1-999, 1K-9999 e 10K+ usuários, por 1, 3 ou 5 anos, com suporte Basic, Select ou Premier."],
     ["SWG por site", "Há também SWG por site, em blocos empilháveis de 10 Mbps."],
+    ["SKU configurável e suporte", "No SKU configurável S0H30AAS (HPE Aruba Networking SSE Configurable Subscription SaaS), o atributo do nível é Fnd (Foundation ZTNA), FndSWG (Foundation SWG), FndP (Foundation Plus), ADV (Advanced) ou ADVP (Advanced Plus). O suporte vem no Customer Success Package: Basic (horário comercial e SLA padrão; não vale para a assinatura de banda do SWG), Select (24x7 e apoio à implantação) ou Premier (24x7, SLA melhorado, CSM designado e health checks). O Sandbox Package tem SKU configurável próprio (S0H31AAS)."],
   ],
   sources: [AR.sse, ARD.sseQs],
-  notes: [DRAFT, "A QuickSpecs V8 (17/08/2026) lista cerca de 295 SKUs, mas a tabela não pôde ser lida linha a linha; SKUs não cadastrados. O site da HPE chama o produto de HPE Networking SSE. Nenhum aviso de fim de venda encontrado em 17/12/2026.", "O nível Advanced Plus não tem descrição na parte da QuickSpecs que pôde ser lida."],
+  notes: [DRAFT, "A QuickSpecs V8 (17/08/2026) lista cerca de 295 SKUs, mas a tabela não pôde ser lida linha a linha; SKUs não cadastrados. O site da HPE chama o produto de HPE Networking SSE. Nenhum aviso de fim de venda encontrado em 17/12/2026.", "Advanced Plus (TRK5), pela QuickSpecs relida em 29/12/2026: ZTNA, SWG, CASB, DEM, DLP avançado, ZTNA local (edge), Sandbox e recursos avançados de segurança. A data de consulta da QuickSpecs não foi trocada porque um teste de 17/12/2026 a fixa."],
 });
 
 /* ======================= Check Point ======================= */
@@ -557,7 +566,7 @@ const JN = {
   apstra: jn("juniper-apstra", "Juniper Apstra", "https://www.juniper.net/us/en/products/network-automation/apstra.html", "Licença por dispositivo gerenciado: Standard, Advanced, Premium."),
   mx: jn("juniper-mx", "Juniper MX Series Routers", "https://www.juniper.net/us/en/products/routers/mx-series.html"),
   ssr: jn("juniper-ssr", "Juniper Session Smart Router", "https://www.juniper.net/us/en/products/routers/session-smart-router.html"),
-  sse: jn("juniper-secure-edge", "Juniper Secure Edge", "https://www.juniper.net/us/en/products/sase/secure-edge.html"),
+  sse: { ...jn("juniper-secure-edge", "Juniper Secure Edge", "https://www.juniper.net/us/en/products/security/secure-edge.html/", "Página de produto lida em 29/12/2026 (em parte): SSE completo (FWaaS, SWG, CASB, DLP e prevenção avançada de ameaças), sem aviso de fim de venda e sem menção ao HPE Aruba Networking SSE. Não cita níveis nem SKUs."), accessedAt: "2026-12-29" },
   eol: jn("juniper-eol-2", "Juniper End of Life Products", "https://support.juniper.net/support/eol/"),
 };
 
@@ -643,7 +652,7 @@ export const juniperSecureEdge = quick(J, {
   id: "juniper-secure-edge", name: "Juniper Secure Edge", technology: "SSE: SWG, CASB e ZTNA", category: "security", metric: "PER_USER", unit: ["usuário", "usuários"],
   tiers: [["std", "Standard"], ["adv", "Advanced"]], features: [["swg", "SWG e filtro web em nuvem", "*"], ["casb", "CASB, DLP e ZTNA", ["adv"]]],
   supportedTerms: [12, 36],
-  rules: [["Por usuário", "Licença por usuário."], ["Prazos", "Standard e Advanced são vendidos por 1 ou 3 anos, por número de usuários."]], sources: [JN.sse, JND.sseCsd], notes: [DRAFT, "Nenhum aviso de fim de venda ou mudança de marca encontrado em 17/12/2026. SKUs não constam da descrição de serviço."],
+  rules: [["Por usuário", "Licença por usuário."], ["Prazos", "Standard e Advanced são vendidos por 1 ou 3 anos, por número de usuários."]], sources: [JN.sse, JND.sseCsd], notes: [DRAFT, "Nenhum aviso de fim de venda ou mudança de marca encontrado em 17/12/2026 nem em 29/12/2026 (a página de produto segue descrevendo o Secure Edge como produto atual). SKUs não constam da descrição de serviço."],
 });
 
 /* ======================= Extreme ======================= */

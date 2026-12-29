@@ -1159,3 +1159,45 @@ describe("rotina de catálogo de 28/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-28");
   });
 });
+
+describe("rotina de catálogo de 29/12/2026", () => {
+  const rule = (familyId: string, name: string) => getPack(familyId)?.rules.find((r) => r.name === name);
+
+  it("Cortex XSIAM: QRadar SaaS fora de vida, com migração para o XSIAM", () => {
+    const r = rule("paloalto-cortex-xsiam", "QRadar SaaS fora de vida");
+    expect(r?.description).toContain("14/04/2026");
+    expect(r?.description).toContain("31/08/2026");
+    expect(r?.sourceIds).toContain("pan-eos-qradar-saas");
+  });
+
+  it("Cortex Cloud: unidades do workload protegido e transbordo só de Posture para Runtime", () => {
+    expect(rule("paloalto-cortex-cloud", "Workload protegido")?.description).toContain("4 usuários SaaS");
+    expect(rule("paloalto-cortex-cloud", "Add-ons e transbordo")?.description).toContain("só de Posture para Runtime");
+  });
+
+  it("FortiClient e FortiEDR: migração para o FortiEndpoint e SKUs dos bundles", () => {
+    const fct = getPack("fortinet-forticlient")!.rules.find((r) => r.id === "FCT-04");
+    expect(fct?.description).toContain("só em nuvem");
+    expect(fct?.description).toContain("co-term");
+    const edr = getPack("fortinet-fortiedr")!.rules.find((r) => r.id === "FEDR-04");
+    expect(edr?.description).toContain("FEDR1-350");
+    expect(edr?.description).toContain("FEDR1-597");
+  });
+
+  it("FortiCamera e FortiFlex: SKUs do guia de pedidos", () => {
+    expect(rule("fortinet-forticamera", "Câmeras de nuvem com SKU próprio")?.description).toContain("FC1-10-FCCLD-518-01-DD");
+    expect(rule("fortinet-fortiflex", "SKUs dos programas")?.description).toContain("FC-10-ELAVS-221-02-12");
+  });
+
+  it("HPE Aruba SSE: SKU configurável S0H30AAS e Customer Success Package", () => {
+    const r = rule("hpe-aruba-sse", "SKU configurável e suporte");
+    expect(r?.description).toContain("S0H30AAS");
+    expect(r?.description).toContain("Premier");
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["pan-eos-qradar-saas", "pan-cortex-cloud-license-plans-2912", "fortinet-fortiendpoint-ai-blog", "fortinet-fortiedr", "fortinet-fortiflex", "juniper-secure-edge"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-29");
+  });
+});
