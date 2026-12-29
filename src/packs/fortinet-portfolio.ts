@@ -10,7 +10,7 @@ const S = {
   fap: ref("fortinet-fortiap", "FortiAP", "https://www.fortinet.com/products/wireless-access-points", "APs gerenciados pelo FortiGate (FortiLink) ou pelo FortiLAN Cloud."),
   eol: ref("fortinet-eol", "Fortinet Product Life Cycle", "https://support.fortinet.com/Information/ProductLifeCycle.aspx", "End of Order (EOO) e End of Support (EOS) por modelo."),
   fct: ref("fortinet-forticlient", "FortiClient e EMS", "https://www.fortinet.com/products/endpoint-security/forticlient", "Licenças por endpoint: ZTNA/VPN, EPP/ATP e Unified."),
-  edr: ref("fortinet-fortiedr", "FortiEDR", "https://www.fortinet.com/products/endpoint-security/fortiedr", "Por endpoint: Discover & Protect, Discover, Protect & Respond e MDR."),
+  edr: { ...ref("fortinet-fortiedr", "FortiEDR", "https://www.fortinet.com/products/endpoint-security/fortiedr", "Por endpoint: Discover & Protect, Discover, Protect & Respond e MDR. Página lida em 29/12/2026 (cópia de 28/12/2026, em parte em resumo): segue como produto atual, sem redirecionar para o FortiEndpoint; cita FortiXDR, MDR e FortiCare Elite e não nomeia os bundles."), accessedAt: "2026-12-29" },
   sase: ref("fortinet-fortisase", "FortiSASE", "https://www.fortinet.com/products/sase", "Por usuário, com SIA, SPA e SD-WAN."),
   fml: { ...ref("fortinet-fortimail", "FortiMail", "https://www.fortinet.com/products/email-security/fortimail", "Página de produto (cópia de 23/12/2026, lida em parte em resumo): appliances FortiMail 200F, 400F, 900G, 2000F e 3000F; VMs VM01 a VM32; FortiMail Cloud Hosted (por caixa de correio) e Cloud SaaS (por usuário). Appliances e VMs perpétuos com assinatura anual; a página não nomeia os bundles."), accessedAt: "2026-12-27" },
   fmlHw: { ...ref("fortinet-fortimail-hardware-docs", "FortiMail Appliance and VM Hardware (Fortinet Document Library)", "https://docs.fortinet.com/product/fortimail/hardware", "Lista de documentos de hardware com o FortiMail 900G (único modelo G) ao lado das séries F, E e anteriores. Sem datas de fim de venda."), accessedAt: "2026-12-27" },
@@ -35,10 +35,16 @@ const FAC_CLOUD_MFA: Source = {
   accessedAt: "2026-12-28",
 };
 
+/* Blog oficial da Fortinet lido na rotina de catálogo de 29/12/2026. */
+const FEP_BLOG: Source = {
+  ...ref("fortinet-fortiendpoint-ai-blog", "FortiEndpoint Expands Security for the AI Era (blog da Fortinet, 14/07/2026)", "https://www.fortinet.com/blog/security-operations/fortiendpoint-expands-security-for-the-ai-era", "FortiEndpoint com \"one agent, one console, and one license\". Todos os recursos do FortiDLP passaram a fazer parte do FortiEndpoint. Para soberania de dados, gerência e detecção podem ficar on-premises com FortiClient EMS e FortiEDR. O post não cita fim de venda do FortiClient nem do FortiEDR."),
+  accessedAt: "2026-12-29",
+};
+
 const OG = {
   fct: og("fortinet-forticlient-og", "FortiClient Ordering Guide (FC-OG-R27-20260429)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-forticlient.pdf", "Licença por dispositivo em pacotes de 25, 500, 2.000 e 10.000, de 1 a 5 anos. Ofertas VPN/ZTNA, EPP/ATP e Managed (só nuvem). Não lista oferta Unified."),
   edr: og("fortinet-fortiedr-og", "FortiEDR Ordering Guide (FED-OG-R37-20260625)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiedr.pdf", "Discover & Protect (EPP/EDR-Basic), Discover, Protect & Respond (EDR-Complete) e Discover, Protect & Respond with XDR, com opções gerenciadas em todos os níveis. Um bundle por conta; BPS obrigatório com EDR ou XDR."),
-  fep: og("fortinet-fortiendpoint-og", "FortiEndpoint Ordering Guide (FEP-OG-R11-20260925)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiendpoint.pdf", "Agente unificado FortiClient + FortiEDR."),
+  fep: og("fortinet-fortiendpoint-og", "FortiEndpoint Ordering Guide (FEP-OG-R11-20260925)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiendpoint.pdf", "Agente unificado FortiClient + FortiEDR + FortiDLP, só em nuvem. Níveis Zero Trust, Connect, Protect Core, Protect Plus, Protect XDR, Protect Data e Complete, em pacotes DIY (EMS05) ou gerenciados."),
   fac: og("fortinet-fortiauthenticator-og", "FortiAuthenticator Ordering Guide (FAC-OG-R26-20261103)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortiauthenticator.pdf", "Hardware FAC-300G, FAC-800G, FAC-3000F e FAC-3000G (disponível no 1º trimestre de 2027), VM por assinatura (por usuário) e VM perpétua. A partir da versão 8.0.4, a licença conta usuários únicos autenticados em 30 dias corridos."),
   ftk: og("fortinet-fortitoken-og", "FortiToken Ordering Guide (FTK-OG-R19-20260929)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortitoken.pdf", "FortiIdentity Cloud (antigo FortiToken Cloud) por usuário, ou tokens gerenciados no FortiGate/FortiAuthenticator (FTM-ELIC e FTK-210/310/41x)."),
   fml: og("fortinet-fortimail-og", "FortiMail Ordering Guide (FML-OG-R21-20260202)", "https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/og-fortimail.pdf", "Hardware FML-200F, 400F, 900F, 2000F, 3000F e 3000FH, com Basic Hardware Bundle (640) ou Advanced Hardware Bundle (1290). VM perpétua (VM01 a VM32) ou por assinatura (Base ou Enterprise ATP)."),
@@ -163,8 +169,9 @@ export const fortinetForticlient = defineFamily({
     { id: "FCT-01", name: "Por endpoint gerenciado no EMS", description: "Cada endpoint registrado no EMS consome uma licença do nível contratado. A licença é por dispositivo, em pacotes de 25, 500, 2.000 e 10.000.", sourceIds: [S.fct.id, OG.fct.id] },
     { id: "FCT-02", name: "SKUs antigos sem upgrade direto", description: "Os SKUs EMS01 e EMS03 não têm upgrade direto para os atuais (EMS04 on-premises e EMS05 nuvem): na renovação, cotar os SKUs novos. Também não há upgrade entre EMS on-premises e nuvem.", sourceIds: [OG.fct.id] },
     { id: "FCT-03", name: "FortiToken à parte", description: "A licença do FortiClient não inclui FortiToken, que é comprado separadamente.", sourceIds: [OG.fct.id] },
+    { id: "FCT-04", name: "Migração para o FortiEndpoint", description: "O FortiEndpoint é só em nuvem. Clientes do FortiClient Cloud podem migrar por co-term; o FortiEndpoint ainda não aceita upgrade a partir do FortiEDR ou do FortiDLP (só clientes novos) e não mistura SKUs diferentes no mesmo EMS. Quem precisa de gerência on-premises segue com FortiClient EMS e FortiEDR.", sourceIds: [OG.fep.id, FEP_BLOG.id] },
   ],
-  sources: [S.fct, OG.fct, OG.fep],
+  sources: [S.fct, OG.fct, OG.fep, FEP_BLOG],
   status: "draft",
   notes: [DRAFT_NOTE, "O guia de pedidos FC-OG-R27-20260429 vende VPN/ZTNA, EPP/ATP e Managed (serviço gerenciado pela Fortinet, só na nuvem). Não há oferta chamada Unified: o nível Unified deste pacote precisa ser remapeado quando a composição das ofertas for confirmada.", "Para o agente unificado (FortiClient + FortiEDR), ver o FortiEndpoint."],
 });
@@ -187,10 +194,11 @@ export const fortinetFortiedr = defineFamily({
     { id: "FEDR-01", name: "Por endpoint protegido", description: "Licença por endpoint com o coletor instalado, em pacotes de 25, 500, 2.000 e 10.000, de 1 a 5 anos.", sourceIds: [S.edr.id, OG.edr.id] },
     { id: "FEDR-02", name: "Um bundle por conta", description: "O FortiEDR aceita um único bundle por conta de cliente: não misturar níveis na mesma conta.", sourceIds: [OG.edr.id] },
     { id: "FEDR-03", name: "BPS obrigatório com EDR ou XDR", description: "Toda implantação nova com EDR ou XDR exige o FortiCare Best Practice Service (BPS), cotado por faixa de endpoints.", sourceIds: [OG.edr.id] },
+    { id: "FEDR-04", name: "SKUs dos bundles e quantidade mínima", description: "No guia FED-OG-R37-20260625, os bundles autogerenciados são FC1 a FC4-10-FEDR1-350-01-DD (EPP/EDR-Basic), FEDR1-348 (EDR-Complete) e FEDR1-394 (XDR); os gerenciados são FC1-10-FEDR1-391-01-DD (Managed EPP/EDR-Basic), FEDR1-349 (Managed EDR-Complete) e FEDR1-597 (Managed XDR). O BPS vai de FC0-10-EDBPS-310-02-DD (até 500 endpoints) a FC5-10-EDBPS-310-02-DD (10.001 a 30.000). A quantidade mínima é de 500 licenças, com exceção de 100 para as famílias 350, 391, 392 e 349.", sourceIds: [OG.edr.id] },
   ],
-  sources: [S.edr, OG.edr, OG.fep],
+  sources: [S.edr, OG.edr, OG.fep, FEP_BLOG],
   status: "draft",
-  notes: [DRAFT_NOTE, "O guia FED-OG-R37-20260625 tem ainda o nível Discover, Protect & Respond with XDR (bundle XDR) e opções gerenciadas em todos os níveis (Managed EPP/EDR-Basic, Managed EDR-Complete e Managed XDR). Este pacote ainda não modela o nível XDR.", "O FortiEDR continua vendido sozinho ou dentro do FortiEndpoint. O guia diz que o FortiEndpoint ainda não aceita upgrade a partir do FortiEDR."],
+  notes: [DRAFT_NOTE, "O guia FED-OG-R37-20260625 tem ainda o nível Discover, Protect & Respond with XDR (bundle XDR) e opções gerenciadas em todos os níveis (Managed EPP/EDR-Basic, Managed EDR-Complete e Managed XDR). Este pacote ainda não modela o nível XDR.", "O FortiEDR continua vendido sozinho ou dentro do FortiEndpoint. O guia diz que o FortiEndpoint ainda não aceita upgrade a partir do FortiEDR.", "O guia FED-OG-R37-20260625 (relido em 29/12/2026, mesma revisão) chama o nível de entrada de EPP/EDR-Basic na tabela de bundles e de EPP/EDR-Light no texto e na tabela de recursos; é o mesmo bundle (SKU 350)."],
 });
 
 export const fortinetFortisase = defineFamily({
