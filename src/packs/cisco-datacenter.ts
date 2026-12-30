@@ -44,6 +44,14 @@ const NX21 = {
   c9516: { ...src("eol-n9500-16-slot-chassis", "End-of-Sale and End-of-Life Announcement for the Cisco N9500 Cloud-scale 16-slot Chassis and Components (EOL15936)", "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/n9500-cloud-16-slot-chassis-comp-eol.html", "Anúncio em 31/07/2026, último pedido em 29/01/2027, última entrega em 29/04/2027, fim das versões de manutenção em 29/01/2028, última renovação em 26/04/2031, fim de suporte em 31/01/2032. Cobre o N9K-C9516 e componentes (bundles, ventiladores, fabric modules). Sem substituto no momento. Não cobre o N9K-C9508 nem o N9K-C9408."), accessedAt: R21 },
   list: { ...src("cisco-nexus-9000-eos-list", "Cisco Nexus 9000 Series Switches: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/switches/nexus-9000-series-switches/eos-eol-notice-listing.html", "Avisos de 2025 e 2026: N9K-C92348GC-X (03/03/2025), linha N9500 Cloud-scale (chassi de 16 slots, line cards, fabric modules, ventiladores e supervisoras, julho e agosto de 2026), N9500-R, CiscoONE legado e NX-OS 9.3(16). Nenhum cobre os modelos FX2, FX3, FXP, GX, GX2B, o N9K-C9408 ou o chassi N9K-C9508."), accessedAt: R21 },
 };
+/* Avisos conferidos em cisco.com na rotina de catálogo de 30/12/2026. */
+const R30 = "2026-12-30";
+const NX30 = {
+  n92348: { ...src("eol-n9k-c92348gc-x", "End-of-Sale and End-of-Life Announcement for the Cisco Nexus N9K-C92348GC-X Fixed Switch (EOL15575, emendado)", "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/nexus-n9k-c92348gc-x-fixed-switch-eol.html", "Anúncio em 03/03/2025, último pedido em 01/09/2025, última entrega em 30/11/2025, fim das versões de manutenção, da análise de falhas e de novos contratos em 01/09/2026, última renovação em 27/11/2029, fim das correções de vulnerabilidade e fim de suporte em 31/08/2030. N9K-C92348GC-X vai para N9K-C92348GC-FX3; as fontes NXA-PHV-500W não têm substituto."), accessedAt: R30 },
+  nxos9316: { ...src("eol-nxos-9-3-16", "End-of-Sale and End-of-Life Announcement for the Cisco Nexus 3000/9000 Releases 9.3(16)", "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/nexus-3000-9000-releases-9-3-16-eol.html", "Anúncio em 07/04/2026 (atualizado em 11/05/2026). Fim de venda, última entrega e fim das versões de manutenção em 07/04/2026; último dia de suporte em 31/12/2027. Sem release substituto indicado. A data de fim das correções de vulnerabilidade impressa no aviso (31/08/2025) é anterior ao anúncio e não foi usada."), accessedAt: R30 },
+  series: { ...src("cisco-nexus-9000-series-support", "Cisco Nexus 9000 Series Switches (página de suporte da série)", "https://www.cisco.com/c/en/us/support/switches/nexus-9000-series-switches/series.html", "Série Available. Avisos de 2026: N9500-R fabric modules e line cards (atualizado em 11/12/2026), N9500 Cloud-scale fabric modules, ventiladores e supervisoras (04/08/2026), line cards, chassi de 16 slots e line card X9732C-FX (31/07/2026), CiscoONE legado (09/06/2026) e NX-OS 9.3(16) (11/05/2026). Nenhum cita N9K-C93180YC-FX3, N9K-C93108TC-FX3P, N9K-C93360YC-FX2, N9K-C9336C-FX2, N9K-C9348GC-FXP, N9K-C93600CD-GX, N9K-C9364C-GX, N9K-C9332D-GX2B, N9K-C9408, N9K-C9508 ou N9K-C92348GC-FX3. Avisos de campo de 2026 (não são fim de venda): FN74406 (N9K-C93108TC-FX3, 04/11/2026), FN74095 (FX3P e FX3H, 17/06/2026)."), accessedAt: R30 },
+  model92348: { ...src("cisco-nexus-92348gc-x-model", "Cisco Nexus 92348GC-X Switch (página de suporte do modelo)", "https://www.cisco.com/c/en/us/support/switches/nexus-92348gc-x-switch/model.html", "Status End of Sale: fim de venda em 01/09/2025 e fim de suporte em 31/08/2030."), accessedAt: R30 },
+};
 const NX_FX = life([NX21.fx.id], { ann: "2023-08-01", eos: "2024-07-31", lr: "2028-10-29", eost: "2029-07-31", note: "Aviso EOL15110. Última entrega em 30/10/2024; fim das versões de manutenção em 31/07/2027; fim das correções de vulnerabilidade em 31/07/2029. A variante -24 migra para a versão FX3H." });
 const NX_EX = life([NX.ex.id], { ann: "2021-08-09", eos: "2022-08-09", lr: "2026-11-07", eost: "2027-08-31", note: "Aviso EOL14472. Fim das correções de vulnerabilidade em 08/08/2025; última renovação em 07/11/2026." });
 
@@ -74,6 +82,7 @@ export const ciscoNexus = defineFamily({
       ["N9K-C93360YC-FX2", "96x 1/10/25G + 12x 40/100G"],
       ["N9K-C9336C-FX2", "36x 40/100G"],
       ["N9K-C9348GC-FXP", "48x 100M/1G + 4x 10/25G + 2x 40/100G (gerência)"],
+      ["N9K-C92348GC-FX3", "48x 100M/1G + 4x 10/25G + 2x 40/100G (gerência)"],
       ["N9K-C93600CD-GX", "28x 40/100G + 8x 400G"],
       ["N9K-C9364C-GX", "64x 40/100G"],
       ["N9K-C9332D-GX2B", "32x 400G"],
@@ -86,8 +95,11 @@ export const ciscoNexus = defineFamily({
       lifecycle:
         m === "N9K-C9508"
           ? inLine([S.dcnOg.id, NX.n9500acc.id, NX21.list.id], "Chassi sem aviso de fim de venda (dez/2026); o aviso EOL15936 de 31/07/2026 cobre só o chassi de 16 slots (N9K-C9516). O aviso EOL15935 encerra a venda de ventiladores, fabric modules FM-E2 e da supervisora SUP-A+ em 31/07/2027 (substitutos FAN2, FM-G e SUP-B+).")
-          : N9K,
+          : m === "N9K-C92348GC-FX3"
+            ? inLine([NX30.series.id, NX30.n92348.id], "Em linha: substituto do N9K-C92348GC-X no aviso EOL15575; nenhum aviso da série Nexus 9000 o cita (dez/2026).")
+            : N9K,
     })),
+    { model: "N9K-C92348GC-X", skus: ["N9K-C92348GC-X"], description: "Nexus 92348GC-X (48x 100M/1G + 4x 10/25G + 2x 40/100G, gerência)", lifecycle: life([NX30.n92348.id, NX30.model92348.id], { ann: "2025-03-03", eos: "2025-09-01", lr: "2029-11-27", eost: "2030-08-31", note: "Aviso EOL15575. Última entrega em 30/11/2025; fim das versões de manutenção e de novos contratos em 01/09/2026; fim das correções de vulnerabilidade em 31/08/2030." }), successors: [to("N9K-C92348GC-FX3", "N9K-C92348GC-FX3", "Migração indicada no aviso EOL15575.", "validated")] },
     { model: "N9K-C93180YC-FX", skus: ["N9K-C93180YC-FX"], description: "Nexus 93180YC-FX (geração FX)", lifecycle: NX_FX, successors: [to("N9K-C93180YC-FX3", "N9K-C93180YC-FX3", "Migração indicada no aviso EOL15110.", "validated")] },
     { model: "N9K-C93108TC-FX", skus: ["N9K-C93108TC-FX"], description: "Nexus 93108TC-FX (geração FX)", lifecycle: NX_FX, successors: [to("N9K-C93108TC-FX3P", "N9K-C93108TC-FX3P", "Migração indicada no aviso EOL15110.", "validated")] },
     { model: "N9K-C9516", skus: ["N9K-C9516"], description: "Nexus 9516 (chassi modular 16 slots)", lifecycle: life([NX21.c9516.id], { ann: "2026-07-31", eos: "2027-01-29", lr: "2031-04-26", eost: "2032-01-31", note: "Aviso EOL15936 (chassi de 16 slots e componentes). Última entrega em 29/04/2027; fim das versões de manutenção em 29/01/2028. A Cisco não indica substituto no momento." }) },
@@ -112,12 +124,13 @@ export const ciscoNexus = defineFamily({
     { id: "DCN-01", name: "Uma licença por switch", description: "As licenças DCN são por equipamento, com assinatura de 3, 5 ou 7 anos pedida junto com o Nexus 9000.", sourceIds: [S.dcnOg.id] },
     { id: "DCN-02", name: "Níveis aninhados", description: "Premier inclui Advantage, que inclui Essentials. Perpétuo só existe no Advantage. Na renovação dá para trocar de nível.", sourceIds: [S.nxLic.id] },
     { id: "DCN-03", name: "Insights completo exige Premier", description: "Nexus Dashboard Insights completo vem no Premier ou no add-on Day-2 Operations para quem tem Essentials ou Advantage.", sourceIds: [S.dcnOg.id] },
+    { id: "DCN-04", name: "NX-OS 9.3(16) fora de venda", description: "O NX-OS 9.3(16) para Nexus 3000 e 9000 saiu de venda e de manutenção em 07/04/2026, com último dia de suporte em 31/12/2027 e sem release substituto indicado no aviso. Na renovação, planejar a atualização para um trem de NX-OS suportado.", sourceIds: [NX30.nxos9316.id] },
   ],
   hints: {
     downgrade: "Antes de descer de Premier para Advantage, conferir se o Nexus Dashboard Insights é usado em operação.",
     refresh: "Nexus 5000/7000 e 3000 antigos migram para Nexus 9000. A troca muda o licenciamento para DCN por switch.",
   },
-  sources: [S.dcnOg, S.nxLic, S.aciOg, NX.ex, NX.n3172, NX.n7009, NX.n9500acc, NX.n5kSeries, NX21.fx, NX21.c9516, NX21.list],
+  sources: [S.dcnOg, S.nxLic, S.aciOg, NX.ex, NX.n3172, NX.n7009, NX.n9500acc, NX.n5kSeries, NX21.fx, NX21.c9516, NX21.list, NX30.n92348, NX30.nxos9316, NX30.series, NX30.model92348],
   status: "draft",
   notes: ["SKUs de assinatura DCN reconhecidos por padrão e em rascunho até conferir no guia de pedidos."],
 });
