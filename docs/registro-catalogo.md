@@ -2,6 +2,36 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-30 (rotina diária)
+
+- Famílias do lote (14): Sophos Email, Sophos Mobile, Sophos NDR, Sophos Phish Threat, Sophos ZTNA, WatchGuard AuthPoint, WatchGuard Endpoint Security, WatchGuard Firebox V e Firebox Cloud, WatchGuard FireCloud Internet Access, WatchGuard ThreatSync+, WatchGuard Secure Wi-Fi, Cisco Nexus (DCN), Check Point SASE e Splunk AppDynamics.
+- Resultado: 1.226 modelos (eram 1.218), 412 sem data (sem mudança), 132 fontes não conferidas (sem mudança: as páginas de produto da Sophos e da WatchGuard seguem sem leitura). 9 fontes têm `accessedAt` de 30/12/2026.
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+- Leitura de páginas: a primeira rodada falhou em todas as páginas (pedido de permissão sem resposta na execução automática), inclusive as páginas de produto da Sophos e da WatchGuard, a lista de avisos do Nexus 9000, a página do Check Point SASE e as páginas da Splunk citadas nos pacotes. Depois de uma busca, funcionaram: a política de fim de vida da WatchGuard (cópia de 29/12/2026, lida em parte), o blog de fim de vida dos APs Wi-Fi 5, a página de licenças de AP, o aviso EOL15575, o aviso do NX-OS 9.3(16), as páginas de suporte da série Nexus 9000 e do 92348GC-X, a página de fim de vida da Sophos, o artigo de ciclo de vida de rede da Sophos, o solution brief do Managed Harmony SASE e duas páginas de ajuda da Splunk. O calendário de retirada do Sophos Mobile (KBA-000003377) voltou vazio.
+
+### Mudanças (fontes oficiais)
+
+- **WatchGuard Secure Wi-Fi**: **AP125, AP225W, AP325, AP327X e AP420 chegam ao fim de vida em 31/12/2026** (blog de 19/11/2026). Entraram AP125 (fim de venda 01/03/2022), AP225W (01/05/2022), AP325 (01/07/2022) e AP327X (01/05/2022), com substitutos validados AP130, AP130, AP330 ou AP340 e AP332CR. A tabela de fim de vida indica o AP230W para o AP225W, mas o AP230W também sai de venda; usado o AP130 do blog (nota). **AP230W sai de venda em 31/12/2026**, fim de vida em 30/06/2032, migração AP130. AP340 entrou em linha. Regras WGW-02 (fim de vida do Wi-Fi 5, desligamento do Wi-Fi Cloud em janeiro de 2027 e remoção do Gateway Wireless Controller no Fireware v2027.1) e WGW-03 (licenças legadas Basic, Secure e Total Wi-Fi), recurso do USP Wi-Fi Management e dica de ciclo de vida. O leitor de SKU passou a reconhecer modelos com sufixo W e X (AP225W, AP230W, AP327X).
+- **Cisco Nexus**: entrou o N9K-C92348GC-X pelo EOL15575 (anúncio em 03/03/2025, fim de venda em 01/09/2025, última renovação em 27/11/2029, fim de suporte em 31/08/2030), com substituto validado N9K-C92348GC-FX3, que entrou em linha. Regra DCN-04: NX-OS 9.3(16) fora de venda e de manutenção em 07/04/2026, suporte até 31/12/2027, sem release substituto. A página da série confirma que nenhum aviso de 2026 cita os modelos FX2, FX3, FXP, GX, GX2B, o N9K-C9408 ou o N9K-C9508 (só avisos de campo FN74406 e FN74095 para FX3 e FX3P, que não são fim de venda).
+- **Check Point SASE**: fonte nova com o solution brief do Managed Harmony SASE (pacotes Essentials, Premium e Complete do serviço gerenciado; 1 Cloud Edge Gateway a cada 100 usuários). Os níveis do pacote não mudaram; nota com a divergência (Complete e Enterprise).
+- **Sophos Mobile**: página de fim de venda e de fim de vida relida, sem itens novos (`accessedAt` atualizado).
+- Testes novos em `tests/portfolio.test.ts` (bloco "rotina de catálogo de 30/12/2026").
+
+### Sem mudança (pendências)
+
+- Sophos Email, NDR, Phish Threat e ZTNA: páginas de produto sem leitura; a página de fim de vida não tem itens desses produtos, e o artigo de ciclo de vida de rede (dezembro de 2026) só trata de Firewall, Switch, SD-RED, Wireless e UTM. Sophos Mobile: calendário KBA-000003377 sem conteúdo.
+- WatchGuard AuthPoint, Endpoint, FireCloud, ThreatSync+ e Firebox V/Cloud: a política de fim de vida não tem linhas novas para esses produtos (endpoint igual ao pacote; FireCloud Connection Manager em 01/03/2027 já carregado). Páginas de produto sem leitura. A data de consulta da tabela de APs (`wg-wifi-eol`) não foi trocada porque um teste de 23/12/2026 a fixa; a releitura entrou como fonte nova.
+- Splunk AppDynamics: a página de definições de licença 26.10 só define unidades (CPU Core por instância); a lista de avisos de suporte não tem aviso novo de licenciamento ou edição com data. Nenhuma mudança no pacote.
+- Cisco Nexus: o aviso do NX-OS 9.3(16) imprime 31/08/2025 como fim das correções de vulnerabilidade, anterior ao anúncio; a data não foi usada.
+
+### Fontes
+
+- WatchGuard: [End of Life Policy](https://www.watchguard.com/wgrd-trust-center/end-of-life-policy), [WiFi 5: End of Life for Legacy WatchGuard Wi-Fi Access Points](https://www.watchguard.com/wgrd-blog/wifi-5-end-life-legacy-watchguard-wi-fi-access-points), [About Access Point Licenses and Expiration](https://www.watchguard.com/help/docs/help-center/en-US/Content/en-US/my_products/access_point_license_expiration.html)
+- Cisco: [EOL15575, N9K-C92348GC-X](https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/nexus-n9k-c92348gc-x-fixed-switch-eol.html), [NX-OS 9.3(16)](https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/nexus-3000-9000-releases-9-3-16-eol.html), [série Nexus 9000](https://www.cisco.com/c/en/us/support/switches/nexus-9000-series-switches/series.html), [Nexus 92348GC-X](https://www.cisco.com/c/en/us/support/switches/nexus-92348gc-x-switch/model.html)
+- Check Point: [Managed Harmony SASE (PDF)](https://sc1.checkpoint.com/uc/igs/datasheets/Managed_Harmony_SASE_SB.pdf)
+- Sophos: [End of Sale, End of Life](https://www.sophos.com/en-us/content/product-lifecycle), [Lifecycle Updates for Network Security Products](https://www.sophos.com/en-us/partner-news/important-lifecycle-updates-for-network-security-products-and-solutions)
+- Splunk: [License Entitlement Definitions (26.10)](https://help.splunk.com/en/appdynamics-saas/licensing/26.10.0/license-entitlements-and-restrictions/license-entitlement-definitions), [AppDynamics Support Advisories](https://help.splunk.com/en/appdynamics-saas/product-announcements-and-alerts/appdynamics-support-advisories/appdynamics-support-advisories)
+
 ## 2026-12-29 (rotina diária)
 
 - Famílias do lote (14): Fortinet FortiCamera e FortiRecorder, FortiClient e EMS, FortiEDR, FortiFlex, HPE Aruba Networking SSE, Huawei iMaster NCE, Juniper Apstra, Juniper Secure Edge, Palo Alto Cortex Cloud, Cortex XDR, Cortex XSIAM, Cortex XSOAR, IoT Security (Device Security) e Panorama.

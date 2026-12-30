@@ -7,6 +7,7 @@ const S = {
   endpoint: ref("cp-harmony-endpoint", "Check Point Harmony Endpoint", "https://www.checkpoint.com/harmony/endpoint/", "Basic, Advanced e Complete, por usuário ou endpoint."),
   email: ref("cp-harmony-email", "Check Point Harmony Email & Collaboration", "https://www.checkpoint.com/harmony/email-security/", "Proteção de e-mail e apps de colaboração em nuvem, por usuário."),
   emailProtectEol: { ...ref("cp-harmony-email-protect-retirement", "Important update for MSPs: changes to your Avanan Protect package (Check Point Email Security, product updates)", "https://emailsecurity.checkpoint.com/product-updates/important-update-for-msps-changes-to-your-avanan-protect-package", "Pacote Protect aposentado: fim de vendas novas em 15/10/2025 e desativação dos SKUs com migração automática para o Advanced Protect equivalente (Email Only ou Email & Collaboration) em 01/12/2025. SKUs descontinuados: Harmony Email and Collaboration Protect (Infinity), Harmony Email Only Protect (Infinity), Email and Collaboration Protect (Avanan) e Email Protect (Avanan). Escolher Email Only desativa a proteção de colaboração (Teams, Slack, Dropbox)."), accessedAt: "2026-12-27" },
+  saseManaged: { ...ref("cp-managed-harmony-sase", "Managed Harmony SASE (solution brief, Infinity Global Services)", "https://sc1.checkpoint.com/uc/igs/datasheets/Managed_Harmony_SASE_SB.pdf", "Cópia de 29/12/2026, sem data no documento. Serviço gerenciado pela Infinity Global Services sobre o Harmony SASE Internet Access e Private Access, em pacotes Essentials, Premium e Complete. Cloud Edge Gateway: 1 unidade a cada 100 usuários em todos os pacotes; banda do gateway de 500 Mbps (Essentials) e 1.000 Mbps (Premium e Complete); há quantidade mínima de pedido. Unidade de licença do produto não informada."), accessedAt: "2026-12-30" },
   sase: { ...ref("cp-harmony-sase", "Check Point SASE Platform (antigo Harmony SASE)", "https://www.checkpoint.com/harmony/sase/", "A página foi renomeada para Check Point SASE (formerly Harmony SASE). Componentes: Private Access, Internet Access, SaaS Security e SD-WAN; a página não mostra nomes de planos (dez/2026)."), accessedAt: "2026-12-15" },
   smart1: ref("cp-smart1", "Check Point Smart-1 Management", "https://www.checkpoint.com/quantum/smart-1-security-management/", "Appliances de gerência e Smart-1 Cloud, por gateway gerenciado."),
   cloudguard: ref("cp-cloudguard-network", "Check Point CloudGuard Network Security", "https://www.checkpoint.com/cloudguard/network-security/", "Gateways virtuais em nuvem pública e privada, por vCore."),
@@ -78,9 +79,9 @@ export const checkpointHarmonySase = defineFamily({
     feat("dedicated", "Gateways dedicados, SLA ampliado e recursos corporativos", ["ent"], [S.sase.id]),
   ],
   rules: [{ id: "HSASE-01", name: "Por usuário", description: "Licença por usuário, com gateways adicionais à parte.", sourceIds: [S.sase.id] }],
-  sources: [S.sase],
+  sources: [S.sase, S.saseManaged],
   status: "draft",
-  notes: [DRAFT_NOTE, "Nomes dos níveis a confirmar no guia de pedidos vigente: a página oficial (consultada em 15/12/2026) não lista planos, e a página de preços não carregou.", "O produto foi renomeado para Check Point SASE (formerly Harmony SASE)."],
+  notes: [DRAFT_NOTE, "Nomes dos níveis a confirmar no guia de pedidos vigente: a página oficial (consultada em 15/12/2026) não lista planos, e a página de preços não carregou.", "O solution brief do Managed Harmony SASE (serviço gerenciado, lido em 30/12/2026) usa os pacotes Essentials, Premium e Complete. O pacote mantém Essentials, Premium e Enterprise até conferir se os níveis do produto seguem os mesmos nomes.", "O produto foi renomeado para Check Point SASE (formerly Harmony SASE)."],
 });
 
 /* Linhas lidas literalmente na tabela SMART-1 Appliances (14 e 15/12/2026; mês e ano, dia ajustado para o primeiro do mês). */

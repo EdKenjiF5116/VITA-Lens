@@ -1201,3 +1201,59 @@ describe("rotina de catálogo de 29/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-29");
   });
 });
+
+describe("rotina de catálogo de 30/12/2026", () => {
+  const model = (familyId: string, m: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === m);
+    if (!h) throw new Error(`${familyId}/${m} não encontrado`);
+    return h;
+  };
+  const rule = (familyId: string, name: string) => getPack(familyId)?.rules.find((r) => r.name === name);
+
+  it("WatchGuard Wi-Fi: APs Wi-Fi 5 com fim de vida em 31/12/2026 e substitutos validados", () => {
+    expect(model("watchguard-wifi", "AP125").lifecycle).toMatchObject({ endOfSaleAt: "2022-03-01", endOfSupportAt: "2026-12-31", status: "validated" });
+    expect(model("watchguard-wifi", "AP225W").lifecycle).toMatchObject({ endOfSaleAt: "2022-05-01", endOfSupportAt: "2026-12-31" });
+    expect(model("watchguard-wifi", "AP325").lifecycle).toMatchObject({ endOfSaleAt: "2022-07-01", endOfSupportAt: "2026-12-31" });
+    expect(model("watchguard-wifi", "AP327X").lifecycle).toMatchObject({ endOfSaleAt: "2022-05-01", endOfSupportAt: "2026-12-31" });
+    expect(model("watchguard-wifi", "AP125").successors![0]).toMatchObject({ model: "AP130", status: "validated" });
+    expect(model("watchguard-wifi", "AP225W").successors![0]).toMatchObject({ model: "AP130", status: "validated" });
+    expect(model("watchguard-wifi", "AP325").successors!.map((s) => s.model)).toEqual(["AP330", "AP340"]);
+    expect(model("watchguard-wifi", "AP327X").successors![0]).toMatchObject({ model: "AP332CR", status: "validated" });
+    expect(model("watchguard-wifi", "AP340").lifecycle?.endOfSaleAt).toBeUndefined();
+  });
+
+  it("WatchGuard Wi-Fi: AP230W sai de venda em 31/12/2026", () => {
+    expect(model("watchguard-wifi", "AP230W").lifecycle).toMatchObject({ endOfSaleAt: "2026-12-31", endOfSupportAt: "2032-06-30", status: "validated" });
+    expect(model("watchguard-wifi", "AP230W").successors![0]).toMatchObject({ model: "AP130", status: "validated" });
+    expect(rule("watchguard-wifi", "Fim de vida dos APs Wi-Fi 5")?.description).toContain("Fireware v2027.1");
+    expect(rule("watchguard-wifi", "Licenças legadas de Wi-Fi 5")?.description).toContain("Basic Wi-Fi");
+  });
+
+  it("WatchGuard Wi-Fi: reconhece modelos com sufixo W e X", () => {
+    const rows = resolveItems(["AP225W", "AP327X", "AP230W", "AP332CR"].map((s) => item(s, 1)));
+    const map = Object.fromEntries(rows.map((r) => [r.effectiveSku, `${r.familyId}|${r.model ?? ""}`]));
+    expect(map["AP225W"]).toBe("watchguard-wifi|AP225W");
+    expect(map["AP327X"]).toBe("watchguard-wifi|AP327X");
+    expect(map["AP230W"]).toBe("watchguard-wifi|AP230W");
+    expect(map["AP332CR"]).toBe("watchguard-wifi|AP332CR");
+  });
+
+  it("Cisco Nexus: N9K-C92348GC-X pelo EOL15575 e NX-OS 9.3(16) fora de venda", () => {
+    expect(model("cisco-nexus-dcn", "N9K-C92348GC-X").lifecycle).toMatchObject({ announcedAt: "2025-03-03", endOfSaleAt: "2025-09-01", lastRenewalAt: "2029-11-27", endOfSupportAt: "2030-08-31", status: "validated" });
+    expect(model("cisco-nexus-dcn", "N9K-C92348GC-X").successors![0]).toMatchObject({ model: "N9K-C92348GC-FX3", status: "validated" });
+    expect(model("cisco-nexus-dcn", "N9K-C92348GC-FX3").lifecycle?.endOfSaleAt).toBeUndefined();
+    expect(rule("cisco-nexus-dcn", "NX-OS 9.3(16) fora de venda")?.description).toContain("31/12/2027");
+  });
+
+  it("Check Point SASE: pacotes do serviço gerenciado registrados sem trocar os níveis", () => {
+    const p = getPack("checkpoint-harmony-sase")!;
+    expect(p.tiers.map((t) => t.name)).toEqual(["Essentials", "Premium", "Enterprise"]);
+    expect(p.notes?.some((n) => n.includes("Complete"))).toBe(true);
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["wg-wifi-eol-3012", "wg-wifi5-eol-blog", "wg-ap-license-expiration", "eol-n9k-c92348gc-x", "eol-nxos-9-3-16", "cisco-nexus-9000-series-support", "cisco-nexus-92348gc-x-model", "cp-managed-harmony-sase", "sophos-product-lifecycle-content"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-30");
+  });
+});
