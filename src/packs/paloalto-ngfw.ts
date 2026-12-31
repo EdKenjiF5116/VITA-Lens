@@ -22,6 +22,24 @@ const sources: Source[] = [
     note: "PA-400 (exceto versões robustas e celulares): anúncio em 22/09/2026, fim de venda em 22/03/2027, substituta a série PA-500. PA-5450: anúncio em 22/05/2026, fim de venda em 22/11/2026, substituta a série PA-5500.",
   },
   {
+    id: "pan-pa5500-hw-reference",
+    title: "PA-5500 Series Firewall Overview (PA-5500 Hardware Reference)",
+    publisher: "Palo Alto Networks",
+    url: "https://docs.paloaltonetworks.com/hardware/pa-5500-hardware-reference/pa-5500-series-firewall-overview",
+    accessedAt: "2026-12-31",
+    official: true,
+    note: "Atualizada em 14/12/2026. Modelos PA-5510, PA-5520, PA-5530, PA-5540, PA-5550, PA-5560, PA-5570 e PA-5580, com fonte AC ou DC e TPM 2.0. Primeiro PAN-OS suportado: 12.1.2 para PA-5540 a PA-5580 e 12.2.4 para PA-5510, PA-5520 e PA-5530. A página não traz part numbers.",
+  },
+  {
+    id: "pan-5thgen-hw-blog",
+    title: "Expanding our 5th-Gen Hardware Firewalls Built for AI Scale and Quantum Resilience (blog da Palo Alto Networks, 16/10/2026)",
+    publisher: "Palo Alto Networks",
+    url: "https://www.paloaltonetworks.com/blog/network-security/expanding-our-5th-gen-hardware-firewalls-built-for-ai-scale-and-quantum-resilience/",
+    accessedAt: "2026-12-31",
+    official: true,
+    note: "Anuncia como disponíveis os PA-5510, PA-5520 e PA-5530, que completam a série PA-5500 (PA-5540 a PA-5580, já lançados). Cita também a série PA-1500 (PA-1510-POE, PA-1520-POE e PA-1530-POE), a série PA-50R (PA-52R-5G, PA-54R-POE, PA-54R-POE-D-5G e PA-56R-POE-5G), o PA-520-5G e a série PA-3500 (sem nomes de modelo). Sem datas de disponibilidade por modelo e sem part numbers.",
+  },
+  {
     id: "pan-skus-resellers",
     title: "Listagens de revendas com part numbers PAN-PA-440 (ATP, ADVURL, HA2, BND-CORESEC)",
     publisher: "Revendas (connection.com)",
@@ -64,6 +82,12 @@ const SERIES_5200 = eol("2023-08-31", "2028-08-31");
 const SERIES_7000 = eol("2025-12-31", "2030-12-31");
 const OLD = (eos: string, eolAt: string) => eol(eos, eolAt);
 
+/** Quinta geração lançada sem part number publicado nas fontes lidas: o modelo entra sem SKU. */
+const GEN5 = (sourceIds: string[], note: string) => ({ sourceIds, status: "draft" as const, note });
+const GEN5_5500 = GEN5(["pan-pa5500-hw-reference", "pan-5thgen-hw-blog"], "Em linha: série PA-5500 na referência de hardware (dez/2026), sem aviso de fim de venda. Part number não publicado nas fontes lidas.");
+const GEN5_BLOG = GEN5(["pan-5thgen-hw-blog"], "Em linha: citado como novo no blog da Palo Alto de 16/10/2026, sem aviso de fim de venda. Part number não publicado nas fontes lidas.");
+const hwNoSku = (model: string, description: string, lifecycle: HardwareModel["lifecycle"]): HardwareModel => ({ model, skus: [], description, lifecycle });
+
 const hw = (model: string, description: string, lifecycle: HardwareModel["lifecycle"], successors?: HardwareModel["successors"]): HardwareModel => ({ model, skus: [`PAN-${model}`], description, lifecycle, successors });
 
 const hardware: HardwareModel[] = [
@@ -75,6 +99,11 @@ const hardware: HardwareModel[] = [
   ...["PA-3410", "PA-3420", "PA-3430", "PA-3440"].map((m) => hw(m, "NGFW de campus (série PA-3400)", ACTIVE)),
   ...["PA-5410", "PA-5420", "PA-5430", "PA-5440"].map((m) => hw(m, "NGFW de data center (série PA-5400)", ACTIVE)),
   hw("PA-7500", "NGFW modular de data center", ACTIVE),
+  // Quinta geração (out/2026): modelos sem part number publicado
+  ...["PA-5510", "PA-5520", "PA-5530"].map((m) => hwNoSku(m, "NGFW de data center (série PA-5500), PAN-OS 12.2.4 ou superior", GEN5_5500)),
+  ...["PA-5540", "PA-5550", "PA-5560", "PA-5570", "PA-5580"].map((m) => hwNoSku(m, "NGFW de data center (série PA-5500), PAN-OS 12.1.2 ou superior", GEN5_5500)),
+  ...["PA-1510-POE", "PA-1520-POE", "PA-1530-POE"].map((m) => hwNoSku(m, "NGFW de filial grande com PoE (série PA-1500)", GEN5_BLOG)),
+  ...["PA-52R-5G", "PA-54R-POE", "PA-54R-POE-D-5G", "PA-56R-POE-5G"].map((m) => hwNoSku(m, "NGFW robusto (série PA-50R)", GEN5_BLOG)),
   // Fim de venda anunciado
   hw("PA-410", "NGFW de entrada (série PA-400)", SERIES_400, [succ("PA-510", "Fabricante indica a série PA-500. Modelo exato a dimensionar.")]),
   hw("PA-415", "NGFW de entrada (série PA-400)", SERIES_400, [succ("PA-510", "Fabricante indica a série PA-500. Modelo exato a dimensionar.")]),
@@ -83,7 +112,7 @@ const hardware: HardwareModel[] = [
   hw("PA-450", "NGFW de entrada (série PA-400)", SERIES_400, [succ("PA-540", "Fabricante indica a série PA-500. Modelo exato a dimensionar.")]),
   hw("PA-455", "NGFW de entrada (série PA-400)", SERIES_400, [succ("PA-550", "Fabricante indica a série PA-500. Modelo exato a dimensionar.")]),
   hw("PA-460", "NGFW de entrada (série PA-400)", SERIES_400, [succ("PA-560", "Fabricante indica a série PA-500. Modelo exato a dimensionar.")]),
-  hw("PA-5450", "NGFW modular de data center (série PA-5400)", eol("2026-11-22", "2031-11-21", "2026-05-22"), [succ("PA-7500", "Fabricante indica a série PA-5500. Modelo exato a dimensionar.")]),
+  hw("PA-5450", "NGFW modular de data center (série PA-5400)", eol("2026-11-22", "2031-11-21", "2026-05-22"), [succ("PA-7500", "Fabricante indica a série PA-5500 (PA-5510 a PA-5580), sem modelo exato. Dimensionar dentro da série.")]),
   hw("PA-7050", "NGFW modular de data center (série PA-7000)", SERIES_7000, [succ("PA-7500", "Fabricante indica PA-7500 ou série PA-5500.")]),
   hw("PA-7080", "NGFW modular de data center (série PA-7000)", SERIES_7000, [succ("PA-7500", "Fabricante indica PA-7500 ou série PA-5500.")]),
   hw("PA-220R", "NGFW robusto (industrial)", eol("2025-01-31", "2030-01-31"), [succ("PA-450R", "Fabricante indica a série PA-400R.")]),
@@ -190,6 +219,7 @@ export const paloaltoNgfw: FamilyPack = {
     { id: "PAN-02", name: "Fim de venda e fim de vida", description: "Datas e séries substitutas publicadas na página oficial de fim de vida de hardware. O fim de vida vem 5 anos depois do fim de venda.", sourceIds: ["pan-eol"] },
     { id: "PAN-03", name: "Série PA-400 em fim de venda", description: "PA-410, 415, 440, 445, 450, 455 e 460 saem de venda em 22/03/2027 (anúncio de 22/09/2026) e perdem suporte em 21/03/2032. Substituta: série PA-500. O aviso não vale para as versões robustas e celulares.", sourceIds: ["pan-eol", "pan-eos-announcements-hw"] },
     { id: "PAN-04", name: "PA-5450 fora de venda", description: "O PA-5450 saiu de venda em 22/11/2026 (anúncio de 22/05/2026) e tem fim de vida em 21/11/2031. A Palo Alto indica a série PA-5500 como substituta; o sucessor do pacote (PA-7500) é só uma referência de faixa.", sourceIds: ["pan-eol", "pan-eos-announcements-hw"] },
+    { id: "PAN-05", name: "Quinta geração de hardware", description: "A série PA-5500 tem oito modelos: PA-5540, PA-5550, PA-5560, PA-5570 e PA-5580 (a partir do PAN-OS 12.1.2) e PA-5510, PA-5520 e PA-5530 (a partir do PAN-OS 12.2.4, anunciados em 16/10/2026). A mesma geração inclui a série PA-1500 (PA-1510-POE, PA-1520-POE e PA-1530-POE), a série PA-50R (PA-52R-5G, PA-54R-POE, PA-54R-POE-D-5G e PA-56R-POE-5G) e o PA-520-5G. Conferir a versão de PAN-OS do Panorama antes de propor a troca e confirmar os part numbers na lista de preços.", sourceIds: ["pan-pa5500-hw-reference", "pan-5thgen-hw-blog"] },
   ],
   hints: {
     ha: "Para a segunda unidade de HA existem SKUs HA2. Confirme o part number na lista de preços.",
@@ -201,5 +231,6 @@ export const paloaltoNgfw: FamilyPack = {
   validatedBy: "Pacote inicial VITA Lens (rascunho)",
   notes: [
     "Ciclo de vida validado na página oficial. Part numbers de assinatura seguem padrão observado em revendas e precisam de conferência.",
+    "Modelos da quinta geração (séries PA-5500, PA-1500 e PA-50R) entraram sem part number, porque as fontes oficiais lidas em 31/12/2026 não os publicam. A série PA-3500 foi citada no blog de 16/10/2026 sem nomes de modelo e não foi cadastrada.",
   ],
 };

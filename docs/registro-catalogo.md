@@ -2,6 +2,42 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2026-12-31 (rotina diária)
+
+- Famílias do lote (14): Cisco ISE (appliances SNS), Cisco roteamento e Catalyst SD-WAN, Cisco Secure Access, Splunk (Cisco), Fortinet FortiEDR, Fortinet FortiFlex, Juniper Secure Edge, Palo Alto Networks NGFW, Sophos SD-RED, Cisco Meraki MX e Z, Cisco Secure Firewall, Cisco Meraki MV, WatchGuard Firebox e Cisco Meraki MR.
+- Resultado: 1.241 modelos (eram 1.226), 412 sem data (sem mudança), 132 fontes não conferidas (sem mudança). 2 fontes novas com `accessedAt` de 31/12/2026.
+- Base: branch nova a partir da `main` (nenhum PR de catálogo aberto).
+- Leitura de páginas: a primeira rodada falhou nas páginas que não tinham aparecido em busca (pedido de permissão sem resposta na execução automática): listas de avisos da série 1000 e do ASR 1000, página da série 4000 e página de suporte do ISE em inglês. Depois de buscas, funcionaram: a página de fim de vida do Meraki, as páginas de fim de venda e de datas de hardware da Palo Alto, a referência de hardware e a ficha da série PA-5500, o blog da quinta geração, a política de fim de vida da WatchGuard (cópia de 31/12/2026, lida em parte) e o lembrete do T15, o guia de compatibilidade do Threat Defense (cópia de 26/10/2026; a seção de fim de vida veio só em resumo), a página de suporte do ISE em português, os avisos EOL13587, EOL15839, EOL15975, EOL14900, EOL15268 e EOL15273, o calendário de retirada da Sophos, a política de hardware da Sophos, as páginas do FortiEDR, do FortiFlex e do Juniper Secure Edge (versão GB) e as páginas de preço da Splunk.
+
+### Mudanças (fontes oficiais)
+
+- **Palo Alto NGFW**: entraram os 8 modelos da série PA-5500 pela referência de hardware (atualizada em 14/12/2026): PA-5540, PA-5550, PA-5560, PA-5570 e PA-5580 (PAN-OS 12.1.2 ou superior) e PA-5510, PA-5520 e PA-5530 (PAN-OS 12.2.4 ou superior, anunciados no blog de 16/10/2026). Pelo mesmo blog entraram a série PA-1500 (PA-1510-POE, PA-1520-POE e PA-1530-POE) e a série PA-50R (PA-52R-5G, PA-54R-POE, PA-54R-POE-D-5G e PA-56R-POE-5G). Todos em linha, sem datas e **sem part number**, porque nenhuma fonte lida publica os PIDs. A série PA-3500 foi citada sem nomes de modelo e não entrou. Regra nova PAN-05 (quinta geração). O sucessor do PA-5450 segue em rascunho (o aviso indica só a série PA-5500), com nota atualizada.
+- Testes novos em `tests/portfolio.test.ts` (bloco "rotina de catálogo de 31/12/2026").
+
+### Sem mudança (conferido)
+
+- Meraki MX, MR e MV: página de fim de vida (metadado de 05/11/2026) igual aos pacotes: MX67C e MX68CW fora de venda em 27/11/2026; MR36, MR36H, MR44, MR46 e MR46E saem de venda hoje (31/12/2026), suporte até 31/12/2031; MV Gen 2 fora de venda desde 31/12/2025. Nenhuma linha para MX67, MX68, MX75, MX85, MX95, MX105, MX250, MX450, Z4, Cisco 8000 G2, MR28, MR57, MR78, MR86, CW916x, CW917x e câmeras MV atuais.
+- Palo Alto: datas do PA-400 (22/03/2027), PA-5450 (22/11/2026), PA-7000, PA-220R, PA-800, PA-3200 e PA-5200 conferem. Avisos de dezembro de 2026 são só de software (Colo Connect 100G, já carregado, e CyberArk).
+- WatchGuard Firebox: tabela igual ao pacote (T25-W, T45-PoE, T45-W-PoE, M290, M590 e M690 já carregados). M4800, M5800, T1x5 e Mx95 sem linha. Notícia de 12/08/2026 confirma o fim de vida do T15 e T15-W em março de 2027. O Fireware 2026.5 passou a exigir licença ativa para VPN; não muda níveis nem SKUs.
+- Cisco ISE: a página em português lista a série 3800 sem aviso de fim de venda (guias de 25/11 e 02/12/2026); último aviso de hardware é o da série 3700 (EOL15685). EOL13587 (Base, Plus e Apex) é de 2022, sem mudança.
+- Cisco Secure Access: EOL15839 igual ao pacote (emenda de 29/07/2026). EOL15975 (Umbrella SIG e DNS) já carregado na família Umbrella.
+- Cisco roteamento: EOL14900 cobre só os bundles C8200-DNA, C8300-DNA e C8500-DNA (2022), não os chassis. EOL15268 (ISR 1000 com LTE CAT 6) e EOL15273 (G.SHDSL) cobrem PIDs fora do pacote. As listas de avisos da série 1000, do ASR 1000 e da série 4000 não foram lidas.
+- Cisco Secure Firewall: guia de compatibilidade (atualizado em 22/09/2026) sem aviso para Firepower 1000, 3100, 4200, 6100 ou Secure Firewall 200 e 1200, mas só pelo resumo da seção; data de consulta não trocada.
+- Sophos SD-RED: calendário (atualizado em 04/12/2026) igual ao pacote; módulo 3G/4G fora de venda desde 22/12/2026, já carregado.
+- FortiEDR, FortiFlex, Juniper Secure Edge e Splunk: páginas sem fim de venda, migração ou nível novo. Splunk segue com Workload, Ingest, Activity-based e Entity Pricing.
+- Datas de consulta: as fontes relidas de Meraki, Palo Alto, WatchGuard, Secure Access, Sophos, Fortinet, Juniper e Splunk têm `accessedAt` fixado em testes de rotinas anteriores e não foram trocadas.
+
+### Fontes
+
+- Palo Alto: [PA-5500 Series Firewall Overview](https://docs.paloaltonetworks.com/hardware/pa-5500-hardware-reference/pa-5500-series-firewall-overview), [blog da quinta geração](https://www.paloaltonetworks.com/blog/network-security/expanding-our-5th-gen-hardware-firewalls-built-for-ai-scale-and-quantum-resilience/), [ficha PA-5500](https://www.paloaltonetworks.com/resources/datasheets/pa-5500-series), [End-of-Sale](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/end-of-sale), [Hardware End-of-Life Dates](https://www.paloaltonetworks.com/services/support/end-of-life-announcements/hardware-end-of-life-dates)
+- Meraki: [End-of-Life Products and Dates](https://documentation.meraki.com/Platform_Management/Product_Information/End-of-Life_Notices/Meraki_End-of-Life_%28EOL%29_Products_and_Dates)
+- WatchGuard: [End of Life Policy](https://www.watchguard.com/wgrd-trust-center/end-of-life-policy), [lembrete do T15 e T15-W](https://www.watchguard.com/node/121716)
+- Cisco: [Threat Defense Compatibility Guide](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/compatibility/threat-defense-compatibility.html), [ISE (pt-BR)](https://www.cisco.com/c/pt_br/support/security/identity-services-engine/series.html), [EOL13587](https://cisco.com/c/en/us/products/collateral/security/identity-services-engine/identity-services-engine-base-plus-apex-license-pids-eol.html), [EOL15839](https://www.cisco.com/c/en/us/products/collateral/security/security-cloud/secure-access-old-license-pids-eol.html), [EOL15975](https://www.cisco.com/c/en/us/products/collateral/security/security-cloud/umbrella-sig-dns-eol.html), [EOL14900](https://cisco.com/c/en/us/products/collateral/routers/catalyst-8300-series-edge-platforms/select-catalyst-8300-8200-8500-series-convenience-bundles-eol.html), [EOL15268](https://www.cisco.com/c/en/us/products/collateral/routers/1000-series-integrated-services-routers-isr/select-isr-1000-routers-integrated-cat-6-lte-eol.html), [EOL15273](https://www.cisco.com/c/en/us/products/collateral/routers/1000-series-integrated-services-routers-isr/select-isr-1000-routers-g-shdsl-wan-interface-eol.html)
+- Sophos: [Network security lifecycle](https://docs.sophos.com/nsg/product-retirement-calendar/), [Network Security Hardware](https://docs.sophos.com/support/help/en-us/lifecycle/hardware/)
+- Fortinet: [FortiEDR](https://www.fortinet.com/products/endpoint-security/fortiedr.html), [FortiFlex](https://www.fortinet.com/products/fortiflex)
+- Juniper: [Secure Edge](https://www.juniper.net/gb/en/products/security/secure-edge.html)
+- Splunk: [Pricing Models](https://www.splunk.com/en_us/products/pricing/pricing-models.html), [Pricing](https://splunk.com/pricing)
+
 ## 2026-12-30 (rotina diária)
 
 - Famílias do lote (14): Sophos Email, Sophos Mobile, Sophos NDR, Sophos Phish Threat, Sophos ZTNA, WatchGuard AuthPoint, WatchGuard Endpoint Security, WatchGuard Firebox V e Firebox Cloud, WatchGuard FireCloud Internet Access, WatchGuard ThreatSync+, WatchGuard Secure Wi-Fi, Cisco Nexus (DCN), Check Point SASE e Splunk AppDynamics.
