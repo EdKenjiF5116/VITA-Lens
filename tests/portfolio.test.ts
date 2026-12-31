@@ -1257,3 +1257,38 @@ describe("rotina de catálogo de 30/12/2026", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-30");
   });
 });
+
+describe("rotina de catálogo de 31/12/2026", () => {
+  const model = (familyId: string, name: string) => getPack(familyId)!.hardware!.find((h) => h.model === name)!;
+
+  it("Palo Alto: série PA-5500 completa e demais modelos da quinta geração, sem part number inventado", () => {
+    const pack = getPack("paloalto-ngfw")!;
+    for (const m of ["PA-5510", "PA-5520", "PA-5530", "PA-5540", "PA-5550", "PA-5560", "PA-5570", "PA-5580"]) {
+      const h = model("paloalto-ngfw", m);
+      expect(h, m).toBeDefined();
+      expect(h.skus, m).toEqual([]);
+      expect(h.lifecycle?.endOfSaleAt, m).toBeUndefined();
+      expect(h.lifecycle?.sourceIds, m).toContain("pan-pa5500-hw-reference");
+    }
+    expect(model("paloalto-ngfw", "PA-5510").description).toContain("12.2.4");
+    expect(model("paloalto-ngfw", "PA-5580").description).toContain("12.1.2");
+    for (const m of ["PA-1510-POE", "PA-1520-POE", "PA-1530-POE", "PA-52R-5G", "PA-54R-POE", "PA-54R-POE-D-5G", "PA-56R-POE-5G"]) {
+      expect(model("paloalto-ngfw", m)?.lifecycle?.sourceIds, m).toEqual(["pan-5thgen-hw-blog"]);
+    }
+    expect(pack.skus.some((s) => /^PAN-PA-55\d0$/.test(s.sku))).toBe(false);
+    expect(pack.rules.find((r) => r.id === "PAN-05")?.description).toContain("PA-5510");
+  });
+
+  it("Palo Alto: PA-5450 segue fora de venda com a série PA-5500 indicada, sem modelo exato validado", () => {
+    expect(model("paloalto-ngfw", "PA-5450").lifecycle).toMatchObject({ endOfSaleAt: "2026-11-22", endOfSupportAt: "2031-11-21" });
+    const s = model("paloalto-ngfw", "PA-5450").successors![0];
+    expect(s.status).toBe("draft");
+    expect(s.note).toContain("PA-5500");
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["pan-pa5500-hw-reference", "pan-5thgen-hw-blog"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-31");
+  });
+});
