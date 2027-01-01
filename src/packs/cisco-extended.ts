@@ -10,6 +10,9 @@ const ref = official("Cisco");
 /* Avisos conferidos em cisco.com na rotina de catálogo de 13/12/2026. */
 const R13 = "2026-12-13";
 const eol13 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R13, official: true, note });
+/* Avisos relidos em cisco.com na rotina de catálogo de 01/01/2027. */
+const R0101 = "2027-01-01";
+const eol0101 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R0101, official: true, note });
 const E = {
   x90: eol13("eol-content-x90", "End-of-Sale and End-of-Life Announcement for the Cisco Email, Web and Security Management x90 Hardware Appliances (EOL12972, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/eos-eol-notice-c51-742450.html", "Anúncio em 31/05/2019, último pedido em 12/06/2019, última renovação em 25/09/2023. Fim de suporte estendido para 30/09/2025 (C e M); S190/S390/S690 mantêm 30/06/2024. Substitutos da série x95."),
   emailX95: eol13("eol-email-x95", "End-of-Sale and End-of-Life Announcement for the Cisco Email and Security Management x95 Hardware Appliances (EOL15099, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/email-security-appliance/email-security-x95-hardware-appliance-eol.html", "Anúncio em 01/08/2023, último pedido em 31/10/2023, última renovação em 26/01/2028, fim de suporte em 31/10/2028. Sem hardware substituto: a Cisco indica appliances virtuais, Secure Email Cloud ou Email Threat Defense."),
@@ -86,20 +89,23 @@ const E27 = {
 const C = { vendor: "cisco" as const, vendorName: "Cisco" };
 
 const S = {
-  fmc1k: src("eol-fmc-1000", "End-of-Sale and End-of-Life Announcement for the Cisco Firepower Management Center FMC 1000, 2500, 4500", "https://cisco.com/c/en/us/products/collateral/security/firesight-management-center/eos-eol-notice-c51-742625.html", "Último pedido em 12/07/2019. Substitutos FMC 1600, 2600 e 4600."),
-  fmc1600: src("eol-fmc-1600", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Firewall Management Center FMC 1600, 2600, 4600 (EOL15179)", "https://www.cisco.com/c/en/us/products/collateral/security/firesight-management-center/secure-fmc-platforms-1600-2600-4600-eol.html", "Anúncio em 01/10/2023, último pedido em 30/11/2023. Substitutos FMC 1700, 2700 e 4700."),
-  fmc1700: src("eol-fmc-1700", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Firewall Management Center x700 Series (FMC 1700, 2700, 4700)", "https://www.cisco.com/c/en/us/products/collateral/security/firesight-management-center/fmc-x700-1700-2700-4700-eol.html", "Anúncio em 30/06/2026, último pedido em 20/12/2026. Migração para a série x800."),
-  fmcv: src("eol-fmcv-classic", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Firewall Management Center for Virtual Classic license (EOL14868)", "https://cisco.com/c/en/us/products/collateral/security/firesight-management-center/secure-firewall-mgmt-center-virtual-classic-license-eol.html", "FS-VMW-* e FS-KVM-* substituídos por SF-FMC-VMW-* e SF-FMC-KVM-* (Smart Licensing)."),
+  fmc1k: eol0101("eol-fmc-1000", "End-of-Sale and End-of-Life Announcement for the Cisco Firepower Management Center Platforms FMC 1000, 2500, 4500 (EOL13091, emendado)", "https://cisco.com/c/en/us/products/collateral/security/firesight-management-center/eos-eol-notice-c51-742625.html", "Anúncio e último pedido em 12/07/2019, última renovação em 07/10/2023, fim de suporte em 31/07/2024. Substitutos FMC1600-K9, FMC2600-K9 e FMC4600-K9."),
+  fmc1600: eol0101("eol-fmc-1600", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Firewall Management Center FMC 1600, 2600, 4600 (EOL15179, emendado)", "https://www.cisco.com/c/en/us/products/collateral/security/firesight-management-center/secure-fmc-platforms-1600-2600-4600-eol.pdf", "Anúncio em 01/10/2023, último pedido em 30/11/2023, fim das versões de manutenção em 30/11/2026, última renovação em 01/03/2028, fim de suporte em 30/11/2028. Substitutos FMC 1700, 2700 e 4700."),
+  fmc1700: eol0101("eol-fmc-1700", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Firewall Management Center x700 Series (FMC 1700, 2700, 4700) (EOL15909)", "https://www.cisco.com/c/en/us/products/collateral/security/firesight-management-center/fmc-x700-1700-2700-4700-eol.html", "Anúncio em 30/06/2026, último pedido em 20/12/2026, última entrega em 20/03/2027, fim das versões de manutenção em 20/12/2027, última renovação em 20/03/2031, fim de suporte em 31/12/2031. Migração para a série x800."),
+  fmcv: eol0101("eol-fmcv-classic", "End-of-Sale and End-of-Life Announcement for the Cisco Secure Firewall Management Center for Virtual Classic license (EOL14868)", "https://cisco.com/c/en/us/products/collateral/security/firesight-management-center/secure-firewall-mgmt-center-virtual-classic-license-eol.html", "Anúncio em 19/10/2022, último pedido em 19/04/2023, última renovação em 18/04/2025, fim de suporte em 30/04/2025. FS-VMW-* e FS-KVM-* substituídos por SF-FMC-VMW-* e SF-FMC-KVM-* (Smart Licensing)."),
   mx300: src("eol-mx300g2", "End-of-Sale and End-of-Life Announcement for the Cisco TelePresence MX300 G2", "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-mx-series/eos-eol-notice-c51-739932.html", "Último pedido em 02/05/2018."),
   mx200: { ...src("eol-mx200g2", "End-of-Sale and End-of-Life Announcement for the Cisco TelePresence MX200 G2 (EOL12129, emendado)", "https://cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-mx-series/eos-eol-notice-c51-739931.html", "Atualizado em 16/06/2025. Anúncio em 01/11/2017, último pedido em 02/05/2018, última entrega em 31/07/2018, fim das versões de manutenção em 02/05/2021, última renovação de contrato em 28/07/2022, fim de suporte em 31/05/2023. CTS-MX200-K9 migra para CS-BARPRO-K9 (Room Bar Pro) ou CS-BRDP55-K9 (Board Pro 55 G2); os demais PIDs remetem às opções de migração, sem PID substituto."), accessedAt: "2026-12-23" },
   sx: src("eol-sx-series", "Cisco TelePresence Quick Set Series (SX10, SX20, SX80): status e avisos de fim de vida", "https://www.cisco.com/c/zh_cn/support/collaboration-endpoints/telepresence-quick-set-series/series.html", "Série aposentada: a Cisco não dá mais suporte a SX10, SX20 e SX80."),
-  fi62: src("eol-ucs-fi-6200", "End-of-Sale and End-of-Life Announcement for the Cisco UCS 6200 Series Fabric Interconnects (EOL12960)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-b-series-blade-servers/eos-eol-notice-c51-742066.html", "UCS-FI-6248UP substituído por UCS-FI-6454."),
-  fi63: src("eol-ucs-fi-6332", "End-of-Sale and End-of-Life Announcement for the Cisco UCS Fabric Interconnect (FI 6332, FI 6332-16UP)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-fabric-interconnect-f1-6332-16up-eol.html", "Último pedido em 30/10/2023. FI 6536 como SKU de migração."),
+  fi62: eol0101("eol-ucs-fi-6200", "End-of-Sale and End-of-Life Announcement for the Cisco UCS 6200 Series Fabric Interconnects And Select Unified Computing Systems Accessories (EOL12960, emendado)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-b-series-blade-servers/eos-eol-notice-c51-742066.html", "Anúncio em 01/03/2019, último pedido em 31/05/2019, última renovação em 26/08/2023, fim de suporte em 31/05/2024. UCS-FI-6248UP para UCS-FI-6454; UCS-FI-6296UP para UCS-FI-6332-16UP e UCS-FI-6454."),
+  fi63: eol0101("eol-ucs-fi-6332", "End-of-Sale and End-of-Life Announcement for the Cisco UCS Fabric Interconnect (FI 6332, FI 6332-16UP) (EOL15063, emendado)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-fabric-interconnect-f1-6332-16up-eol.html", "Anúncio em 01/05/2023, último pedido em 30/10/2023, última renovação em 25/01/2028, fim de suporte em 31/10/2028. UCS-FI-6536-D-U como SKU de migração (o aviso diz que não é substituto direto)."),
+  fi6324: eol0101("eol-ucs-fi-6324", "End-of-Sale and End-of-Life Announcement for the Cisco UCS 6324 Fabric Interconnect (EOL15533)", "https://www.cisco.com/c/en/us/products/collateral/servers-unified-computing/ucs-6324-fabric-interconnect-eol.html", "Anúncio em 31/10/2024, último pedido em 30/01/2025, última renovação em 27/04/2029, fim de suporte em 31/12/2030. UCS-FI-M-6324 para UCSX-S9108-100G."),
+  fi63list: eol0101("ucs-6300-eol-listing", "Cisco UCS 6300 Series Fabric Interconnects: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/servers-unified-computing/ucs-6300-series-fabric-interconnects/eos-eol-notice-listing.html", "Avisos do 6324 (28/04/2025) e do 6332/6332-16UP (01/05/2025)."),
   fi63s: src("ucs-6300-series", "Cisco UCS 6300 Series Fabric Interconnects (status da série)", "https://www.cisco.com/c/ko_kr/support/servers-unified-computing/ucs-6300-series-fabric-interconnects/series.html", "Fim de venda da série em 30/01/2025 e fim de suporte em 31/12/2030 (modelo mais recente, 6324)."),
   hxm4: src("eol-hx-m4", "End-of-Sale and End-of-Life Announcement for the Cisco HyperFlex HX-Series M4", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/eos-eol-notice-c51-741237.html", "Último pedido em 14/02/2019."),
-  hxm5: src("eol-hx-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Hyperconverged M5 (HX Hybrid, HX All Flash, HX Edge)", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperconverged-m5-eol.html"),
-  hxc5: src("eol-hx-compute-m5", "End-of-Sale and End-of-Life Announcement for the Cisco HyperFlex Compute M5", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperflex-compute-m5-eol.html", "Anúncio em 01/05/2023, último pedido em 30/10/2023, correções de segurança até 31/10/2028."),
-  hxm6: src("eol-hx-m6", "End-of-Sale and End-of-Life Announcement for the Cisco HyperFlex Converged and Compute M6 Platform", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperflex-conve-comp-m6-platform-eol.html", "Anúncio em 12/09/2023, última entrega em 10/06/2024."),
+  hxm5: eol0101("eol-hx-m5", "End-of-Sale and End-of-Life Announcement for the Cisco Hyperconverged M5 (HX Hybrid, HX All Flash, HX Edge) (EOL15062, emendado)", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperconverged-m5-eol.html", "Anúncio em 01/05/2023, último pedido em 30/10/2023, última renovação em 25/01/2028, fim de suporte e das correções de vulnerabilidade em 31/10/2028. Vale para HX220C-M5SX, HX240C-M5SX, HXAF220C-M5SX, HXAF240C-M5SX e Edge. Migração indicada: HX-M6-MLB (M6, também fora de venda)."),
+  hxc5: eol0101("eol-hx-compute-m5", "End-of-Sale and End-of-Life Announcement for the Cisco HyperFlex Compute M5 (EOL15064, emendado)", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperflex-compute-m5-eol.html", "Anúncio em 01/05/2023, último pedido em 30/10/2023, última renovação em 25/01/2028, fim de suporte e das correções de segurança em 31/10/2028."),
+  hxm6: eol0101("eol-hx-m6", "End-of-Sale and End-of-Life Announcement for the Cisco HyperFlex Converged and Compute M6 Platform (EOL15171, emendado)", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperflex-conve-comp-m6-platform-eol.html", "Cobre os M6 AMD e acessórios (HX-C225-M6S, HX245C-M6SX, HXAF225C-M6S, HXAF245C-M6SX, HX-FI-64108): anúncio em 12/09/2023, último pedido em 12/03/2024, última entrega em 10/06/2024, fim de suporte em 30/06/2031. Não lista HX220C-M6S nem HX240C-M6SX."),
+  hxm6i: eol0101("eol-hx-m6-intel", "End-of-Sale and End-of-Life Announcement for the Cisco HyperFlex Converged and Compute M6 Platform (EOL15369, emendado)", "https://www.cisco.com/c/en/us/products/collateral/hyperconverged-infrastructure/hyperflex-hx-series/hyperflex-converged-compute-m6-platform-eol.html", "Cobre HX220C-M6S, HX240C-M6SX, HXAF220C-M6S, HXAF240C-M6SX, Edge, Express e HX-FI-6454: anúncio e último pedido em 04/04/2024, última entrega em 04/07/2024. O aviso não traz data de fim de suporte nem PID substituto (indica Cisco Compute Hyperconverged com Nutanix)."),
   collab: ref("cisco-collab-onprem", "Cisco Unified Communications e Business Edition", "https://www.cisco.com/go/unified-communications", "CUCM, Expressway, Meeting Server e TMS, licenciados pelo Flex on-premises."),
   ucs: ref("cisco-ucs", "Cisco Unified Computing System", "https://www.cisco.com/go/ucs"),
   catc: ref("cisco-catalyst-center", "Cisco Catalyst Center (antigo DNA Center)", "https://www.cisco.com/go/catalystcenter", "Appliances de 2ª e 3ª geração (DN2 e DN3)."),
@@ -120,9 +126,9 @@ const S = {
 
 /* ======================= Segurança ======================= */
 
-const L_FMC1K = life([S.fmc1k.id], { eos: "2019-07-12" });
-const L_FMC16 = life([S.fmc1600.id], { ann: "2023-10-01", eos: "2023-11-30" });
-const L_FMC17 = life([S.fmc1700.id], { ann: "2026-06-30", eos: "2026-12-20" });
+const L_FMC1K = life([S.fmc1k.id], { ann: "2019-07-12", eos: "2019-07-12", lr: "2023-10-07", eost: "2024-07-31", note: "Aviso EOL13091. Suporte de software até o fim do suporte." });
+const L_FMC16 = life([S.fmc1600.id], { ann: "2023-10-01", eos: "2023-11-30", lr: "2028-03-01", eost: "2028-11-30", note: "Aviso EOL15179. Fim das versões de manutenção de software em 30/11/2026; fim das correções de vulnerabilidade em 30/11/2028." });
+const L_FMC17 = life([S.fmc1700.id], { ann: "2026-06-30", eos: "2026-12-20", lr: "2031-03-20", eost: "2031-12-31", note: "Aviso EOL15909. Última entrega em 20/03/2027; fim das versões de manutenção de software em 20/12/2027; fim das correções de vulnerabilidade em 31/12/2031." });
 const X800 = inLine([S.fmc1700.id], "Série x800, indicada como migração da x700.");
 const vmw = (n: string) => [`SF-FMC-VMW-${n}-K9`, `SF-FMC-KVM-${n}-K9`];
 
@@ -154,7 +160,7 @@ export const ciscoFmc = quick(C, {
     ["FMCV-2", "FMCv para 2 dispositivos", inLine([S.fmcv.id]), undefined, vmw("2")],
     ["FMCV-10", "FMCv para 10 dispositivos", inLine([S.fmcv.id]), undefined, vmw("10")],
     ["FMCV-25", "FMCv para 25 dispositivos", inLine([S.fmcv.id]), undefined, ["SF-FMC-VMW-K9", "SF-FMC-KVM-K9"]],
-    ["FMCV-CLASSIC", "FMCv licença clássica (FS-VMW/FS-KVM)", noDates([S.fmcv.id], "Licença clássica com fim de venda (EOL14868). Datas no aviso."), to("FMCV-10", "SF-FMC-VMW-10-K9", "Substituto indicado no aviso.", "validated"), ["FS-VMW-2-SW-K9", "FS-VMW-10-SW-K9", "FS-VMW-SW-K9", "FS-KVM-2-SW-K9", "FS-KVM-10-SW-K9", "FS-KVM-SW-K9"]],
+    ["FMCV-CLASSIC", "FMCv licença clássica (FS-VMW/FS-KVM)", life([S.fmcv.id], { ann: "2022-10-19", eos: "2023-04-19", lr: "2025-04-18", eost: "2025-04-30", note: "Licença clássica (EOL14868). Fim das versões de manutenção em 18/04/2024." }), to("FMCV-10", "SF-FMC-VMW-10-K9", "Substituto indicado no aviso.", "validated"), ["FS-VMW-2-SW-K9", "FS-VMW-10-SW-K9", "FS-VMW-SW-K9", "FS-KVM-2-SW-K9", "FS-KVM-10-SW-K9", "FS-KVM-SW-K9"]],
   ]),
   rules: [
     ["Capacidade por modelo", "Cada FMC gerencia um número máximo de dispositivos (ex.: FMCv para 2, 10 ou 25). Crescimento do parque pode pedir modelo maior."],
@@ -400,8 +406,9 @@ export const ciscoCollabInfra = quick(C, {
 
 /* ======================= Data Center ======================= */
 
-const L_FI62 = noDates([S.fi62.id], "Série 6200 fora de venda (EOL12960). Ainda suportada; data de fim de suporte no aviso.");
-const L_FI63 = life([S.fi63.id], { eos: "2023-10-30", note: "Fim de suporte: consultar o aviso." });
+const L_FI62 = life([S.fi62.id], { ann: "2019-03-01", eos: "2019-05-31", lr: "2023-08-26", eost: "2024-05-31", note: "Aviso EOL12960. Série 6200 fora de suporte desde 31/05/2024." });
+const L_FI63 = life([S.fi63.id], { ann: "2023-05-01", eos: "2023-10-30", lr: "2028-01-25", eost: "2028-10-31", note: "Aviso EOL15063. Fim das versões de manutenção de software em 29/10/2024; fim das correções de vulnerabilidade em 31/10/2028." });
+const FI_MIG = to("FI-6536", "UCS-FI-6536-D-U", "SKU de migração indicado no aviso EOL15063 (o aviso diz que não é substituto direto).", "validated");
 const FI_NOW = inLine([S.ucs.id]);
 export const ciscoUcsFabric = quick(C, {
   id: "cisco-ucs-fabric",
@@ -416,10 +423,10 @@ export const ciscoUcsFabric = quick(C, {
   features: [["fabric", "Conectividade unificada LAN/SAN e gerência UCS Manager ou IMM", "*"]],
   hardware: hwl([
     ["FI-6248UP", "FI 6248UP", L_FI62, to("FI-6454", "UCS-FI-6454", "Substituto indicado no aviso.", "validated"), ["UCS-FI-6248UP", "UCS-FI-6248UP-UPG"]],
-    ["FI-6296UP", "FI 6296UP", L_FI62, "FI-64108", ["UCS-FI-6296UP", "UCS-FI-6296E16-48P"]],
-    ["FI-6324", "FI 6324 (UCS Mini)", life([S.fi63s.id], { eos: "2025-01-30", eost: "2030-12-31", note: "Datas da página da série 6300.", status: "draft" })],
-    ["FI-6332", "FI 6332", L_FI63, to("FI-6536", "UCS-FI-6536", "SKU de migração indicado no aviso.", "validated"), ["UCS-FI-6332", "UCS-FI-6332-U"]],
-    ["FI-6332-16UP", "FI 6332-16UP", L_FI63, to("FI-6536", "UCS-FI-6536", "SKU de migração indicado no aviso.", "validated"), ["UCS-FI-6332-16UP", "UCS-FI-6332-16UP-U"]],
+    ["FI-6296UP", "FI 6296UP", L_FI62, to("FI-6454", "UCS-FI-6454", "Substituto indicado no aviso EOL12960 (o aviso também lista o UCS-FI-6332-16UP, hoje fora de venda).", "validated"), ["UCS-FI-6296UP", "UCS-FI-6296E16-48P"]],
+    ["FI-6324", "FI 6324 (UCS Mini)", life([S.fi6324.id, S.fi63s.id], { ann: "2024-10-31", eos: "2025-01-30", lr: "2029-04-27", eost: "2030-12-31", note: "Aviso EOL15533. Última entrega em 30/04/2025; fim das versões de manutenção de software em 30/01/2026." }), to("FI-9108-100G", "UCSX-S9108-100G", "Substituto indicado no aviso EOL15533 (UCS X-Series Direct Fabric Interconnect 9108 100G).", "validated"), ["UCS-FI-M-6324"]],
+    ["FI-6332", "FI 6332", L_FI63, FI_MIG, ["UCS-FI-6332", "UCS-FI-6332-U"]],
+    ["FI-6332-16UP", "FI 6332-16UP", L_FI63, FI_MIG, ["UCS-FI-6332-16UP", "UCS-FI-6332-16UP-U"]],
     ["FI-6454", "FI 6454", FI_NOW, undefined, ["UCS-FI-6454", "UCS-FI-6454-U"]],
     ["FI-64108", "FI 64108", FI_NOW, undefined, ["UCS-FI-64108", "UCS-FI-64108-U"]],
     ["FI-6536", "FI 6536", FI_NOW, undefined, ["UCS-FI-6536", "UCS-FI-6536-U"]],
@@ -431,17 +438,17 @@ export const ciscoUcsFabric = quick(C, {
   },
   rules: [
     ["Par de FIs", "FIs trabalham em par (A e B); conte os dois na renovação."],
-    ["6200 e 6300 fora de venda", "FI 6248UP migra para 6454; FI 6332 e 6332-16UP saíram de venda em 30/10/2023 com 6536 como migração."],
+    ["6200 e 6300 fora de venda", "FI 6248UP e 6296UP migram para 6454 (série 6200 fora de suporte desde 31/05/2024); FI 6332 e 6332-16UP saíram de venda em 30/10/2023, com suporte até 31/10/2028 e 6536 como migração; FI 6324 saiu de venda em 30/01/2025, com suporte até 31/12/2030 e FI 9108 100G como substituto."],
   ],
   hints: { refresh: "A troca de FI pode exigir novos IOMs/FEX nos chassis e mudança de UCS Manager para Intersight Managed Mode." },
-  sources: [S.fi62, S.fi63, S.fi63s, S.ucs],
+  sources: [S.fi62, S.fi63, S.fi6324, S.fi63list, S.fi63s, S.ucs],
   status: "validated",
 });
 
 const HX_M4 = life([S.hxm4.id], { eos: "2019-02-14" });
-const HX_M5 = noDates([S.hxm5.id], "Fim de venda anunciado para toda a linha M5. Datas exatas no aviso.");
-const HX_C5 = life([S.hxc5.id], { ann: "2023-05-01", eos: "2023-10-30", note: "Correções de segurança até 31/10/2028." });
-const HX_M6 = life([S.hxm6.id], { ann: "2023-09-12", note: "Última entrega em 10/06/2024. Fim de suporte no aviso." });
+const HX_M5 = life([S.hxm5.id], { ann: "2023-05-01", eos: "2023-10-30", lr: "2028-01-25", eost: "2028-10-31", note: "Aviso EOL15062 (linha M5 Hybrid, All Flash e Edge). Última entrega em 28/01/2024; correções de vulnerabilidade até 31/10/2028." });
+const HX_C5 = life([S.hxc5.id], { ann: "2023-05-01", eos: "2023-10-30", lr: "2028-01-25", eost: "2028-10-31", note: "Aviso EOL15064. Correções de segurança até 31/10/2028." });
+const HX_M6 = life([S.hxm6i.id], { ann: "2024-04-04", eos: "2024-04-04", note: "Aviso EOL15369. Última entrega em 04/07/2024. O aviso não traz data de fim de suporte; os M6 AMD do aviso EOL15171 têm suporte até 30/06/2031, mas esse aviso não lista os HX220c e HX240c M6." });
 const HCIX = to("C240-M7", "UCSC-C240-M7SX", "Sugestão: Cisco Compute Hyperconverged com Nutanix ou UCS com outro HCI.");
 export const ciscoHyperflex = quick(C, {
   id: "cisco-hyperflex",
@@ -468,7 +475,7 @@ export const ciscoHyperflex = quick(C, {
     ["Licença HXDP por nó", "Cada nó tem licença HXDP (Edge, Datacenter Advantage ou Premier) e suporte do hardware."],
   ],
   hints: { refresh: "Avaliar Cisco Compute Hyperconverged com Nutanix ou UCS com storage externo. Considerar o licenciamento do hypervisor." },
-  sources: [S.hxm4, S.hxm5, S.hxc5, S.hxm6],
+  sources: [S.hxm4, S.hxm5, S.hxc5, S.hxm6, S.hxm6i],
   status: "validated",
 });
 

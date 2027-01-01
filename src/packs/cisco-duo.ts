@@ -17,7 +17,8 @@ const sources: Source[] = [
     title: "Duo Editions and Pricing",
     publisher: "Cisco Duo",
     url: "https://duo.com/editions-and-pricing",
-    accessedAt: VALIDATED,
+    accessedAt: "2027-01-01",
+    note: "Relida em 01/01/2027: Free (até 10 usuários), Essentials (US$ 3), Advantage (US$ 6) e Premier (US$ 9) por usuário por mês, sem edição nova ou descontinuada.",
     official: true,
   },
 ];

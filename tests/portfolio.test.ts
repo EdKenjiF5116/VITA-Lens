@@ -214,7 +214,9 @@ describe("portfólio estendido", () => {
     expect(h.successors![0].sku).toBe("FMC1800-K9");
     const r = runAnalysis(input([item("FMC1600-K9", 2)]));
     const life = r.families.find((x) => x.familyId === "cisco-fmc")!.findings.find((x) => x.key === "cisco-fmc:LIFE:FMC1600")!;
-    expect(["END_OF_SALE", "END_OF_SUPPORT", "EOS_ANNOUNCED"]).toContain(life.verdict);
+    // Rotina de 01/01/2027: com o fim de suporte do EOL15179 (30/11/2028), o veredito passou a ser exato.
+    expect(life.verdict).toBe("RENEWAL_RESTRICTED");
+    expect(getPack("cisco-fmc")!.hardware.find((x) => x.model === "FMC1600")!.lifecycle).toMatchObject({ endOfSaleAt: "2023-11-30", endOfSupportAt: "2028-11-30" });
   });
 
   it("linhas Cisco Secure Firewall e Cisco UCS agrupam as famílias", () => {
@@ -715,7 +717,10 @@ describe("rotina de catálogo de 21/12/2026", () => {
     expect(model("cisco-catalyst-wireless", "C9120").successors!.map((s) => s.model)).toEqual(["CW9176I", "CW9174E"]);
     expect(model("cisco-catalyst-wireless", "C9130").successors!.map((s) => s.model)).toEqual(["CW9178I", "CW9174E", "CW9179F"]);
     expect(model("cisco-catalyst-wireless", "C9115").successors![0]).toMatchObject({ model: "CW9174I", status: "validated" });
-    for (const m of ["C9117", "C9124", "C9136"]) expect(model("cisco-catalyst-wireless", m).lifecycle?.endOfSaleAt, m).toBeUndefined();
+    for (const m of ["C9124", "C9136"]) expect(model("cisco-catalyst-wireless", m).lifecycle?.endOfSaleAt, m).toBeUndefined();
+    // Rotina de 01/01/2027: o C9117 tem aviso próprio (EOL13598), fora do EOL15855.
+    expect(model("cisco-catalyst-wireless", "C9117").lifecycle).toMatchObject({ endOfSaleAt: "2021-04-30", endOfSupportAt: "2026-04-30" });
+    expect(model("cisco-catalyst-wireless", "C9117").lifecycle?.sourceIds).not.toContain("eol-wifi6-indoor-aps");
     expect(resolveItems([item("C9130AXI-B", 10)])[0].record).toMatchObject({ familyId: "cisco-catalyst-wireless", model: "C9130" });
     expect(rule("cisco-catalyst-wireless", "CWL-03")?.description).toContain("31/03/2031");
   });
@@ -1290,5 +1295,89 @@ describe("rotina de catálogo de 31/12/2026", () => {
     const ids = ["pan-pa5500-hw-reference", "pan-5thgen-hw-blog"];
     const all = PACKS.flatMap((p) => p.sources);
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2026-12-31");
+  });
+});
+
+describe("rotina de catálogo de 01/01/2027", () => {
+  const model = (familyId: string, name: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === name);
+    if (!h) throw new Error(`${familyId}/${name} não encontrado`);
+    return h;
+  };
+  const rule = (familyId: string, id: string) => getPack(familyId)?.rules.find((r) => r.id === id);
+
+  it("Catalyst 9800-L: fim de venda anunciado em 18/12/2026 (EOL15987), migração para CW9800L", () => {
+    expect(model("cisco-wlc", "C9800-L").lifecycle).toMatchObject({ announcedAt: "2026-12-18", endOfSaleAt: "2027-06-30", lastRenewalAt: "2031-09-30", endOfSupportAt: "2032-06-30", status: "validated", sourceIds: ["eol-c9800-l"] });
+    expect(model("cisco-wlc", "C9800-L").successors).toEqual([expect.objectContaining({ model: "CW9800L", sku: "CW9800L", status: "validated" })]);
+  });
+
+  it("Catalyst 9800-40 e 9800-80: fora de venda desde 31/12/2025 (EOL15034), substitutos CW9800M e CW9800H1/H2", () => {
+    const common = { announcedAt: "2025-01-09", endOfSaleAt: "2025-12-31", lastRenewalAt: "2030-03-31", endOfSupportAt: "2030-12-31", status: "validated" };
+    expect(model("cisco-wlc", "C9800-40").lifecycle).toMatchObject(common);
+    expect(model("cisco-wlc", "C9800-80").lifecycle).toMatchObject(common);
+    expect(model("cisco-wlc", "C9800-40").successors!.map((s) => s.sku)).toEqual(["CW9800M"]);
+    expect(model("cisco-wlc", "C9800-80").successors!.map((s) => s.sku)).toEqual(["CW9800H1", "CW9800H2"]);
+    expect(model("cisco-wlc", "C9800-CL").lifecycle?.endOfSaleAt).toBeUndefined();
+    for (const m of ["CW9800L", "CW9800M", "CW9800H1", "CW9800H2"]) {
+      expect(resolveItems([item(m, 1)])[0].record, m).toMatchObject({ familyId: "cisco-wlc", model: m });
+      expect(model("cisco-wlc", m).lifecycle?.endOfSaleAt, m).toBeUndefined();
+    }
+    expect(rule("cisco-wlc", "WLC-02")?.description).toContain("17.14.1");
+  });
+
+  it("C9800-40 numa renovação de 5 anos passa do fim de suporte", () => {
+    const r = runAnalysis(input([item("C9800-40-K9", 2)], [], { termMonths: 60 }));
+    const f = r.families.find((x) => x.familyId === "cisco-wlc")!.findings.find((x) => x.key === "cisco-wlc:LIFE:C9800-40")!;
+    expect(f.verdict).toBe("RENEWAL_RESTRICTED");
+  });
+
+  it("Catalyst 9117: aviso EOL13598, fora de suporte desde 30/04/2026, substituto C9130AXI", () => {
+    expect(model("cisco-catalyst-wireless", "C9117").lifecycle).toMatchObject({ announcedAt: "2020-10-30", endOfSaleAt: "2021-04-30", lastRenewalAt: "2025-07-26", endOfSupportAt: "2026-04-30", status: "validated", sourceIds: ["eol-c9117"] });
+    expect(model("cisco-catalyst-wireless", "C9117").successors![0]).toMatchObject({ model: "C9130", sku: "C9130AXI-E", status: "validated" });
+    const r = runAnalysis(input([item("C9117AXI-E", 10)]));
+    const f = r.families.find((x) => x.familyId === "cisco-catalyst-wireless")!.findings.find((x) => x.key === "cisco-catalyst-wireless:LIFE:C9117")!;
+    expect(f.verdict).toBe("END_OF_SUPPORT");
+  });
+
+  it("Catalyst 1000: série inteira fora de venda (EOL15390), suporte até 30/04/2030, substitutos C1300", () => {
+    expect(model("cisco-catalyst-switching", "C1000").lifecycle).toMatchObject({ announcedAt: "2024-04-30", endOfSaleAt: "2025-04-30", lastRenewalAt: "2029-07-29", endOfSupportAt: "2030-04-30", status: "validated" });
+    expect(model("cisco-catalyst-switching", "C1000").successors!.map((s) => s.sku)).toEqual(["C1300-24T-4G", "C1300-48P-4G"]);
+    expect(resolveItems([item("C1000-8T-2G-L", 1)])[0].record?.sourceIds).toEqual(["eol-c1000-series"]);
+  });
+
+  it("FMC: datas de fim de suporte dos avisos EOL13091, EOL15179, EOL15909 e EOL14868", () => {
+    expect(model("cisco-fmc", "FMC1000").lifecycle).toMatchObject({ endOfSaleAt: "2019-07-12", lastRenewalAt: "2023-10-07", endOfSupportAt: "2024-07-31" });
+    expect(model("cisco-fmc", "FMC2600").lifecycle).toMatchObject({ endOfSaleAt: "2023-11-30", lastRenewalAt: "2028-03-01", endOfSupportAt: "2028-11-30" });
+    expect(model("cisco-fmc", "FMC4700").lifecycle).toMatchObject({ endOfSaleAt: "2026-12-20", lastRenewalAt: "2031-03-20", endOfSupportAt: "2031-12-31" });
+    expect(model("cisco-fmc", "FMCV-CLASSIC").lifecycle).toMatchObject({ endOfSaleAt: "2023-04-19", endOfSupportAt: "2025-04-30", status: "validated" });
+    for (const m of ["FMC1800", "FMC2800", "FMC4800"]) expect(model("cisco-fmc", m).lifecycle?.endOfSaleAt, m).toBeUndefined();
+  });
+
+  it("Fabric Interconnects: 6200 fora de suporte, 6332 até 31/10/2028, 6324 até 31/12/2030 com FI 9108 100G", () => {
+    expect(model("cisco-ucs-fabric", "FI-6248UP").lifecycle).toMatchObject({ endOfSaleAt: "2019-05-31", endOfSupportAt: "2024-05-31", status: "validated" });
+    expect(model("cisco-ucs-fabric", "FI-6296UP").successors![0]).toMatchObject({ sku: "UCS-FI-6454", status: "validated" });
+    expect(model("cisco-ucs-fabric", "FI-6332-16UP").lifecycle).toMatchObject({ endOfSaleAt: "2023-10-30", lastRenewalAt: "2028-01-25", endOfSupportAt: "2028-10-31" });
+    expect(model("cisco-ucs-fabric", "FI-6332").successors![0].sku).toBe("UCS-FI-6536-D-U");
+    expect(model("cisco-ucs-fabric", "FI-6324").lifecycle).toMatchObject({ announcedAt: "2024-10-31", endOfSaleAt: "2025-01-30", lastRenewalAt: "2029-04-27", endOfSupportAt: "2030-12-31", status: "validated" });
+    expect(model("cisco-ucs-fabric", "FI-6324").successors![0]).toMatchObject({ model: "FI-9108-100G", sku: "UCSX-S9108-100G", status: "validated" });
+    expect(resolveItems([item("UCS-FI-M-6324", 2)])[0].record).toMatchObject({ familyId: "cisco-ucs-fabric", model: "FI-6324" });
+  });
+
+  it("HyperFlex: M5 com datas do EOL15062; HX220c e HX240c M6 pelo EOL15369, sem fim de suporte inventado", () => {
+    const m5 = { announcedAt: "2023-05-01", endOfSaleAt: "2023-10-30", lastRenewalAt: "2028-01-25", endOfSupportAt: "2028-10-31", status: "validated" };
+    expect(model("cisco-hyperflex", "HX220C-M5").lifecycle).toMatchObject(m5);
+    expect(model("cisco-hyperflex", "HX240C-M5").lifecycle).toMatchObject(m5);
+    expect(model("cisco-hyperflex", "HX-COMPUTE-M5").lifecycle).toMatchObject({ endOfSupportAt: "2028-10-31" });
+    for (const m of ["HX220C-M6", "HX240C-M6"]) {
+      const l = model("cisco-hyperflex", m).lifecycle!;
+      expect(l, m).toMatchObject({ announcedAt: "2024-04-04", endOfSaleAt: "2024-04-04", sourceIds: ["eol-hx-m6-intel"] });
+      expect(l.endOfSupportAt, m).toBeUndefined();
+    }
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["eol-c9800-40-80", "eol-c9800-l", "c9800-eol-listing", "eol-c9117", "eol-c1000-series", "eol-c1000-select", "eol-fmc-1000", "eol-fmc-1600", "eol-fmc-1700", "eol-fmcv-classic", "eol-ucs-fi-6200", "eol-ucs-fi-6332", "eol-ucs-fi-6324", "ucs-6300-eol-listing", "eol-hx-m5", "eol-hx-compute-m5", "eol-hx-m6", "eol-hx-m6-intel", "duo-editions"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2027-01-01");
   });
 });
