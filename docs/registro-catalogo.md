@@ -2,6 +2,47 @@
 
 Entradas mais recentes no topo. Cada entrada traz a data, as famílias conferidas, o que mudou e as fontes. O procedimento está em `docs/rotina-catalogo.md`.
 
+## 2027-01-02 (rotina diária)
+
+- Famílias do lote (14): Fortinet FortiGate, Check Point Quantum, Sophos Firewall, Fortinet FortiNAC, Cisco dispositivos de colaboração, HPE Aruba Networking Central (APs), Huawei switches de campus, Juniper SRX, Extreme Networks com ExtremeCloud IQ, Fortinet FortiManager e FortiAnalyzer, Fortinet FortiAP, Juniper Mist (APs), Cisco TelePresence e Huawei NetEngine AR.
+- Resultado: 1.245 modelos (sem mudança), 399 sem data (eram 404), 132 fontes não conferidas (sem mudança). 5 fontes com `accessedAt` de 02/01/2027 (1 relida e 4 novas).
+- Base: continuação da branch `rotina/catalogo-2027-01-01` (PR #28 ainda aberto, sem merge).
+- Leitura de páginas: os avisos da Cisco vieram de cópias guardadas de outubro de 2026 (revisões de 16/06/2025; o do IX5000, de 05/11/2019). Não carregaram: tabela de datas dos APs Mist e página do SRX4200 (só o título, tabela por JavaScript), notificações de fim de vida da HPE (exigem JavaScript), boletins da Huawei (erro do cliente), calendário de aposentadoria da Sophos e PDFs dos boletins da Extreme (pedido de permissão sem resposta na execução automática). O aviso do EX90 e a lista de avisos da série MX devolveram a página genérica de produtos aposentados da Cisco.
+
+### Mudanças (fontes oficiais)
+
+- **Cisco TelePresence**: cinco modelos ganharam as datas completas dos avisos, todos já fora de suporte.
+  - MX300 G2 (EOL12128, emendado): anúncio em 01/11/2017, último pedido em 02/05/2018, última renovação em 28/07/2022, **fim de suporte em 31/05/2023**. Substituto Board Pro 55 G2 (CS-BRDP55-K9) confirmado no aviso.
+  - MX700 e MX800 (EOL12745, emendado, cobre MX700D, MX800S e MX800D): anúncio em 01/10/2018, último pedido em 01/04/2019, última renovação em 27/06/2023, **fim de suporte em 31/03/2024**. Substitutos do aviso, agora validados: MX700D para Room 55 Dual (CS-ROOM55D-K9); MX800D para CS-ROOM70DG2-M-K9 e MX800S para CS-ROOM70SG2-M-K9. O pacote sugeria Room Kit Pro. Room 55 Dual e Room 70 G2 também já saíram de venda.
+  - SX10 (EOL12999, emendado): anúncio em 30/07/2019, último pedido em 28/01/2020, última renovação em 24/04/2024, **fim de suporte em 31/01/2025**. Substituto do aviso: Room Kit Mini (CS-KIT-MINI-K9), também fora de venda desde 18/06/2024. O pacote sugeria Room Bar.
+  - SX80 (EOL13000, emendado): anúncio em 30/04/2019, último pedido em 29/10/2019, última renovação em 24/01/2024, **fim de suporte em 31/10/2024**. Substituto Room Kit Pro (CS-KITPRO-K9) validado para o pacote com câmera Quad; o codec avulso migra para CS-CODEC-PRO-K9.
+  - IX5000 (EOL13226): anúncio, último pedido e última entrega em 25/10/2019, última renovação em 20/01/2024, **fim de suporte em 31/10/2024**. A Cisco não indica substituto.
+  - Entraram os PIDs exatos dos avisos (CTS-MX700D-1CAM-K9, CTS-MX700D-2CAM-K9, CS-MX700D-2CAM-K9, CS-MX800D-2CAM-K9, CS-MX800S-2CAM-K9, CS-SX10N-MSRP-K9, CTS-SX10N-AU, CTS-SX80-IPQC-K9 e CTS-SX80-IP602C-K9). Regra "Linha TelePresence em fim de vida" atualizada com as datas. SX20, DX70, EX60, EX90 e codecs C seguem sem datas.
+- Testes novos em `tests/portfolio.test.ts` (bloco "rotina de catálogo de 02/01/2027"). Nenhum teste existente foi alterado hoje.
+
+### Sem mudança (conferido)
+
+- Check Point Quantum: a tabela "Latest Announcements" (metadado de 29/09/2026) confirma as datas do pacote: 3600 e 3800 com fim de venda em fev/2027 e suporte até fev/2032; 6200 a 7000, 16200, 16600, 26000 e 28000 em out/2026 e out/2031; 16000 com suporte até mar/2027. Nenhuma linha nova. As datas de hardware da linha Spark vieram só em resumo, não no texto literal, e não foram aplicadas. A data de consulta da fonte (`cp-lifecycle`) está fixada em teste de 23/12/2026 e não foi trocada.
+- Cisco dispositivos de colaboração (cópias de outubro de 2026): nenhum aviso novo para os modelos do pacote. Na série Room, Room Bar, Room Bar Pro, Room Kit EQ e Room Kit Pro G2 seguem disponíveis; na série Desk, Desk, Desk Mini e Desk Pro G2 aparecem disponíveis (o aviso do Desk Mini é de 14/04/2026 e o do Desk, EOL15929, é posterior à cópia); na série 8800 não há aviso para 8811, 8841, 8851 e 8861. A série Board não tem aviso para os Board Pro G2. A data de consulta de `cisco-ip-phone-8800-series` está fixada em teste e não foi trocada.
+- HPE Aruba Central (APs): sem fonte oficial nova. No fórum da HPE, um gerente de produto da HPE (12/02/2026) disse que o AP-515 ainda não tem fim de venda anunciado; não é aviso oficial e não entrou no pacote.
+- Fortinet FortiGate, FortiAP, FortiManager e FortiAnalyzer: o Product Life Cycle exige login e nenhum aviso oficial novo apareceu. A busca não trouxe modelo FortiGate novo depois do 1200G.
+- Fortinet FortiNAC: as notas de versão não trazem datas de hardware para os modelos da geração CentOS.
+
+### Pendências
+
+- Extreme: o índice de boletins (leitura parcial) mostra atualizações de fim de venda do AP305C e do AP410C/i/e publicadas em 15/10/2026, o aviso do AP460C de 09/06/2026 e os do AP4000 de 17/04 e 04/08/2026. Os PDFs, com as datas, não puderam ser lidos. O índice também lista, em dezembro de 2026, avisos para AP510e, AP510CX, AP650X, AP360i e AP360e, modelos fora do pacote (leitura não literal: confirmar).
+- Cisco TelePresence: EX90, EX60, DX70 e codecs C seguem sem datas; o aviso do EX90 não carregou.
+- Juniper SRX e Mist, Huawei (switches e AR) e Sophos: nada pôde ser lido hoje.
+
+### Fontes
+
+- Cisco TelePresence: [EOL12128, MX300 G2](https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-mx-series/eos-eol-notice-c51-739932.html), [EOL12745, MX700D, MX800S e MX800D](https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-mx-series/eos-eol-notice-c51-741439.html), [EOL12999, SX10](https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-sx10-quick-set/eos-eol-notice-c51-742666.html), [EOL13000, SX80](https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-sx80-codec/eos-eol-notice-c51-742318.html), [EOL13226, IX5000](https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/telepresence-system-3000/eos-eol-notice-c51-743054.html), [lista de avisos da série SX](https://www.cisco.com/c/en/us/products/collaboration-endpoints/telepresence-quick-set-series/eos-eol-notice-listing.html)
+- Cisco colaboração: [série Board](https://www.cisco.com/c/en/us/products/collaboration-endpoints/webex-board/eos-eol-notice-listing.html), [série Room](https://www.cisco.com/c/en/us/support/collaboration-endpoints/spark-room-kit-series/series.html), [série Desk](https://www.cisco.com/c/en/us/support/collaboration-endpoints/desktop-collaboration-experience-dx600-series/series.html), [série IP Phone 8800](https://www.cisco.com/c/en/us/support/collaboration-endpoints/unified-ip-phone-8800-series/series.html)
+- [Check Point Support Life Cycle Policy](https://www.checkpoint.com/support-services/support-life-cycle-policy/)
+- [Extreme Networks: End of Sale and End of Service Life](https://www.extremenetworks.com/support/end-of-sale-and-end-of-support-products)
+- Fortinet: [FortiNAC-F 7.6.5, suporte de hardware](https://docs.fortinet.com/document/fortinac-f/7.6.5/release-notes/340147/hardware-support), [FortiNAC 9.2.7, fim de suporte](https://docs.fortinet.com/document/fortinac/9.2.7/release-notes/67951/end-of-support)
+- HPE (fórum, não oficial): [Aruba AP-515 Lifecycle](https://community.networking.hpe.com/discussion/aruba-ap-515-lifecycle)
+
 ## 2027-01-01 (rotina diária)
 
 - Famílias do lote (11): Cisco Meraki MS e Catalyst-M, Cisco Secure Firewall Management Center (FMC), Cisco HyperFlex, Cisco UCS Fabric Interconnects, Cisco Catalyst wireless (APs), Cisco Meraki MG, Cisco Catalyst switching, Cisco Duo, Cisco ISE (licenças), Cisco Meraki MT e Cisco controladoras wireless.

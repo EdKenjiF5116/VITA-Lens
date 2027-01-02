@@ -1381,3 +1381,52 @@ describe("rotina de catálogo de 01/01/2027", () => {
     for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2027-01-01");
   });
 });
+
+describe("rotina de catálogo de 02/01/2027", () => {
+  const model = (familyId: string, name: string) => {
+    const h = getPack(familyId)?.hardware?.find((x) => x.model === name);
+    if (!h) throw new Error(`${familyId}/${name} não encontrado`);
+    return h;
+  };
+  const lifeFinding = (sku: string, key: string) => {
+    const r = runAnalysis(input([item(sku, 2)]));
+    return r.families.find((x) => x.familyId === "cisco-telepresence")!.findings.find((x) => x.key === `cisco-telepresence:LIFE:${key}`)!;
+  };
+
+  it("MX300 G2: aviso EOL12128 completo, fim de suporte em 31/05/2023", () => {
+    expect(model("cisco-telepresence", "MX300-G2").lifecycle).toMatchObject({ announcedAt: "2017-11-01", endOfSaleAt: "2018-05-02", lastRenewalAt: "2022-07-28", endOfSupportAt: "2023-05-31", status: "validated", sourceIds: ["eol-mx300g2"] });
+    expect(model("cisco-telepresence", "MX300-G2").successors![0]).toMatchObject({ model: "BOARD-PRO-55-G2", sku: "CS-BRDP55-K9", status: "validated" });
+    expect(lifeFinding("CTS-MX300-K9", "MX300-G2").verdict).toBe("END_OF_SUPPORT");
+  });
+
+  it("MX700 e MX800: aviso EOL12745, fim de suporte em 31/03/2024, substitutos do aviso", () => {
+    for (const m of ["MX700", "MX800"]) {
+      expect(model("cisco-telepresence", m).lifecycle, m).toMatchObject({ announcedAt: "2018-10-01", endOfSaleAt: "2019-04-01", lastRenewalAt: "2023-06-27", endOfSupportAt: "2024-03-31", status: "validated", sourceIds: ["eol-mx700d-mx800"] });
+    }
+    expect(model("cisco-telepresence", "MX700").successors![0]).toMatchObject({ sku: "CS-ROOM55D-K9", status: "validated" });
+    expect(model("cisco-telepresence", "MX800").successors![0]).toMatchObject({ sku: "CS-ROOM70DG2-M-K9", status: "validated" });
+    expect(resolveItems([item("CTS-MX700D-2CAM-K9", 1)])[0].record?.sourceIds).toEqual(["eol-mx700d-mx800"]);
+    expect(lifeFinding("CS-MX800S-2CAM-K9", "MX800").verdict).toBe("END_OF_SUPPORT");
+  });
+
+  it("SX10 e SX80: avisos EOL12999 e EOL13000 com datas e substitutos", () => {
+    expect(model("cisco-telepresence", "SX10").lifecycle).toMatchObject({ announcedAt: "2019-07-30", endOfSaleAt: "2020-01-28", lastRenewalAt: "2024-04-24", endOfSupportAt: "2025-01-31", status: "validated", sourceIds: ["eol-sx10"] });
+    expect(model("cisco-telepresence", "SX10").successors![0]).toMatchObject({ model: "ROOM-KIT-MINI", sku: "CS-KIT-MINI-K9", status: "validated" });
+    expect(model("cisco-telepresence", "SX80").lifecycle).toMatchObject({ announcedAt: "2019-04-30", endOfSaleAt: "2019-10-29", lastRenewalAt: "2024-01-24", endOfSupportAt: "2024-10-31", status: "validated", sourceIds: ["eol-sx80"] });
+    expect(model("cisco-telepresence", "SX80").successors![0]).toMatchObject({ model: "ROOM-KIT-PRO", sku: "CS-KITPRO-K9", status: "validated" });
+    expect(lifeFinding("CTS-SX10N-K9", "SX10").verdict).toBe("END_OF_SUPPORT");
+    expect(model("cisco-telepresence", "SX20").lifecycle?.endOfSupportAt).toBeUndefined();
+  });
+
+  it("IX5000: aviso EOL13226, fim de suporte em 31/10/2024, sem substituto", () => {
+    expect(model("cisco-telepresence", "IX5000").lifecycle).toMatchObject({ announcedAt: "2019-10-25", endOfSaleAt: "2019-10-25", lastRenewalAt: "2024-01-20", endOfSupportAt: "2024-10-31", status: "validated", sourceIds: ["eol-ix5000"] });
+    expect(model("cisco-telepresence", "IX5000").successors ?? []).toEqual([]);
+  });
+
+  it("fontes conferidas hoje têm data de consulta", () => {
+    const ids = ["eol-mx300g2", "eol-mx700d-mx800", "eol-sx10", "eol-sx80", "eol-ix5000"];
+    const all = PACKS.flatMap((p) => p.sources);
+    for (const id of ids) expect(all.find((s) => s.id === id)?.accessedAt, id).toBe("2027-01-02");
+    expect(getPack("cisco-telepresence")!.sources.map((s) => s.id)).toEqual(expect.arrayContaining(ids));
+  });
+});
