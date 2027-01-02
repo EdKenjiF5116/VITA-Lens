@@ -5,6 +5,10 @@ import { PORTFOLIO_DATE as D, defineFamily, feat, inLine, life, noDates, rec, ti
 
 const src = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: D, official: true, note });
 
+/* Avisos conferidos em cisco.com na rotina de catálogo de 01/01/2027. */
+const R0101 = "2027-01-01";
+const eol0101 = (id: string, title: string, url: string, note?: string): Source => ({ id, title, publisher: "Cisco", url, accessedAt: R0101, official: true, note });
+
 const S = {
   c9300og: src("cat9300-og", "Cisco Catalyst 9300 Series Ordering Guide", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-swit-ser-cte-en.html", "Hardware + Network Essentials/Advantage perpétuo + assinatura DNA ou Catalyst de 3, 5 ou 7 anos."),
   c9300ds: src("cat9300-ds", "Cisco Catalyst 9300 Series Switches Data Sheet", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.pdf", "DNA Essentials: automação, gerência, visibilidade e assurance básicos. O nível DNA precisa corresponder ao Network Essentials/Advantage."),
@@ -34,6 +38,12 @@ const S = {
   eolAsr1001hx: { ...src("eol-asr1001hx", "End-of-Sale and End-of-Life Announcement for the Cisco ASR1001-HX and Miscellaneous parts (EOL15582)", "https://www.cisco.com/c/en/us/products/collateral/routers/asr-1000-series-aggregation-services-routers/asr1001-hx-and-miscellaneous-parts-eol.html", "Anúncio em 30/01/2025. Fim de venda em 31/07/2025, última renovação em 26/10/2029, fim de suporte em 31/07/2030. Sem substituto; a Cisco recomenda a linha Catalyst 8500, sem indicar modelo."), accessedAt: "2026-12-26" },
   eolAsr1002hx: { ...src("eol-asr1002hx", "End-of-Sale and End-of-Life Announcement for the Cisco ASR1002-HX and associated parts (EOL15470, emendado)", "https://www.cisco.com/c/en/us/products/collateral/routers/asr-1000-series-aggregation-services-routers/asr1002-hx-asso-part-eol.html", "Anúncio em 30/09/2024 (atualizado em 05/02/2025). Fim de venda em 31/03/2025, última renovação em 26/06/2029, fim de suporte em 31/03/2030. ASR1002-HX migra para C8500-12X ou C8500-12X4QC."), accessedAt: "2026-12-26" },
   asr1kList: { ...src("asr1k-eol-listing", "Cisco ASR 1000 Series Aggregation Services Routers: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/routers/asr-1000-series-aggregation-services-routers/eos-eol-notice-listing.html", "Avisos de 2024 a 2026: ASR1006 (26/03/2024), ASR1002-HX (05/02/2025), ASR1001-HX (30/01/2025), ASR1001-X/1002-X (11/09/2025), ASR1006-X (29/01/2026), ASR1009-X (01/05/2026), licenças de software ASR1000 (03/05/2026) e peças do RP2 (28/09/2026)."), accessedAt: "2026-12-26" },
+  c1000: eol0101("eol-c1000-series", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst 1000 Series Switches (EOL15390, emendado)", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-1000-series-switches/catalyst-1000-series-switches-eol.html", "Série inteira. Anúncio em 30/04/2024, último pedido em 30/04/2025, última entrega em 30/07/2025, fim das correções de vulnerabilidade em 30/04/2028, última renovação em 29/07/2029, fim de suporte em 30/04/2030. Substitutos da série C1300 (ex.: C1000-24T-4G-L para C1300-24T-4G, C1000-48P-4G-L para C1300-48P-4G); C1000-24PP, C1000-48PP e C1000FE sem substituto."),
+  c1000in: eol0101("eol-c1000-select", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst 1000 Series Switches (Select Models) (EOL15537)", "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-1000-series-switches/catalyst-1000-ser-switches-eol.html", "Só seis PIDs com sufixo -IN (C1000-16FP/16P/16T-2G-IN, C1000-24P/24T-4G-IN, C1000-24T-4X-IN). Último pedido em 30/04/2025, última renovação em 26/07/2029, fim de suporte em 30/04/2030. Substitutos C1300 equivalentes."),
+  c9117: eol0101("eol-c9117", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst 9117 Series Access Points (EOL13598)", "https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/eos-eol-notice-c51-744421.html", "Anúncio em 30/10/2020, último pedido em 30/04/2021, última renovação em 26/07/2025, fim de suporte em 30/04/2026. Substituto C9130AXI (mesmo domínio)."),
+  c9800: eol0101("eol-c9800-40-80", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst C9800-40/-80 Wireless LAN Controller (EOL15034, emendado)", "https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9800-series-wireless-controllers/catalyst-c9800-wireless-lan-controller-eol.html", "Anúncio em 09/01/2025, último pedido em 31/12/2025, última entrega em 31/03/2026, fim das versões de manutenção em 31/12/2027, última renovação em 31/03/2030, fim de suporte em 31/12/2030. C9800-40-K9 para CW9800M; C9800-80-K9 para CW9800H1 ou CW9800H2. Os CW9800 rodam IOS XE a partir da 17.14.1."),
+  c9800l: eol0101("eol-c9800-l", "End-of-Sale and End-of-Life Announcement for the Cisco Catalyst 9800-L Wireless Controller (EOL15987)", "https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9800-series-wireless-controllers/catalyst-9800-l-wireless-controller-eol.pdf", "Anúncio em 18/12/2026, último pedido em 30/06/2027, última entrega em 30/09/2027, fim das versões de manutenção em 30/06/2028, última renovação em 30/09/2031, fim de suporte em 30/06/2032. C9800-L-C-K9 e C9800-L-F-K9 migram para CW9800L; a licença LIC-C9800L-PERF sai de venda sem substituto."),
+  c9800list: eol0101("c9800-eol-listing", "Cisco Catalyst 9800 Series Wireless Controllers: End-of-Life and End-of-Sale Notices", "https://www.cisco.com/c/en/us/products/wireless/catalyst-9800-series-wireless-controllers/eos-eol-notice-listing.html", "Cópia de 25/10/2026: único aviso de hardware é o do C9800-40/-80 (25/08/2026, emendado); os demais são de versões do IOS XE e licenças. O aviso do 9800-L (18/12/2026) ainda não aparecia."),
   isr4kSeries: src("isr4k-series", "Cisco 4000 Series Integrated Services Routers (status da série)", "https://www.cisco.com/c/en/us/support/routers/4000-series-integrated-services-routers-isr/series.html", "Série com fim de venda em 20/01/2025 e fim de suporte em 31/01/2030 (últimos modelos)."),
 };
 
@@ -75,7 +85,7 @@ const swHardware: HardwareModel[] = [
   { model: "C9400", skus: ["C9404R", "C9407R", "C9410R"], description: "Catalyst 9400 modular (chassi)", lifecycle: ACTIVE_C9K },
   { model: "C9500", skus: ["C9500-24Y4C-A", "C9500-48Y4C-A", "C9500-32C-A", "C9500-16X-A"], description: "Catalyst 9500 (core e agregação)", lifecycle: ACTIVE_C9K },
   { model: "C9600", skus: ["C9606R"], description: "Catalyst 9600 modular (core)", lifecycle: ACTIVE_C9K },
-  { model: "C1000", skus: ["C1000-24T-4G-L", "C1000-24P-4G-L", "C1000-48T-4G-L", "C1000-48P-4G-L"], description: "Catalyst 1000 (sem licença DNA)", lifecycle: noDates([S.c9300og.id]) },
+  { model: "C1000", skus: ["C1000-24T-4G-L", "C1000-24P-4G-L", "C1000-48T-4G-L", "C1000-48P-4G-L"], description: "Catalyst 1000 (sem licença DNA)", lifecycle: life([S.c1000.id, S.c1000in.id], { ann: "2024-04-30", eos: "2025-04-30", lr: "2029-07-29", eost: "2030-04-30", note: "Aviso EOL15390 (série inteira). Última entrega em 30/07/2025; fim das versões de manutenção em 30/04/2026; fim das correções de vulnerabilidade em 30/04/2028. Os PIDs -IN do EOL15537 têm as mesmas datas de venda e suporte, com última renovação em 26/07/2029." }), successors: [to("C1300-24", "C1300-24T-4G", "Substituto do C1000-24T-4G-L indicado no aviso EOL15390. Outros PIDs do C1000 têm o C1300 equivalente no aviso, exceto C1000-24PP, C1000-48PP e C1000FE, sem substituto.", "validated"), to("C1300-48", "C1300-48P-4G", "Substituto do C1000-48P-4G-L indicado no aviso EOL15390.", "validated")] },
   { model: "C2960X-24", skus: ["WS-C2960X-24TS-L", "WS-C2960X-24PS-L", "WS-C2960X-24TD-L", "WS-C2960X-24PD-L"], description: "Catalyst 2960-X 24 portas", lifecycle: L_2960X, successors: [to("C9200L-24", "C9200L-24P-4G-E")] },
   { model: "C2960X-48", skus: ["WS-C2960X-48TS-L", "WS-C2960X-48FPS-L", "WS-C2960X-48LPS-L", "WS-C2960X-48TD-L"], description: "Catalyst 2960-X 48 portas", lifecycle: L_2960X, successors: [to("C9200L-48", "C9200L-48P-4G-E")] },
   { model: "C2960XR-24", skus: ["WS-C2960XR-24TS-I", "WS-C2960XR-24PS-I", "WS-C2960XR-24TD-I"], description: "Catalyst 2960-XR 24 portas", lifecycle: L_2960XR, successors: [to("C9200-24", "C9200-24P-E")] },
@@ -125,7 +135,7 @@ export const ciscoCatalystSwitching = defineFamily({
     if (/^WS-C3650-/.test(sku)) return { vendor: "cisco", familyId: "cisco-catalyst-switching", sku, category: "HARDWARE", kind: "hardware", model: "C3650", description: "Catalyst 3650", status: "draft", sourceIds: [S.c3650.id] };
     const c3850 = /^WS-C3850-(\d{2})(XS|S)?/.exec(sku);
     if (c3850) return { vendor: "cisco", familyId: "cisco-catalyst-switching", sku, category: "HARDWARE", kind: "hardware", model: c3850[2] ? "C3850-FIBRA" : "C3850-COBRE", description: "Catalyst 3850", status: "draft", sourceIds: [c3850[2] ? S.c3850b.id : S.c3850a.id] };
-    if (/^C1000(FE)?-/.test(sku)) return { vendor: "cisco", familyId: "cisco-catalyst-switching", sku, category: "HARDWARE", kind: "hardware", model: "C1000", description: "Catalyst 1000", status: "draft", sourceIds: [S.c9300og.id] };
+    if (/^C1000(FE)?-/.test(sku)) return { vendor: "cisco", familyId: "cisco-catalyst-switching", sku, category: "HARDWARE", kind: "hardware", model: "C1000", description: "Catalyst 1000", status: "draft", sourceIds: [S.c1000.id] };
     return null;
   },
   renewalSku: ({ tierId, termMonths, model }) => {
@@ -145,7 +155,7 @@ export const ciscoCatalystSwitching = defineFamily({
     refresh: "Catalyst 2960-X, 3650 e 3850 já estão fora de venda. A Cisco direciona 3650/3850 para o Catalyst 9300; 2960-X costuma ir para 9200/9200L.",
     lifecycle: "Datas dos avisos oficiais de fim de vida da Cisco.",
   },
-  sources: [S.c9300og, S.c9300ds, S.c9kLic, S.c9500og, S.c2960x, S.c2960xr, S.c3650, S.c3850a, S.c3850b],
+  sources: [S.c9300og, S.c9300ds, S.c9kLic, S.c9500og, S.c2960x, S.c2960xr, S.c3650, S.c3850a, S.c3850b, S.c1000, S.c1000in],
   status: "validated",
   activeHelp: "Cada membro de pilha conta como um switch.",
   haHelp: "Switches não têm desconto de redundância. Deixe em branco.",
@@ -194,10 +204,10 @@ export const ciscoCatalystWireless = defineFamily({
     { model: "C9105", skus: ["C9105AXI-E"], description: "Catalyst 9105 (Wi-Fi 6 2x2, parede/mesa)", lifecycle: wifi6Life("2026-12-31", "Vale para C9105AXI e C9105AXW (wallplate)."), successors: [wifi6To("CW9171I", "Para o C9105AXI."), wifi6To("CW9172I", "Para o C9105AXI (exceto o domínio -A, que indica só o 9171I)."), wifi6To("CW9172H", "Para o C9105AXW (wallplate).")] },
     { model: "C9115", skus: ["C9115AXI-E"], description: "Catalyst 9115 (Wi-Fi 6 4x4)", lifecycle: wifi6Life("2026-12-31", "Vale para C9115AXI e C9115AXE."), successors: [wifi6To("CW9174I", "Para o C9115AXI."), wifi6To("CW9174E", "Para o C9115AXE (antenas externas).")] },
     ...[
-      ["C9117", "C9117AXI-E", "Wi-Fi 6 8x8", "Fora do aviso EOL15855 dos APs Wi-Fi 6 internos; sem aviso próprio encontrado (dez/2026). Conferir no CCW."],
       ["C9124", "C9124AXI-E", "Wi-Fi 6 outdoor", "O aviso EOL15855 exclui expressamente o C9124AX (outdoor). Sem aviso próprio encontrado (dez/2026)."],
       ["C9136", "C9136I-E", "Wi-Fi 6E", "Fora do aviso EOL15855 dos APs Wi-Fi 6 internos; sem aviso próprio encontrado (dez/2026). Conferir no CCW."],
     ].map<HardwareModel>(([m, sku, d, note]) => ({ model: m, skus: [sku], description: `Catalyst ${m.slice(1)} (${d})`, lifecycle: noDates([S.wirelessOg.id, S.wifi6Eol.id], note) })),
+    { model: "C9117", skus: ["C9117AXI-E"], description: "Catalyst 9117 (Wi-Fi 6 8x8)", lifecycle: life([S.c9117.id], { ann: "2020-10-30", eos: "2021-04-30", lr: "2025-07-26", eost: "2026-04-30", note: "Aviso EOL13598 (fora do EOL15855). Última entrega em 29/07/2021; fim das correções de vulnerabilidade em 30/04/2026." }), successors: [to("C9130", "C9130AXI-E", "Substituto indicado no aviso EOL13598 (C9117AXI-x para C9130AXI-x). O C9130AXI também saiu de venda (EOL15855) e migra para o CW9178I.", "validated")] },
     { model: "C9120", skus: ["C9120AXI-E"], description: "Catalyst 9120 (Wi-Fi 6 4x4 com rádio de RF ASIC)", lifecycle: wifi6Life("2026-07-31", "Fim de venda antecipado: C9120AXI em 31/07/2026; C9120AXE e C9120AXP em 10/07/2026."), successors: [wifi6To("CW9176I", "Para o C9120AXI."), wifi6To("CW9174E", "Para o C9120AXE e o C9120AXP.")] },
     { model: "C9130", skus: ["C9130AXI-E"], description: "Catalyst 9130 (Wi-Fi 6 8x8 alta densidade)", lifecycle: wifi6Life("2026-11-23", "Fim de venda antecipado do C9130AXI para 23/11/2026; o C9130AXE segue com 31/12/2026."), successors: [wifi6To("CW9178I", "Para o C9130AXI."), wifi6To("CW9174E", "Para o C9130AXE."), wifi6To("CW9179F", "Para o C9130AXE-STA.")] },
     { model: "AP1815", skus: ["AIR-AP1815I-E-K9"], description: "Aironet 1815", lifecycle: L_AP1800, successors: [to("CW9162I")] },
@@ -227,9 +237,10 @@ export const ciscoCatalystWireless = defineFamily({
     { id: "CWL-01", name: "Licença DNA por AP", description: "APs Wi-Fi 6 e 6E na Catalyst 9800 precisam de licença DNA Essentials ou Advantage, contada por AP.", sourceIds: WIFI_SRC },
     { id: "CWL-02", name: "Aironet em fim de vida", description: "Aironet 1800 sai de suporte em 30/04/2027; Aironet 2800 e 3800 em 31/10/2027.", sourceIds: [S.ap1800.id, S.ap2800.id, S.ap3800.id] },
     { id: "CWL-03", name: "Catalyst 9100 Wi-Fi 6 internos fora de venda", description: "Pelo aviso EOL15855, C9105AX, C9115AX, C9120AX e C9130AX saem de venda em 31/12/2026 (C9120AXE/AXP já em 10/07/2026, C9120AXI em 31/07/2026, C9130AXI em 23/11/2026). Contratos de serviço podem ser renovados até 31/03/2031 e o suporte termina em 31/12/2031. A Cisco indica os Cisco Wireless 917x (9171I, 9172I/H, 9174I/E, 9176I, 9178I e 9179F). C9124AX, C9117AX e C9136I não estão no aviso.", sourceIds: [S.wifi6Eol.id] },
+    { id: "CWL-04", name: "Catalyst 9117 fora de suporte", description: "Pelo aviso EOL13598, o C9117AXI saiu de venda em 30/04/2021 e o suporte terminou em 30/04/2026 (última renovação de contrato em 26/07/2025). O substituto indicado é o C9130AXI, que também saiu de venda; a migração atual é para os Cisco Wireless 917x.", sourceIds: [S.c9117.id] },
   ],
   hints: { refresh: "A Cisco indica a linha Catalyst 9100/CW9100 como sucessora das Aironet. Os Catalyst 9100 Wi-Fi 6 internos (C9105, C9115, C9120 e C9130) saem de venda até 31/12/2026 (EOL15855) e migram para os Cisco Wireless 917x. Os CW916x e CW917x também rodam no Meraki." },
-  sources: [S.wirelessOg, S.ap1800, S.ap2800, S.ap3800, S.wifi6Eol],
+  sources: [S.wirelessOg, S.ap1800, S.ap2800, S.ap3800, S.wifi6Eol, S.c9117],
   status: "validated",
   sparesHelp: "APs de estoque não consomem licença enquanto não se associam à controladora.",
 });
@@ -250,17 +261,26 @@ export const ciscoWlc = defineFamily({
   tiers: [tier("hw", "Hardware com suporte", 1)],
   features: [feat("controller", "Controle de APs, mobilidade e políticas de WLAN", ["hw"], [S.wirelessOg.id])],
   hardware: [
-    { model: "C9800-L", skus: ["C9800-L-C-K9", "C9800-L-F-K9"], description: "Catalyst 9800-L (até 250 APs)", lifecycle: inLine([S.wirelessOg.id]) },
-    { model: "C9800-40", skus: ["C9800-40-K9"], description: "Catalyst 9800-40 (até 2.000 APs)", lifecycle: inLine([S.wirelessOg.id]) },
-    { model: "C9800-80", skus: ["C9800-80-K9"], description: "Catalyst 9800-80 (até 6.000 APs)", lifecycle: inLine([S.wirelessOg.id]) },
-    { model: "C9800-CL", skus: ["C9800-CL-K9"], description: "Catalyst 9800-CL (virtual, nuvem privada ou pública)", lifecycle: inLine([S.wirelessOg.id]) },
+    { model: "C9800-L", skus: ["C9800-L-C-K9", "C9800-L-F-K9"], description: "Catalyst 9800-L (até 250 APs)", lifecycle: life([S.c9800l.id], { ann: "2026-12-18", eos: "2027-06-30", lr: "2031-09-30", eost: "2032-06-30", note: "Aviso EOL15987. Última entrega em 30/09/2027; fim das versões de manutenção de software em 30/06/2028; fim das correções de vulnerabilidade em 30/06/2032. A licença LIC-C9800L-PERF sai de venda sem substituto." }), successors: [to("CW9800L", "CW9800L", "Migração indicada no aviso EOL15987 (C9800-L-C-K9 e C9800-L-F-K9).", "validated")] },
+    { model: "C9800-40", skus: ["C9800-40-K9"], description: "Catalyst 9800-40 (até 2.000 APs)", lifecycle: life([S.c9800.id], { ann: "2025-01-09", eos: "2025-12-31", lr: "2030-03-31", eost: "2030-12-31", note: "Aviso EOL15034 (emendado em 25/08/2026). Última entrega em 31/03/2026; fim das versões de manutenção de software em 31/12/2027; fim das correções de vulnerabilidade em 31/12/2030." }), successors: [to("CW9800M", "CW9800M", "Substituto indicado no aviso EOL15034.", "validated")] },
+    { model: "C9800-80", skus: ["C9800-80-K9"], description: "Catalyst 9800-80 (até 6.000 APs)", lifecycle: life([S.c9800.id], { ann: "2025-01-09", eos: "2025-12-31", lr: "2030-03-31", eost: "2030-12-31", note: "Aviso EOL15034 (emendado em 25/08/2026). Última entrega em 31/03/2026; fim das versões de manutenção de software em 31/12/2027; fim das correções de vulnerabilidade em 31/12/2030." }), successors: [to("CW9800H1", "CW9800H1", "Substituto indicado no aviso EOL15034.", "validated"), to("CW9800H2", "CW9800H2", "Substituto indicado no aviso EOL15034 (segunda opção para o C9800-80-K9).", "validated")] },
+    { model: "C9800-CL", skus: ["C9800-CL-K9"], description: "Catalyst 9800-CL (virtual, nuvem privada ou pública)", lifecycle: inLine([S.wirelessOg.id, S.c9800.id], "Fora dos avisos EOL15034 e EOL15987; sem anúncio de fim de venda conhecido (jan/2027).") },
+    ...[
+      ["CW9800L", "Cisco Catalyst CW9800L (migração do 9800-L)"],
+      ["CW9800M", "Cisco Catalyst CW9800M (substituto do 9800-40)"],
+      ["CW9800H1", "Cisco Catalyst CW9800H1 (substituto do 9800-80)"],
+      ["CW9800H2", "Cisco Catalyst CW9800H2 (substituto do 9800-80)"],
+    ].map<HardwareModel>(([m, d]) => ({ model: m, skus: [m], description: d, lifecycle: inLine([m === "CW9800L" ? S.c9800l.id : S.c9800.id], "Em linha; indicado como substituto nos avisos de fim de venda do Catalyst 9800 (jan/2027).") })),
     { model: "AIR-CT3504", skus: ["AIR-CT3504-K9"], description: "Controladora 3504 (AireOS)", lifecycle: life([S.wlc3504.id, S.aireos.id], { ann: "2021-01-11", eos: "2021-01-31", eost: "2027-01-31" }), successors: [to("C9800-L", "C9800-L-C-K9")] },
     { model: "AIR-CT5520", skus: ["AIR-CT5520-K9"], description: "Controladora 5520 (AireOS)", lifecycle: life([S.wlc5520.id, S.aireos.id], { ann: "2021-01-31", eos: "2021-12-10", eost: "2027-01-31" }), successors: [to("C9800-40", "C9800-40-K9")] },
     { model: "AIR-CT8540", skus: ["AIR-CT8540-K9"], description: "Controladora 8540 (AireOS)", lifecycle: life([S.wlc8540.id, S.aireos.id], { ann: "2021-01-31", eos: "2022-01-31", eost: "2027-01-31" }), successors: [to("C9800-80", "C9800-80-K9")] },
   ],
-  rules: [{ id: "WLC-01", name: "AireOS até 31/01/2027", description: "O TAC atende AireOS em 3504, 5520, 8540 e vWLC até 31/01/2027. A migração é para Catalyst 9800 (IOS XE).", sourceIds: [S.aireos.id] }],
-  hints: { refresh: "A troca de AireOS para Catalyst 9800 muda o licenciamento dos APs para DNA por AP." },
-  sources: [S.wirelessOg, S.wlc3504, S.wlc5520, S.wlc8540, S.aireos],
+  rules: [
+    { id: "WLC-01", name: "AireOS até 31/01/2027", description: "O TAC atende AireOS em 3504, 5520, 8540 e vWLC até 31/01/2027. A migração é para Catalyst 9800 (IOS XE).", sourceIds: [S.aireos.id] },
+    { id: "WLC-02", name: "Catalyst 9800 de hardware em fim de venda", description: "C9800-40 e C9800-80 saíram de venda em 31/12/2025 (EOL15034), com suporte até 31/12/2030 e renovação de contrato até 31/03/2030. O C9800-L sai de venda em 30/06/2027 (EOL15987, anunciado em 18/12/2026), com suporte até 30/06/2032. A Cisco indica a série CW9800 (CW9800L, CW9800M, CW9800H1 e CW9800H2), com o mesmo IOS XE a partir da 17.14.1. O C9800-CL (virtual) não está nos avisos.", sourceIds: [S.c9800.id, S.c9800l.id, S.c9800list.id] },
+  ],
+  hints: { refresh: "A troca de AireOS para Catalyst 9800 muda o licenciamento dos APs para DNA por AP. Em troca de controladora de hardware, use a série CW9800: C9800-40 e C9800-80 já estão fora de venda e o C9800-L sai em 30/06/2027." },
+  sources: [S.wirelessOg, S.wlc3504, S.wlc5520, S.wlc8540, S.aireos, S.c9800, S.c9800l, S.c9800list],
   status: "validated",
 });
 
